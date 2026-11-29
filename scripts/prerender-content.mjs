@@ -101,7 +101,7 @@ try {
     const description = `${c.tagline} Follow our step-by-step roadmap for ${c.name}: WiseScore, documents, legalization and visa.`;
     let body = `<main><nav aria-label="Breadcrumb"><a href="/student-recruitment">Student recruitment</a> / ${esc(c.name)}</nav><h1>Study in ${esc(c.name)}</h1><p>${esc(c.tagline)}</p>`;
     if (c.slug === "india") body += `<section><h2>CEE Rank &amp; Admission Predictor</h2><p>Enter your CEE roll number, rank or score to see your exact standing in the MECEE-BL 2027 result lists and the named Nepal scholarship and paying colleges you can target, plus India and abroad alternatives. Recruitly Group charges NPR 0 for seat booking.</p><ul><li><a href="/cee/result-2083">CEE Result 2083</a></li><li><a href="/cee/mbbs-colleges-nepal">MBBS colleges in Nepal</a></li><li><a href="/cee/bds-colleges-nepal">BDS colleges in Nepal</a></li><li><a href="/cee/bsc-nursing-colleges-nepal">BSc Nursing colleges in Nepal</a></li></ul></section>`;
-    if (c.slug === "slovakia") body += `<section><h2>Slovakia guides for Nepali students</h2><ul><li><a href="/cee/study-medicine-in-slovakia">Study medicine in Slovakia: fees, exam and visa</a></li><li><a href="/blog/slovak-student-visa-from-nepal-step-by-step">Slovak student visa from Nepal</a></li><li><a href="/blog/study-medicine-in-slovakia-from-nepal-is-it-worth-it">Is medicine in Slovakia worth it?</a></li><li><a href="/blog/study-in-slovakia-comenius-university">Comenius University guide</a></li><li><a href="/blog/study-in-slovakia-stu-bratislava">STU Bratislava guide</a></li></ul></section>`;
+    if (c.slug === "slovakia") body += `<section><h2>Slovakia guides for Nepali students</h2><ul><li><a href="/cee/study-medicine-in-slovakia">Study medicine in Slovakia: fees, exam and visa</a></li><li><a href="/study-in-slovakia/it-engineering-for-nepali-students">Study IT and engineering in Slovakia: fees and deadlines</a></li><li><a href="/blog/slovak-student-visa-from-nepal-step-by-step">Slovak student visa from Nepal</a></li><li><a href="/blog/study-medicine-in-slovakia-from-nepal-is-it-worth-it">Is medicine in Slovakia worth it?</a></li><li><a href="/blog/study-in-slovakia-comenius-university">Comenius University guide</a></li><li><a href="/blog/study-in-slovakia-stu-bratislava">STU Bratislava guide</a></li></ul></section>`;
     body += `<section><h2>Why Study in ${esc(c.name)}</h2><p>${esc(c.overview.intro)}</p>${c.overview.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}${c.overview.highlights.map((h) => `<h3>${esc(h.title)}</h3><p>${esc(h.body)}</p>`).join("")}</section>`;
     body += `<section><h2>Your step-by-step application roadmap</h2><p>Follow these ${c.steps.length} steps in order. This roadmap is specific to ${esc(c.name)}.</p><ol>${c.steps.map((st) => `<li><h3>${esc(st.title)}</h3><p>${esc(st.summary)}</p><ul>${st.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>${st.links.map((l) => `<p><a href="${esc(href(l.url))}">${esc(l.label)}</a></p>`).join("")}</li>`).join("")}</ol></section>`;
     body += `<section><h2>Compare other destinations</h2><ul>${STUDY_COUNTRIES.filter((o) => o.slug !== c.slug).map((o) => `<li><a href="/student-recruitment/${o.slug}">Study in ${esc(o.name)}</a></li>`).join("")}</ul></section>${nav}</main>`;
@@ -129,7 +129,8 @@ try {
       if (ne && !NE_PAGES[base.slug]) continue;
       const pg = ne ? { ...base, ...NE_PAGES[base.slug] } : base;
       const prefix = ne ? "/ne" : "";
-      const url = `${SITE}${prefix}/cee/${pg.slug}`;
+      const bp = pg.basePath ?? "/cee";
+      const url = `${SITE}${prefix}${bp}/${pg.slug}`;
       const progs = pg.factsFor ?? (pg.program ? [pg.program] : Object.keys(CEE_FACTS));
       let body = `<h1>${esc(pg.h1)}</h1><p>${esc(pg.subtitle)}</p>`;
       for (const p of progs) {
@@ -154,10 +155,10 @@ try {
       }
       body += `<h2>${ne ? NE_UI.faq : "Frequently asked questions"}</h2>` + pg.faqs.map((f) => `<h3>${esc(f.q)}</h3><p>${esc(f.a)}</p>`).join("");
       const hasNe = !!NE_PAGES[base.slug];
-      write(`${prefix.slice(1)}${ne ? "/" : ""}cee/${pg.slug}`.replace(/^\//, ""), page({
+      write(`${prefix.slice(1)}${ne ? "/" : ""}${bp.slice(1)}/${pg.slug}`.replace(/^\//, ""), page({
         title: pg.title, description: pg.description, url, body: `<main>${body}${nav}</main>`, htmlLang: ne ? "ne" : "en",
-        ogImage: `${SITE}/og-cee.png`, ogImageAlt: "CEE Result 2083: check your rank, score and college chances free with Recruitly Group",
-        alternates: hasNe ? [["en", `${SITE}/cee/${pg.slug}`], ["ne", `${SITE}/ne/cee/${pg.slug}`], ["x-default", `${SITE}/cee/${pg.slug}`]] : [],
+        ...(pg.noCeeImage ? {} : { ogImage: `${SITE}/og-cee.png`, ogImageAlt: "CEE Result 2083: check your rank, score and college chances free with Recruitly Group" }),
+        alternates: hasNe ? [["en", `${SITE}${bp}/${pg.slug}`], ["ne", `${SITE}/ne${bp}/${pg.slug}`], ["x-default", `${SITE}${bp}/${pg.slug}`]] : [],
         jsonLd: [{ "@context": "https://schema.org", "@type": "FAQPage", inLanguage: ne ? "ne" : "en", mainEntity: pg.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) }],
       }));
       ceeCount++;
