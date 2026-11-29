@@ -1,6 +1,6 @@
 // /cee/:slug — SEO landing pages for Nepal's highest-intent student searches (CEE result, college lists, fees, cut-offs).
 // Built from real data: MEC result lists, MEC seat allocation 2083/84, quota closing ranks 2080-2082.
-import { Link, useParams } from "react-router-dom";
+import { Link, useLocation, useParams } from "react-router-dom";
 import PageHero from "@/components/PageHero";
 import NotFound from "@/pages/NotFound";
 import CeePredictor from "@/components/student/cee/CeePredictor";
@@ -90,30 +90,33 @@ const CeeHub = ({ lang = "en" }: { lang?: "en" | "ne" }) => {
   const ne = lang === "ne";
   const base = getCeePage(slug);
   const nePage = slug ? NE_PAGES[slug] : undefined;
-  const page = base && (!ne || nePage) ? (ne && nePage ? { ...base, ...nePage } : base) : undefined;
-  const url = `${BASE}${ne ? "/ne" : ""}/cee/${page?.slug ?? slug ?? ""}`;
+  const { pathname } = useLocation();
+  const bp = base?.basePath ?? "/cee";
+  const onRightPath = pathname.replace(/^\/ne(?=\/)/, "").startsWith(`${bp}/`);
+  const page = base && onRightPath && (!ne || nePage) ? (ne && nePage ? { ...base, ...nePage } : base) : undefined;
+  const url = `${BASE}${ne ? "/ne" : ""}${bp}/${page?.slug ?? slug ?? ""}`;
   // hreflang pairs (+ html lang) for pages that exist in both languages
   useEffect(() => {
     if (!base || !nePage) return;
     const added: HTMLElement[] = [];
-    [["en", `${BASE}/cee/${base.slug}`], ["ne", `${BASE}/ne/cee/${base.slug}`], ["x-default", `${BASE}/cee/${base.slug}`]].forEach(([l, href]) => {
+    [["en", `${BASE}${bp}/${base.slug}`], ["ne", `${BASE}/ne${bp}/${base.slug}`], ["x-default", `${BASE}${bp}/${base.slug}`]].forEach(([l, href]) => {
       const el = document.createElement("link"); el.rel = "alternate"; el.hreflang = l; el.href = href; el.dataset.ceeAlt = "1"; document.head.appendChild(el); added.push(el);
     });
     const prev = document.documentElement.lang;
     if (ne) document.documentElement.lang = "ne";
     return () => { added.forEach((el) => el.remove()); if (ne) document.documentElement.lang = prev; };
-  }, [base, nePage, ne]);
+  }, [base, nePage, ne, bp]);
   useSEO({
     title: page?.title ?? "CEE | Recruitly Group",
     description: page?.description ?? "CEE",
     canonicalUrl: url,
-    ogImage: `${BASE}/og-cee.png`,
+    ogImage: base?.noCeeImage ? undefined : `${BASE}/og-cee.png`,
     noIndex: !page,
     structuredData: page ? [
       { "@context": "https://schema.org", "@type": "FAQPage", mainEntity: page.faqs.map((f) => ({ "@type": "Question", name: f.q, acceptedAnswer: { "@type": "Answer", text: f.a } })) },
       { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Home", item: BASE },
-        { "@type": "ListItem", position: 2, name: ne ? "सीईई नेपाल" : "CEE Nepal", item: `${BASE}${ne ? "/ne" : ""}/cee/result-2083` },
+        { "@type": "ListItem", position: 2, name: page.crumb ?? (ne ? "सीईई नेपाल" : "CEE Nepal"), item: page.crumbPath ? `${BASE}${page.crumbPath}` : `${BASE}${ne ? "/ne" : ""}/cee/result-2083` },
         { "@type": "ListItem", position: 3, name: page.h1, item: url },
       ] },
     ] : undefined,
@@ -176,8 +179,8 @@ const CeeHub = ({ lang = "en" }: { lang?: "en" | "ne" }) => {
           ))}
         </div>
         <div className="mt-8 grid sm:grid-cols-2 gap-3 text-sm">
-          {CEE_PAGES.filter((p) => p.slug !== page.slug && (!ne || NE_PAGES[p.slug])).map((p) => <Link key={p.slug} to={`${ne ? "/ne" : ""}/cee/${p.slug}`} className="underline text-primary">{ne ? NE_PAGES[p.slug].h1 : p.h1}</Link>)}
-          {nePage && <Link to={ne ? `/cee/${page.slug}` : `/ne/cee/${page.slug}`} className="underline text-primary" hrefLang={ne ? "en" : "ne"}>{ne ? NE_UI.english : "नेपालीमा पढ्नुहोस्"}</Link>}
+          {CEE_PAGES.filter((p) => p.slug !== page.slug && (p.basePath ?? "/cee") === bp && (!ne || NE_PAGES[p.slug])).map((p) => <Link key={p.slug} to={`${ne ? "/ne" : ""}${bp}/${p.slug}`} className="underline text-primary">{ne ? NE_PAGES[p.slug].h1 : p.h1}</Link>)}
+          {nePage && <Link to={ne ? `${bp}/${page.slug}` : `/ne${bp}/${page.slug}`} className="underline text-primary" hrefLang={ne ? "en" : "ne"}>{ne ? NE_UI.english : "नेपालीमा पढ्नुहोस्"}</Link>}
           <Link to="/student-recruitment/india" className="underline text-primary">{ne ? NE_UI.india : "Study MBBS, BDS & BSc Nursing in India: free seat booking"}</Link>
           <Link to="/wisescore" className="underline text-primary">{ne ? NE_UI.wise : "WiseScore: study in the US, Australia, NZ & Europe"}</Link>
         </div>

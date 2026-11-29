@@ -57,6 +57,7 @@ const StudentCountryHub = () => {
       {country.slug === "slovakia" && (
         <nav aria-label="Slovakia guides" className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <Link to="/cee/study-medicine-in-slovakia" className="underline text-primary">Study medicine in Slovakia: fees, exam and visa</Link>
+          <Link to="/study-in-slovakia/it-engineering-for-nepali-students" className="underline text-primary">Study IT and engineering in Slovakia: fees and deadlines</Link>
           <Link to="/blog/slovak-student-visa-from-nepal-step-by-step" className="underline text-primary">Slovak student visa from Nepal</Link>
           <Link to="/blog/study-medicine-in-slovakia-from-nepal-is-it-worth-it" className="underline text-primary">Is medicine in Slovakia worth it?</Link>
           <Link to="/blog/study-in-slovakia-comenius-university" className="underline text-primary">Comenius University guide</Link>

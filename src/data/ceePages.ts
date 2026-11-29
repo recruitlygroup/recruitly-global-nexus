@@ -22,6 +22,13 @@ export interface CeePageConfig {
   embedPredictor?: boolean;
   /** Programs whose fact cards are shown (defaults: the page's program, or all three). */
   factsFor?: ResultProgram[];
+  /** Skip the "CEE Result 2083" social image (pages that are not about CEE results/colleges). */
+  noCeeImage?: boolean;
+  /** URL prefix for this page (default "/cee"). */
+  basePath?: string;
+  /** Breadcrumb label and link for pages outside the CEE section. */
+  crumb?: string;
+  crumbPath?: string;
   /** Render the MBBS scholarship quota table. */
   quotaTable?: boolean;
   /** Extra editorial sections, rendered identically by the React page and the static prerender. */
@@ -123,7 +130,7 @@ export const CEE_PAGES: CeePageConfig[] = [
     ],
   },
   {
-    slug: "mbbs-abroad-for-nepali-students", program: null, factsFor: ["MBBS"],
+    slug: "mbbs-abroad-for-nepali-students", program: null, factsFor: ["MBBS"], noCeeImage: true,
     title: "MBBS Abroad for Nepali Students: Georgia, Philippines, India, Italy & MEC Rules | Recruitly Group",
     h1: "MBBS Abroad for Nepali Students: Costs, MEC Eligibility Letter & What to Check",
     description: "Compare MBBS/MD in Georgia, the Philippines, India and Europe for Nepali students: indicative fees, duration and the MEC eligibility letter, Nepal Medical Council registration and NMCLE rules.",
@@ -166,7 +173,7 @@ export const CEE_PAGES: CeePageConfig[] = [
     ],
   },
   {
-    slug: "study-medicine-in-slovakia", program: null, factsFor: [],
+    slug: "study-medicine-in-slovakia", program: null, factsFor: [], noCeeImage: true,
     title: "Study Medicine in Slovakia from Nepal: Fees, Exam & Visa | Recruitly Group",
     h1: "Study Medicine in Slovakia from Nepal: Universities, Fees, Entrance Exam and Visa",
     description: "English-taught medicine in Slovakia for Nepali students: 2026/27 tuition by university, the biology and chemistry exam, MEC rules and the visa route via New Delhi.",
@@ -221,6 +228,55 @@ export const CEE_PAGES: CeePageConfig[] = [
       { q: "Where do Nepali students apply for the Slovak visa?", a: "Nepal has no Slovak embassy. Nepali applicants use the Embassy of the Slovak Republic in New Delhi, with appointments requested by email, and must attend in person." },
       { q: "Do I need MEC permission to study medicine in Slovakia?", a: "Yes. MEC requires Nepali students to pass MECEE-BL and obtain an eligibility letter / NOC before enrolling abroad. Check the current notice before you apply." },
       { q: "Will a Slovak medical degree be recognised in Nepal?", a: "You must have it recognised and registered by the Nepal Medical Council and pass the NMCLE. Ask the Council in writing about the specific faculty and degree before you enrol." },
+    ],
+  },
+  {
+    slug: "it-engineering-for-nepali-students", basePath: "/study-in-slovakia", crumb: "Study in Slovakia", crumbPath: "/student-recruitment/slovakia",
+    program: null, factsFor: [], noCeeImage: true,
+    title: "Study IT & Engineering in Slovakia from Nepal: Fees & Deadlines | Recruitly Group",
+    h1: "Study IT and Engineering in Slovakia from Nepal: English-Taught Programmes, Fees and Deadlines",
+    description: "English-taught informatics and engineering in Slovakia for Nepali students: tuition at STU, TUKE and Žilina, deadlines and the visa route via New Delhi.",
+    subtitle: "Slovak public universities teach engineering and IT in English at a fraction of Western European costs. Here is what each university charges, when to apply, and what Nepali students must prepare.",
+    sections: [
+      { h2: "English-taught IT and engineering: universities and tuition", table: {
+        head: ["University / faculty", "City", "Level", "Published English tuition per year", "Notes"],
+        rows: [
+          ["STU Bratislava, Faculty of Informatics (FIIT)", "Bratislava", "Bachelor, 3 years (Informatics, B-INFOxA)", "About €4,000", "Price is reported as fixed for the whole programme. English bachelor application deadline was 31 March in 2026; entrance exam in May. Application fee about €60"],
+          ["STU Bratislava, FIIT (and joint FIIT STU–FEI TUKE programme)", "Bratislava / Košice", "Master, 2 years (including Artificial Intelligence)", "€7,000 (stated in the FIIT STU–FEI TUKE admission regulation for 2026/27)", "FIIT master's deadline was 7 July in 2026, with an exam on 8–10 July"],
+          ["STU Bratislava, Faculty of Electrical Engineering and IT (FEI)", "Bratislava", "Bachelor and engineering master's", "Bachelor about €2,000. Master's: sources conflict (our earlier guide reports no fee; another source lists about €3,000)", "Confirm the master's fee with FEI before applying. Entrance exam is compulsory for English master's applicants"],
+          ["Technical University of Košice (TUKE)", "Košice", "Bachelor and master", "Capped at €5,000 (bachelor) and €6,000 (master) by the rector's order for 2026/27; the same caps are reported for 2027/28", "Dormitory beds are reported from about €85–95 a month for standard rooms"],
+          ["University of Žilina (UNIZA)", "Žilina", "Bachelor and master", "About €3,500; Faculty of Civil Engineering about €2,500 (bachelor) and €3,000 (master)", "Reported figures for 2026/27"],
+        ],
+      }, paragraphs: [
+        "Full-time study in Slovak at public universities carries no tuition for the standard length of study, foreign students included. English-taught programmes are normally paid, and each faculty sets its own price. Slovak-taught study needs Slovak at the level the faculty requires.",
+        "Most of the figures above are 2026/27 published prices reported by university guides, with the FIIT master's fee confirmed in the faculty's own regulation. Fees, programmes and deadlines change every year: confirm each one on the faculty's admissions page before you apply or pay anything.",
+      ] },
+      { h2: "Deadlines to plan around", bullets: [
+        "STU's English bachelor and most English master's programmes closed on 31 March in the 2026 cycle. Start preparing in autumn for the next intake and check the exact date on the faculty site.",
+        "FIIT's master's round ran later (deadline 7 July, exam 8–10 July in 2026), and Comenius FMFI reported an additional round in July–August. Deadlines differ by faculty, so check each one.",
+        "Faculties must publish admission conditions at least two months before applications close, so watch the faculty pages from late autumn.",
+        "Apply early enough to complete document legalisation and, where needed, recognition of your earlier certificate (nostrification) before enrolment.",
+      ] },
+      { h2: "What Nepali students need to prepare", bullets: [
+        "Documents issued in Nepal must be legalised by Nepal's Ministry of Foreign Affairs and then superlegalised by the Slovak Embassy in New Delhi before copying or translation.",
+        "Slovakia has no embassy in Nepal. Visa and residence applications go through the Embassy of the Slovak Republic in New Delhi: request an appointment by email, attend in person, and submit a national D visa application at least 30 days before travel.",
+        "Show your English level as the faculty requires, and keep documents for the residence application no older than 90 days.",
+        "Budget separately for housing, food, insurance and travel. We have only partial living-cost data, so ask each university for its dormitory prices.",
+      ] },
+      { h2: "Next steps", links: [
+        { label: "Slovak student visa from Nepal: step by step", to: "/blog/slovak-student-visa-from-nepal-step-by-step" },
+        { label: "Study at STU Bratislava: programmes and tips", to: "/blog/study-in-slovakia-stu-bratislava" },
+        { label: "Study at Comenius University", to: "/blog/study-in-slovakia-comenius-university" },
+        { label: "Study in Slovakia: full application roadmap", to: "/student-recruitment/slovakia" },
+        { label: "Check your university admission and scholarship chances on WiseScore", to: "/wisescore" },
+      ] },
+    ],
+    faqs: [
+      { q: "Is it free to study engineering or IT in Slovakia?", a: "Full-time study in Slovak at public universities is tuition-free within the standard length of study, foreign students included, but you need the Slovak language level the faculty requires. English-taught programmes are normally paid, from roughly €2,000 to €7,000 a year depending on the faculty." },
+      { q: "How much does an English-taught IT bachelor's cost at STU?", a: "STU's Faculty of Informatics (FIIT) reports about €4,000 a year for the English bachelor's, fixed for the whole programme. Confirm the current price on the faculty website." },
+      { q: "What is the tuition for the FIIT STU – TUKE master's programme?", a: "The FIIT STU–FEI TUKE admission regulation for 2026/27 states a tuition fee of €7,000." },
+      { q: "When do I apply for an English-taught programme in Slovakia?", a: "Deadlines differ by faculty. STU's English bachelor deadline was 31 March in the 2026 cycle and FIIT's master's deadline was 7 July. Check the faculty page for your intake." },
+      { q: "Where do Nepali students apply for the Slovak student visa?", a: "Slovakia has no embassy in Nepal. Nepali applicants use the Embassy of the Slovak Republic in New Delhi, request an appointment by email and attend in person." },
     ],
   },
 ];

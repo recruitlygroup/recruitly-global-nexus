@@ -197,6 +197,7 @@ const App = () => (
               <Route path="/programs"                element={<Programs />} />
               <Route path="/programs/:slug"          element={<ProgramDetail />} />
               <Route path="/wisescore"               element={<WiseScore />} />
+              <Route path="/study-in-slovakia/:slug" element={<CeeHub />} />
               <Route path="/cee/colleges/:slug"      element={<CollegePage />} />
               <Route path="/cee/:slug"               element={<CeeHub />} />
               <Route path="/ne/cee/:slug"            element={<CeeHub lang="ne" />} />
