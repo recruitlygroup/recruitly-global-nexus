@@ -1,5 +1,5 @@
-// src/components/australia/AuAudienceForm.tsx
-// B2B hiring / agency-partnership intake for the Australia market. Submits through the
+// src/components/markets/MarketAudienceForm.tsx
+// B2B hiring / agency-partnership intake for any market in src/config/markets.ts (copy and options come from MARKET_FORM). Submits through the
 // `submit-b2b-lead` edge function (honeypot + rate limit + server-side validation), never straight to the table.
 import { useState } from "react";
 import { Link } from "react-router-dom";
@@ -9,29 +9,30 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SITE } from "@/config/site";
-import { AU_TIMEFRAMES, AU_TRADES, AU_WORKER_COUNTS, CONTACT_TYPES, SOURCING_POOLS, type PoolId } from "@/config/markets";
+import { AU_TIMEFRAMES, AU_WORKER_COUNTS, MARKET_FORM, SOURCING_POOLS, type MarketId, type PoolId } from "@/config/markets";
 
 // Optional email notification via Web3Forms. The access key is public by design — restrict it to your domain in the
 // Web3Forms dashboard. The lead is already saved in Supabase before this runs, so a failure here never loses it.
 const W3F_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
-const notifyTeam = async (payload: Record<string, string>) => {
+const notifyTeam = async (fromName: string, payload: Record<string, string>) => {
   if (!W3F_KEY) return;
   try {
     await fetch("https://api.web3forms.com/submit", {
       method: "POST",
       headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ access_key: W3F_KEY, from_name: "Recruitly Australia enquiry", botcheck: "", ...payload }),
+      body: JSON.stringify({ access_key: W3F_KEY, from_name: fromName, botcheck: "", ...payload }),
     });
   } catch { /* notification is best-effort */ }
 };
 
-type ContactType = (typeof CONTACT_TYPES)[number]["value"];
-interface Props { defaultContactType?: ContactType; sourcePage?: string; compact?: boolean; onSuccess?: () => void }
+type ContactType = "direct_employer" | "licensed_agency";
+interface Props { market?: MarketId; defaultContactType?: ContactType; sourcePage?: string; compact?: boolean; onSuccess?: () => void }
 
 const selectCls = "mt-1 h-10 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-accent focus:border-accent";
 const labelCls = "text-sm font-medium text-foreground";
 
-const AuAudienceForm = ({ defaultContactType, sourcePage, compact = false, onSuccess }: Props) => {
+const MarketAudienceForm = ({ market = "australia", defaultContactType, sourcePage, compact = false, onSuccess }: Props) => {
+  const cfg = MARKET_FORM[market];
   const [f, setF] = useState({
     contactType: (defaultContactType ?? "") as ContactType | "", companyName: "", abn: "", contactName: "", email: "", phone: "",
     trade: "", workersNeeded: "", timeframe: "", sponsorStatus: "", message: "", honeypot: "",
@@ -51,7 +52,7 @@ const AuAudienceForm = ({ defaultContactType, sourcePage, compact = false, onSuc
     if (pools.length === 0) return setError("Select at least one sourcing pool.");
     setError(""); setSubmitting(true);
     const { data, error: err } = await supabase.functions.invoke("submit-b2b-lead", {
-      body: { market: "australia", ...f, pools, sourcePage: sourcePage ?? window.location.pathname },
+      body: { market, ...f, pools, sourcePage: sourcePage ?? window.location.pathname },
     });
     setSubmitting(false);
     if (err || (data && data.error)) {
@@ -69,15 +70,15 @@ const AuAudienceForm = ({ defaultContactType, sourcePage, compact = false, onSuc
       setError(`We couldn't send your enquiry${reason ? `: ${reason}` : ""}${status}. Please email us or message us on WhatsApp.`);
       return;
     }
-    void notifyTeam({
-      subject: `New ${f.contactType === "licensed_agency" ? "agency" : "employer"} enquiry (Australia): ${f.companyName}`,
+    void notifyTeam(`Recruitly ${cfg.name} enquiry`, {
+      subject: `New ${f.contactType === "licensed_agency" ? "agency" : "employer"} enquiry (${cfg.name}): ${f.companyName}`,
       name: f.contactName, email: f.email, phone: f.phone, company: f.companyName, abn: f.abn,
       contact_type: f.contactType, trade: f.trade, workers_needed: f.workersNeeded, timeframe: f.timeframe,
       sourcing_pools: pools.join(", "), sponsor_status: f.sponsorStatus, message: f.message,
       source_page: sourcePage ?? window.location.pathname,
     });
     // GTM is already loaded in index.html; this lets you count leads as a conversion.
-    (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: "generate_lead", market: "australia", contact_type: f.contactType });
+    (window as unknown as { dataLayer?: unknown[] }).dataLayer?.push({ event: "generate_lead", market, contact_type: f.contactType });
     setDone(true); onSuccess?.();
   };
 
@@ -92,7 +93,7 @@ const AuAudienceForm = ({ defaultContactType, sourcePage, compact = false, onSuc
   }
 
   return (
-    <form onSubmit={submit} className="space-y-4" noValidate={false} aria-label="Australia hiring enquiry">
+    <form onSubmit={submit} className="space-y-4" noValidate={false} aria-label={`${cfg.name} hiring enquiry`}>
       {/* honeypot — real users never see or fill this */}
       <div className="absolute -left-[9999px] h-0 w-0 overflow-hidden" aria-hidden>
         <label>Leave blank<input tabIndex={-1} autoComplete="off" value={f.honeypot} onChange={set("honeypot")} /></label>
@@ -101,7 +102,7 @@ const AuAudienceForm = ({ defaultContactType, sourcePage, compact = false, onSuc
       <fieldset>
         <legend className={labelCls}>I am a <span className="text-red-500">*</span></legend>
         <div className="mt-2 grid gap-2 sm:grid-cols-2">
-          {CONTACT_TYPES.map((c) => (
+          {cfg.contactTypes.map((c) => (
             <label key={c.value} className={`flex cursor-pointer items-start gap-2 rounded-md border p-3 text-sm ${f.contactType === c.value ? "border-primary bg-primary/5" : "border-input"}`}>
               <input type="radio" name="contactType" className="mt-0.5" value={c.value} checked={f.contactType === c.value} onChange={set("contactType")} required />
               <span>{c.label}</span>
@@ -112,7 +113,7 @@ const AuAudienceForm = ({ defaultContactType, sourcePage, compact = false, onSuc
 
       <div className="grid gap-3 sm:grid-cols-2">
         <div><Label htmlFor="au-company" className={labelCls}>Company / agency name <span className="text-red-500">*</span></Label><Input id="au-company" required maxLength={200} value={f.companyName} onChange={set("companyName")} className="mt-1 h-10 text-sm" /></div>
-        <div><Label htmlFor="au-abn" className={labelCls}>ABN (optional)</Label><Input id="au-abn" maxLength={20} inputMode="numeric" value={f.abn} onChange={set("abn")} className="mt-1 h-10 text-sm" /></div>
+        <div><Label htmlFor="au-abn" className={labelCls}>{cfg.registerLabel}</Label><Input id="au-abn" maxLength={20} inputMode="numeric" value={f.abn} onChange={set("abn")} className="mt-1 h-10 text-sm" /></div>
         <div><Label htmlFor="au-name" className={labelCls}>Your name <span className="text-red-500">*</span></Label><Input id="au-name" required maxLength={100} autoComplete="name" value={f.contactName} onChange={set("contactName")} className="mt-1 h-10 text-sm" /></div>
         <div><Label htmlFor="au-email" className={labelCls}>Work email <span className="text-red-500">*</span></Label><Input id="au-email" type="email" required maxLength={255} autoComplete="email" value={f.email} onChange={set("email")} className="mt-1 h-10 text-sm" /></div>
         <div className="sm:col-span-2"><Label htmlFor="au-phone" className={labelCls}>Phone / WhatsApp (optional)</Label><Input id="au-phone" type="tel" maxLength={30} autoComplete="tel" value={f.phone} onChange={set("phone")} className="mt-1 h-10 text-sm" /></div>
@@ -120,7 +121,7 @@ const AuAudienceForm = ({ defaultContactType, sourcePage, compact = false, onSuc
 
       <div className="grid gap-3 sm:grid-cols-3">
         <div><Label htmlFor="au-trade" className={labelCls}>Trade / role <span className="text-red-500">*</span></Label>
-          <select id="au-trade" required className={selectCls} value={f.trade} onChange={set("trade")}><option value="">Select…</option>{AU_TRADES.map((t) => <option key={t}>{t}</option>)}</select></div>
+          <select id="au-trade" required className={selectCls} value={f.trade} onChange={set("trade")}><option value="">Select…</option>{cfg.trades.map((t) => <option key={t}>{t}</option>)}</select></div>
         <div><Label htmlFor="au-count" className={labelCls}>Workers needed <span className="text-red-500">*</span></Label>
           <select id="au-count" required className={selectCls} value={f.workersNeeded} onChange={set("workersNeeded")}><option value="">Select…</option>{AU_WORKER_COUNTS.map((t) => <option key={t}>{t}</option>)}</select></div>
         <div><Label htmlFor="au-time" className={labelCls}>Target timeframe <span className="text-red-500">*</span></Label>
@@ -139,9 +140,9 @@ const AuAudienceForm = ({ defaultContactType, sourcePage, compact = false, onSuc
       </fieldset>
 
       {!compact && (
-        <div><Label htmlFor="au-sponsor" className={labelCls}>Sponsorship position (optional)</Label>
+        <div><Label htmlFor="au-sponsor" className={labelCls}>{cfg.sponsorLabels.heading}</Label>
           <select id="au-sponsor" className={selectCls} value={f.sponsorStatus} onChange={set("sponsorStatus")}>
-            <option value="">Select…</option><option value="approved">Approved sponsor</option><option value="applying">Applying / in progress</option><option value="not_yet">Not yet started</option><option value="not_sure">Not sure</option>
+            <option value="">Select…</option><option value="approved">{cfg.sponsorLabels.approved}</option><option value="applying">{cfg.sponsorLabels.applying}</option><option value="not_yet">{cfg.sponsorLabels.not_yet}</option><option value="not_sure">{cfg.sponsorLabels.not_sure}</option>
           </select></div>
       )}
 
@@ -158,4 +159,4 @@ const AuAudienceForm = ({ defaultContactType, sourcePage, compact = false, onSuc
     </form>
   );
 };
-export default AuAudienceForm;
+export default MarketAudienceForm;

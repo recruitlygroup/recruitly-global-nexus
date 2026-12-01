@@ -4,7 +4,7 @@ import { Check } from "lucide-react";
 import { useSEO } from "@/hooks/useSEO";
 import { SITE } from "@/config/site";
 import { metaFor } from "@/config/markets";
-import AuAudienceForm from "@/components/australia/AuAudienceForm";
+import MarketAudienceForm from "@/components/markets/MarketAudienceForm";
 
 const PATH = "/australia/get-started";
 const AustraliaGetStarted = () => {
@@ -27,7 +27,7 @@ const AustraliaGetStarted = () => {
       </section>
       <section className="section">
         <div className="page-container grid gap-10 lg:grid-cols-[1.2fr_0.8fr]">
-          <div className="rounded-lg border border-border bg-card p-6 md:p-8"><AuAudienceForm defaultContactType={type} sourcePage={PATH} /></div>
+          <div className="rounded-lg border border-border bg-card p-6 md:p-8"><MarketAudienceForm market="australia" defaultContactType={type} sourcePage={PATH} /></div>
           <aside className="space-y-6">
             <div><h2 className="text-xl">What happens next</h2>
               <ol className="mt-3 space-y-3 text-[15px] text-muted-foreground">

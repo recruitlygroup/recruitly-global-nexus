@@ -57,6 +57,8 @@ const MarketReport           = lazy(() => import("./pages/MarketReport"));
 const ScheduleCallPage       = lazy(() => import("./pages/ScheduleCallPage"));
 const WiseScore              = lazy(() => import("./pages/WiseScore"));
 const CeeHub                = lazy(() => import("./pages/CeeHub"));
+const NewZealandPage        = lazy(() => import("./pages/newzealand/NewZealandPage"));
+const MarketGetStarted      = lazy(() => import("./pages/markets/MarketGetStarted"));
 const CollegePage           = lazy(() => import("./pages/CollegePage"));
 
 const PageLoader = () => (
@@ -113,6 +115,18 @@ const App = () => (
               <Route path="/australia/visa-pathways-overview"           element={<AustraliaPage page="visa" />} />
               <Route path="/australia/get-started"                      element={<AustraliaGetStarted />} />
               <Route path="/australia/skilled-trades"                   element={<Navigate to="/specializations/skilled-trades-australia" replace />} />
+              {/* ── New Zealand B2B market (employers + recruitment agencies) ── */}
+              <Route path="/new-zealand"                                 element={<NewZealandPage page="hub" />} />
+              <Route path="/new-zealand/for-employers"                   element={<NewZealandPage page="employers" />} />
+              <Route path="/new-zealand/for-recruitment-agencies"        element={<NewZealandPage page="agencies" />} />
+              <Route path="/new-zealand/sourcing"                        element={<NewZealandPage page="sourcing" />} />
+              <Route path="/new-zealand/sourcing/nepal"                  element={<NewZealandPage page="nepal" />} />
+              <Route path="/new-zealand/sourcing/bulgaria"               element={<NewZealandPage page="bulgaria" />} />
+              <Route path="/new-zealand/sourcing/eu"                     element={<NewZealandPage page="eu" />} />
+              <Route path="/new-zealand/visa-pathways-overview"          element={<NewZealandPage page="visa" />} />
+              <Route path="/new-zealand/get-started"                     element={<MarketGetStarted market="newzealand" path="/new-zealand/get-started" />} />
+              <Route path="/new-zealand/skilled-trades"                  element={<Navigate to="/specializations/skilled-trades-new-zealand" replace />} />
+              <Route path="/specializations/skilled-trades-new-zealand"  element={<NewZealandPage page="trades" />} />
               <Route path="/specializations/skilled-trades-australia"   element={<AustraliaPage page="trades" />} />
               <Route path="/specializations/:slug"   element={<NicheProgram />} />
 

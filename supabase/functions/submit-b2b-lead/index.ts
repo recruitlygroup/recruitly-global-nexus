@@ -10,7 +10,7 @@ const cors = {
 const json = (body: unknown, status = 200) =>
   new Response(JSON.stringify(body), { status, headers: { ...cors, "Content-Type": "application/json" } });
 
-const MARKETS = ["australia"];
+const MARKETS = ["australia", "newzealand"];
 const CONTACT_TYPES = ["direct_employer", "licensed_agency"];
 const POOLS = ["nepal", "bulgaria", "eu"];
 const SPONSOR = ["approved", "applying", "not_yet", "not_sure"];

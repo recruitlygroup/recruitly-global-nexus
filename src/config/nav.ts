@@ -142,6 +142,20 @@ const AUSTRALIA_SECTION: NavSection = {
   ],
 };
 
+/** New Zealand B2B market (employers + recruitment agencies). English-only labels; Bulgarian falls back to English. */
+const NEW_ZEALAND_SECTION: NavSection = {
+  id: "newzealand", labelKey: "menu.newzealand", basePaths: ["/new-zealand", "/specializations/skilled-trades-new-zealand"],
+  items: [
+    { labelKey: "menu.nzOverview",  path: "/new-zealand" },
+    { labelKey: "menu.nzTrades",    path: "/specializations/skilled-trades-new-zealand" },
+    { labelKey: "menu.nzEmployers", path: "/new-zealand/for-employers" },
+    { labelKey: "menu.nzAgencies",  path: "/new-zealand/for-recruitment-agencies" },
+    { labelKey: "menu.nzSourcing",  path: "/new-zealand/sourcing" },
+    { labelKey: "menu.nzVisa",      path: "/new-zealand/visa-pathways-overview" },
+    { labelKey: "menu.nzStart",     path: "/new-zealand/get-started" },
+  ],
+};
+
 const INDUSTRIES_SECTION: NavSection = {
   id: "industries", labelKey: "menu.industries", basePaths: ["/industries"],
   items: [
@@ -181,6 +195,7 @@ export const MENUS: Record<AudienceId, MenuDef> = {
       { type: "dropdown", section: SOLUTIONS_SECTION },
       { type: "dropdown", section: INDUSTRIES_SECTION },
       { type: "dropdown", section: AUSTRALIA_SECTION },
+      { type: "dropdown", section: NEW_ZEALAND_SECTION },
     ],
     faq: { labelKey: "menu.faq", path: "/employers/faq" },
   },

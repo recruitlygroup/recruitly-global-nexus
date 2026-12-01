@@ -433,5 +433,55 @@
     "title": "Study IT & Engineering in Slovakia from Nepal: Fees & Deadlines | Recruitly Group",
     "description": "English-taught informatics and engineering in Slovakia for Nepali students: tuition at STU, TUKE and Žilina, deadlines and the visa route via New Delhi.",
     "priority": "0.8"
+  },
+  "/new-zealand": {
+    "title": "Hire Skilled Workers in New Zealand | Nepal, Bulgaria & EU Talent",
+    "description": "Source vetted skilled workers from Nepal, Bulgaria and the EU for New Zealand employers and recruitment agencies. Screened candidates, skills videos, clear handover.",
+    "priority": "0.9"
+  },
+  "/new-zealand/for-employers": {
+    "title": "Hire Overseas Skilled Workers for Your New Zealand Business",
+    "description": "Fill shortages with pre-screened trade and technical candidates from Nepal, Bulgaria and the EU, then hand over to your accreditation team or immigration adviser.",
+    "priority": "0.8"
+  },
+  "/new-zealand/for-recruitment-agencies": {
+    "title": "Offshore Sourcing Partner for New Zealand Recruitment Agencies",
+    "description": "White-label candidate pipelining from Nepal, Bulgaria and the EU for New Zealand recruitment and labour-hire agencies. Compliance stays with your licensed team.",
+    "priority": "0.8"
+  },
+  "/new-zealand/sourcing": {
+    "title": "Source Skilled Workers from Nepal, Bulgaria & the EU for New Zealand",
+    "description": "Compare our Nepal, Bulgaria and EU sourcing pools: strengths, screening and which roles each suits for New Zealand employers.",
+    "priority": "0.7"
+  },
+  "/new-zealand/sourcing/nepal": {
+    "title": "Skilled Workers from Nepal for New Zealand Employers",
+    "description": "Trade-experienced candidates from Nepal, screened by our Kathmandu team with full files and practical-skills videos for New Zealand employers.",
+    "priority": "0.7"
+  },
+  "/new-zealand/sourcing/bulgaria": {
+    "title": "Skilled Workers from Bulgaria for New Zealand Employers",
+    "description": "EU-trained tradespeople and technical staff from Bulgaria, screened by our Sofia team for New Zealand employers and agencies.",
+    "priority": "0.7"
+  },
+  "/new-zealand/sourcing/eu": {
+    "title": "Skilled Workers from the EU for New Zealand Employers",
+    "description": "EU-based candidates for specialised and hard-to-fill roles, with the same screening and handover process, for New Zealand employers.",
+    "priority": "0.7"
+  },
+  "/new-zealand/visa-pathways-overview": {
+    "title": "New Zealand AEWV Overview for Employers: Accreditation, Job Check, Visa",
+    "description": "Plain-English overview of the Accredited Employer Work Visa steps and where candidate sourcing fits. General information, not immigration advice.",
+    "priority": "0.7"
+  },
+  "/new-zealand/get-started": {
+    "title": "Start Hiring in New Zealand: Employer & Agency Enquiry | Recruitly Group",
+    "description": "Tell us the roles, volumes and timeframe. We reply with a sourcing plan from Nepal, Bulgaria or the EU for your New Zealand business or agency.",
+    "priority": "0.8"
+  },
+  "/specializations/skilled-trades-new-zealand": {
+    "title": "Skilled Trades Recruitment New Zealand | Electricians, Plumbers, Welders",
+    "description": "Electricians, plumbers, builders, welders, mechanics and chefs sourced from Nepal, Bulgaria and the EU, pre-screened and shown on video for New Zealand employers.",
+    "priority": "0.8"
   }
 }

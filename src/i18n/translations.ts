@@ -4,6 +4,7 @@
 import { layoutEn, layoutBg } from "./messages/layout";
 import { homeEn, homeBg } from "./messages/home";
 import { australiaEn } from "./messages/australia";
+import { newzealandEn } from "./messages/newzealand";
 
 export type Lang = "en" | "bg";
 
@@ -72,6 +73,7 @@ export const translations: Record<Lang, Record<string, string>> = {
     ...layoutEn,
     ...homeEn,
     ...australiaEn,
+    ...newzealandEn,
   },
   bg: {
     "nav.solutions": "Решения",
