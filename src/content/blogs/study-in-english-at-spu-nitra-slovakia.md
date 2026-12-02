@@ -5,6 +5,7 @@ description: "Explore English-taught programmes at the Slovak University of Agri
 tags: [study in Slovakia, SPU Nitra, Slovak University of Agriculture, study agriculture in English, international students, bachelor, master, PhD]
 category: Study in Slovakia
 author: Recruitly Group
+status: "published"
 ---
 
 # Study in English at SPU Nitra: Programmes, Fees and Deadlines
