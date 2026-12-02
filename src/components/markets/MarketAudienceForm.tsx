@@ -9,21 +9,8 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { SITE } from "@/config/site";
+import { notifyTeam } from "@/lib/notifyTeam";
 import { AU_TIMEFRAMES, AU_WORKER_COUNTS, MARKET_FORM, SOURCING_POOLS, type MarketId, type PoolId } from "@/config/markets";
-
-// Optional email notification via Web3Forms. The access key is public by design — restrict it to your domain in the
-// Web3Forms dashboard. The lead is already saved in Supabase before this runs, so a failure here never loses it.
-const W3F_KEY = import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined;
-const notifyTeam = async (fromName: string, payload: Record<string, string>) => {
-  if (!W3F_KEY) return;
-  try {
-    await fetch("https://api.web3forms.com/submit", {
-      method: "POST",
-      headers: { "Content-Type": "application/json", Accept: "application/json" },
-      body: JSON.stringify({ access_key: W3F_KEY, from_name: fromName, botcheck: "", ...payload }),
-    });
-  } catch { /* notification is best-effort */ }
-};
 
 type ContactType = "direct_employer" | "licensed_agency";
 interface Props { market?: MarketId; defaultContactType?: ContactType; sourcePage?: string; compact?: boolean; onSuccess?: () => void }

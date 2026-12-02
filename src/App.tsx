@@ -58,6 +58,7 @@ const ScheduleCallPage       = lazy(() => import("./pages/ScheduleCallPage"));
 const WiseScore              = lazy(() => import("./pages/WiseScore"));
 const CeeHub                = lazy(() => import("./pages/CeeHub"));
 const NewZealandPage        = lazy(() => import("./pages/newzealand/NewZealandPage"));
+const NewZealandHub         = lazy(() => import("./pages/newzealand/NewZealandHub"));
 const MarketGetStarted      = lazy(() => import("./pages/markets/MarketGetStarted"));
 const CollegePage           = lazy(() => import("./pages/CollegePage"));
 
@@ -116,7 +117,7 @@ const App = () => (
               <Route path="/australia/get-started"                      element={<AustraliaGetStarted />} />
               <Route path="/australia/skilled-trades"                   element={<Navigate to="/specializations/skilled-trades-australia" replace />} />
               {/* ── New Zealand B2B market (employers + recruitment agencies) ── */}
-              <Route path="/new-zealand"                                 element={<NewZealandPage page="hub" />} />
+              <Route path="/new-zealand"                                 element={<NewZealandHub />} />
               <Route path="/new-zealand/for-employers"                   element={<NewZealandPage page="employers" />} />
               <Route path="/new-zealand/for-recruitment-agencies"        element={<NewZealandPage page="agencies" />} />
               <Route path="/new-zealand/sourcing"                        element={<NewZealandPage page="sourcing" />} />

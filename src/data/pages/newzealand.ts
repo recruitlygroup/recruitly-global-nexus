@@ -44,58 +44,6 @@ const SOURCING_RELATED = {
 };
 
 export const NEWZEALAND_PAGES: Record<string, PageSpec> = {
-  hub: {
-    seo: seo("/new-zealand", [{
-      "@type": "Service", name: "Skilled workforce sourcing for New Zealand employers and agencies",
-      serviceType: "International recruitment and candidate sourcing",
-      provider: { "@type": "EmploymentAgency", name: SITE.name, url: SITE.url },
-      areaServed: { "@type": "Country", name: "New Zealand" },
-      audience: { "@type": "BusinessAudience", audienceType: "New Zealand employers and recruitment agencies" },
-    }]),
-    hero: {
-      eyebrow: "New Zealand · Employers and recruitment agencies",
-      title: "Hire skilled workers for New Zealand, sourced from Nepal, Bulgaria and the EU",
-      lead: "We source, pre-screen and pipeline vetted skilled candidates for New Zealand employers and recruitment agencies, so you can fill shortages without running an offshore search yourself.",
-      primary: GET_STARTED, secondary: BOOK,
-      journey: { title: "Your sourcing pipeline", steps: ["Role intake", "Sourcing", "Pre-screening", "Shortlist + video", "Your interviews", "Handover to your adviser"] },
-    },
-    notice: NOT_ADVICE,
-    features: { title: "Built for B2B hiring, not job-board volume", cols: 3, items: [
-      { icon: "usercheck", title: "Vetted, not just collected", body: "Every shortlisted candidate has been interviewed, checked and documented before you see the file." },
-      { icon: "video", title: "Skills you can see", body: "Short practical-skills videos let you judge trade ability before interviews." },
-      { icon: "globe", title: "Three sourcing pools", body: "Nepal, Bulgaria and the wider EU, with local teams in Kathmandu and Sofia." },
-      { icon: "handshake", title: "Direct employers or agencies", body: "Hire for your own business, or use us as a pipeline behind your agency brand." },
-      { icon: "scale", title: "Compliance stays with the right party", body: "Accreditation, Job Checks and visas sit with the employer and a licensed adviser. We never present ourselves as immigration advisers." },
-      { icon: "clock", title: "Clear timelines", body: "A defined process from intake to handover, with updates at each stage." },
-    ] },
-    timeline: PROCESS,
-    comparison: {
-      title: "Which route is right for you?", columns: ["Direct employer", "Recruitment agency"], highlight: 0,
-      rows: [
-        { label: "You hire for", cells: ["Your own business", "Your clients"] },
-        { label: "Branding", cells: ["Recruitly Group", "White-label available"] },
-        { label: "We deliver", cells: ["Shortlisted, screened candidates", "Pre-vetted CVs and candidate pipelines"] },
-        { label: "Visa and compliance", cells: ["Your accredited-employer team / immigration adviser", "Your licensed team"] },
-      ],
-    },
-    related: { title: "Go deeper", items: [
-      { label: "Skilled trades recruitment", body: "Electricians, plumbers, builders, welders, mechanics, chefs and more.", to: "/specializations/skilled-trades-new-zealand" },
-      { label: "For direct employers", body: "Role intake, timelines and hiring steps.", to: "/new-zealand/for-employers" },
-      { label: "For recruitment agencies", body: "Offshore sourcing and pipelining partner model.", to: "/new-zealand/for-recruitment-agencies" },
-      { label: "Nepal · Bulgaria · EU sourcing", body: "Compare the three pools.", to: "/new-zealand/sourcing" },
-      { label: "Work visa overview (AEWV)", body: "Accreditation, Job Check and visa explained at a high level.", to: "/new-zealand/visa-pathways-overview" },
-      { label: "Hiring enquiry form", body: "Tell us the roles and timeframe.", to: "/new-zealand/get-started" },
-    ] },
-    faqs: { title: "Questions from New Zealand employers and agencies", items: [
-      { q: "Do you provide visa or immigration advice?", a: "No. We are a recruitment and sourcing business. Employer accreditation, Job Checks and visa applications are handled by the employer and their licensed immigration adviser or New Zealand lawyer, or by your agency's licensed team." },
-      { q: "Which countries do you source from?", a: "Nepal, Bulgaria and the wider European Union. Each pool has its own page with candidate strengths and workflow." },
-      { q: "Can you work behind our agency brand?", a: "Yes. Our agency partner model supports white-label candidate pipelining for New Zealand recruitment and labour-hire agencies." },
-      { q: "What trades and roles do you cover?", a: "Construction and building trades, electrical and plumbing, welding and fabrication, automotive and diesel mechanics, hospitality kitchens, farm and dairy roles, plus machinery operators. See our skilled trades page." },
-      { q: "How do I start?", a: "Send a hiring enquiry with your roles, volumes and timeframe. We reply with a sourcing plan and next steps." },
-    ] },
-    closing: { title: "Tell us what you need to fill", body: "Share the roles, numbers and timeframe. We will reply with a clear plan.", primary: GET_STARTED },
-  },
-
   trades: {
     seo: seo("/specializations/skilled-trades-new-zealand", [{
       "@type": "Service", name: "Skilled trades recruitment for New Zealand employers and agencies",
