@@ -5,6 +5,7 @@ description: "See English-taught bachelor, master and PhD options at the Univers
 tags: [study in Slovakia, UNIZA, University of Žilina, study engineering in English, international students, civil engineering, informatics, PhD]
 category: Study in Slovakia
 author: Recruitly Group
+status: "published"
 ---
 
 # Study in English at the University of Žilina (UNIZA): Programmes, Fees and Deadlines
