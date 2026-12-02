@@ -5,6 +5,7 @@ description: "Explore English-taught veterinary medicine, animal science, veteri
 tags: [study in Slovakia, UVLF, veterinary medicine in Slovakia, study veterinary medicine in English, animal science, international students, Košice, PhD]
 category: Study in Slovakia
 author: Recruitly Group
+status: "published"
 ---
 
 # Study Veterinary Medicine in English at UVLF Košice
