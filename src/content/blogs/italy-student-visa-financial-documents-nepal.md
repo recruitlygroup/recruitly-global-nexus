@@ -3,7 +3,8 @@ title: "Italy Student Visa Financial Documents for Nepali Students: Complete Gui
 date: 2026-12-02
 description: "A simple, step-by-step guide to the financial documents for the Italy Type D study visa from Nepal: minimum funds, bank statement, IRD tax records, sponsor documents, ward office papers and common mistakes."
 tags: ["Study in Italy", "Italy student visa", "Italy visa financial documents", "Nepal", "Type D visa", "IRD tax clearance", "bank statement", "sponsor letter"]
-category: "Study Abroad / Italy"
+category: "Study in Italy"
+status: "published"
 ---
 
 # Italy Student Visa Financial Documents for Nepali Students: The Complete Guide
