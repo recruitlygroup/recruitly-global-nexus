@@ -5,6 +5,7 @@ description: "Explore English-taught bachelor, master and PhD programmes at the 
 tags: [study in Slovakia, EUBA, Bratislava University of Economics and Business, study business in English, international students, bachelor, master, PhD]
 category: Study in Slovakia
 author: Recruitly Group
+status: "published"
 ---
 
 # Study in English at EUBA Bratislava: Programmes, Fees and Deadlines
