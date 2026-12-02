@@ -5,6 +5,7 @@ description: "Explore English-taught bachelor, master and PhD options at the Tec
 tags: [study in Slovakia, TUKE, Technical University of Košice, study engineering in English, international students, mechanical engineering, artificial intelligence master, PhD]
 category: Study in Slovakia
 author: Recruitly Group
+status: "published"
 ---
 
 # Study in English at TUKE Košice: Programmes, Fees and Deadlines
