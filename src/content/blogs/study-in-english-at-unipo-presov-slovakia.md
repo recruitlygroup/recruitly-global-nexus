@@ -5,6 +5,7 @@ description: "Explore English-taught bachelor, master and PhD programmes at the 
 tags: [study in Slovakia, UNIPO, University of Prešov, study in English, international students, English language, management, biology, PhD]
 category: Study in Slovakia
 author: Recruitly Group
+status: "published"
 ---
 
 # Study in English at the University of Prešov (UNIPO): Programmes, Fees and Deadlines
