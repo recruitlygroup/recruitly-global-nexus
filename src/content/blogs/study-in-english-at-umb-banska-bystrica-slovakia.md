@@ -5,6 +5,7 @@ description: "Explore English-taught bachelor, master and PhD programmes at Mate
 tags: [study in Slovakia, Matej Bel University, UMB, Banská Bystrica, study business in English, international students, bachelor, master, PhD]
 category: Study in Slovakia
 author: Recruitly Group
+status: "published"
 ---
 
 # Study in English at Matej Bel University (UMB): Programmes, Fees and Deadlines
