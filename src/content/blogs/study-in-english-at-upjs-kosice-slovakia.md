@@ -3,8 +3,9 @@ title: "Study in English at UPJŠ Košice: Bachelor, Master & PhD Programmes, Fe
 date: 2026-12-02
 description: "Thinking of studying in Slovakia? See English-taught bachelor, master and PhD options at Pavol Jozef Šafárik University in Košice (UPJŠ), plus application fees and deadlines."
 tags: [study in Slovakia, UPJŠ, Košice, study in English, international students, bachelor, master, PhD, medicine in Slovakia]
-category: Study in Slovakia
+category: "Study in Slovakia"
 author: Recruitly Group
+status: "published"
 ---
 
 # Study in English at UPJŠ Košice: Programmes, Fees and Deadlines
