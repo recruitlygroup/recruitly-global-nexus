@@ -79,7 +79,7 @@ export const CountryPage = () => {
     const payloads: Record<string, unknown>[] = [{
       "@context": "https://schema.org", "@type": "BreadcrumbList",
       itemListElement: [
-        { "@type": "ListItem", position: 1, name: "Study abroad", item: "https://www.recruitlygroup.com/study-abroad" },
+        { "@type": "ListItem", position: 1, name: "Student recruitment", item: "https://www.recruitlygroup.com/student-recruitment" },
         { "@type": "ListItem", position: 2, name, item: `https://www.recruitlygroup.com/study-abroad/${slug}` },
       ],
     }];
@@ -102,12 +102,12 @@ export const CountryPage = () => {
     return () => tags.forEach((el) => el.remove());
   }, [c, name, slug, unis.data]);
 
-  if (!c) return <PageShell><div className="py-20 text-center"><h1 className="text-2xl font-bold mb-3">Destination not found</h1><Button asChild><Link to="/study-abroad">All destinations</Link></Button></div></PageShell>;
+  if (!c) return <PageShell><div className="py-20 text-center"><h1 className="text-2xl font-bold mb-3">Destination not found</h1><Button asChild><Link to="/student-recruitment">All destinations</Link></Button></div></PageShell>;
   const s = stats.data;
 
   return (
     <PageShell>
-      <nav className="text-sm text-muted-foreground mb-4"><Link to="/study-abroad" className="hover:underline">Study abroad</Link> / <span className="text-foreground">{name}</span></nav>
+      <nav className="text-sm text-muted-foreground mb-4"><Link to="/student-recruitment" className="hover:underline">Student recruitment</Link> / <span className="text-foreground">{name}</span></nav>
       <Reveal>
         <h1 className="text-3xl md:text-4xl font-bold text-foreground tracking-tight">{c.flag} Study in {name}</h1>
         <p className="text-muted-foreground mt-2 max-w-2xl">

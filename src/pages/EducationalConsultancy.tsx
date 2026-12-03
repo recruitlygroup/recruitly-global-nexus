@@ -5,7 +5,6 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Users, Globe, Award, Info, ClipboardCheck, GraduationCap, FileStack, Plane } from "lucide-react";
 import PageHero from "@/components/PageHero";
-import CeeGuidesStrip from "@/components/student/CeeGuidesStrip";
 import RecruitlyAIChatWidget from "@/components/RecruitlyAIChatWidget";
 import { useSEO } from "@/hooks/useSEO";
 import { useGeolocation } from "@/hooks/useGeolocation";
@@ -143,9 +142,17 @@ const EducationalConsultancy = () => {
         </div>
       </PageHero>
 
-      <CeeGuidesStrip />
-
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-16">
+        {/* Free tool — Italy financial documents (no sign-up) */}
+        <section aria-labelledby="italy-tool-heading" className="bg-white border border-accent/40 rounded-md p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span className="inline-block bg-accent text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-sm mb-3">Free · No sign-up</span>
+            <h2 id="italy-tool-heading" className="text-xl md:text-2xl font-extrabold text-primary mb-1">Italy student visa: prepare your family financial documents</h2>
+            <p className="text-slate-600 max-w-2xl">Enter your family income and get ward letter drafts, a proof-of-funds checklist and a readiness score in minutes.</p>
+          </div>
+          <Link to="/italy-financial-documents" className="shrink-0 inline-flex items-center gap-2 bg-primary text-white font-bold px-6 py-3 rounded-md">Start now <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
+        </section>
+
         {/* Country hubs — generated from STUDY_COUNTRIES */}
         <section aria-labelledby="destinations-heading">
           <h2 id="destinations-heading" className="text-2xl md:text-3xl font-extrabold text-primary mb-2">Choose your study destination</h2>

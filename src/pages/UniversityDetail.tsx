@@ -39,7 +39,7 @@ const UniversityDetail = () => {
   return (
     <PageShell>
       <nav className="text-sm text-muted-foreground mb-4" aria-label="Breadcrumb">
-        <Link to="/study-abroad" className="hover:underline">Study abroad</Link> / {country ? <Link to={`/study-abroad/${country.slug}`} className="hover:underline">{u.country}</Link> : u.country} / <span className="text-foreground">{u.university_name}</span>
+        <Link to="/student-recruitment" className="hover:underline">Student recruitment</Link> / {country ? <Link to={`/study-abroad/${country.slug}`} className="hover:underline">{u.country}</Link> : u.country} / <span className="text-foreground">{u.university_name}</span>
       </nav>
       <Reveal><div className="flex items-start gap-3">
         <div className="flex-1">

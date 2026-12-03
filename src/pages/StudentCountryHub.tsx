@@ -7,6 +7,7 @@ import BlogCard from "@/components/blog/BlogCard";
 import CommunityCallout from "@/components/student/CommunityCallout";
 import OrientationBanner from "@/components/student/OrientationBanner";
 import CeePredictor from "@/components/student/cee/CeePredictor";
+import CeeGuidesStrip from "@/components/student/CeeGuidesStrip";
 import { useSEO } from "@/hooks/useSEO";
 import { useHashnodeBlog } from "@/hooks/useHashnodeBlog";
 import { STUDY_COUNTRIES, filterPostsByCountry, getStudyCountry } from "@/data/studyCountries";
@@ -64,7 +65,13 @@ const StudentCountryHub = () => {
           <Link to="/blog/study-in-slovakia-stu-bratislava" className="underline text-primary">STU Bratislava guide</Link>
         </nav>
       )}
+      {country.slug === "india" && <CeeGuidesStrip />}
       {country.slug === "india" && <CeePredictor />}
+      {country.slug === "italy" && (
+        <nav aria-label="Italy tools" className="max-w-7xl mx-auto px-4 sm:px-6 py-4 text-sm">
+          <Link to="/italy-financial-documents" className="underline text-primary font-semibold">Prepare your Italy financial documents (free, no sign-up)</Link>
+        </nav>
+      )}
       {country.slug === "india" && (
         <nav aria-label="CEE guides" className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap gap-x-6 gap-y-2 text-sm">
           <Link to="/cee/result-2083" className="underline text-primary">CEE Result 2083</Link>
