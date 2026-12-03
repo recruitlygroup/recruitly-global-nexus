@@ -38,7 +38,6 @@ const BlogPost               = lazy(() => import("./pages/BlogPost"));
 const Auth                   = lazy(() => import("./pages/Auth"));
 const StudentDashboard       = lazy(() => import("./pages/StudentDashboard"));
 const CandidateDashboard     = lazy(() => import("./pages/CandidateDashboard"));
-const StudyAbroadIndex       = lazy(() => import("./pages/StudyAbroad").then(m => ({ default: m.StudyAbroadIndex })));
 const CountryPage            = lazy(() => import("./pages/StudyAbroad").then(m => ({ default: m.CountryPage })));
 const UniversityDetail       = lazy(() => import("./pages/UniversityDetail"));
 const Programs               = lazy(() => import("./pages/Programs"));
@@ -61,6 +60,7 @@ const NewZealandPage        = lazy(() => import("./pages/newzealand/NewZealandPa
 const NewZealandHub         = lazy(() => import("./pages/newzealand/NewZealandHub"));
 const MarketGetStarted      = lazy(() => import("./pages/markets/MarketGetStarted"));
 const CollegePage           = lazy(() => import("./pages/CollegePage"));
+const ItalyFinancialPrep    = lazy(() => import("./pages/ItalyFinancialPrep"));
 
 const PageLoader = () => (
   <div className="min-h-screen flex items-center justify-center bg-[#0a192f]">
@@ -216,7 +216,8 @@ const App = () => (
               <Route path="/cee/colleges/:slug"      element={<CollegePage />} />
               <Route path="/cee/:slug"               element={<CeeHub />} />
               <Route path="/ne/cee/:slug"            element={<CeeHub lang="ne" />} />
-              <Route path="/study-abroad"            element={<StudyAbroadIndex />} />
+              {/* /study-abroad index duplicated /student-recruitment; country pages below stay (DB-backed, indexed). */}
+              <Route path="/study-abroad"            element={<Navigate to="/student-recruitment" replace />} />
               <Route path="/study-abroad/:country"   element={<CountryPage />} />
               <Route path="/jobs"                    element={<JobBoard />} />
               <Route path="/blog"                    element={<BlogArchive />} />
@@ -224,6 +225,8 @@ const App = () => (
             </Route>
 
             <Route path="/blog/login/admin" element={<BlogAdminLogin />} />
+            <Route path="/italy-financial-documents" element={<ItalyFinancialPrep />} />
+            <Route path="/dashboard/italy-financial" element={<Navigate to="/italy-financial-documents" replace />} />
 
             {/* ── AUTH — no Layout (full-screen centered form) ── */}
             <Route path="/auth" element={<Auth />} />

@@ -203,7 +203,7 @@ export const MENUS: Record<AudienceId, MenuDef> = {
     entries: [
       { type: "link", item: { labelKey: "menu.universities", path: "/universities" } },
       { type: "link", item: { labelKey: "menu.programs",     path: "/programs" } },
-      { type: "link", item: { labelKey: "menu.studyAbroad",  path: "/study-abroad" } },
+      { type: "link", item: { labelKey: "menu.studyAbroad",  path: "/student-recruitment" } },
       { type: "link", item: { labelKey: "menu.wiseScore",    path: "/wisescore" } },
       { type: "link", item: { labelKey: "menu.ceeResult",    path: "/cee/result-2083" } },
       { type: "link", item: { labelKey: "menu.ceeColleges",  path: "/cee/mbbs-colleges-nepal" } },
