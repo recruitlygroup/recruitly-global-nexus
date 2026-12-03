@@ -94,7 +94,7 @@ if (existsSync(OUT)) {
   const prev = readFileSync(OUT, "utf8");
   carried = [...prev.matchAll(/<url>[\s\S]*?<\/url>/g)]
     .map((m) => m[0])
-    .filter((u) => /<loc>[^<]*\/(universities\/|study-abroad)/.test(u));
+    .filter((u) => /<loc>[^<]*\/(universities\/|study-abroad\/)/.test(u));
 }
 if (carried.length === 0) {
   console.error("generate-sitemap: no /universities/ or /study-abroad entries found in the existing public/sitemap.xml.");
