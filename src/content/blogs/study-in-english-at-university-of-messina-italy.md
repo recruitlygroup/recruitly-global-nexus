@@ -5,6 +5,7 @@ description: "Explore English-taught bachelor, master and Medicine and Surgery p
 tags: [study in Italy, University of Messina, UniME, Sicily, study in English, IMAT, medicine in English, international students]
 category: Study in Italy
 author: Recruitly Group
+status: "published"
 ---
 
 # Study in English at the University of Messina (UniME): Programmes, Fees and Deadlines
