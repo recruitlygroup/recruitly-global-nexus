@@ -35,6 +35,7 @@ const PAGES = [
   ["/student-recruitment", "0.9", "monthly"],
   ["/manpower-recruitment", "0.9", "monthly"],
   ["/intern-recruitment", "0.8", "monthly"],
+  ["/germany-ausbildung", "0.7", "monthly"],
   ["/jobs", "0.9", "daily"],
   ["/universities", "0.8", "monthly"],
   ["/programs", "0.7", "weekly"],
