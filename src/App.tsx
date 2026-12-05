@@ -25,6 +25,7 @@ const Index                  = lazy(() => import("./pages/Index"));
 const EducationalConsultancy = lazy(() => import("./pages/EducationalConsultancy"));
 const ManpowerRecruitment    = lazy(() => import("./pages/ManpowerRecruitment"));
 const InternRecruitment      = lazy(() => import("./pages/InternRecruitment"));
+const GermanyAusbildung      = lazy(() => import("./pages/GermanyAusbildung"));
 const StudentCountryHub      = lazy(() => import("./pages/StudentCountryHub"));
 const NicheProgram           = lazy(() => import("./pages/niche/NicheProgram"));
 const AustraliaPage          = lazy(() => import("./pages/australia/AustraliaPage"));
@@ -103,6 +104,7 @@ const App = () => (
               <Route path="/student-recruitment/:country" element={<StudentCountryHub />} />
               <Route path="/manpower-recruitment"    element={<ManpowerRecruitment />} />
               <Route path="/intern-recruitment"      element={<InternRecruitment />} />
+              <Route path="/germany-ausbildung"      element={<GermanyAusbildung />} />
 
               {/* Niche programmes */}
               {/* ── Australia B2B market (employers + licensed agencies). Static routes outrank :slug below. ── */}
