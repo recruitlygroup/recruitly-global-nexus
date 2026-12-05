@@ -11,10 +11,14 @@ const WEB3FORMS_KEY = "4fb30386-6a59-42c3-9477-add9efb13dad";
 /* ───────── Data ───────── */
 
 const COUNTRIES = [
-  { name: "Greece", flag: "🇬🇷", badge: "Flagship · 2027 Intake Open", flagship: true,
+  { name: "Greece", flag: "🇬🇷", badge: "Flagship · 2027 Intake Open", flagship: true, tag: "European Hospitality Internship",
     main: "Hospitality & Culinary", also: "Also: Agriculture & Dairy, Caregiving",
     note: "Seasonal placements for the 2027 Season in 4- and 5-star properties. Stipend, accommodation and meals are agreed with the host before selection.",
     cta: "Request Interns for Greece" },
+  { name: "Cyprus", flag: "🇨🇾", badge: "2027 Season · Enquire", flagship: false, tag: "European Hospitality Internship",
+    main: "Hospitality & Culinary", also: "Roles: Kitchen, F&B Service, Front Office, Housekeeping",
+    note: "Seasonal placements for the 2027 Season in 4- and 5-star hotels. Duration, stipend and accommodation are agreed with the host before selection.",
+    cta: "Request Interns for Cyprus" },
   { name: "New Zealand", flag: "🇳🇿", badge: "Programme", flagship: false,
     main: "Hospitality & Culinary", also: "Also: Agriculture & Dairy, Caregiving",
     note: "Duration and stipend are set per programme and confirmed in writing before selection.",
@@ -34,9 +38,7 @@ const COUNTRIES = [
 ];
 
 // Full literal class names so Tailwind can see them (no string interpolation).
-const CARD_SPAN = [
-  "lg:col-span-2", "lg:col-span-2", "lg:col-span-2", "lg:col-span-3", "lg:col-span-3",
-];
+const CARD_SPAN = "lg:col-span-2";
 
 const BENEFITS = [
   { t: "Seasonal coverage", b: "Secure peak-season headcount months ahead, with confirmed start dates." },
@@ -202,7 +204,7 @@ const HostForm = ({ location, setLocation }: { location: string; setLocation: (v
 const InternRecruitment = () => {
   useSEO({
     title: "International Internships: Hospitality & Technical Tracks | Recruitly Group",
-    description: "Pre-vetted interns from Nepal, India and the GCC for hospitality and technical roles in Greece, New Zealand, Australia, Japan and India. Zero placement fee to students. 2027 Intake open.",
+    description: "Pre-vetted interns from Nepal, India and the GCC for hospitality and technical roles in Greece, Cyprus, New Zealand, Australia, Japan and India. Zero placement fee to students. 2027 Intake open.",
     canonicalUrl: "https://www.recruitlygroup.com/intern-recruitment",
   });
   const [location, setLocation] = useState("");
@@ -218,7 +220,7 @@ const InternRecruitment = () => {
       <PageHero
         eyebrow="2027 Intake Open"
         title="International internships in hospitality and technical trades"
-        subtitle="Pre-vetted interns from Nepal, India and the GCC for hotels, resorts and businesses in Greece, New Zealand, Australia, Japan and India. Hospitality & Culinary is our flagship track, alongside Agriculture & Dairy, Automotive & Heavy Diesel, Construction & Welding, and Caregiving."
+        subtitle="Pre-vetted interns from Nepal, India and the GCC for hotels, resorts and businesses in Greece, Cyprus, New Zealand, Australia, Japan and India. Hospitality & Culinary is our flagship track, alongside Agriculture & Dairy, Automotive & Heavy Diesel, Construction & Welding, and Caregiving."
         photo="interns.jpg" photoAlt="Interns in hands-on training"
       >
         <div className="flex flex-col sm:flex-row gap-3 mb-4">
@@ -231,23 +233,24 @@ const InternRecruitment = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-16">
         {/* B · Intro */}
         <section aria-label="Introduction" className="space-y-3 max-w-4xl">
-          <p className="text-lg text-slate-700 leading-relaxed">Recruitly Group places pre-vetted interns from Nepal, India and the GCC into hospitality and selected technical roles across five destinations. Every placement follows a structured programme with a written training plan, visa and documentation support, and a clear start and end date.</p>
+          <p className="text-lg text-slate-700 leading-relaxed">Recruitly Group places pre-vetted interns from Nepal, India and the GCC into hospitality and selected technical roles across six destinations. Every placement follows a structured programme with a written training plan, visa and documentation support, and a clear start and end date.</p>
           <p className="text-lg text-slate-700 leading-relaxed">We work on an ethical, employer-pays model. Students are never charged a placement fee. Hosts pay an agreed service fee for confirmed placements, and partner institutions pay a transparent Programme Fee for facilitation.</p>
         </section>
 
         {/* C · Country cards */}
         <section id="programmes" aria-labelledby="programmes-h" className="scroll-mt-24 -mt-6">
           <h2 id="programmes-h" className="text-2xl md:text-3xl font-extrabold text-primary mb-2">Choose your internship destination</h2>
-          <p className="text-slate-600 mb-8 max-w-2xl">Five programmes, one process. Select a destination to start your request.</p>
+          <p className="text-slate-600 mb-8 max-w-2xl">Six internship programmes, one process. Select a destination to start your request.</p>
           <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-5">
-            {COUNTRIES.map((c, i) => (
+            {COUNTRIES.map((c) => (
               <article key={c.name}
-                className={`flex flex-col bg-white rounded-md p-6 ${CARD_SPAN[i]} ${c.flagship ? "border-2 border-amber shadow-lg" : "border border-border"}`}>
+                className={`flex flex-col bg-white rounded-md p-6 ${CARD_SPAN} ${c.flagship ? "border-2 border-amber shadow-lg" : "border border-border"}`}>
                 <div className="flex items-center justify-between gap-2 mb-3">
                   <span className="text-4xl leading-none" aria-hidden="true">{c.flag}</span>
                   <span className={`text-[11px] font-bold uppercase tracking-wider px-2 py-1 rounded-sm whitespace-nowrap ${c.flagship ? "bg-accent text-white" : "bg-slate-100 text-slate-600"}`}>{c.badge}</span>
                 </div>
-                <h3 className="text-lg font-extrabold text-primary mb-2">Internship in {c.name}</h3>
+                <h3 className="text-lg font-extrabold text-primary mb-1">Internship in {c.name}</h3>
+                {c.tag ? <p className="text-xs font-semibold text-accent mb-2">{c.tag}</p> : <div className="mb-1" />}
                 <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Main track</p>
                 <p className="font-bold">{c.main}</p>
                 <p className="text-sm text-slate-600">{c.also}</p>
@@ -259,6 +262,15 @@ const InternRecruitment = () => {
               </article>
             ))}
           </div>
+          <aside aria-labelledby="ger-h" className="mt-6 bg-white border border-dashed border-primary rounded-md p-6 md:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
+            <div>
+              <span className="inline-block bg-primary text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-sm mb-3">Beyond internships · Coming soon</span>
+              <h3 id="ger-h" className="text-xl md:text-2xl font-extrabold text-primary mb-1">🇩🇪 Germany Ausbildung</h3>
+              <p className="text-slate-700">Paid, multi-year vocational training with a German employer. This is a training contract, not an internship, so it has its own programme and page.</p>
+              <p className="text-sm text-slate-600 mt-2"><strong>Tracks:</strong> Nursing (Pflege), Hotel &amp; Hospitality, Culinary, Elderly Care, Automotive Mechatronics, Logistics</p>
+            </div>
+            <Link to="/germany-ausbildung" className="shrink-0 inline-flex items-center justify-center gap-2 border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold px-6 py-3 rounded-md">Register interest <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
+          </aside>
         </section>
 
         {/* D · Employers */}
