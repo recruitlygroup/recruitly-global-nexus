@@ -88,11 +88,12 @@ Erasmus+ exchange students do not pay tuition. Earlier UniME materials described
 
 ## Application Checklist
 
-1. **Choose your programme** and confirm it is taught in English.
+1. **Choose your programme** and confirm it is taught in English. You can do it from here too: https://www.recruitlygroup.com/wisescore
 2. **Prepare documents:** high school diploma (bachelor's) or bachelor's degree (master's), translated into English or Italian and legalised.
 3. **Meet the English requirement** for your programme.
 4. **Apply through UniME's portals** and register for the IMAT if you want Medicine.
 5. **Arrange your visa** if you are a non-EU applicant.
+6. **For Detailed Steps** Please click here: https://www.recruitlygroup.com/student-recruitment/italy
 
 ---
 
