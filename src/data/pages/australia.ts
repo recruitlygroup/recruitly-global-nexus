@@ -1,6 +1,6 @@
 // Australia B2B pages (employers + licensed recruitment agencies). Rendered by <ContentPage/>.
 // Content rules: no statistics, registration numbers, licences or guarantees that are not in the repo.
-// Anything legal/company-specific lives in AU_COMPANY (src/config/markets.ts) with [TODO]s.
+// Anything legal/company-specific lives in AU_COMPANY (src/config/markets.ts). Unconfirmed items are left OUT of the page, never printed as placeholders.
 // SEO titles/descriptions come from src/config/market-routes.json (also used by sitemap + prerender).
 import type { PageSpec } from "@/components/blocks/spec";
 import { SITE } from "@/config/site";
@@ -179,7 +179,6 @@ export const AUSTRALIA_PAGES: Record<string, PageSpec> = {
       { q: "Do I need to be an approved sponsor first?", a: "Not to start sourcing. Sponsorship and nomination are handled by you and your migration adviser, and timing varies. We can begin the search while you confirm your sponsorship position." },
       { q: "Who talks to the candidates about visas?", a: "Your Registered Migration Agent or Australian legal practitioner. We make sure candidates understand the process and have their documents ready, but we do not give immigration advice." },
       { q: "How long does it take?", a: "It depends on the role, volume and the pool. We give you a realistic plan after intake. Visa and licensing steps are set by the relevant authorities and your adviser." },
-      { q: "Can candidates be asked to pay us?", a: "[TODO: confirm and state the candidate-fee policy for Australia. Australian sponsorship rules restrict charging workers for sponsorship-related benefits; get this wording legally reviewed before publishing.]" },
     ] },
     closing: { title: "Ready to scope your hiring?", body: "Send your roles and timeframe and we will reply with a sourcing plan.", primary: { label: "Start a hiring enquiry", to: "/australia/get-started?type=employer" } },
   },
@@ -222,7 +221,7 @@ export const AUSTRALIA_PAGES: Record<string, PageSpec> = {
       { q: "Do you need to be licensed to partner with us?", a: "We work with agencies that already hold the licences required in their state or territory, and that have access to a Registered Migration Agent or Australian legal practitioner." },
       { q: "Will you contact our clients directly?", a: "Not without your agreement. In white-label mode we stay behind your brand." },
       { q: "Do you lodge visa applications?", a: "No. Nomination and visa applications are lodged by the sponsor's or candidate's licensed migration professional." },
-      { q: "What do you charge?", a: "[TODO: describe the commercial model for agency partners once confirmed (fee basis, timing, replacement terms).]" },
+      { q: "What do you charge?", a: "Fees depend on the engagement model and the roles. We confirm them in writing after your brief and before any commitment, and sending an enquiry carries no obligation." },
     ] },
     closing: { title: "Add a sourcing partner to your agency", body: "Tell us your sectors and a live brief. We will confirm feasibility and next steps.", primary: { label: "Become a partner", to: "/australia/get-started?type=agency" } },
   },
@@ -287,7 +286,7 @@ export const AUSTRALIA_PAGES: Record<string, PageSpec> = {
     timeline: PROCESS, related: SOURCING_RELATED,
     faqs: { items: [
       { q: "What roles suit Bulgaria sourcing?", a: "Technical trades, engineering support, automotive and diesel mechanics, welding and fabrication, and hospitality roles, depending on the brief." },
-      { q: "Do you have a Bulgarian presence?", a: "Yes, our Sofia office. [TODO: confirm exact wording and registration details before adding a registration claim.]" },
+      { q: "Do you have a Bulgarian presence?", a: "Yes, our Sofia office." },
     ] },
     closing: { title: "Hire from Bulgaria", body: "Send the role and timeframe for a sourcing plan.", primary: GET_STARTED },
   },
@@ -299,12 +298,11 @@ export const AUSTRALIA_PAGES: Record<string, PageSpec> = {
       { icon: "award", title: "Qualification review", body: "We review and document EU qualifications and experience." },
       { icon: "usercheck", title: "Same vetting standard", body: "Interview, reference checks, English check and skills evidence for every shortlisted candidate." },
       { icon: "file", title: "Document readiness", body: "Files prepared for your sponsor or migration team." },
-      { icon: "handshake", title: "Partner network", body: "[TODO: confirm how EU candidates outside Bulgaria are sourced before describing partners.]" },
       { icon: "badge", title: "Licensing awareness", body: "We flag regulated occupations at intake." },
     ] },
     timeline: PROCESS, related: SOURCING_RELATED,
     faqs: { items: [
-      { q: "Which EU countries do you cover?", a: "[TODO: confirm the countries actively covered.] Tell us your brief and we will confirm feasibility." },
+      { q: "Which EU countries do you cover?", a: "Tell us your brief and we will confirm feasibility for the countries and skills you need." },
     ] },
     closing: { title: "Hire from the EU", body: "Send the role and timeframe for a sourcing plan.", primary: GET_STARTED },
   },
@@ -316,7 +314,7 @@ export const AUSTRALIA_PAGES: Record<string, PageSpec> = {
       author: { "@type": "Organization", name: SITE.name }, publisher: { "@type": "Organization", name: SITE.name, url: SITE.url },
     }]),
     hero: { eyebrow: "Visa pathways · General information", title: "Australian employer-sponsored visa pathways: 482, 494 and 186", lead: "A plain-English overview for employers and agencies. It explains how sourcing fits alongside sponsorship, not what any individual should do.", primary: GET_STARTED, secondary: BOOK },
-    notice: { tone: "warning", title: "General information only, not immigration advice", body: "Recruitly Group is not a registered migration agent and does not provide immigration advice or assistance. Visa rules, occupation lists, income thresholds and fees change regularly. Confirm current requirements with the Department of Home Affairs (homeaffairs.gov.au) and a Registered Migration Agent or Australian legal practitioner before acting. [TODO: add last-reviewed date and the reviewing migration professional, if any.]" },
+    notice: { tone: "warning", title: "General information only, not immigration advice", body: "Recruitly Group is not a registered migration agent and does not provide immigration advice or assistance. Visa rules, occupation lists, income thresholds and fees change regularly. Confirm current requirements with the Department of Home Affairs (homeaffairs.gov.au) and a Registered Migration Agent or Australian legal practitioner before acting." },
     features: { title: "The main employer-sponsored pathways", cols: 3, items: [
       { icon: "plane", title: "Skills in Demand visa (subclass 482)", body: "Temporary employer-sponsored visa that replaced the Temporary Skill Shortage visa in December 2024. It has Specialist Skills, Core Skills and Labour Agreement streams." },
       { icon: "pin", title: "Skilled Employer Sponsored Regional visa (subclass 494)", body: "Provisional regional employer-sponsored pathway for employers in designated regional areas." },
