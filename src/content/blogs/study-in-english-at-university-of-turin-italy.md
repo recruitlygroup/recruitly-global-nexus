@@ -6,6 +6,7 @@ description: "Explore English-taught bachelor, master and Medicine programmes at
 tags: [study in Italy, University of Turin, UniTo, Turin, study in English, international students, master's in English, scholarships]
 category: Study in Italy
 author: Recruitly Group
+status: "published"
 ---
 
 # Study in English at the University of Turin (UniTo): Programmes, Fees and 2027/28 Deadlines
