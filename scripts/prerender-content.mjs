@@ -185,7 +185,50 @@ try {
     }));
     collegePages++;
   }
-  console.log(`prerender-content: wrote ${blogs} markdown posts + ${statics} hand-written posts + ${STUDY_COUNTRIES.length} study hubs + ${ceeCount} CEE pages (en + ne) + ${collegePages} college pages with full static bodies`);
+
+  // ---- Italy hub, trackers and one page per university (data: src/data/italy/generated.json) ----
+  const { ITALY, sortCalls, callsFor, scholarshipFor } = await vite.ssrLoadModule("/src/lib/italyIntel.ts");
+  const { dateStatus, fmtDate, fmtApprox, STATUS_LABEL } = await vite.ssrLoadModule("/src/lib/italyStatus.ts");
+  const { ITALY_META, universityMeta } = await vite.ssrLoadModule("/src/lib/italyMeta.ts");
+  const builtNow = new Date();
+  const cellDate = (exact, text, approx) => (exact ? fmtDate(exact) : text ? `${text.replace(/\s*\(Expected\)/i, "")} (expected)` : approx ? fmtApprox(approx) : "Not announced");
+  const statusText = (x) => { const r = dateStatus(x, builtNow); return r.status !== "closed" && r.daysToDeadline !== null && r.daysToDeadline >= 0 ? `${STATUS_LABEL[r.status]} (${r.daysToDeadline} days left)` : STATUS_LABEL[r.status]; };
+  const levelText = (c) => (c.level === "both" ? "Bachelor's and master's" : c.level ? `${c.level[0].toUpperCase()}${c.level.slice(1)}'s` : "");
+  const italyNote = `<p>Compiled from our own research. Statuses were calculated on ${fmtDate(builtNow.toISOString().slice(0, 10))}; the live page recalculates them. Always confirm dates on the university or scholarship body's official page.</p>`;
+  const crumbLd = (items) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: items.map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: `${SITE}${path}` })) });
+  const italyPage = (meta, body, crumbs) => write(meta.path.slice(1), page({ title: meta.title, description: meta.description, url: `${SITE}${meta.path}`, body: `<main>${body}${nav}</main>`, jsonLd: [crumbLd(crumbs)] }));
+  const italyCalls = sortCalls(ITALY.calls, builtNow);
+  let italyCount = 0;
+
+  italyPage(ITALY_META.deadlines, `<h1>Italy university deadlines and application calls (2027/28 intake)</h1><p>${esc(ITALY_META.deadlines.description)}</p>` + table(
+    ["University", "Call", "Opens", "Deadline", "Status", "Fee", "English proof", "Academic requirement"],
+    italyCalls.map((c) => [{ href: `/study-in-italy/universities/${c.universitySlug}`, text: c.university }, `${c.call}${levelText(c) ? ` (${levelText(c)})` : ""}`, cellDate(c.opens, c.opensText, c.opensApprox), cellDate(c.deadline, c.deadlineText, c.deadlineApprox), statusText(c), c.fee ?? "", c.english ?? "", c.cgpa ?? ""])) + italyNote,
+    [["Home", ""], ["Study in Italy", "/study-in-italy"], ["Deadlines", ITALY_META.deadlines.path]]); italyCount++;
+
+  italyPage(ITALY_META.scholarships, `<h1>Italy regional scholarship (DSU) deadlines and documents</h1><p>${esc(ITALY_META.scholarships.description)}</p><p>These windows belong to the ${esc(ITALY.scholarships[0]?.cycle ?? "")} cycle; regional bodies publish a new call each year.</p>` + table(
+    ["University", "Regional body", "Documents route", "Opens", "Deadline", "Status"],
+    ITALY.scholarships.map((x) => [{ href: `/study-in-italy/universities/${x.universitySlug}`, text: x.university }, x.body ?? "", x.docCategory ?? "", cellDate(x.opens, x.opensText), cellDate(x.deadline, x.deadlineText), statusText(x)])) + italyNote,
+    [["Home", ""], ["Study in Italy", "/study-in-italy"], ["Scholarships", ITALY_META.scholarships.path]]); italyCount++;
+
+  italyPage(ITALY_META.universities, `<h1>Italian universities: deadlines, scholarships and guides</h1><p>${esc(ITALY_META.universities.description)}</p><ul>${ITALY.universities.map((u) => `<li><a href="/study-in-italy/universities/${u.slug}">${esc(u.name)}</a>${u.guides.length ? ` (${u.guides.length} guide${u.guides.length > 1 ? "s" : ""})` : ""}</li>`).join("")}</ul>`,
+    [["Home", ""], ["Study in Italy", "/study-in-italy"], ["Universities", ITALY_META.universities.path]]); italyCount++;
+
+  const italyGuides = [...new Map(ITALY.universities.flatMap((u) => u.guides.map((g) => [g.slug, { ...g, uni: u.name }]))).values()].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, 6);
+  const italySoon = italyCalls.filter((c) => ["closing-soon", "open", "deadline-set", "upcoming"].includes(dateStatus(c, builtNow).status)).slice(0, 6);
+  italyPage(ITALY_META.hub, `<h1>Study in Italy: deadlines, scholarships and university guides</h1><p>${esc(ITALY_META.hub.description)}</p><ul><li><a href="/study-in-italy/deadlines">Deadlines and application calls</a></li><li><a href="/study-in-italy/scholarships">Regional scholarships (DSU)</a></li><li><a href="/study-in-italy/universities">University series</a></li><li><a href="/wisescore">WiseScore: check your chances</a></li></ul>`
+    + (italySoon.length ? `<h2>Closing soon and coming up</h2><ul>${italySoon.map((c) => `<li><a href="/study-in-italy/universities/${c.universitySlug}">${esc(c.university)}</a>: ${esc(c.call)}, ${statusText(c)}</li>`).join("")}</ul>` : "")
+    + (italyGuides.length ? `<h2>Latest university guides</h2><ul>${italyGuides.map((g) => `<li><a href="/blog/${g.slug}">${esc(g.title)}</a> (${esc(g.uni)})</li>`).join("")}</ul>` : "") + italyNote,
+    [["Home", ""], ["Study in Italy", ITALY_META.hub.path]]); italyCount++;
+
+  for (const u of ITALY.universities) {
+    const meta = universityMeta(u.name, u.slug), cs = sortCalls(callsFor(u.slug), builtNow), sch = scholarshipFor(u.slug);
+    let body = `<h1>${esc(u.name)}: deadlines, scholarship and guides</h1><p>${esc(meta.description)}</p><h2>Application calls</h2>` + (cs.length ? table(["Call", "Opens", "Deadline", "Status", "Fee", "English proof"], cs.map((c) => [c.call, cellDate(c.opens, c.opensText, c.opensApprox), cellDate(c.deadline, c.deadlineText, c.deadlineApprox), statusText(c), c.fee ?? "", c.english ?? ""])) : `<p>No application call recorded yet. <a href="/study-in-italy/deadlines">See all deadlines</a>.</p>`);
+    if (sch) body += `<h2>Regional scholarship</h2><ul><li>Regional body: ${esc(sch.body ?? "Not confirmed")}</li><li>Documents route: ${esc(sch.docCategory ?? "Not confirmed")}</li><li>${esc(sch.cycle)} window: ${sch.opens || sch.deadline ? `${fmtDate(sch.opens) ?? "?"} to ${fmtDate(sch.deadline) ?? "?"}` : "Not announced"}</li></ul>` + (sch.requirements.length ? `<ul>${sch.requirements.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : "");
+    body += `<h2>Our guides to ${esc(u.name)}</h2>` + (u.guides.length ? `<ul>${u.guides.map((g) => `<li><a href="/blog/${g.slug}">${esc(g.title)}</a></li>`).join("")}</ul>` : `<p>Our guide to this university is coming soon.</p>`) + italyNote;
+    italyPage(meta, body, [["Home", ""], ["Study in Italy", "/study-in-italy"], ["Universities", ITALY_META.universities.path], [u.name, meta.path]]); italyCount++;
+  }
+
+  console.log(`prerender-content: wrote ${blogs} markdown posts + ${statics} hand-written posts + ${STUDY_COUNTRIES.length} study hubs + ${ceeCount} CEE pages (en + ne) + ${collegePages} college pages + ${italyCount} Italy pages with full static bodies`);
 } finally {
   await vite.close();
 }
