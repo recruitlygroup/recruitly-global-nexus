@@ -66,7 +66,7 @@ const UniversityDetail = () => {
         <Card><CardHeader><CardTitle className="text-lg">Your eligibility check</CardTitle></CardHeader><CardContent className="space-y-3 text-sm">
           {!hasAnswers ? (
             <><p className="text-muted-foreground">Complete the free WiseScore profile to compare your grades and English score with this university's stated minimums.</p>
-              <Button asChild size="sm"><Link to="/educational-consultancy">Start WiseScore</Link></Button></>
+              <Button asChild size="sm"><Link to="/student-recruitment">Start WiseScore</Link></Button></>
           ) : elig.overall === "unknown" ? (
             <p className="text-foreground">Not enough verified information to calculate this accurately. Please check the university's official admission and visa requirements.</p>
           ) : (

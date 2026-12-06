@@ -47,7 +47,7 @@ const BlogPost = () => {
     noIndex: !loading && !post,
     structuredData: post ? {
       "@context": "https://schema.org", "@type": "BlogPosting", headline: post.title, description: post.brief || undefined,
-      datePublished: post.publishedAt, mainEntityOfPage: seoUrl,
+      datePublished: new Date(post.publishedAt) > new Date() ? new Date().toISOString() : post.publishedAt, mainEntityOfPage: seoUrl,
       author: { "@type": "Organization", name: "Recruitly Group" },
       publisher: { "@type": "Organization", name: "Recruitly Group", url: "https://www.recruitlygroup.com" },
     } : undefined,

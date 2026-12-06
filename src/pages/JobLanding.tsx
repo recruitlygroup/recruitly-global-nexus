@@ -21,7 +21,7 @@ const JobLanding = () => {
   const { jobs, loading } = useJobListings();
 
   const title = kind === "location" ? tr(`Jobs in ${term}`, `Работа в ${term}`) : tr(`${term} jobs abroad`, `Работа в чужбина: ${term}`);
-  useSEO({ title: `${title} | ${SITE.name}`, description: tr(`Browse verified ${term.toLowerCase()} openings and apply on WhatsApp or with our online form. Placement is free for workers.`, `Разгледайте проверени позиции (${term.toLowerCase()}) и кандидатствайте през WhatsApp или онлайн формуляр. Подборът е безплатен за работниците.`), canonicalUrl: `${SITE.url}${pathname}` });
+  useSEO({ title: `${title} | ${SITE.name}`, description: tr(`Browse verified ${term.toLowerCase()} openings and apply on WhatsApp or with our online form. Placement is free for workers.`, `Разгледайте проверени позиции (${term.toLowerCase()}) и кандидатствайте през WhatsApp или онлайн формуляр. Подборът е безплатен за работниците.`), canonicalUrl: `${SITE.url}${pathname}`, noIndex: true /* thin, unlinked filter pages of /jobs; keep out of the index */ });
 
   const { matches, exact } = useMemo(() => {
     const m = kind === "type" ? [] : jobs.filter((j) => (kind === "sector" ? j.job_title : j.country ?? "").toLowerCase().includes(needle.replace(/s$/, "")));
