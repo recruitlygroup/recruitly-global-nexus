@@ -1,6 +1,6 @@
 ---
 title: "GNM and Diploma in Nursing Student Recruitment From Nepal: A Guide for Indian Colleges"
-date: 2027-09-19
+date: 2026-11-08
 description: "How Indian colleges can recruit Nepali students for GNM and Diploma in Nursing programs, including who applies, what to screen for, and how Recruitly Group helps."
 tags: [GNM Nepal students, diploma in nursing India, nursing college admissions, Nepali students India, student recruitment]
 category: "Nursing Programs"

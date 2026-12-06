@@ -1,6 +1,6 @@
 ---
 title: "How to Fill Vacant Nursing Seats From Nepal Before Your Intake Closes"
-date: 2027-11-21
+date: 2026-11-08
 description: "Seats still empty? Learn how Indian nursing colleges can fill remaining BSc Nursing, GNM, and Diploma seats with qualified Nepali students, and how Recruitly Group can help."
 tags: [fill vacant nursing seats, nursing admissions India, Nepali students, BSc Nursing seats, last-minute admissions]
 category: "College Partnerships"

@@ -1,6 +1,6 @@
 ---
 title: "Why Romanian Employers Hire Nepali Workers: 7 Reasons Businesses Recruit From Nepal"
-date: 2027-06-13
+date: 2026-11-08
 description: "Discover why Romanian construction firms, hotels, factories, and logistics companies increasingly hire Nepali workers, and how to find reliable candidates with Recruitly Group."
 tags: [Nepali workers Romania, hire from Nepal, Romania labor shortage, non-EU workers Romania, Nepal manpower supply]
 category: "Employer Guides"

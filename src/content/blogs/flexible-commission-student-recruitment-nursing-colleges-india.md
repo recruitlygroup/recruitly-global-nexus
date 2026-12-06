@@ -1,6 +1,6 @@
 ---
 title: "Flexible Commission for Student Recruitment: How Indian Nursing Colleges Can Pay Only for Results"
-date: 2027-08-29
+date: 2026-11-08
 description: "Understand how commission-based student recruitment works for Indian nursing colleges, what to put in the agreement, and how Recruitly Group keeps costs flexible and families fee-free."
 tags: [student recruitment commission, nursing college marketing, education agent commission India, Nepal student recruitment, admission partnerships]
 category: "College Partnerships"

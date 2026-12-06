@@ -1,6 +1,6 @@
 ---
 title: "Nepali Hospitality Staff for Slovenia Hotels and Restaurants: Roles, Skills and How to Hire"
-date: 2027-04-25
+date: 2026-11-08
 description: "Which hospitality roles can Slovenian hotels and restaurants fill from Nepal? Explore housekeeping, kitchen, F&B, and maintenance staff, and how to hire them with Recruitly Group."
 tags: [hospitality staff Slovenia, hotel jobs Slovenia, Nepali housekeeping staff, Nepali chefs, restaurant staff recruitment]
 category: "Hospitality Hiring"

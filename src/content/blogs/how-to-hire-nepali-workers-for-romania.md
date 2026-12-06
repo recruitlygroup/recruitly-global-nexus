@@ -1,6 +1,6 @@
 ---
 title: "How to Hire Nepali Workers for Romania: The Complete Employer Guide (2027)"
-date: 2027-06-06
+date: 2026-11-08
 description: "Planning to hire workers from Nepal for your Romanian company? Learn the hiring process, work permit steps, timelines, and how Recruitly Group makes it simple."
 tags: [hire Nepali workers, Romania recruitment, Nepal manpower agency, foreign worker recruitment Romania, hire non-EU workers Romania]
 category: "Employer Guides"

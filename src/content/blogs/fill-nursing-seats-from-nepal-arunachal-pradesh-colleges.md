@@ -1,6 +1,6 @@
 ---
 title: "How Arunachal Pradesh Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-01-23
+date: 2026-11-08
 description: "A guide for nursing institutions in Arunachal Pradesh on recruiting Nepali students for nursing and diploma programs, with support from Recruitly Group."
 tags: [Arunachal Pradesh nursing colleges, Arunachal Pradesh nursing admission, Nepali students Arunachal Pradesh, nursing programs Northeast India, nursing seats Nepal]
 category: "State Guides"

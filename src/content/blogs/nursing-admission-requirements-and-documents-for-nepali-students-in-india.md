@@ -1,6 +1,6 @@
 ---
 title: "Nursing Admission Requirements and Documents for Nepali Students in India"
-date: 2028-08-13
+date: 2026-11-09
 description: "Eligibility, marks, subjects, and documents Nepali students usually need for BSc Nursing, GNM, and Diploma in Nursing admission in India. Prepare early and avoid delays."
 tags: [nursing admission requirements India, BSc Nursing eligibility Nepali students, nursing admission documents, GNM eligibility, study nursing India documents]
 category: "Student Guides"

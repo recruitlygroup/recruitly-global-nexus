@@ -1,6 +1,6 @@
 ---
 title: "Why Nepali Students Drop Out of Nursing Programs in India, and How Colleges Can Prevent It"
-date: 2027-12-05
+date: 2026-11-08
 description: "Understand the common reasons Nepali students leave nursing programs in India and the practical steps colleges and recruitment partners can take to improve retention."
 tags: [nursing student retention India, Nepali students drop out, student support nursing college, BSc Nursing retention, GNM student retention]
 category: "College Partnerships"

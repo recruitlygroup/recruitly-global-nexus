@@ -1,6 +1,6 @@
 ---
 title: "Commission Structure That Attracts the Best Student Recruiters in Nepal: A Guide for Nursing Colleges"
-date: 2027-11-14
+date: 2026-11-08
 description: "Why fair, clear, and timely commission gets your nursing college promoted first by recruitment partners in Nepal, and how to design terms that work for both sides."
 tags: [student recruitment commission, education agent commission India, nursing college partnerships, Nepal recruitment partner, admission incentives]
 category: "College Partnerships"

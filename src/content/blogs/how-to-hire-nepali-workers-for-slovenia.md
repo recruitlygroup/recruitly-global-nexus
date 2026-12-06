@@ -1,6 +1,6 @@
 ---
 title: "How to Hire Nepali Workers for Slovenia: The Complete Employer Guide (2027)"
-date: 2027-03-28
+date: 2026-11-08
 description: "Planning to hire workers from Nepal for your Slovenian company? Learn the hiring process, the single permit steps, timelines, and how Recruitly Group makes it simple."
 tags: [hire Nepali workers, Slovenia recruitment, Nepal manpower agency, foreign worker recruitment Slovenia, hire non-EU workers Slovenia]
 category: "Employer Guides"

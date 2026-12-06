@@ -1,6 +1,6 @@
 ---
 title: "How to Build a Nepal Student Pipeline for Your Nursing College: A 12-Month Blueprint"
-date: 2027-12-12
+date: 2026-11-08
 description: "A month-by-month plan for Indian nursing colleges to build a steady, reliable flow of BSc Nursing, GNM, and Diploma students from Nepal."
 tags: [Nepal student pipeline, nursing college admissions plan, student recruitment strategy, BSc Nursing Nepal, education partnerships]
 category: "College Partnerships"

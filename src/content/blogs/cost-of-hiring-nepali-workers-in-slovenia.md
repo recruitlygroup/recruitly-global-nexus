@@ -1,6 +1,6 @@
 ---
 title: "Cost of Hiring Nepali Workers in Slovenia: What Employers Should Budget For"
-date: 2027-04-11
+date: 2026-11-08
 description: "A transparent breakdown of the costs of hiring workers from Nepal for Slovenian employers, and how to avoid hidden fees."
 tags: [cost of hiring foreign workers, Nepal manpower cost, Slovenia single permit cost, recruitment fees, hire Nepali workers]
 category: "Employer Guides"

@@ -1,6 +1,6 @@
 ---
 title: "How Tamil Nadu Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-06-04
+date: 2026-11-08
 description: "A guide for nursing colleges in Tamil Nadu on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [Tamil Nadu nursing colleges, Chennai nursing admission, Coimbatore nursing college, Nepali students Tamil Nadu, nursing seats Nepal]
 category: "State Guides"

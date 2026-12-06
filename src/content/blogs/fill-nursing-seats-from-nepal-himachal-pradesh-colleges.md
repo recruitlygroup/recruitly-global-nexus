@@ -1,6 +1,6 @@
 ---
 title: "How Himachal Pradesh Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-03-05
+date: 2026-11-08
 description: "A guide for nursing colleges in Himachal Pradesh on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [Himachal Pradesh nursing colleges, Himachal nursing admission, Nepali students Himachal Pradesh, BSc Nursing Himachal, nursing seats Nepal]
 category: "State Guides"

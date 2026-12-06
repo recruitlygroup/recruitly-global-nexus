@@ -1,6 +1,6 @@
 ---
 title: "How Goa Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-02-13
+date: 2026-11-08
 description: "A guide for nursing colleges in Goa on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [Goa nursing colleges, Goa nursing admission, Nepali students Goa, BSc Nursing Goa, nursing seats Nepal]
 category: "State Guides"

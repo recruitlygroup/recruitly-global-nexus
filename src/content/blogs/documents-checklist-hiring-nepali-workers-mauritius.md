@@ -1,6 +1,6 @@
 ---
 title: "Documents Checklist for Hiring Nepali Workers in Mauritius (Employer Edition)"
-date: 2027-03-14
+date: 2026-11-08
 description: "A practical checklist of the company and worker documents Mauritius employers typically need when hiring from Nepal. Avoid delays with Recruitly Group."
 tags: [documents checklist, Mauritius work permit documents, hire Nepali workers, foreign worker paperwork, Nepal recruitment]
 category: "Employer Guides"

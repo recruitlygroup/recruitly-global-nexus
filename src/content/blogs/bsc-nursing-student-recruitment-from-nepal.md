@@ -1,6 +1,6 @@
 ---
 title: "BSc Nursing Student Recruitment From Nepal: How Indian Colleges Fill Seats With Qualified Applicants"
-date: 2027-09-12
+date: 2026-11-08
 description: "How Indian colleges can recruit Nepali students for BSc Nursing: who the students are, what to screen for, and how Recruitly Group delivers verified applicants."
 tags: [BSc Nursing Nepal, Nepali students BSc Nursing India, nursing college admission, student recruitment Nepal, nursing seats]
 category: "Nursing Programs"

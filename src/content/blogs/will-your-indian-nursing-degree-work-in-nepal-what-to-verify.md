@@ -1,6 +1,6 @@
 ---
 title: "Will Your Indian Nursing Degree Work in Nepal? What to Verify Before You Join"
-date: 2028-07-30
+date: 2026-11-09
 description: "Nepali students should confirm registration and recognition before choosing a nursing college in India. Learn which questions to ask the Nepal Nursing Council and your college."
 tags: [Nepal Nursing Council registration, Indian nursing degree Nepal, nursing license Nepal, study nursing India return to Nepal, nursing registration]
 category: "Student Guides"

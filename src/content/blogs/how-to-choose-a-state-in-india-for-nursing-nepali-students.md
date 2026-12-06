@@ -1,6 +1,6 @@
 ---
 title: "How to Choose a State in India for Nursing: A Guide for Nepali Students"
-date: 2028-08-27
+date: 2026-11-09
 description: "Compare Indian states for nursing study: distance from Nepal, language, climate, cost, and clinical exposure. Choose a state that suits you and your family."
 tags: [best state for nursing India, nursing colleges by state, study nursing India Nepali students, Bangalore vs north India nursing, choose nursing state]
 category: "Student Guides"

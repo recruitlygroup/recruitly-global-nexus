@@ -1,6 +1,6 @@
 ---
 title: "BSc Nursing vs GNM vs Diploma in Nursing: Which Is Right for You?"
-date: 2028-07-16
+date: 2026-11-09
 description: "Compare BSc Nursing, GNM, and Diploma in Nursing in India for Nepali students: duration, level, career paths, and how to choose the right program."
 tags: [BSc Nursing vs GNM, GNM India, Diploma in Nursing, nursing programs India, Nepali students nursing]
 category: "Student Guides"

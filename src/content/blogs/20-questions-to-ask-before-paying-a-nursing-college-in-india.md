@@ -1,6 +1,6 @@
 ---
 title: "20 Questions to Ask Before Paying a Nursing College in India (Checklist for Nepali Students)"
-date: 2028-09-24
+date: 2026-11-09
 description: "A printable checklist of 20 questions to ask any nursing college in India about recognition, fees, clinical training, safety, and registration before you pay."
 tags: [questions to ask nursing college, nursing admission checklist, choose nursing college India, nursing college fees questions, Nepali students nursing]
 category: "Student Guides"

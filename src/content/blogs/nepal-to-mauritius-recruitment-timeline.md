@@ -1,6 +1,6 @@
 ---
 title: "Nepal to Mauritius Recruitment Timeline: How Long Does Hiring Really Take?"
-date: 2027-02-07
+date: 2026-11-08
 description: "A stage-by-stage timeline for hiring Nepali workers for Mauritius employers, with tips to avoid delays. Plan your staffing with Recruitly Group."
 tags: [recruitment timeline, hire Nepali workers, Mauritius work permit process, Nepal manpower agency, foreign worker hiring process]
 category: "Employer Guides"

@@ -1,6 +1,6 @@
 ---
 title: "How West Bengal Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-07-02
+date: 2026-11-08
 description: "A guide for nursing colleges in West Bengal, Kolkata, and Siliguri on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [West Bengal nursing colleges, Kolkata nursing admission, Siliguri nursing college, Nepali students West Bengal, nursing seats Nepal]
 category: "State Guides"

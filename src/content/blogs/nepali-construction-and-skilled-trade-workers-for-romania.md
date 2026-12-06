@@ -1,6 +1,6 @@
 ---
 title: "Hiring Nepali Construction, Factory, Logistics and Skilled Trade Workers for Romania"
-date: 2027-07-11
+date: 2026-11-08
 description: "Romanian contractors, manufacturers, and logistics firms can hire Nepali tradespeople and production workers. Learn which roles are available and how Recruitly Group supports staffing."
 tags: [construction workers Romania, factory workers Romania, warehouse workers Romania, skilled workers Nepal, Nepal manpower supply]
 category: "Industrial Hiring"

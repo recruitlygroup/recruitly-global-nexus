@@ -1,6 +1,6 @@
 ---
 title: "Nepali Hospitality Staff for Romania Hotels and Restaurants: Roles, Skills and How to Hire"
-date: 2027-07-04
+date: 2026-11-08
 description: "Which hospitality roles can Romanian hotels and restaurants fill from Nepal? Explore housekeeping, kitchen, F&B, and maintenance staff, and how to hire them with Recruitly Group."
 tags: [hospitality staff Romania, hotel jobs Romania, Nepali housekeeping staff, Nepali chefs, restaurant staff recruitment]
 category: "Hospitality Hiring"

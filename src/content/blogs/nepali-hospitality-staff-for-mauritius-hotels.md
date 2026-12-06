@@ -1,6 +1,6 @@
 ---
 title: "Nepali Hospitality Staff for Mauritius Hotels and Resorts: Roles, Skills and How to Hire"
-date: 2027-02-14
+date: 2026-11-08
 description: "Which hospitality roles can Mauritius hotels and resorts fill from Nepal? Explore housekeeping, F&B, kitchen, and spa staff, and how to hire them with Recruitly Group."
 tags: [hospitality staff Mauritius, hotel jobs Mauritius, Nepali housekeeping staff, Nepali chefs, F&B staff recruitment]
 category: "Hospitality Hiring"

@@ -1,6 +1,6 @@
 ---
 title: "Documents Checklist for Admitting Nepali Students Into Nursing Programs in India (College Edition)"
-date: 2027-10-10
+date: 2026-11-08
 description: "A practical checklist of the documents Indian nursing colleges typically need when admitting Nepali students. Avoid delays and rejections with Recruitly Group."
 tags: [admission documents checklist, Nepali students India, nursing college admission, BSc Nursing documents, GNM admission documents]
 category: "College Partnerships"

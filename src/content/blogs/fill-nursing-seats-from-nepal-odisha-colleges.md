@@ -1,6 +1,6 @@
 ---
 title: "How Odisha Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-05-07
+date: 2026-11-08
 description: "A guide for nursing colleges in Odisha on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [Odisha nursing colleges, Bhubaneswar nursing admission, Nepali students Odisha, BSc Nursing Odisha, nursing seats Nepal]
 category: "State Guides"

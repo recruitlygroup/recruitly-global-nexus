@@ -1,6 +1,6 @@
 ---
 title: "Government vs Private Nursing Colleges in India: Which Is Better for Nepali Students?"
-date: 2028-08-20
+date: 2026-11-09
 description: "Compare government and private nursing colleges in India for Nepali students: cost, seats, quality, and what to check before choosing."
 tags: [government nursing college India, private nursing college India, nursing college comparison, Nepali students nursing, BSc Nursing cost]
 category: "Student Guides"

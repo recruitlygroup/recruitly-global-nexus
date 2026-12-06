@@ -1,6 +1,6 @@
 ---
 title: "How Bihar Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-01-09
+date: 2026-11-08
 description: "A guide for nursing colleges in Bihar on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with help from Recruitly Group."
 tags: [Bihar nursing colleges, Patna nursing admission, Nepali students Bihar, BSc Nursing Bihar, nursing seats Nepal]
 category: "State Guides"

@@ -1,6 +1,6 @@
 ---
 title: "How to Choose a Nepal Recruitment Partner for Slovenia: 10 Questions Employers Should Ask"
-date: 2027-05-30
+date: 2026-11-08
 description: "Choosing the wrong recruitment partner is costly. Use these 10 questions to evaluate any Nepal manpower agency before you commit."
 tags: [choose recruitment agency, Nepal manpower agency, Slovenia employers, recruitment partner, staffing agency checklist]
 category: "Employer Guides"

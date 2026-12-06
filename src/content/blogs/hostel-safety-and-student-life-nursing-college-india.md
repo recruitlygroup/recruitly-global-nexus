@@ -1,6 +1,6 @@
 ---
 title: "Hostel, Safety and Student Life at Nursing Colleges in India: A Guide for Nepali Students and Parents"
-date: 2028-09-10
+date: 2026-11-09
 description: "What to check about hostels, food, safety, and support before sending your daughter or son to study nursing in India. A practical checklist for Nepali families."
 tags: [nursing hostel India, student safety India, Nepali students hostel, nursing college life, parents guide nursing India]
 category: "Student Guides"

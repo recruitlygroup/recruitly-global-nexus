@@ -1,6 +1,6 @@
 ---
 title: "How Nagaland Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-04-30
+date: 2026-11-08
 description: "A guide for nursing institutions in Nagaland on recruiting Nepali students for nursing and diploma programs, with support from Recruitly Group."
 tags: [Nagaland nursing colleges, Kohima nursing admission, Nepali students Nagaland, nursing programs Northeast India, nursing seats Nepal]
 category: "State Guides"

@@ -1,6 +1,6 @@
 ---
 title: "How Maharashtra Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-04-02
+date: 2026-11-08
 description: "A guide for nursing colleges in Maharashtra on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [Maharashtra nursing colleges, Pune nursing admission, Mumbai nursing college, Nepali students Maharashtra, nursing seats Nepal]
 category: "State Guides"

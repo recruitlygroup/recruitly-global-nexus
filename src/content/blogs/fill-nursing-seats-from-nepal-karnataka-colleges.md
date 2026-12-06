@@ -1,6 +1,6 @@
 ---
 title: "How Karnataka Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2027-12-26
+date: 2026-11-08
 description: "A guide for nursing colleges in Karnataka and Bengaluru on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with help from Recruitly Group."
 tags: [Karnataka nursing colleges, Bengaluru nursing admission, Nepali students Karnataka, BSc Nursing Karnataka, nursing seats Nepal]
 category: "State Guides"

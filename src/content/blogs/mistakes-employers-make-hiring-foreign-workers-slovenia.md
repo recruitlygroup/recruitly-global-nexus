@@ -1,6 +1,6 @@
 ---
 title: "7 Costly Mistakes Slovenian Employers Make When Hiring Foreign Workers"
-date: 2027-05-09
+date: 2026-11-08
 description: "Avoid delays, wasted fees, and compliance problems. Learn the 7 most common mistakes Slovenian employers make when hiring from Nepal, and how to prevent them."
 tags: [hiring mistakes, foreign worker recruitment, Slovenia employers, Nepal recruitment agency, workforce planning]
 category: "Employer Guides"

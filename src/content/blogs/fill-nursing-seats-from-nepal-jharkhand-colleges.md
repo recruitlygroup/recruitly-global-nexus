@@ -1,6 +1,6 @@
 ---
 title: "How Jharkhand Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-03-12
+date: 2026-11-08
 description: "A guide for nursing colleges in Jharkhand on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [Jharkhand nursing colleges, Ranchi nursing admission, Nepali students Jharkhand, BSc Nursing Jharkhand, nursing seats Nepal]
 category: "State Guides"

@@ -1,6 +1,6 @@
 ---
 title: "How Assam Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-01-30
+date: 2026-11-08
 description: "A guide for nursing colleges in Assam and Guwahati on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [Assam nursing colleges, Guwahati nursing admission, Nepali students Assam, BSc Nursing Assam, nursing seats Nepal]
 category: "State Guides"

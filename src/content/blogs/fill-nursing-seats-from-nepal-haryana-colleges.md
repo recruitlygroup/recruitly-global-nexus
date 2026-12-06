@@ -1,6 +1,6 @@
 ---
 title: "How Haryana Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-02-27
+date: 2026-11-08
 description: "A guide for nursing colleges in Haryana on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [Haryana nursing colleges, Gurugram nursing admission, Nepali students Haryana, BSc Nursing Haryana, nursing seats Nepal]
 category: "State Guides"
