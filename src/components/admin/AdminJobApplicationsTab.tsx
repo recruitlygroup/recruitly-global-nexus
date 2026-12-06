@@ -19,7 +19,8 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle
 } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
-import { RefreshCw, Loader2, Mail, Phone, Download, Copy, CheckCircle2 } from "lucide-react";
+import { RefreshCw, Loader2, Mail, Phone, Download, Copy, CheckCircle2, History } from "lucide-react";
+import { ALL_STATUSES, STAGES, TERMINALS, normalizeStage, stageLabel } from "@/lib/pipeline";
 
 interface Application {
   id: string;
@@ -35,16 +36,11 @@ interface Application {
   status: string;
   admin_notes: string | null;
   created_at: string;
+  applied_listing_id?: string | null;
+  tracking_code?: string | null;
 }
 
-const STATUS_OPTIONS = [
-  "pending",
-  "interview_scheduled",
-  "rejected",
-  "pcc_applied",
-  "placed",
-  "withdrawn",
-];
+const STATUS_OPTIONS = ALL_STATUSES;
 
 const STATUS_COLORS: Record<string, string> = {
   pending:              "bg-blue-500/20 text-blue-400 border-blue-500/30",
@@ -53,16 +49,14 @@ const STATUS_COLORS: Record<string, string> = {
   pcc_applied:          "bg-purple-500/20 text-purple-400 border-purple-500/30",
   placed:               "bg-green-500/20 text-green-400 border-green-500/30",
   withdrawn:            "bg-gray-500/20 text-gray-400 border-gray-500/30",
+  screened:             "bg-cyan-500/20 text-cyan-400 border-cyan-500/30",
+  shortlisted:          "bg-indigo-500/20 text-indigo-300 border-indigo-500/30",
+  selected:             "bg-emerald-500/20 text-emerald-300 border-emerald-500/30",
+  documents:            "bg-purple-500/20 text-purple-400 border-purple-500/30",
+  visa:                 "bg-fuchsia-500/20 text-fuchsia-300 border-fuchsia-500/30",
 };
 
-const STATUS_LABEL: Record<string, string> = {
-  pending:              "Pending",
-  interview_scheduled:  "Interview Scheduled",
-  rejected:             "Rejected",
-  pcc_applied:          "PCC Applied",
-  placed:               "Placed",
-  withdrawn:            "Withdrawn",
-};
+const STATUS_LABEL: Record<string, string> = Object.fromEntries([...STAGES, ...TERMINALS, { key: "pcc_applied", label: "Documents" }].map((x) => [x.key, x.label]));
 
 // Email templates for each status change
 function buildEmailTemplate(applicant: Application, status: string): string {
@@ -149,6 +143,9 @@ export default function AdminJobApplicationsTab() {
   const [filterStatus, setFilterStatus] = useState("ALL");
   const [emailModal, setEmailModal] = useState<{ app: Application; status: string } | null>(null);
   const [copied, setCopied] = useState(false);
+  const [vacancies, setVacancies] = useState<Record<string, string>>({});
+  const [filterVacancy, setFilterVacancy] = useState("ALL");
+  const [history, setHistory] = useState<{ app: Application; rows: { to_status: string; changed_at: string }[] } | null>(null);
 
   const fetchApplications = async () => {
     setLoading(true);
@@ -162,6 +159,17 @@ export default function AdminJobApplicationsTab() {
   };
 
   useEffect(() => { fetchApplications(); }, []);
+  useEffect(() => {
+    supabase.from("job_listings").select("id, job_title, country").then(({ data }) => {
+      setVacancies(Object.fromEntries((data ?? []).map((j: any) => [j.id, `${j.job_title} (${j.country ?? ""})`])));
+    });
+  }, []);
+
+  const openHistory = async (app: Application) => {
+    setHistory({ app, rows: [] });
+    const { data } = await supabase.from("application_stage_log" as any).select("to_status, changed_at").eq("application_id", app.id).order("changed_at");
+    setHistory({ app, rows: (data as any) ?? [] });
+  };
 
   const updateStatus = async (id: string, status: string, app: Application) => {
     const { error } = await supabase.from("job_applications").update({ status }).eq("id", id);
@@ -195,8 +203,11 @@ export default function AdminJobApplicationsTab() {
     a.click();
   };
 
-  const filtered = filterStatus === "ALL" ? applications : applications.filter(a => a.status === filterStatus);
+  const inVacancy = filterVacancy === "ALL" ? applications : applications.filter(a => a.applied_listing_id === filterVacancy);
+  const countBy = (st: string) => inVacancy.filter(a => normalizeStage(a.status) === st).length;
+  const filtered = filterStatus === "ALL" ? inVacancy : inVacancy.filter(a => normalizeStage(a.status) === filterStatus);
   const pendingCount = applications.filter(a => a.status === "pending").length;
+  const appliedVacancies = Array.from(new Set(applications.map(a => a.applied_listing_id).filter(Boolean))) as string[];
 
   return (
     <div className="space-y-4">
@@ -210,6 +221,15 @@ export default function AdminJobApplicationsTab() {
           )}
         </div>
         <div className="flex gap-2">
+          <Select value={filterVacancy} onValueChange={setFilterVacancy}>
+            <SelectTrigger className="bg-white/5 border-white/10 text-white w-56"><SelectValue /></SelectTrigger>
+            <SelectContent>
+              <SelectItem value="ALL">All vacancies</SelectItem>
+              {appliedVacancies.map(id => (
+                <SelectItem key={id} value={id}>{vacancies[id] ?? id.slice(0, 8)} · {applications.filter(a => a.applied_listing_id === id).length}</SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
           <Select value={filterStatus} onValueChange={setFilterStatus}>
             <SelectTrigger className="bg-white/5 border-white/10 text-white w-44">
               <SelectValue />
@@ -230,6 +250,15 @@ export default function AdminJobApplicationsTab() {
         </div>
       </div>
 
+      <div className="flex flex-wrap gap-2">
+        {[...STAGES, ...TERMINALS].map(st => (
+          <button key={st.key} onClick={() => setFilterStatus(filterStatus === st.key ? "ALL" : st.key)}
+            className={`rounded-full border px-3 py-1 text-xs ${filterStatus === st.key ? "bg-[#fbbf24] text-[#0a192f] border-[#fbbf24]" : "border-white/15 text-white/70 hover:bg-white/10"}`}>
+            {st.label} <span className="font-semibold">{countBy(st.key)}</span>
+          </button>
+        ))}
+      </div>
+
       <p className="text-white/50 text-sm">{filtered.length} applications</p>
 
       {loading ? (
@@ -248,7 +277,7 @@ export default function AdminJobApplicationsTab() {
               {filtered.map(app => (
                 <TableRow key={app.id} className="border-white/10 hover:bg-white/5">
                   <TableCell className="text-white text-sm font-medium">{app.full_name}</TableCell>
-                  <TableCell className="text-white/70 text-sm">{app.position_applied}</TableCell>
+                  <TableCell className="text-white/70 text-sm">{app.position_applied}{app.applied_listing_id && vacancies[app.applied_listing_id] ? <span className="block text-[10px] text-white/40">{vacancies[app.applied_listing_id]}</span> : null}</TableCell>
                   <TableCell className="text-white/60 text-sm">{app.country_applied ?? "—"}</TableCell>
                   <TableCell className="text-sm">
                     {app.whatsapp_number ? (
@@ -262,6 +291,7 @@ export default function AdminJobApplicationsTab() {
                     <Badge className={STATUS_COLORS[app.status] ?? "bg-white/10 text-white/60"}>
                       {STATUS_LABEL[app.status] ?? app.status}
                     </Badge>
+                    <button onClick={() => openHistory(app)} title="Stage history" className="ml-2 text-white/40 hover:text-white align-middle"><History className="w-3.5 h-3.5 inline" /></button>
                   </TableCell>
                   <TableCell className="text-white/50 text-xs">
                     {new Date(app.created_at).toLocaleDateString()}
@@ -289,6 +319,17 @@ export default function AdminJobApplicationsTab() {
           </Table>
         </div>
       )}
+
+      <Dialog open={!!history} onOpenChange={() => setHistory(null)}>
+        <DialogContent className="sm:max-w-md">
+          <DialogHeader><DialogTitle>Stage history — {history?.app.full_name}</DialogTitle></DialogHeader>
+          {history?.app.tracking_code && <p className="text-sm text-muted-foreground">Tracking code: <strong className="font-mono">{history.app.tracking_code}</strong> (candidate also needs the last 4 digits of their WhatsApp number)</p>}
+          <ul className="space-y-2 text-sm">
+            {history?.rows.map((r, i) => (<li key={i} className="flex justify-between"><span>{stageLabel(r.to_status)}</span><span className="text-muted-foreground">{new Date(r.changed_at).toLocaleString()}</span></li>))}
+            {history && history.rows.length === 0 && <li className="text-muted-foreground">No history yet</li>}
+          </ul>
+        </DialogContent>
+      </Dialog>
 
       {/* Email Template Modal */}
       {emailModal && (
