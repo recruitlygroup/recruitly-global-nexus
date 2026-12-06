@@ -1,6 +1,6 @@
 ---
 title: "Clinical Training and Hospital Exposure: What to Ask a Nursing College in India"
-date: 2028-09-03
+date: 2026-11-09
 description: "Clinical training builds your nursing skills. Learn what to ask about hospital tie-ups, patient exposure, internships, and supervision before you choose a nursing college."
 tags: [nursing clinical training India, hospital exposure nursing college, nursing internship India, choose nursing college, BSc Nursing practical training]
 category: "Student Guides"

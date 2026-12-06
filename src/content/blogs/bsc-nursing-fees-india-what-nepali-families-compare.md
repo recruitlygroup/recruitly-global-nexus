@@ -1,6 +1,6 @@
 ---
 title: "BSc Nursing Fees in India for Nepali Students: What Families Compare Before Choosing a College"
-date: 2027-11-28
+date: 2026-11-08
 description: "How Nepali families compare BSc Nursing fees in India, which costs they check, and how Indian nursing colleges can present fees clearly to win more admissions."
 tags: [BSc Nursing fees India, Nepali students nursing India, nursing college fee structure, student recruitment Nepal, nursing admission cost]
 category: "College Partnerships"

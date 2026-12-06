@@ -1,6 +1,6 @@
 ---
 title: "How Mizoram Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-04-23
+date: 2026-11-08
 description: "A guide for nursing institutions in Mizoram on recruiting Nepali students for nursing and diploma programs, with support from Recruitly Group."
 tags: [Mizoram nursing colleges, Aizawl nursing admission, Nepali students Mizoram, nursing programs Northeast India, nursing seats Nepal]
 category: "State Guides"

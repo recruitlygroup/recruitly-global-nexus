@@ -1,6 +1,6 @@
 ---
 title: "Hiring Nepali Factory, Construction and Skilled Trade Workers for Mauritius"
-date: 2027-02-21
+date: 2026-11-08
 description: "Manufacturers and contractors in Mauritius can hire Nepali production workers and skilled tradespeople. Learn which roles are available and how Recruitly Group supports staffing."
 tags: [factory workers Mauritius, construction workers Mauritius, skilled workers Nepal, Mauritius manufacturers, Nepal manpower supply]
 category: "Industrial Hiring"

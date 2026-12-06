@@ -1,6 +1,6 @@
 ---
 title: "Nepal to Romania Recruitment Timeline: How Long Does Hiring Really Take?"
-date: 2027-06-27
+date: 2026-11-08
 description: "A stage-by-stage timeline for hiring Nepali workers for Romanian employers, with tips to avoid delays. Plan your staffing with Recruitly Group."
 tags: [recruitment timeline, hire Nepali workers, Romania work authorization process, Nepal manpower agency, foreign worker hiring process]
 category: "Employer Guides"

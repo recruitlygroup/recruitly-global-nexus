@@ -1,6 +1,6 @@
 ---
 title: "How Rajasthan Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-05-21
+date: 2026-11-08
 description: "A guide for nursing colleges in Rajasthan on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [Rajasthan nursing colleges, Jaipur nursing admission, Nepali students Rajasthan, BSc Nursing Rajasthan, nursing seats Nepal]
 category: "State Guides"

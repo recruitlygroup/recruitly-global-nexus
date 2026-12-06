@@ -1,6 +1,6 @@
 ---
 title: "Recruitment Partner vs. Direct Marketing: What's Best for Nursing Colleges Targeting Nepal?"
-date: 2027-10-03
+date: 2026-11-08
 description: "Compare using a Nepal recruitment partner with running your own marketing in Nepal. Understand the cost, risk, and results before you decide."
 tags: [student recruitment partner, direct marketing Nepal, nursing colleges India, education agent vs advertising, Nepali students]
 category: "College Partnerships"

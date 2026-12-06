@@ -1,6 +1,6 @@
 ---
 title: "How to Prepare a Nursing College Brochure for Nepali Students: A Checklist for Indian Colleges"
-date: 2027-11-07
+date: 2026-11-08
 description: "A practical checklist of what to include in your nursing college brochure and information pack so Nepali students and recruitment partners can say yes faster."
 tags: [nursing college brochure, college marketing Nepal, student recruitment checklist, BSc Nursing brochure, education agent materials]
 category: "College Partnerships"

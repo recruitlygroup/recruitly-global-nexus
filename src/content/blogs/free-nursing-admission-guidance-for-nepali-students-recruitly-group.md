@@ -1,6 +1,6 @@
 ---
 title: "Free Nursing Admission Guidance for Nepali Students: How Recruitly Group Works"
-date: 2028-10-08
+date: 2026-11-09
 description: "Recruitly Group helps Nepali students find nursing colleges in India at no cost to students. Learn how our free guidance works, what we do, and what we do not promise."
 tags: [free nursing admission guidance, Recruitly Group, study nursing India Nepal, nursing admission consultancy Nepal, no fee student guidance]
 category: "Student Guides"

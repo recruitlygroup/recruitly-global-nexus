@@ -1,6 +1,6 @@
 ---
 title: "Recruitment Agency vs. Direct Hiring: What's Best for Romanian Employers Hiring From Nepal?"
-date: 2027-07-25
+date: 2026-11-08
 description: "Compare using a recruitment agency with hiring directly from Nepal. Understand the risks, costs, and time involved before you decide."
 tags: [recruitment agency vs direct hiring, Nepal manpower agency, Romania employers, overseas hiring, staffing partner]
 category: "Employer Guides"

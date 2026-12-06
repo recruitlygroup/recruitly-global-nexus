@@ -1,6 +1,6 @@
 ---
 title: "How Kerala Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-03-19
+date: 2026-11-08
 description: "A guide for nursing colleges in Kerala on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [Kerala nursing colleges, Kerala nursing admission, Nepali students Kerala, BSc Nursing Kerala, nursing seats Nepal]
 category: "State Guides"

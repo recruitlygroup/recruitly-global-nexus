@@ -1,6 +1,6 @@
 ---
 title: "How Manipur Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-04-09
+date: 2026-11-08
 description: "A guide for nursing institutions in Manipur on recruiting Nepali students for nursing and diploma programs, with support from Recruitly Group."
 tags: [Manipur nursing colleges, Imphal nursing admission, Nepali students Manipur, nursing programs Northeast India, nursing seats Nepal]
 category: "State Guides"

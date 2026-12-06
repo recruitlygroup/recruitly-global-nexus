@@ -1,6 +1,6 @@
 ---
 title: "How Meghalaya Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-04-16
+date: 2026-11-08
 description: "A guide for nursing colleges in Meghalaya and Shillong on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [Meghalaya nursing colleges, Shillong nursing admission, Nepali students Meghalaya, BSc Nursing Meghalaya, nursing seats Nepal]
 category: "State Guides"

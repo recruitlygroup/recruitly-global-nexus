@@ -1,6 +1,6 @@
 ---
 title: "How Telangana Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-06-11
+date: 2026-11-08
 description: "A guide for nursing colleges in Telangana and Hyderabad on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [Telangana nursing colleges, Hyderabad nursing admission, Nepali students Telangana, BSc Nursing Telangana, nursing seats Nepal]
 category: "State Guides"

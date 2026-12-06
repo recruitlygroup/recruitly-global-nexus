@@ -1,6 +1,6 @@
 ---
 title: "7 Costly Mistakes Mauritius Employers Make When Hiring Foreign Workers"
-date: 2027-02-28
+date: 2026-11-08
 description: "Avoid delays, wasted fees, and high turnover. Learn the 7 most common mistakes Mauritius employers make when hiring from Nepal, and how to prevent them."
 tags: [hiring mistakes, foreign worker recruitment, Mauritius employers, Nepal recruitment agency, workforce planning]
 category: "Employer Guides"

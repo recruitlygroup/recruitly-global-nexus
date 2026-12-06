@@ -1,6 +1,6 @@
 ---
 title: "The Real Cost of Studying Nursing in India for Nepali Students: A Worksheet"
-date: 2028-08-06
+date: 2026-11-09
 description: "Tuition is only part of the cost. Use this worksheet to calculate the full cost of a BSc Nursing, GNM, or Diploma program in India, including hostel, travel, and hidden charges."
 tags: [nursing course fees India, cost of studying nursing India, BSc Nursing fees Nepali students, nursing hostel fees, study nursing budget]
 category: "Student Guides"

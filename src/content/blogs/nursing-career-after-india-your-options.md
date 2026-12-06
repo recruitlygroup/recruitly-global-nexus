@@ -1,6 +1,6 @@
 ---
 title: "Nursing Career After India: Your Options for Work and Further Study"
-date: 2028-10-01
+date: 2026-11-09
 description: "What can you do after a nursing degree or diploma from India? Learn about work, further study, and registration questions Nepali students should plan for early."
 tags: [nursing career after India, nursing jobs Nepal, nursing jobs abroad, MSc nursing India, nursing registration]
 category: "Student Guides"

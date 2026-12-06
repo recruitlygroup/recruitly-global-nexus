@@ -1,6 +1,6 @@
 ---
 title: "How Sikkim Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-05-28
+date: 2026-11-08
 description: "A guide for nursing colleges in Sikkim on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [Sikkim nursing colleges, Gangtok nursing admission, Nepali students Sikkim, BSc Nursing Sikkim, nursing seats Nepal]
 category: "State Guides"

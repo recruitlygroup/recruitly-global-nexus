@@ -1,6 +1,6 @@
 ---
 title: "How Madhya Pradesh Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-03-26
+date: 2026-11-08
 description: "A guide for nursing colleges in Madhya Pradesh on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [Madhya Pradesh nursing colleges, Bhopal nursing admission, Nepali students Madhya Pradesh, BSc Nursing Madhya Pradesh, nursing seats Nepal]
 category: "State Guides"

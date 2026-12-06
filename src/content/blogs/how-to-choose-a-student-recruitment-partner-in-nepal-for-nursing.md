@@ -1,6 +1,6 @@
 ---
 title: "How to Choose a Student Recruitment Partner in Nepal for Nursing Programs: 10 Questions Colleges Should Ask"
-date: 2027-10-17
+date: 2026-11-08
 description: "Choosing the wrong education agent costs seats, money, and reputation. Use these 10 questions to evaluate any Nepal student recruitment partner before you sign."
 tags: [choose education agent, Nepal student recruitment, nursing colleges India, recruitment partner checklist, education consultancy Nepal]
 category: "College Partnerships"

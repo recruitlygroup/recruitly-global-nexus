@@ -1,6 +1,6 @@
 ---
 title: "Hiring Nepali Construction, Factory, Transport and Skilled Trade Workers for Slovenia"
-date: 2027-05-02
+date: 2026-11-08
 description: "Slovenian contractors, manufacturers, and transport firms can hire Nepali tradespeople and production workers. Learn which roles are available and how Recruitly Group supports staffing."
 tags: [construction workers Slovenia, factory workers Slovenia, truck drivers Slovenia, skilled workers Nepal, Nepal manpower supply]
 category: "Industrial Hiring"

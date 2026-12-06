@@ -1,6 +1,6 @@
 ---
 title: "Partner With Recruitly Group: Send Us Your Nursing College Brochure and Commission Model"
-date: 2027-10-24
+date: 2026-11-08
 description: "Indian nursing colleges can partner with Recruitly Group to receive verified students from Nepal for BSc Nursing, GNM, and Diploma programs. Send your brochure and commission terms to get started."
 tags: [partner with recruitment agency Nepal, nursing college partnership India, send brochure, student recruitment Nepal, BSc Nursing GNM Diploma]
 category: "College Partnerships"

@@ -1,6 +1,6 @@
 ---
 title: "How Uttarakhand Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-06-25
+date: 2026-11-08
 description: "A guide for nursing colleges in Uttarakhand and Dehradun on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [Uttarakhand nursing colleges, Dehradun nursing admission, Nepali students Uttarakhand, BSc Nursing Uttarakhand, nursing seats Nepal]
 category: "State Guides"

@@ -1,6 +1,6 @@
 ---
 title: "How to Check if a Nursing College in India Is Recognised (Step-by-Step for Nepali Students)"
-date: 2028-07-23
+date: 2026-11-09
 description: "A simple checklist for verifying a nursing college in India: Indian Nursing Council approval, state nursing council, and university affiliation, before you pay any fee."
 tags: [nursing college recognition India, INC approved nursing college, verify nursing college, Indian Nursing Council, Nepali students]
 category: "Student Guides"

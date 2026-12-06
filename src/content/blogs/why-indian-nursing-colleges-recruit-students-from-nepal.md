@@ -1,6 +1,6 @@
 ---
 title: "Why Indian Nursing Colleges Recruit Students From Nepal: 7 Reasons Institutions Look to Nepal"
-date: 2027-08-22
+date: 2026-11-08
 description: "Discover why Indian nursing colleges are building strong student pipelines from Nepal, and how Recruitly Group delivers motivated BSc, GNM, and Diploma applicants."
 tags: [Nepali students India, nursing college admissions, BSc Nursing Nepal, student pipeline, Indian nursing colleges]
 category: "College Partnerships"

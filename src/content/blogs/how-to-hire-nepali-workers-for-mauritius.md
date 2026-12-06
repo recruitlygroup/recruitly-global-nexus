@@ -1,6 +1,6 @@
 ---
 title: "How to Hire Nepali Workers for Mauritius: The Complete Employer Guide (2027)"
-date: 2027-01-17
+date: 2026-11-08
 description: "Planning to hire workers from Nepal for your Mauritius hotel, factory, construction firm, or business? Learn the hiring process, timeline, and how Recruitly Group makes it simple."
 tags: [hire Nepali workers, Mauritius recruitment, Nepal manpower agency, foreign worker recruitment Mauritius, Mauritius staffing]
 category: "Employer Guides"

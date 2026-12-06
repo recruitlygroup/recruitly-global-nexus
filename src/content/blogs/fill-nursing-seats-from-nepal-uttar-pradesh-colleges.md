@@ -1,6 +1,6 @@
 ---
 title: "How Uttar Pradesh Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-01-02
+date: 2026-11-08
 description: "A guide for nursing colleges in Uttar Pradesh on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [Uttar Pradesh nursing colleges, UP nursing admission, Nepali students Uttar Pradesh, BSc Nursing UP, nursing seats Nepal]
 category: "State Guides"

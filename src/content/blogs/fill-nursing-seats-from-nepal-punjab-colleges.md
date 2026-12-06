@@ -1,6 +1,6 @@
 ---
 title: "How Punjab Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-05-14
+date: 2026-11-08
 description: "A guide for nursing colleges in Punjab on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [Punjab nursing colleges, Punjab nursing admission, Nepali students Punjab, BSc Nursing Punjab, nursing seats Nepal]
 category: "State Guides"

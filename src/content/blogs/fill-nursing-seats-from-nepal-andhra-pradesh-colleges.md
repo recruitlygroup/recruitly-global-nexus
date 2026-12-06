@@ -1,6 +1,6 @@
 ---
 title: "How Andhra Pradesh Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-01-16
+date: 2026-11-08
 description: "A guide for nursing colleges in Andhra Pradesh on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [Andhra Pradesh nursing colleges, Andhra Pradesh nursing admission, Nepali students Andhra Pradesh, BSc Nursing Andhra Pradesh, nursing seats Nepal]
 category: "State Guides"

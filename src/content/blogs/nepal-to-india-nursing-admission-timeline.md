@@ -1,6 +1,6 @@
 ---
 title: "Nepal to India Nursing Admission Timeline: Plan Your Intake From Counseling to Orientation"
-date: 2027-09-05
+date: 2026-11-08
 description: "A stage-by-stage timeline for admitting Nepali students into BSc Nursing, GNM, and Diploma programs in India, with tips to fill seats before your intake deadline."
 tags: [nursing admission timeline, Nepali students India, BSc Nursing intake, GNM admission, student recruitment Nepal]
 category: "College Partnerships"

@@ -1,6 +1,6 @@
 ---
 title: "How Gujarat Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-02-20
+date: 2026-11-08
 description: "A guide for nursing colleges in Gujarat on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [Gujarat nursing colleges, Ahmedabad nursing admission, Nepali students Gujarat, BSc Nursing Gujarat, nursing seats Nepal]
 category: "State Guides"

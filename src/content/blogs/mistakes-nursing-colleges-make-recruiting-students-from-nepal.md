@@ -1,6 +1,6 @@
 ---
 title: "7 Costly Mistakes Nursing Colleges Make When Recruiting Students From Nepal"
-date: 2027-09-26
+date: 2026-11-08
 description: "Avoid empty seats, drop-outs, and reputation damage. Learn the 7 most common mistakes Indian nursing colleges make when recruiting from Nepal, and how to prevent them."
 tags: [student recruitment mistakes, nursing colleges India, Nepali students, admission strategy, education agent]
 category: "College Partnerships"

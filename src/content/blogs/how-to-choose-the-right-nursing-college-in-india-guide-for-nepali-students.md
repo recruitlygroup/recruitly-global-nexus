@@ -1,6 +1,6 @@
 ---
 title: "How to Choose the Right Nursing College in India: A Complete Guide for Nepali Students"
-date: 2028-07-09
+date: 2026-11-09
 description: "Step-by-step guide for Nepali students choosing a BSc Nursing, GNM, or Diploma in Nursing college in India: recognition, cost, clinical training, safety, and how to avoid mistakes."
 tags: [study nursing in India, nursing colleges India Nepali students, BSc Nursing India, choose nursing college, GNM India]
 category: "Student Guides"

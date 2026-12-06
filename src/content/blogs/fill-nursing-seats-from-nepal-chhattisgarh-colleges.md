@@ -1,6 +1,6 @@
 ---
 title: "How Chhattisgarh Nursing Colleges Can Fill Seats With Students From Nepal"
-date: 2028-02-06
+date: 2026-11-08
 description: "A guide for nursing colleges in Chhattisgarh on recruiting Nepali students for BSc Nursing, GNM, and Diploma programs, with support from Recruitly Group."
 tags: [Chhattisgarh nursing colleges, Raipur nursing admission, Nepali students Chhattisgarh, BSc Nursing Chhattisgarh, nursing seats Nepal]
 category: "State Guides"

@@ -1,6 +1,6 @@
 ---
 title: "Hiring Nepali Construction and Skilled Workers for Maldives Projects"
-date: 2026-12-13
+date: 2026-11-08
 description: "Contractors and developers in the Maldives can hire skilled Nepali tradespeople. Learn which trades are available and how Recruitly Group supports project staffing."
 tags: [construction workers Maldives, skilled workers Nepal, hire electricians Maldives, Maldives contractors, Nepal manpower supply]
 category: "Construction Hiring"

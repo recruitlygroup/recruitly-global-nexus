@@ -1,6 +1,6 @@
 ---
 title: "How to Recruit Nepali Students for Nursing Colleges in India: The Complete Guide for Institutions (2027)"
-date: 2027-08-15
+date: 2026-11-08
 description: "Want more qualified students for your BSc Nursing, GNM, or Diploma in Nursing program? Learn how Indian colleges recruit from Nepal, and how Recruitly Group sends verified students at no cost to families."
 tags: [recruit students from Nepal, nursing colleges India, BSc Nursing Nepali students, GNM admission Nepal, student recruitment agency Nepal]
 category: "College Partnerships"

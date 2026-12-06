@@ -1,6 +1,6 @@
 ---
 title: "Nursing College Scams and Red Flags: How Nepali Students Can Protect Themselves"
-date: 2028-09-17
+date: 2026-11-09
 description: "Learn the warning signs of fake colleges and misleading consultancies for nursing admission in India. A practical checklist to protect your money and your future."
 tags: [nursing college scam, fake nursing college India, education consultancy fraud Nepal, nursing admission red flags, verify consultancy]
 category: "Student Guides"

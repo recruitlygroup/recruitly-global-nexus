@@ -1,6 +1,6 @@
 ---
 title: "Recruitment Agency vs. Direct Hiring: What's Best for Maldives Employers Hiring From Nepal?"
-date: 2026-12-27
+date: 2026-11-08
 description: "Compare using a recruitment agency with hiring directly from Nepal. Understand the risks, costs, and time involved before you decide."
 tags: [recruitment agency vs direct hiring, Nepal manpower agency, Maldives employers, overseas hiring, staffing partner]
 category: "Employer Guides"

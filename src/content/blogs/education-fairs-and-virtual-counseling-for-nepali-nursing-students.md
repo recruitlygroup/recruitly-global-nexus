@@ -1,6 +1,6 @@
 ---
 title: "Education Fairs and Virtual Counseling for Nepali Nursing Students: How Indian Colleges Can Meet Families Directly"
-date: 2027-12-19
+date: 2026-11-08
 description: "How Indian nursing colleges can reach Nepali students and parents through virtual counseling sessions and education fairs, and how Recruitly Group can help organize them."
 tags: [education fair Nepal, virtual counseling nursing, Nepali students India, nursing college outreach, student recruitment events]
 category: "College Partnerships"
