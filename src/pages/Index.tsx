@@ -1,11 +1,10 @@
 // src/pages/Index.tsx — corporate homepage
-// Order: hero → who we are → roles carousel → employer dashboard CTA → latest insights →
-//        client testimonials → partner banner → closing CTA (directly above the footer).
-import CorporateHero from "@/components/CorporateHero";
-import WhoWeAre from "@/components/WhoWeAre";
-import RolesGrid from "@/components/RolesGrid";
-import EmployerDashboardCTA from "@/components/EmployerDashboardCTA";
-import ExternalPartnerBanner from "@/components/ExternalPartnerBanner";
+// Order: three-way audience hero → credentials → how it works (per audience) → testimonials → free tools →
+//        latest insights → closing CTA. Employer-only blocks (roles, dashboard, partner banner) live on /manpower-recruitment.
+import AudienceHero from "@/components/home/AudienceHero";
+import CredentialsStrip from "@/components/home/CredentialsStrip";
+import HowItWorks from "@/components/home/HowItWorks";
+import FreeTools from "@/components/home/FreeTools";
 import LatestInsights from "@/components/blog/LatestInsights";
 import ClientTestimonials from "@/components/ClientTestimonials";
 import FinalCTA from "@/components/FinalCTA";
@@ -28,18 +27,12 @@ const Index = () => {
 
   return (
     <div className="bg-background">
-      <CorporateHero />
-      <WhoWeAre />
-
-      <div className="page-container space-y-16 py-16 md:py-24">
-        <RolesGrid />
-        <EmployerDashboardCTA />
-      </div>
-
-      <LatestInsights />
+      <AudienceHero />
+      <CredentialsStrip />
+      <HowItWorks />
       <ClientTestimonials />
-
-      <div className="page-container py-14"><ExternalPartnerBanner /></div>
+      <FreeTools />
+      <LatestInsights />
       <FinalCTA />
     </div>
   );
