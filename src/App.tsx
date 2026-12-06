@@ -57,6 +57,11 @@ const MarketReport           = lazy(() => import("./pages/MarketReport"));
 const ScheduleCallPage       = lazy(() => import("./pages/ScheduleCallPage"));
 const WiseScore              = lazy(() => import("./pages/WiseScore"));
 const CeeHub                = lazy(() => import("./pages/CeeHub"));
+const ItalyHub              = lazy(() => import("./pages/italy/ItalyHub"));
+const ItalyDeadlines        = lazy(() => import("./pages/italy/ItalyDeadlines"));
+const ItalyScholarships     = lazy(() => import("./pages/italy/ItalyScholarships"));
+const ItalyUniversities     = lazy(() => import("./pages/italy/ItalyUniversities"));
+const ItalyUniversity       = lazy(() => import("./pages/italy/ItalyUniversity"));
 const NewZealandPage        = lazy(() => import("./pages/newzealand/NewZealandPage"));
 const NewZealandHub         = lazy(() => import("./pages/newzealand/NewZealandHub"));
 const MarketGetStarted      = lazy(() => import("./pages/markets/MarketGetStarted"));
@@ -215,6 +220,11 @@ const App = () => (
               <Route path="/programs/:slug"          element={<ProgramDetail />} />
               <Route path="/wisescore"               element={<WiseScore />} />
               <Route path="/study-in-slovakia/:slug" element={<CeeHub />} />
+              <Route path="/study-in-italy"                          element={<ItalyHub />} />
+              <Route path="/study-in-italy/deadlines"                element={<ItalyDeadlines />} />
+              <Route path="/study-in-italy/scholarships"             element={<ItalyScholarships />} />
+              <Route path="/study-in-italy/universities"             element={<ItalyUniversities />} />
+              <Route path="/study-in-italy/universities/:slug"       element={<ItalyUniversity />} />
               <Route path="/cee/colleges/:slug"      element={<CollegePage />} />
               <Route path="/cee/:slug"               element={<CeeHub />} />
               <Route path="/ne/cee/:slug"            element={<CeeHub lang="ne" />} />

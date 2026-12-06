@@ -9,7 +9,7 @@ import { Mascot } from "./Mascot";
 import { UniversityCard } from "./UniversityCard";
 import { DESTINATIONS } from "./options";
 import { whatsappLink } from "./config";
-import { degreeLabel, fetchRecommendations, streamLabel, type FormState, type Recommendation, type ScoreResult } from "./engine";
+import { degreeLabel, fetchRecommendations, levelNotice, streamLabel, type FormState, type Recommendation, type ScoreResult } from "./engine";
 
 const ring = (s: number) => (s >= 80 ? "#16a34a" : s >= 65 ? "#2563eb" : s >= 50 ? "#d97706" : "#dc2626");
 
@@ -65,6 +65,7 @@ export const ResultsView = ({ form, result, onReset }: Props) => {
             <p className="mt-2 max-w-xl text-white/85">{result.advice}</p>
             <div className="mt-3 inline-flex rounded-full bg-white/15 px-4 py-1.5 text-sm font-bold">{result.tier}</div>
             <p className="mt-3 text-sm text-white/70">{degreeLabel(form)} · {streamLabel(form)} · {destLabel}</p>
+            {levelNotice(form) && <p role="note" className="mt-3 rounded-xl bg-white/15 p-3 text-sm text-white">{levelNotice(form)}</p>}
           </div>
           <div className="relative h-40 w-40 shrink-0 sm:h-44 sm:w-44" role="img" aria-label={`WiseScore ${result.score} out of 100`}>
             <svg viewBox="0 0 100 100" className="h-full w-full -rotate-90">

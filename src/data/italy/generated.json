@@ -1,0 +1,2694 @@
+{
+ "generatedAt": "2026-12-06T07:20:44.863Z",
+ "universities": [
+  {
+   "slug": "ca-foscari-university-of-venice",
+   "name": "Ca' Foscari University of Venice",
+   "aliases": [],
+   "guides": []
+  },
+  {
+   "slug": "dannunzio-university-of-chieti-pescara",
+   "name": "D'Annunzio University of Chieti-Pescara",
+   "aliases": [
+    "D'Annunzio University - Chieti and Pescara"
+   ],
+   "guides": []
+  },
+  {
+   "slug": "foro-italico-university-of-rome",
+   "name": "Foro Italico University of Rome",
+   "aliases": [
+    "University of Rome \"Foro Italico\""
+   ],
+   "guides": []
+  },
+  {
+   "slug": "marche-polytechnic-university",
+   "name": "Marche Polytechnic University",
+   "aliases": [],
+   "guides": [
+    {
+     "slug": "study-in-english-at-marche-polytechnic-university",
+     "title": "Study in English at Marche Polytechnic University (UNIVPM): Bachelor, Master & PhD Guide",
+     "date": "2026-11-14",
+     "category": "Study in Italy"
+    }
+   ]
+  },
+  {
+   "slug": "politecnico-di-milano",
+   "name": "Politecnico di Milano",
+   "aliases": [
+    "Politecnico di MILANO"
+   ],
+   "guides": [
+    {
+     "slug": "polimi-september-2027-intake-guide",
+     "title": "Politecnico di Milano September 2027 Intake: English-Taught Programs, Deadlines & How to Apply",
+     "date": "2026-11-02",
+     "category": "Study in Italy"
+    }
+   ]
+  },
+  {
+   "slug": "polytechnic-university-of-bari",
+   "name": "Polytechnic University of Bari",
+   "aliases": [],
+   "guides": []
+  },
+  {
+   "slug": "polytechnic-university-of-turin",
+   "name": "Polytechnic University of Turin",
+   "aliases": [
+    "Politecnico di TORINO",
+    "Politecnico di Torino"
+   ],
+   "guides": []
+  },
+  {
+   "slug": "roma-tre-university",
+   "name": "Roma Tre University",
+   "aliases": [],
+   "guides": []
+  },
+  {
+   "slug": "sapienza-university-of-rome",
+   "name": "Sapienza University of Rome",
+   "aliases": [
+    "University of Sapienza",
+    "Università degli Studi di ROMA \"La Sapienza\""
+   ],
+   "guides": [
+    {
+     "slug": "study-in-english-at-sapienza-university-of-rome",
+     "title": "Study in English at Sapienza University of Rome: Bachelor, Master & PhD Guide for International Students",
+     "date": "2026-11-14",
+     "category": "Study in Italy"
+    }
+   ]
+  },
+  {
+   "slug": "tor-vergata-university-of-rome",
+   "name": "Tor Vergata University of Rome",
+   "aliases": [
+    "University of Rome \"Tor Vergata\"",
+    "University of Tor Vergata",
+    "Università degli Studi di ROMA \"Tor Vergata\""
+   ],
+   "guides": []
+  },
+  {
+   "slug": "university-of-bari-aldo-moro",
+   "name": "University of Bari Aldo Moro",
+   "aliases": [
+    "Università degli Studi di BARI ALDO MORO"
+   ],
+   "guides": []
+  },
+  {
+   "slug": "university-of-basilicata",
+   "name": "University of Basilicata",
+   "aliases": [],
+   "guides": []
+  },
+  {
+   "slug": "university-of-bergamo",
+   "name": "University of Bergamo",
+   "aliases": [],
+   "guides": [
+    {
+     "slug": "study-at-university-of-bergamo-2027-28",
+     "title": "Study at the University of Bergamo in English 2027/28: Admission, Scholarships and Visa Guide for Nepali Students",
+     "date": "2026-11-06",
+     "category": "Study in Italy"
+    }
+   ]
+  },
+  {
+   "slug": "university-of-bologna",
+   "name": "University of Bologna",
+   "aliases": [
+    "University Of Bologna",
+    "University Of Bologna - Forli Campus",
+    "University Of Bologna - Revenna Campus",
+    "University Of Bologna - Rimini Campus",
+    "Università degli Studi di BOLOGNA"
+   ],
+   "guides": [
+    {
+     "slug": "study-in-english-at-university-of-bologna",
+     "title": "Study in English at the University of Bologna: Bachelor, Master & PhD Guide for International Students",
+     "date": "2026-11-13",
+     "category": "Study in Italy"
+    }
+   ]
+  },
+  {
+   "slug": "university-of-bozen-bolzano",
+   "name": "University of Bozen-Bolzano",
+   "aliases": [],
+   "guides": []
+  },
+  {
+   "slug": "university-of-brescia",
+   "name": "University of Brescia",
+   "aliases": [
+    "Università degli Studi di BRESCIA"
+   ],
+   "guides": []
+  },
+  {
+   "slug": "university-of-cagliari",
+   "name": "University of Cagliari",
+   "aliases": [
+    "Università degli Studi di CAGLIARI"
+   ],
+   "guides": []
+  },
+  {
+   "slug": "university-of-calabria",
+   "name": "University of Calabria",
+   "aliases": [],
+   "guides": []
+  },
+  {
+   "slug": "university-of-camerino",
+   "name": "University of Camerino",
+   "aliases": [
+    "University Of Camerino",
+    "Università degli Studi di CAMERINO"
+   ],
+   "guides": [
+    {
+     "slug": "study-at-university-of-camerino-2027-28",
+     "title": "Study at the University of Camerino in English 2027/28: Bachelor's, Master's, PhD, Scholarships and Visa Guide for Nepali Students",
+     "date": "2026-11-13",
+     "category": "Study in Italy"
+    }
+   ]
+  },
+  {
+   "slug": "university-of-campania-luigi-vanvitelli",
+   "name": "University of Campania Luigi Vanvitelli",
+   "aliases": [
+    "University of Campania"
+   ],
+   "guides": []
+  },
+  {
+   "slug": "university-of-cassino",
+   "name": "University of Cassino",
+   "aliases": [],
+   "guides": []
+  },
+  {
+   "slug": "university-of-catania",
+   "name": "University of Catania",
+   "aliases": [
+    "Università degli Studi di CATANIA"
+   ],
+   "guides": []
+  },
+  {
+   "slug": "university-of-eastern-piedmont",
+   "name": "University of Eastern Piedmont",
+   "aliases": [],
+   "guides": []
+  },
+  {
+   "slug": "university-of-ferrara",
+   "name": "University of Ferrara",
+   "aliases": [
+    "Università degli Studi di FERRARA"
+   ],
+   "guides": []
+  },
+  {
+   "slug": "university-of-florence",
+   "name": "University of Florence",
+   "aliases": [
+    "Università degli Studi di FIRENZE"
+   ],
+   "guides": [
+    {
+     "slug": "study-in-english-at-university-of-florence",
+     "title": "Study in English at the University of Florence: Bachelor, Master & PhD Guide for International Students",
+     "date": "2026-11-14",
+     "category": "Study in Italy"
+    }
+   ]
+  },
+  {
+   "slug": "university-of-foggia",
+   "name": "University of Foggia",
+   "aliases": [],
+   "guides": []
+  },
+  {
+   "slug": "university-of-genoa",
+   "name": "University of Genoa",
+   "aliases": [
+    "University of GENOVA"
+   ],
+   "guides": [
+    {
+     "slug": "study-at-university-of-genoa-2027-28",
+     "title": "Study at the University of Genoa in English 2027/28: Bachelor's, Master's, PhD, Scholarships and Visa Guide for Nepali Students",
+     "date": "2026-11-06",
+     "category": "Study in Italy"
+    }
+   ]
+  },
+  {
+   "slug": "university-of-insubria",
+   "name": "University of Insubria",
+   "aliases": [],
+   "guides": []
+  },
+  {
+   "slug": "university-of-laquila",
+   "name": "University of L'Aquila",
+   "aliases": [
+    "Università degli Studi dell'AQUILA"
+   ],
+   "guides": [
+    {
+     "slug": "study-in-english-at-university-of-laquila",
+     "title": "Study in English at the University of L'Aquila: Master's & PhD Guide for International Students",
+     "date": "2026-11-14",
+     "category": "Study in Italy"
+    }
+   ]
+  },
+  {
+   "slug": "university-of-macerata",
+   "name": "University of Macerata",
+   "aliases": [],
+   "guides": [
+    {
+     "slug": "university-of-macerata-2027-28-admission-guide",
+     "title": "University of Macerata 2027/28 Admission Guide: English-Taught Programs, Deadlines & How to Apply",
+     "date": "2026-11-02",
+     "category": "Study in Italy"
+    }
+   ]
+  },
+  {
+   "slug": "university-of-messina",
+   "name": "University of Messina",
+   "aliases": [],
+   "guides": [
+    {
+     "slug": "study-in-english-at-university-of-messina-italy",
+     "title": "Study in English at the University of Messina (UniME), Italy: Programmes, Fees and Deadlines",
+     "date": "2026-12-05",
+     "category": "Study in Italy"
+    }
+   ]
+  },
+  {
+   "slug": "university-of-milan",
+   "name": "University of Milan",
+   "aliases": [
+    "Milan University",
+    "University Of Milan"
+   ],
+   "guides": []
+  },
+  {
+   "slug": "university-of-milano-bicocca",
+   "name": "University of Milano-Bicocca",
+   "aliases": [
+    "Milan University-BICOCCA"
+   ],
+   "guides": [
+    {
+     "slug": "study-in-italy-milano-bicocca-guide",
+     "title": "Study in Italy at University of Milano-Bicocca: English-Taught Bachelor's & Master's Guide, Deadlines and Scholarships",
+     "date": "2026-11-02",
+     "category": "Study in Italy"
+    }
+   ]
+  },
+  {
+   "slug": "university-of-modena",
+   "name": "University of Modena",
+   "aliases": [],
+   "guides": []
+  },
+  {
+   "slug": "university-of-naples-federico-ii",
+   "name": "University of Naples Federico II",
+   "aliases": [
+    "Università degli Studi di Napoli Federico II"
+   ],
+   "guides": []
+  },
+  {
+   "slug": "university-of-naples-parthenope",
+   "name": "University of Naples Parthenope",
+   "aliases": [
+    "Università degli Studi di NAPOLI \"Parthenope\""
+   ],
+   "guides": []
+  },
+  {
+   "slug": "university-of-padua",
+   "name": "University of Padua",
+   "aliases": [
+    "University of Padova"
+   ],
+   "guides": [
+    {
+     "slug": "university-of-padua-2027-28-admission-guide",
+     "title": "University of Padua 2027/28 Admission Guide: English-Taught Programs, Deadlines & How to Apply",
+     "date": "2026-11-02",
+     "category": "Study in Italy"
+    },
+    {
+     "slug": "univeristy-of-padua-first-call",
+     "title": "University of Padua Admission 2026 for Non-EU Students: Documents, Deadline & How to Apply",
+     "date": "2026-09-13",
+     "category": "University Updates"
+    }
+   ]
+  },
+  {
+   "slug": "university-of-palermo",
+   "name": "University of Palermo",
+   "aliases": [
+    "Palermo"
+   ],
+   "guides": []
+  },
+  {
+   "slug": "university-of-parma",
+   "name": "University of Parma",
+   "aliases": [],
+   "guides": []
+  },
+  {
+   "slug": "university-of-pavia",
+   "name": "University of Pavia",
+   "aliases": [],
+   "guides": [
+    {
+     "slug": "study-at-university-of-pavia-2027-28",
+     "title": "Study at the University of Pavia in English 2027/28: Admission, Scholarships and Visa Guide for Nepali Students",
+     "date": "2026-11-06",
+     "category": "Study in Italy"
+    }
+   ]
+  },
+  {
+   "slug": "university-of-perugia",
+   "name": "University of Perugia",
+   "aliases": [],
+   "guides": []
+  },
+  {
+   "slug": "university-of-pisa",
+   "name": "University of Pisa",
+   "aliases": [],
+   "guides": [
+    {
+     "slug": "study-in-english-at-university-of-pisa",
+     "title": "Study in English at the University of Pisa: Bachelor, Master & PhD Guide for International Students",
+     "date": "2026-11-14",
+     "category": "Study in Italy"
+    }
+   ]
+  },
+  {
+   "slug": "university-of-salento",
+   "name": "University of Salento",
+   "aliases": [
+    "Università del SALENTO"
+   ],
+   "guides": []
+  },
+  {
+   "slug": "university-of-salerno",
+   "name": "University of Salerno",
+   "aliases": [
+    "Università degli Studi di SALERNO"
+   ],
+   "guides": []
+  },
+  {
+   "slug": "university-of-sassari",
+   "name": "University of Sassari",
+   "aliases": [
+    "Università degli Studi di SASSARI"
+   ],
+   "guides": []
+  },
+  {
+   "slug": "university-of-siena",
+   "name": "University of Siena",
+   "aliases": [],
+   "guides": []
+  },
+  {
+   "slug": "university-of-teramo",
+   "name": "University of Teramo",
+   "aliases": [
+    "Università degli Studi di TERAMO"
+   ],
+   "guides": []
+  },
+  {
+   "slug": "university-of-trento",
+   "name": "University of Trento",
+   "aliases": [],
+   "guides": []
+  },
+  {
+   "slug": "university-of-trieste",
+   "name": "University of Trieste",
+   "aliases": [],
+   "guides": []
+  },
+  {
+   "slug": "university-of-turin",
+   "name": "University of Turin",
+   "aliases": [],
+   "guides": [
+    {
+     "slug": "study-in-english-at-university-of-turin-italy",
+     "title": "Study in English at the University of Turin (UniTo), Italy: Programmes, Fees and 2027/28 Deadlines",
+     "date": "2026-12-05",
+     "category": "Study in Italy"
+    },
+    {
+     "slug": "study-in-english-at-university-of-turin",
+     "title": "Study in English at the University of Turin: Bachelor, Master & PhD Guide for International Students",
+     "date": "2026-11-13",
+     "category": "Study in Italy"
+    }
+   ]
+  },
+  {
+   "slug": "university-of-tuscia",
+   "name": "University of Tuscia",
+   "aliases": [],
+   "guides": []
+  },
+  {
+   "slug": "university-of-udine",
+   "name": "University of Udine",
+   "aliases": [],
+   "guides": []
+  },
+  {
+   "slug": "university-of-urbino",
+   "name": "University of Urbino",
+   "aliases": [],
+   "guides": []
+  },
+  {
+   "slug": "university-of-verona",
+   "name": "University of Verona",
+   "aliases": [],
+   "guides": []
+  }
+ ],
+ "calls": [
+  {
+   "id": "politecnico-di-milano-main-call-2",
+   "university": "Politecnico di Milano",
+   "universitySlug": "politecnico-di-milano",
+   "call": "Main call",
+   "level": null,
+   "fee": "€50",
+   "english": "Medium of Instructions",
+   "opens": "2026-10-01",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": "2026-12-01",
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "MINIMUM CGPA 3.3 FOR PAKISTAN",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-padua-first-call-3",
+   "university": "University of Padua",
+   "universitySlug": "university-of-padua",
+   "call": "First Call",
+   "level": null,
+   "fee": "€30",
+   "english": "Medium of Instructions",
+   "opens": "2026-09-15",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": "2026-11-15",
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "MINIMUM CGPA 3.1 FOR PAKISTAN",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-macerata-main-call-4",
+   "university": "University of Macerata",
+   "universitySlug": "university-of-macerata",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": "2026-11-16",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": "2027-04-30",
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-milano-bicocca-main-call-5",
+   "university": "University of Milano-Bicocca",
+   "universitySlug": "university-of-milano-bicocca",
+   "call": "Main call",
+   "level": null,
+   "fee": "€30",
+   "english": "Medium of Instructions",
+   "opens": "2026-10-22",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": "2026-12-22",
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-bergamo-first-call-6",
+   "university": "University of Bergamo",
+   "universitySlug": "university-of-bergamo",
+   "call": "First Call",
+   "level": null,
+   "fee": "€30",
+   "english": "Medium of Instructions",
+   "opens": "2026-11-26",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": "2027-01-15",
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-pavia-main-call-7",
+   "university": "University of Pavia",
+   "universitySlug": "university-of-pavia",
+   "call": "Main call",
+   "level": null,
+   "fee": "€35",
+   "english": "Medium of Instructions",
+   "opens": "2026-11-12",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": "2026-11-18",
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "MINIMUM 2.65 CGPA REQUIRED",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-genoa-main-call-8",
+   "university": "University of Genoa",
+   "universitySlug": "university-of-genoa",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": "Mid Dec 2026 (Expected)",
+   "opensApprox": "2026-12",
+   "deadline": null,
+   "deadlineText": "End Mar 2027 (Expected)",
+   "deadlineApprox": "2027-03",
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-camerino-main-call-9",
+   "university": "University of Camerino",
+   "universitySlug": "university-of-camerino",
+   "call": "Main call",
+   "level": null,
+   "fee": "€20",
+   "english": "Medium of Instructions",
+   "opens": "2026-11-01",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": "2027-03-31",
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "MINIMUM CGPA 3 FOR PAKISTAN",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-turin-main-call-10",
+   "university": "University of Turin",
+   "universitySlug": "university-of-turin",
+   "call": "Main call",
+   "level": null,
+   "fee": "€60",
+   "english": "Different for each program / Medium of Instructions / IELTS",
+   "opens": "2026-11-25",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": "2027-01-29",
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-bologna-main-call-11",
+   "university": "University of Bologna",
+   "universitySlug": "university-of-bologna",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee / 20 / 50",
+   "english": "Different for each program / Medium of Instructions / IELTS",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": "Different for each program",
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-florence-main-call-12",
+   "university": "University of Florence",
+   "universitySlug": "university-of-florence",
+   "call": "Main call",
+   "level": null,
+   "fee": "€20",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "politecnico-di-milano-2nd-call-architecture-and-design-13",
+   "university": "Politecnico di Milano",
+   "universitySlug": "politecnico-di-milano",
+   "call": "2nd Call (Architecture and Design)",
+   "level": null,
+   "fee": "€150",
+   "english": "Medium of Instructions",
+   "opens": "2026-12-02",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": "2027-01-28",
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "MINIMUM CGPA 3.3 FOR PAKISTAN",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "sapienza-university-of-rome-main-call-14",
+   "university": "Sapienza University of Rome",
+   "universitySlug": "sapienza-university-of-rome",
+   "call": "Main call",
+   "level": null,
+   "fee": "€30",
+   "english": "IELTS Required",
+   "opens": null,
+   "opensText": "Mid Dec 2026 (Expected)",
+   "opensApprox": "2026-12",
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "DIFFERENT CGPA REQUIREMENTS",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-laquila-main-call-15",
+   "university": "University of L'Aquila",
+   "universitySlug": "university-of-laquila",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": "2026-12-01",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": "2027-02-17",
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-pisa-main-call-16",
+   "university": "University of Pisa",
+   "universitySlug": "university-of-pisa",
+   "call": "Main call",
+   "level": null,
+   "fee": "€10",
+   "english": "Medium of Instructions",
+   "opens": "2026-11-09",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": "2027-02-01",
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "marche-polytechnic-university-main-call-17",
+   "university": "Marche Polytechnic University",
+   "universitySlug": "marche-polytechnic-university",
+   "call": "Main call",
+   "level": null,
+   "fee": "€10",
+   "english": "Medium of Instructions",
+   "opens": "2026-11-01",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": "Different for each program",
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-trento-main-call-18",
+   "university": "University of Trento",
+   "universitySlug": "university-of-trento",
+   "call": "Main call",
+   "level": null,
+   "fee": "€15",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": "Dec 2026 (Expected)",
+   "opensApprox": "2026-12",
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "ca-foscari-university-of-venice-main-call-19",
+   "university": "Ca' Foscari University of Venice",
+   "universitySlug": "ca-foscari-university-of-venice",
+   "call": "Main call",
+   "level": null,
+   "fee": "€30",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": "Dec 2026 (Expected)",
+   "opensApprox": "2026-12",
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "MINIMUM 2.8 CGPA REQUIRED",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "polytechnic-university-of-turin-main-call-20",
+   "university": "Polytechnic University of Turin",
+   "universitySlug": "polytechnic-university-of-turin",
+   "call": "Main call",
+   "level": null,
+   "fee": "€50",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": "Mid Dec 2026 (Expected)",
+   "opensApprox": "2026-12",
+   "deadline": null,
+   "deadlineText": "Late Jan 2027 (Expected)",
+   "deadlineApprox": "2027-01",
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-bergamo-second-call-21",
+   "university": "University of Bergamo",
+   "universitySlug": "university-of-bergamo",
+   "call": "Second Call",
+   "level": null,
+   "fee": "€30",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-milano-bicocca-limited-programmes-22",
+   "university": "University of Milano-Bicocca",
+   "universitySlug": "university-of-milano-bicocca",
+   "call": "Limited programmes",
+   "level": null,
+   "fee": "€30",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": "Jan/Feb 2027 (Expected)",
+   "opensApprox": "2027-01",
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-padua-limited-programmes-23",
+   "university": "University of Padua",
+   "universitySlug": "university-of-padua",
+   "call": "Limited programmes",
+   "level": null,
+   "fee": "€30",
+   "english": "Medium of Instructions",
+   "opens": "2027-01-07",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": "2027-03-07",
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "MINIMUM CGPA 3.1 FOR PAKISTAN",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-modena-main-call-24",
+   "university": "University of Modena",
+   "universitySlug": "university-of-modena",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "DIFFERENT CGPA REQUIREMENTS",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-pavia-2nd-call-25",
+   "university": "University of Pavia",
+   "universitySlug": "university-of-pavia",
+   "call": "2nd Call",
+   "level": null,
+   "fee": "€35",
+   "english": "Medium of Instructions",
+   "opens": "2027-01-12",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": "2027-01-20",
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "MINIMUM 2.65 CGPA REQUIRED",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "politecnico-di-milano-engineering-26",
+   "university": "Politecnico di Milano",
+   "universitySlug": "politecnico-di-milano",
+   "call": "Engineering",
+   "level": null,
+   "fee": "€150",
+   "english": "Medium of Instructions",
+   "opens": "2027-01-12",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": "2027-02-25",
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "MINIMUM CGPA 3.3 FOR PAKISTAN",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-brescia-main-call-27",
+   "university": "University of Brescia",
+   "universitySlug": "university-of-brescia",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": null,
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-siena-main-call-28",
+   "university": "University of Siena",
+   "universitySlug": "university-of-siena",
+   "call": "Main call",
+   "level": null,
+   "fee": "€40",
+   "english": "IELTS Required",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-messina-main-call-29",
+   "university": "University of Messina",
+   "universitySlug": "university-of-messina",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "IELTS Required",
+   "opens": "2026-12-01",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": "2026-12-20",
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-milan-main-call-30",
+   "university": "University of Milan",
+   "universitySlug": "university-of-milan",
+   "call": "Main call",
+   "level": null,
+   "fee": "€30",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": "Jan 2027 (Expected)",
+   "opensApprox": "2027-01",
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "DIFFERENT CGPA REQUIREMENTS",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-parma-main-call-31",
+   "university": "University of Parma",
+   "universitySlug": "university-of-parma",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "tor-vergata-university-of-rome-main-call-32",
+   "university": "Tor Vergata University of Rome",
+   "universitySlug": "tor-vergata-university-of-rome",
+   "call": "Main call",
+   "level": null,
+   "fee": "€30",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "DIFFERENT CGPA REQUIREMENTS",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-trieste-main-call-33",
+   "university": "University of Trieste",
+   "universitySlug": "university-of-trieste",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-catania-main-call-34",
+   "university": "University of Catania",
+   "universitySlug": "university-of-catania",
+   "call": "Main call",
+   "level": null,
+   "fee": "€10",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": "Jan/Feb 2027 (Expected)",
+   "opensApprox": "2027-01",
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-insubria-main-call-35",
+   "university": "University of Insubria",
+   "universitySlug": "university-of-insubria",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-sassari-main-call-36",
+   "university": "University of Sassari",
+   "universitySlug": "university-of-sassari",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": "Mar 2027 (Expected)",
+   "opensApprox": "2027-03",
+   "deadline": null,
+   "deadlineText": "Apr 2027 (Expected)",
+   "deadlineApprox": "2027-04",
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-cassino-main-call-37",
+   "university": "University of Cassino",
+   "universitySlug": "university-of-cassino",
+   "call": "Main call",
+   "level": null,
+   "fee": "€10",
+   "english": "Medium of Instructions",
+   "opens": "2027-01-01",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "DIFFERENT CGPA REQUIREMENTS",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-tuscia-main-call-38",
+   "university": "University of Tuscia",
+   "universitySlug": "university-of-tuscia",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-milano-bicocca-second-call-39",
+   "university": "University of Milano-Bicocca",
+   "universitySlug": "university-of-milano-bicocca",
+   "call": "Second Call",
+   "level": null,
+   "fee": "€30",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-turin-bachelor-40",
+   "university": "University of Turin",
+   "universitySlug": "university-of-turin",
+   "call": "Bachelor",
+   "level": "bachelor",
+   "fee": "No Fee",
+   "english": "Different for each program",
+   "opens": "2027-02-19",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": "2027-04-15",
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "polytechnic-university-of-turin-2nd-call-41",
+   "university": "Polytechnic University of Turin",
+   "universitySlug": "polytechnic-university-of-turin",
+   "call": "2nd Call",
+   "level": null,
+   "fee": "€50",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-bozen-bolzano-main-call-42",
+   "university": "University of Bozen-Bolzano",
+   "universitySlug": "university-of-bozen-bolzano",
+   "call": "Main call",
+   "level": null,
+   "fee": "€50",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-verona-main-call-43",
+   "university": "University of Verona",
+   "universitySlug": "university-of-verona",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "MINIMUM 3 CGPA REQUIRED",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-padua-second-call-44",
+   "university": "University of Padua",
+   "universitySlug": "university-of-padua",
+   "call": "Second Call",
+   "level": null,
+   "fee": "€30",
+   "english": "Medium of Instructions",
+   "opens": "2026-12-01",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": "2027-03-01",
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "MINIMUM CGPA 3.1 FOR PAKISTAN",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-calabria-main-call-45",
+   "university": "University of Calabria",
+   "universitySlug": "university-of-calabria",
+   "call": "Main call",
+   "level": null,
+   "fee": "€10",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": "Jan/Feb 2027 (Expected)",
+   "opensApprox": "2027-01",
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-pavia-3rd-call-46",
+   "university": "University of Pavia",
+   "universitySlug": "university-of-pavia",
+   "call": "3rd Call",
+   "level": null,
+   "fee": "€35",
+   "english": "Medium of Instructions",
+   "opens": "2027-03-12",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": "2027-03-22",
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "MINIMUM 2.65 CGPA REQUIRED",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-florence-second-call-47",
+   "university": "University of Florence",
+   "universitySlug": "university-of-florence",
+   "call": "Second Call",
+   "level": null,
+   "fee": "€20",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-messina-second-call-48",
+   "university": "University of Messina",
+   "universitySlug": "university-of-messina",
+   "call": "Second Call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "IELTS Required",
+   "opens": "2027-02-02",
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": "2027-03-19",
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "polytechnic-university-of-bari-main-call-49",
+   "university": "Polytechnic University of Bari",
+   "universitySlug": "polytechnic-university-of-bari",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "roma-tre-university-main-call-50",
+   "university": "Roma Tre University",
+   "universitySlug": "roma-tre-university",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-bari-aldo-moro-main-call-51",
+   "university": "University of Bari Aldo Moro",
+   "universitySlug": "university-of-bari-aldo-moro",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-basilicata-main-call-52",
+   "university": "University of Basilicata",
+   "universitySlug": "university-of-basilicata",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-campania-luigi-vanvitelli-main-call-53",
+   "university": "University of Campania Luigi Vanvitelli",
+   "universitySlug": "university-of-campania-luigi-vanvitelli",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-eastern-piedmont-main-call-54",
+   "university": "University of Eastern Piedmont",
+   "universitySlug": "university-of-eastern-piedmont",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-ferrara-main-call-55",
+   "university": "University of Ferrara",
+   "universitySlug": "university-of-ferrara",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-foggia-main-call-56",
+   "university": "University of Foggia",
+   "universitySlug": "university-of-foggia",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-naples-federico-ii-main-call-57",
+   "university": "University of Naples Federico II",
+   "universitySlug": "university-of-naples-federico-ii",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-naples-parthenope-main-call-58",
+   "university": "University of Naples Parthenope",
+   "universitySlug": "university-of-naples-parthenope",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-palermo-main-call-59",
+   "university": "University of Palermo",
+   "universitySlug": "university-of-palermo",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-perugia-main-call-60",
+   "university": "University of Perugia",
+   "universitySlug": "university-of-perugia",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-salento-main-call-61",
+   "university": "University of Salento",
+   "universitySlug": "university-of-salento",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-salerno-main-call-62",
+   "university": "University of Salerno",
+   "universitySlug": "university-of-salerno",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-teramo-main-call-63",
+   "university": "University of Teramo",
+   "universitySlug": "university-of-teramo",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-cagliari-main-call-64",
+   "university": "University of Cagliari",
+   "universitySlug": "university-of-cagliari",
+   "call": "Main call",
+   "level": null,
+   "fee": "No Fee",
+   "english": "IELTS/TOLC Required",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": null,
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": null,
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-udine-main-call-65",
+   "university": "University of Udine",
+   "universitySlug": "university-of-udine",
+   "call": "Main call",
+   "level": null,
+   "fee": "€20",
+   "english": "Medium of Instructions",
+   "opens": null,
+   "opensText": null,
+   "opensApprox": null,
+   "deadline": "2027-08-16",
+   "deadlineText": null,
+   "deadlineApprox": null,
+   "deadlineNote": "Universitaly",
+   "cgpa": "NO CGPA REQUIREMENT",
+   "intake": "2027/28",
+   "source": "workbook"
+  }
+ ],
+ "scholarships": [
+  {
+   "id": "foro-italico-university-of-rome-dsu",
+   "university": "Foro Italico University of Rome",
+   "universitySlug": "foro-italico-university-of-rome",
+   "body": "LazioDisco",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into Italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-06-10",
+   "opensText": null,
+   "deadline": "2026-07-22",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "roma-tre-university-dsu",
+   "university": "Roma Tre University",
+   "universitySlug": "roma-tre-university",
+   "body": "LazioDisco",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into Italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-06-10",
+   "opensText": null,
+   "deadline": "2026-07-22",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "sapienza-university-of-rome-dsu",
+   "university": "Sapienza University of Rome",
+   "universitySlug": "sapienza-university-of-rome",
+   "body": "LazioDisco",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into Italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-06-10",
+   "opensText": null,
+   "deadline": "2026-07-22",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "tor-vergata-university-of-rome-dsu",
+   "university": "Tor Vergata University of Rome",
+   "universitySlug": "tor-vergata-university-of-rome",
+   "body": "LazioDisco",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into Italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-06-10",
+   "opensText": null,
+   "deadline": "2026-07-22",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-cassino-dsu",
+   "university": "University of Cassino",
+   "universitySlug": "university-of-cassino",
+   "body": "LazioDisco",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into Italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-06-10",
+   "opensText": null,
+   "deadline": "2026-07-22",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-tuscia-dsu",
+   "university": "University of Tuscia",
+   "universitySlug": "university-of-tuscia",
+   "body": "LazioDisco",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into Italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-06-10",
+   "opensText": null,
+   "deadline": "2026-07-22",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-palermo-dsu",
+   "university": "University of Palermo",
+   "universitySlug": "university-of-palermo",
+   "body": "ERSU Palermo",
+   "portalListed": true,
+   "docCategory": "Self Declaration (Notary)",
+   "requirements": [
+    "Self declaration on Affidation with notary public"
+   ],
+   "opens": "2026-06-07",
+   "opensText": null,
+   "deadline": "2026-07-22",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-pavia-dsu",
+   "university": "University of Pavia",
+   "universitySlug": "university-of-pavia",
+   "body": "EDISU Pavia",
+   "portalListed": true,
+   "docCategory": "Apostille + Translated + Apostilled Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into Italian",
+    "translation must be apostille too",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-06-26",
+   "opensText": null,
+   "deadline": "2026-09-15",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-genoa-dsu",
+   "university": "University of Genoa",
+   "universitySlug": "university-of-genoa",
+   "body": "ALISEO",
+   "portalListed": true,
+   "docCategory": "Self Declaration (Notary)",
+   "requirements": [
+    "Self declaration on Affidation with notary public"
+   ],
+   "opens": "2026-06-11",
+   "opensText": null,
+   "deadline": "2026-07-31",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "politecnico-di-milano-dsu",
+   "university": "Politecnico di Milano",
+   "universitySlug": "politecnico-di-milano",
+   "body": "DSU Polimi",
+   "portalListed": true,
+   "docCategory": "Self Declaration (Notary)",
+   "requirements": [
+    "Self declaration on Affidation with notary public"
+   ],
+   "opens": "2026-05-29",
+   "opensText": null,
+   "deadline": "2026-08-05",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-catania-dsu",
+   "university": "University of Catania",
+   "universitySlug": "university-of-catania",
+   "body": "ERSU Catania",
+   "portalListed": true,
+   "docCategory": "Self Declaration (Notary)",
+   "requirements": [
+    "Self declaration on Affidation with notary public"
+   ],
+   "opens": "2026-06-26",
+   "opensText": null,
+   "deadline": "2026-08-10",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "polytechnic-university-of-bari-dsu",
+   "university": "Polytechnic University of Bari",
+   "universitySlug": "polytechnic-university-of-bari",
+   "body": "Adisu Puglia",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into Italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-07-15",
+   "opensText": null,
+   "deadline": "2026-08-19",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-bari-aldo-moro-dsu",
+   "university": "University of Bari Aldo Moro",
+   "universitySlug": "university-of-bari-aldo-moro",
+   "body": "Adisu Puglia",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-07-15",
+   "opensText": null,
+   "deadline": "2026-08-19",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-foggia-dsu",
+   "university": "University of Foggia",
+   "universitySlug": "university-of-foggia",
+   "body": "Adisu Puglia",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-07-15",
+   "opensText": null,
+   "deadline": "2026-08-19",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-salento-dsu",
+   "university": "University of Salento",
+   "universitySlug": "university-of-salento",
+   "body": "Adisu Puglia",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-07-15",
+   "opensText": null,
+   "deadline": "2026-08-19",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-bologna-dsu",
+   "university": "University of Bologna",
+   "universitySlug": "university-of-bologna",
+   "body": "ERGO",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-06-23",
+   "opensText": null,
+   "deadline": "2026-08-24",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-ferrara-dsu",
+   "university": "University of Ferrara",
+   "universitySlug": "university-of-ferrara",
+   "body": "ERGO",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-06-23",
+   "opensText": null,
+   "deadline": "2026-08-24",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-modena-dsu",
+   "university": "University of Modena",
+   "universitySlug": "university-of-modena",
+   "body": "ERGO",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-06-23",
+   "opensText": null,
+   "deadline": "2026-08-24",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-parma-dsu",
+   "university": "University of Parma",
+   "universitySlug": "university-of-parma",
+   "body": "ERGO",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-06-23",
+   "opensText": null,
+   "deadline": "2026-08-24",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-messina-dsu",
+   "university": "University of Messina",
+   "universitySlug": "university-of-messina",
+   "body": "ERSU Messina",
+   "portalListed": true,
+   "docCategory": "Self Declaration (Notary)",
+   "requirements": [
+    "Self declaration on Affidation with notary public"
+   ],
+   "opens": "2026-07-15",
+   "opensText": null,
+   "deadline": "2026-08-18",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-cagliari-dsu",
+   "university": "University of Cagliari",
+   "universitySlug": "university-of-cagliari",
+   "body": "ERSU Cagliari",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": null,
+   "opensText": null,
+   "deadline": null,
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "polytechnic-university-of-turin-dsu",
+   "university": "Polytechnic University of Turin",
+   "universitySlug": "polytechnic-university-of-turin",
+   "body": "EDISU Piemonte",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-07-25",
+   "opensText": null,
+   "deadline": "2026-09-09",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-eastern-piedmont-dsu",
+   "university": "University of Eastern Piedmont",
+   "universitySlug": "university-of-eastern-piedmont",
+   "body": "EDISU Piemonte",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-07-25",
+   "opensText": null,
+   "deadline": "2026-09-09",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-turin-dsu",
+   "university": "University of Turin",
+   "universitySlug": "university-of-turin",
+   "body": "EDISU Piemonte",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-07-25",
+   "opensText": null,
+   "deadline": "2026-09-09",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-florence-dsu",
+   "university": "University of Florence",
+   "universitySlug": "university-of-florence",
+   "body": "DSU Toscana",
+   "portalListed": true,
+   "docCategory": "Apostille + Translated + Apostilled Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "translation must be apostille too",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-07-15",
+   "opensText": null,
+   "deadline": "2026-09-05",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-pisa-dsu",
+   "university": "University of Pisa",
+   "universitySlug": "university-of-pisa",
+   "body": "DSU Toscana",
+   "portalListed": true,
+   "docCategory": "Apostille + Translated + Apostilled Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "translation must be apostille too",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-07-15",
+   "opensText": null,
+   "deadline": "2026-09-05",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-siena-dsu",
+   "university": "University of Siena",
+   "universitySlug": "university-of-siena",
+   "body": "DSU Toscana",
+   "portalListed": true,
+   "docCategory": "Apostille + Translated + Apostilled Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "translation must be apostille too",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-07-15",
+   "opensText": null,
+   "deadline": "2026-09-05",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-sassari-dsu",
+   "university": "University of Sassari",
+   "universitySlug": "university-of-sassari",
+   "body": "ERSU Sassari",
+   "portalListed": true,
+   "docCategory": null,
+   "requirements": [],
+   "opens": null,
+   "opensText": null,
+   "deadline": null,
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "marche-polytechnic-university-dsu",
+   "university": "Marche Polytechnic University",
+   "universitySlug": "marche-polytechnic-university",
+   "body": "ERDIS Marche",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-06-25",
+   "opensText": null,
+   "deadline": "2026-08-26",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-camerino-dsu",
+   "university": "University of Camerino",
+   "universitySlug": "university-of-camerino",
+   "body": "ERDIS Marche",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-06-25",
+   "opensText": null,
+   "deadline": "2026-08-26",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-macerata-dsu",
+   "university": "University of Macerata",
+   "universitySlug": "university-of-macerata",
+   "body": "ERDIS Marche",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-06-25",
+   "opensText": null,
+   "deadline": "2026-08-26",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-urbino-dsu",
+   "university": "University of Urbino",
+   "universitySlug": "university-of-urbino",
+   "body": "ERDIS Marche",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-06-25",
+   "opensText": null,
+   "deadline": "2026-08-26",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-laquila-dsu",
+   "university": "University of L'Aquila",
+   "universitySlug": "university-of-laquila",
+   "body": "ADSU AQ",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-07-05",
+   "opensText": null,
+   "deadline": "2026-09-05",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-trieste-dsu",
+   "university": "University of Trieste",
+   "universitySlug": "university-of-trieste",
+   "body": "ARDIS",
+   "portalListed": true,
+   "docCategory": null,
+   "requirements": [],
+   "opens": "2026-07-15",
+   "opensText": null,
+   "deadline": "2026-08-27",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-udine-dsu",
+   "university": "University of Udine",
+   "universitySlug": "university-of-udine",
+   "body": "ARDIS",
+   "portalListed": true,
+   "docCategory": null,
+   "requirements": [],
+   "opens": "2026-07-15",
+   "opensText": null,
+   "deadline": "2026-08-27",
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-campania-luigi-vanvitelli-dsu",
+   "university": "University of Campania Luigi Vanvitelli",
+   "universitySlug": "university-of-campania-luigi-vanvitelli",
+   "body": "ADISU RC",
+   "portalListed": true,
+   "docCategory": "Self Declaration (Notary)",
+   "requirements": [
+    "Self declaration on Affidation with notary public"
+   ],
+   "opens": null,
+   "opensText": null,
+   "deadline": null,
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-naples-federico-ii-dsu",
+   "university": "University of Naples Federico II",
+   "universitySlug": "university-of-naples-federico-ii",
+   "body": "ADISU RC",
+   "portalListed": true,
+   "docCategory": "Self Declaration (Notary)",
+   "requirements": [
+    "Self declaration on Affidation with notary public"
+   ],
+   "opens": null,
+   "opensText": null,
+   "deadline": null,
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-naples-parthenope-dsu",
+   "university": "University of Naples Parthenope",
+   "universitySlug": "university-of-naples-parthenope",
+   "body": "ADISU RC",
+   "portalListed": true,
+   "docCategory": "Self Declaration (Notary)",
+   "requirements": [
+    "Self declaration on Affidation with notary public"
+   ],
+   "opens": null,
+   "opensText": null,
+   "deadline": null,
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-salerno-dsu",
+   "university": "University of Salerno",
+   "universitySlug": "university-of-salerno",
+   "body": "ADISU RC",
+   "portalListed": true,
+   "docCategory": "Self Declaration (Notary)",
+   "requirements": [
+    "Self declaration on Affidation with notary public"
+   ],
+   "opens": null,
+   "opensText": null,
+   "deadline": null,
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-milan-dsu",
+   "university": "University of Milan",
+   "universitySlug": "university-of-milan",
+   "body": "DSU Milano",
+   "portalListed": true,
+   "docCategory": "No Documents Needed",
+   "requirements": [
+    "No documents needed"
+   ],
+   "opens": null,
+   "opensText": null,
+   "deadline": null,
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-milano-bicocca-dsu",
+   "university": "University of Milano-Bicocca",
+   "universitySlug": "university-of-milano-bicocca",
+   "body": "DSU Milano-Bicocca",
+   "portalListed": true,
+   "docCategory": "No Documents Needed",
+   "requirements": [
+    "No documents needed"
+   ],
+   "opens": null,
+   "opensText": null,
+   "deadline": null,
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-padua-dsu",
+   "university": "University of Padua",
+   "universitySlug": "university-of-padua",
+   "body": "ESU Padua",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-07-15",
+   "opensText": null,
+   "deadline": null,
+   "deadlineText": "Sep",
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "ca-foscari-university-of-venice-dsu",
+   "university": "Ca' Foscari University of Venice",
+   "universitySlug": "ca-foscari-university-of-venice",
+   "body": "ESU Venezia",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": "2026-07-25",
+   "opensText": null,
+   "deadline": null,
+   "deadlineText": "Sep",
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-bergamo-dsu",
+   "university": "University of Bergamo",
+   "universitySlug": "university-of-bergamo",
+   "body": "DSU Bergamo",
+   "portalListed": false,
+   "docCategory": "Self Declaration (Notary)",
+   "requirements": [
+    "Self declaration on Affidation with notary public"
+   ],
+   "opens": null,
+   "opensText": null,
+   "deadline": null,
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-perugia-dsu",
+   "university": "University of Perugia",
+   "universitySlug": "university-of-perugia",
+   "body": "Adisu Umbria",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": null,
+   "opensText": null,
+   "deadline": null,
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-verona-dsu",
+   "university": "University of Verona",
+   "universitySlug": "university-of-verona",
+   "body": "ESU Verona",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": null,
+   "opensText": null,
+   "deadline": null,
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "dannunzio-university-of-chieti-pescara-dsu",
+   "university": "D'Annunzio University of Chieti-Pescara",
+   "universitySlug": "dannunzio-university-of-chieti-pescara",
+   "body": "ADSU Chieti Pescara",
+   "portalListed": true,
+   "docCategory": "Legalize/Apostille + Italian Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": null,
+   "opensText": null,
+   "deadline": null,
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-teramo-dsu",
+   "university": "University of Teramo",
+   "universitySlug": "university-of-teramo",
+   "body": "ADSU Teramo",
+   "portalListed": true,
+   "docCategory": "Apostille + Translated + Apostilled Translation",
+   "requirements": [
+    "Legalize/Apostille & translated into italian",
+    "translation must be apostille too",
+    "1. Family Registration Certification",
+    "2. Income and property certificate"
+   ],
+   "opens": null,
+   "opensText": null,
+   "deadline": null,
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-trento-dsu",
+   "university": "University of Trento",
+   "universitySlug": "university-of-trento",
+   "body": "Opera Universitaria",
+   "portalListed": false,
+   "docCategory": null,
+   "requirements": [],
+   "opens": null,
+   "opensText": null,
+   "deadline": null,
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-brescia-dsu",
+   "university": "University of Brescia",
+   "universitySlug": "university-of-brescia",
+   "body": "Andisu",
+   "portalListed": false,
+   "docCategory": null,
+   "requirements": [],
+   "opens": null,
+   "opensText": null,
+   "deadline": null,
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-insubria-dsu",
+   "university": "University of Insubria",
+   "universitySlug": "university-of-insubria",
+   "body": "INSUBRIA",
+   "portalListed": false,
+   "docCategory": null,
+   "requirements": [],
+   "opens": null,
+   "opensText": null,
+   "deadline": null,
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-bozen-bolzano-dsu",
+   "university": "University of Bozen-Bolzano",
+   "universitySlug": "university-of-bozen-bolzano",
+   "body": null,
+   "portalListed": false,
+   "docCategory": null,
+   "requirements": [],
+   "opens": null,
+   "opensText": null,
+   "deadline": null,
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  },
+  {
+   "id": "university-of-calabria-dsu",
+   "university": "University of Calabria",
+   "universitySlug": "university-of-calabria",
+   "body": null,
+   "portalListed": false,
+   "docCategory": null,
+   "requirements": [],
+   "opens": null,
+   "opensText": null,
+   "deadline": null,
+   "deadlineText": null,
+   "cycle": "2026/27",
+   "source": "workbook"
+  }
+ ],
+ "warnings": []
+}

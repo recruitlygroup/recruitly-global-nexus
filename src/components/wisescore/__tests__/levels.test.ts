@@ -1,0 +1,22 @@
+// Run: npx tsx src/components/wisescore/__tests__/levels.test.ts
+import { classifyProgramLevel as c, effectiveLevel as e, programFitsLevel as fits } from "../levels";
+let fail = 0;
+const eq = (name: string, got: unknown, want: unknown) => { const ok = JSON.stringify(got) === JSON.stringify(want); if (!ok) fail++; console.log(ok ? "PASS" : "FAIL", name, ok ? "" : `got ${JSON.stringify(got)} want ${JSON.stringify(want)}`); };
+eq("+2 student wants master -> bachelor", e("master", "grade-12").level, "bachelor");
+eq("A-level student wants master -> bachelor + message", [e("master", "a-level").level, !!e("master", "a-level").message], ["bachelor", true]);
+eq("A-level student wants phd -> bachelor", e("phd", "a-level").level, "bachelor");
+eq("A-level student wants bachelor -> unchanged", e("bachelor", "a-level"), { level: "bachelor", adjusted: false, message: null });
+eq("3yr bachelor wants master -> master", e("master", "3yr-bachelor").level, "master");
+eq("bachelor holder wants phd -> master", e("phd", "4yr-bachelor").level, "master");
+eq("master holder wants master -> master", e("master", "master").level, "master");
+eq("MSc", c({ level: "MSc" }), "master"); eq("Master's Degree", c({ level: "Master's Degree" }), "master");
+eq("Bachelor", c({ level: "Bachelor" }), "bachelor"); eq("Undergraduate", c({ level: "Undergraduate" }), "bachelor");
+eq("Laurea Magistrale", c({ level: "Laurea Magistrale" }), "master"); eq("Laurea", c({ level: "Laurea" }), "bachelor");
+eq("single cycle", c({ level: "Master (single cycle)" }), "single-cycle"); eq("PhD", c({ level: "PhD" }), "phd");
+eq("empty level, name says Master", c({ level: null, course_name: "Master in Data Science" }), "master");
+eq("empty level, ambiguous name", c({ level: null, course_name: "Data Science" }), "unknown");
+eq("bachelor target excludes master", fits("master", "bachelor"), false);
+eq("bachelor target allows single-cycle (Medicine after +2)", fits("single-cycle", "bachelor"), true);
+eq("bachelor target excludes unknown (accuracy first)", fits("unknown", "bachelor"), false);
+eq("master target excludes bachelor", fits("bachelor", "master"), false);
+console.log(fail ? `\n${fail} FAILED` : "\nall passed"); process.exit(fail ? 1 : 0);

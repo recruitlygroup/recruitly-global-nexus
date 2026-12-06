@@ -1,0 +1,336 @@
+[
+ {
+  "slug": "ca-foscari-university-of-venice",
+  "name": "Ca' Foscari University of Venice",
+  "aliases": []
+ },
+ {
+  "slug": "dannunzio-university-of-chieti-pescara",
+  "name": "D'Annunzio University of Chieti-Pescara",
+  "aliases": [
+   "D'Annunzio University - Chieti and Pescara"
+  ]
+ },
+ {
+  "slug": "foro-italico-university-of-rome",
+  "name": "Foro Italico University of Rome",
+  "aliases": [
+   "University of Rome \"Foro Italico\""
+  ]
+ },
+ {
+  "slug": "marche-polytechnic-university",
+  "name": "Marche Polytechnic University",
+  "aliases": []
+ },
+ {
+  "slug": "politecnico-di-milano",
+  "name": "Politecnico di Milano",
+  "aliases": [
+   "Politecnico di MILANO"
+  ]
+ },
+ {
+  "slug": "polytechnic-university-of-bari",
+  "name": "Polytechnic University of Bari",
+  "aliases": []
+ },
+ {
+  "slug": "polytechnic-university-of-turin",
+  "name": "Polytechnic University of Turin",
+  "aliases": [
+   "Politecnico di TORINO",
+   "Politecnico di Torino"
+  ]
+ },
+ {
+  "slug": "roma-tre-university",
+  "name": "Roma Tre University",
+  "aliases": []
+ },
+ {
+  "slug": "sapienza-university-of-rome",
+  "name": "Sapienza University of Rome",
+  "aliases": [
+   "University of Sapienza",
+   "Università degli Studi di ROMA \"La Sapienza\""
+  ]
+ },
+ {
+  "slug": "tor-vergata-university-of-rome",
+  "name": "Tor Vergata University of Rome",
+  "aliases": [
+   "University of Rome \"Tor Vergata\"",
+   "University of Tor Vergata",
+   "Università degli Studi di ROMA \"Tor Vergata\""
+  ]
+ },
+ {
+  "slug": "university-of-bari-aldo-moro",
+  "name": "University of Bari Aldo Moro",
+  "aliases": [
+   "Università degli Studi di BARI ALDO MORO"
+  ]
+ },
+ {
+  "slug": "university-of-basilicata",
+  "name": "University of Basilicata",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-bergamo",
+  "name": "University of Bergamo",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-bologna",
+  "name": "University of Bologna",
+  "aliases": [
+   "University Of Bologna",
+   "University Of Bologna - Forli Campus",
+   "University Of Bologna - Revenna Campus",
+   "University Of Bologna - Rimini Campus",
+   "Università degli Studi di BOLOGNA"
+  ]
+ },
+ {
+  "slug": "university-of-bozen-bolzano",
+  "name": "University of Bozen-Bolzano",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-brescia",
+  "name": "University of Brescia",
+  "aliases": [
+   "Università degli Studi di BRESCIA"
+  ]
+ },
+ {
+  "slug": "university-of-cagliari",
+  "name": "University of Cagliari",
+  "aliases": [
+   "Università degli Studi di CAGLIARI"
+  ]
+ },
+ {
+  "slug": "university-of-calabria",
+  "name": "University of Calabria",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-camerino",
+  "name": "University of Camerino",
+  "aliases": [
+   "University Of Camerino",
+   "Università degli Studi di CAMERINO"
+  ]
+ },
+ {
+  "slug": "university-of-campania-luigi-vanvitelli",
+  "name": "University of Campania Luigi Vanvitelli",
+  "aliases": [
+   "University of Campania"
+  ]
+ },
+ {
+  "slug": "university-of-cassino",
+  "name": "University of Cassino",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-catania",
+  "name": "University of Catania",
+  "aliases": [
+   "Università degli Studi di CATANIA"
+  ]
+ },
+ {
+  "slug": "university-of-eastern-piedmont",
+  "name": "University of Eastern Piedmont",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-ferrara",
+  "name": "University of Ferrara",
+  "aliases": [
+   "Università degli Studi di FERRARA"
+  ]
+ },
+ {
+  "slug": "university-of-florence",
+  "name": "University of Florence",
+  "aliases": [
+   "Università degli Studi di FIRENZE"
+  ]
+ },
+ {
+  "slug": "university-of-foggia",
+  "name": "University of Foggia",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-genoa",
+  "name": "University of Genoa",
+  "aliases": [
+   "University of GENOVA"
+  ]
+ },
+ {
+  "slug": "university-of-insubria",
+  "name": "University of Insubria",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-laquila",
+  "name": "University of L'Aquila",
+  "aliases": [
+   "Università degli Studi dell'AQUILA"
+  ]
+ },
+ {
+  "slug": "university-of-macerata",
+  "name": "University of Macerata",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-messina",
+  "name": "University of Messina",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-milan",
+  "name": "University of Milan",
+  "aliases": [
+   "Milan University",
+   "University Of Milan"
+  ]
+ },
+ {
+  "slug": "university-of-milano-bicocca",
+  "name": "University of Milano-Bicocca",
+  "aliases": [
+   "Milan University-BICOCCA"
+  ]
+ },
+ {
+  "slug": "university-of-modena",
+  "name": "University of Modena",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-naples-federico-ii",
+  "name": "University of Naples Federico II",
+  "aliases": [
+   "Università degli Studi di Napoli Federico II"
+  ]
+ },
+ {
+  "slug": "university-of-naples-parthenope",
+  "name": "University of Naples Parthenope",
+  "aliases": [
+   "Università degli Studi di NAPOLI \"Parthenope\""
+  ]
+ },
+ {
+  "slug": "university-of-padua",
+  "name": "University of Padua",
+  "aliases": [
+   "University of Padova"
+  ]
+ },
+ {
+  "slug": "university-of-palermo",
+  "name": "University of Palermo",
+  "aliases": [
+   "Palermo"
+  ]
+ },
+ {
+  "slug": "university-of-parma",
+  "name": "University of Parma",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-pavia",
+  "name": "University of Pavia",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-perugia",
+  "name": "University of Perugia",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-pisa",
+  "name": "University of Pisa",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-salento",
+  "name": "University of Salento",
+  "aliases": [
+   "Università del SALENTO"
+  ]
+ },
+ {
+  "slug": "university-of-salerno",
+  "name": "University of Salerno",
+  "aliases": [
+   "Università degli Studi di SALERNO"
+  ]
+ },
+ {
+  "slug": "university-of-sassari",
+  "name": "University of Sassari",
+  "aliases": [
+   "Università degli Studi di SASSARI"
+  ]
+ },
+ {
+  "slug": "university-of-siena",
+  "name": "University of Siena",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-teramo",
+  "name": "University of Teramo",
+  "aliases": [
+   "Università degli Studi di TERAMO"
+  ]
+ },
+ {
+  "slug": "university-of-trento",
+  "name": "University of Trento",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-trieste",
+  "name": "University of Trieste",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-turin",
+  "name": "University of Turin",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-tuscia",
+  "name": "University of Tuscia",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-udine",
+  "name": "University of Udine",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-urbino",
+  "name": "University of Urbino",
+  "aliases": []
+ },
+ {
+  "slug": "university-of-verona",
+  "name": "University of Verona",
+  "aliases": []
+ }
+]
