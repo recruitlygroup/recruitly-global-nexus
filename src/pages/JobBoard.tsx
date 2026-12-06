@@ -16,6 +16,7 @@ import { useSEO } from "@/hooks/useSEO";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, X, RefreshCw, MessageCircle, Briefcase, CheckCircle2, Upload, Loader2, ArrowRight } from "lucide-react";
 import { useJobBoard, Job, Terms } from "@/hooks/useJobBoard";
+import { newTrackingCode } from "@/lib/pipeline";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -111,6 +112,7 @@ export function ApplyFormModal({ open, onClose, jobTitle, country, listingId }: 
   const [step, setStep] = useState<"form" | "success">("form");
   const [submitting, setSubmitting] = useState(false);
   const [wantsVideoGuide, setWantsVideoGuide] = useState(false);
+  const [trackingCode, setTrackingCode] = useState("");
   const fileRef = useRef<HTMLInputElement>(null);
   const { toast } = useToast();
 
@@ -131,6 +133,7 @@ export function ApplyFormModal({ open, onClose, jobTitle, country, listingId }: 
     setSubmitting(true);
     try {
       // 1. Store text data in Supabase (no CV stored in DB)
+      const code = newTrackingCode();
       const { error } = await supabase.from("job_applications").insert({
         full_name: form.full_name,
         date_of_birth: form.date_of_birth || null,
@@ -141,12 +144,14 @@ export function ApplyFormModal({ open, onClose, jobTitle, country, listingId }: 
         position_applied: form.position_applied,
         country_applied: country,
         status: "pending",
+        tracking_code: code,
         ...(listingId ? { applied_listing_id: listingId } : {}),
       } as any);
       if (error) throw error;
 
       // 2. If CV provided, send to team via WhatsApp deep-link + show instruction
       // (CV is NOT stored in DB — user is guided to email it)
+      setTrackingCode(code);
       setStep("success");
     } catch (err) {
       console.error(err);
@@ -236,6 +241,10 @@ export function ApplyFormModal({ open, onClose, jobTitle, country, listingId }: 
               <p className="text-muted-foreground text-sm max-w-sm">
                 Our team will review your application and contact you within <strong>2–3 business days</strong>.
               </p>
+              <div className="w-full p-3 rounded-lg border bg-muted/40 text-sm text-left">
+                <p className="font-semibold mb-1">Your tracking code: <span className="font-mono text-base tracking-wider">{trackingCode}</span></p>
+                <p className="text-muted-foreground">Save it. Check your status any time at <a href="/track" className="underline">recruitlygroup.com/track</a> with this code and the last 4 digits of the WhatsApp or Telegram number you entered.</p>
+              </div>
               {form.cv_file && (
                 <div className="w-full p-3 rounded-lg bg-blue-50 dark:bg-blue-900/20 border border-blue-200 dark:border-blue-800 text-sm text-left">
                   <p className="font-semibold text-blue-800 dark:text-blue-300 mb-1">📎 Please also email your CV:</p>
