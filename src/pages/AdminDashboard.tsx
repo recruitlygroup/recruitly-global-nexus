@@ -20,6 +20,8 @@ import AdminCeeLeadsTab        from "@/components/admin/AdminCeeLeadsTab";
 import AdminBroadcastTab       from "@/components/admin/AdminBroadcastTab";
 import AdminConsultationsTab   from "@/components/admin/AdminConsultationsTab";
 import AdminBlogTab            from "@/components/admin/AdminBlogTab";
+import AdminB2bLeadsTab       from "@/components/admin/AdminB2bLeadsTab";
+import AdminSystemTab         from "@/components/admin/AdminSystemTab";
 import NotificationBell        from "@/components/shared/NotificationBell";
 
 interface DashboardStats {
@@ -153,6 +155,7 @@ if (!isAdmin) { navigate("/not-found", { replace: true }); return; }
 
   const tabs = [
     { value:"ceeleads",      label:"CEE Leads",     icon:GraduationCap },
+    { value:"b2b",           label:"Employer Leads", icon:Building2    },
     { value:"blog",          label:"Blog",          icon:Newspaper     },
     { value:"candidates",    label:"Candidates",    icon:UserCheck     },
     { value:"broadcast",     label:"Broadcast",     icon:Send          },
@@ -165,6 +168,7 @@ if (!isAdmin) { navigate("/not-found", { replace: true }); return; }
     { value:"wisescore",     label:"WiseScore",     icon:GraduationCap },
     { value:"wiseengine",    label:"WiseScore Engine", icon:SlidersHorizontal },
     { value:"visa",          label:"Visa",          icon:FileCheck     },
+    { value:"system",        label:"System",        icon:Shield        },
   ];
 
   return (
@@ -241,7 +245,9 @@ if (!isAdmin) { navigate("/not-found", { replace: true }); return; }
           <div className="mt-4 rounded-xl border border-white/[0.07] p-4 sm:p-6"
                style={{ backgroundColor: "rgba(255,255,255,0.02)" }}>
             <TabsContent value="ceeleads"      className="mt-0"><AdminCeeLeadsTab /></TabsContent>
+            <TabsContent value="b2b"           className="mt-0"><AdminB2bLeadsTab /></TabsContent>
             <TabsContent value="blog"          className="mt-0"><AdminBlogTab /></TabsContent>
+            <TabsContent value="system"        className="mt-0"><AdminSystemTab /></TabsContent>
             <TabsContent value="candidates"    className="mt-0"><AdminCandidatesTab /></TabsContent>
             <TabsContent value="broadcast"     className="mt-0"><AdminBroadcastTab /></TabsContent>
             <TabsContent value="consultations" className="mt-0"><AdminConsultationsTab /></TabsContent>

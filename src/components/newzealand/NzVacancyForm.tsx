@@ -1,9 +1,9 @@
 // "Submit a vacancy / request staff": two short steps, under a minute. Posts to the shared `submit-b2b-lead` edge function
 // (market "newzealand") so it uses the same validation, rate limit, honeypot, storage and email notification as every B2B form.
+import { submitB2bLead } from "@/lib/leadSubmit";
 import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Loader2, ShieldCheck } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
 import { SITE } from "@/config/site";
 import { notifyTeam } from "@/lib/notifyTeam";
 import { track } from "@/lib/track";
@@ -69,23 +69,15 @@ const NzVacancyForm = ({ prefill, onDone }: { prefill?: NzPrefill; onDone?: () =
     const hiring = NZ_HIRING_TYPES.find((h) => h.value === f.hiringType)?.label ?? f.hiringType;
     const message = [`Hiring type: ${hiring}`, `Sector: ${sector}`, `Role: ${f.role.trim()}`, `Staff needed: ${f.staff}`, `Region: ${f.region}`, `Urgency: ${f.urgency}`,
       "Pools: any (please recommend)", prefill?.note ? `Request: ${prefill.note}` : ""].filter(Boolean).join(" | ");
-    const { data, error } = await supabase.functions.invoke("submit-b2b-lead", {
-      body: {
+    const result = await submitB2bLead({
         market: "newzealand", contactType: "direct_employer", companyName: f.company.trim(), contactName: f.name.trim(), email: f.email.trim(),
         phone: f.phone.trim(), trade: `${sector}: ${f.role.trim()}`.slice(0, 100), workersNeeded: f.staff, timeframe: f.urgency,
         pools: ["nepal", "bulgaria", "eu"], sponsorStatus: f.hiringType === "aewv" ? f.accreditation : "", message,
         sourcePage: "/new-zealand#vacancy", honeypot: f.honeypot,
-      },
-    });
+      });
     setSubmitting(false);
-    if (error || data?.error) {
-      let reason = data?.error ?? "";
-      const ctx = (error as { context?: Response } | null)?.context;
-      if (ctx && typeof ctx.json === "function") { try { const b = await ctx.clone().json(); reason = b?.error || reason; } catch { /* no body */ } }
-      setServerError(reason || "We could not send your request. Please email us or use WhatsApp below.");
-      return;
-    }
-    void notifyTeam("Recruitly New Zealand vacancy", { subject: `New NZ vacancy: ${f.company} (${f.role} x${f.staff})`, name: f.name, email: f.email, phone: f.phone, company: f.company, message });
+    if (result.ok === false) { setServerError(result.error); return; }
+    if (result.via === "database") void notifyTeam("Recruitly New Zealand vacancy", { subject: `New NZ vacancy: ${f.company} (${f.role} x${f.staff})`, name: f.name, email: f.email, phone: f.phone, company: f.company, message });
     track("generate_lead", { market: "newzealand", form: "vacancy", hiring_type: f.hiringType, sector: f.sector, urgency: f.urgency });
     setDone(true); onDone?.();
   };
