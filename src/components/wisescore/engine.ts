@@ -5,6 +5,7 @@
 import { supabase } from "@/integrations/supabase/client";
 import type { SupabaseClient } from "@supabase/supabase-js";
 import { PROGRAM_OPTIONS, STREAM_OPTIONS, DEGREE_OPTIONS } from "./options";
+import { classifyProgramLevel, effectiveLevel, programFitsLevel } from "./levels";
 
 // New tables/columns are not in the generated Supabase types yet → untyped handle (same approach as lib/universityApi.ts).
 const db = supabase as unknown as SupabaseClient;
@@ -108,12 +109,16 @@ const isRealUniversityName = (n: string) => /[A-Za-zÀ-ÿ]{3}/.test(n) && !/^\d+
 
 const programLabel = (f: FormState) => PROGRAM_OPTIONS[f.stream]?.find((p) => p.value === f.program)?.label ?? "";
 export const streamLabel = (f: FormState) => STREAM_OPTIONS.find((s) => s.value === f.stream)?.label ?? f.stream;
-export const degreeLabel = (f: FormState) => DEGREE_OPTIONS.find((d) => d.value === f.degree)?.label ?? f.degree;
+/** Note shown when the requested level had to be corrected (e.g. a +2 / A-Level student asked for a master's). */
+export const levelNotice = (f: FormState): string | null => effectiveLevel(f.degree, f.highestEducation).message;
+export const degreeLabel = (f: FormState) => { const v = effectiveLevel(f.degree, f.highestEducation).level; return DEGREE_OPTIONS.find((d) => d.value === v)?.label ?? v; };
 
-const LEVEL_RE: Record<string, RegExp> = { bachelor: /bachel|undergrad|\bbsc\b|\bba\b/i, master: /master|\bmsc\b|\bma\b|\bmba\b|postgrad/i, phd: /ph\.?d|doctor/i };
 
-function pickProgram(progs: any[], f: FormState): any | null {
+function pickProgram(allProgs: any[], f: FormState): any | null {
   const label = programLabel(f).toLowerCase();
+  // Level is a hard filter, never a bonus: a +2 / A-Level student is never shown a master's programme (and vice versa).
+  const target = effectiveLevel(f.degree, f.highestEducation).level;
+  const progs = allProgs.filter((p) => programFitsLevel(classifyProgramLevel(p), target));
   if (!label || !progs.length) return null;
   const tokens = label.split(/[^a-z]+/).filter((t) => t.length > 3 && !["science", "management", "engineering", "technology"].includes(t));
   let best: any = null, bestScore = 0;
@@ -122,7 +127,6 @@ function pickProgram(progs: any[], f: FormState): any | null {
     let s = hay.includes(label) ? 3 : 0;
     s += tokens.filter((t) => hay.includes(t)).length;
     if (s === 0) continue;
-    if (LEVEL_RE[f.degree]?.test(p.level ?? "")) s += 1;
     if (s > bestScore) { best = p; bestScore = s; }
   }
   return best;
