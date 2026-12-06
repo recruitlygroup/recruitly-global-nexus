@@ -94,7 +94,7 @@ const AdminDataTab = ({ title, action, dataKey, columns, columnLabels, fileName 
             <Download className="w-4 h-4 mr-2" /> Export CSV
           </Button>
           <Button onClick={fetchData} variant="outline" size="sm" disabled={refreshing}
-            className="border-white/20 text-white hover:bg-white/10">
+            className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">
             <RefreshCw className={`w-4 h-4 mr-2 ${refreshing ? "animate-spin" : ""}`} /> Refresh
           </Button>
         </div>

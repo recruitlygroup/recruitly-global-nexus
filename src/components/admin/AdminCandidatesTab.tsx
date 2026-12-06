@@ -282,10 +282,10 @@ export default function AdminCandidatesTab({ isAdmin = true }: { isAdmin?: boole
               {["Pending","Selected","Rejected"].map(o => <SelectItem key={o} value={o}>{o}</SelectItem>)}
             </SelectContent>
           </Select>
-          <Button variant="outline" size="sm" onClick={() => fetchCandidates()} className="border-white/20 text-white hover:bg-white/10 h-8">
+          <Button variant="outline" size="sm" onClick={() => fetchCandidates()} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white h-8">
             <RefreshCw className="w-3.5 h-3.5 mr-1" /> Refresh
           </Button>
-          <Button variant="outline" size="sm" onClick={exportCSV} className="border-white/20 text-white hover:bg-white/10 h-8">
+          <Button variant="outline" size="sm" onClick={exportCSV} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white h-8">
             <Download className="w-3.5 h-3.5 mr-1" /> Export CSV
           </Button>
         </div>

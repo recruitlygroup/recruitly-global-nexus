@@ -25,7 +25,7 @@ import { computeChance } from "@/components/wisescore/engine";
 const db = supabase as unknown as SupabaseClient;
 const field = "bg-white/5 border-white/10 text-white";
 const amber = "bg-[#fbbf24] text-[#0a192f] hover:bg-[#f59e0b]";
-const outline = "border-white/20 text-white hover:bg-white/10";
+const outline = "bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white";
 
 interface Demographic { id: string; label: string; nationalities: string[]; no_english_penalty: number; acceptance_adjust: number; is_default: boolean; is_active: boolean; sort_order: number }
 const EMPTY_DEMO: Omit<Demographic, "id"> = { label: "", nationalities: [], no_english_penalty: 0, acceptance_adjust: 0, is_default: false, is_active: true, sort_order: 10 };

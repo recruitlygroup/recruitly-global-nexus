@@ -195,7 +195,7 @@ const AdminPartnersTab = () => {
 
       {/* Refresh */}
       <div className="flex justify-end">
-        <Button variant="outline" size="sm" onClick={fetchPartners} disabled={refreshing} className="border-white/20 text-white hover:bg-white/10">
+        <Button variant="outline" size="sm" onClick={fetchPartners} disabled={refreshing} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">
           <RefreshCw className={`w-3.5 h-3.5 mr-1.5 ${refreshing ? "animate-spin" : ""}`} /> Refresh
         </Button>
       </div>
@@ -271,7 +271,7 @@ const AdminPartnersTab = () => {
                             <span className="text-xs text-white/40 italic">Expand to verify ↓</span>
                           )}
                           {p.is_verified && (
-                            <Button size="sm" variant="outline" onClick={() => revokeVerified(p)} className="border-red-500/30 text-red-400 hover:bg-red-500/10 h-7 text-xs">
+                            <Button size="sm" variant="outline" onClick={() => revokeVerified(p)} className="bg-transparent border-red-500/30 text-red-400 hover:bg-red-500/10 h-7 text-xs">
                               <ShieldX className="w-3 h-3 mr-1" /> Revoke
                             </Button>
                           )}

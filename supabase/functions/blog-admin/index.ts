@@ -12,7 +12,7 @@
 
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://deno.land/x/supabase_js@2.45.1/mod.ts";
-import { z } from "https://esm.sh/zod@3.23.8";
+import { z } from "https://deno.land/x/zod@v3.23.8/mod.ts";
 
 const ALLOWED_ORIGINS = new Set([
   "https://www.recruitlygroup.com",
