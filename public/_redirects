@@ -1,0 +1,19 @@
+# Cloudflare Pages redirects. Real HTTP 301s for URLs that used to be (or are) client-side <Navigate> redirects in src/App.tsx.
+# Keep this list in step with the <Navigate>/<ExternalRedirect> routes there. No catch-all rule here: the SPA fallback must keep working.
+/education                          /student-recruitment                 301
+/educational-consultancy            /student-recruitment                 301
+/study-abroad                       /student-recruitment                 301
+/tours-and-travels                  /                                    301
+/solutions/permanent-placement      /solutions/permanent-recruitment     301
+/solutions/temporary-placement      /solutions/temporary-staffing        301
+/job-seekers/working-with-recruitly /job-seekers/working-with-us         301
+/employers/advantage                /employers/why-us                    301
+/employers/recruitment-hr-solutions /solutions/managed-services          301
+/employers/industry-sectors         /industries                          301
+/australia/skilled-trades           /specializations/skilled-trades-australia   301
+/new-zealand/skilled-trades         /specializations/skilled-trades-new-zealand 301
+/dashboard/italy-financial          /italy-financial-documents           301
+/job-seekers/companies/*            /job-seekers/companies               301
+/for-employers                      https://dashboard.recruitlygroup.com 301
+/apostille-services                 https://apostillesewa.com            301
+/services/verifydocs/*              https://apostillesewa.com            301

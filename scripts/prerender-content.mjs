@@ -47,6 +47,8 @@ function page({ title, description, url, ogType = "website", body, jsonLd = [], 
   h = h.replace("</head>", `${alt}${ld}</head>`);
   return h.replace('<div id="root"></div>', `<div id="root">${body}</div>`);
 }
+// Never publish a future date in structured data (dates in the future are rejected/ignored by search engines).
+const capDate = (d) => { if (!d) return d; const day = String(d).slice(0, 10); const today = new Date().toISOString().slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(day) && day > today ? today : d; };
 const write = (path, html) => { const dir = join(DIST, path); mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, "index.html"), html); };
 // Same safety rule as the runtime sanitiser: no scripts/styles/images in the static body.
 const clean = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, "").replace(/<img[^>]*>/gi, "");
@@ -68,7 +70,7 @@ try {
     write(`blog/${slug}`, page({
       title: `${p.title} | Recruitly Group`, description, url, ogType: "article",
       body: `<main><article><h1>${esc(p.title)}</h1>${p.date ? `<p><time datetime="${esc(p.date)}">${esc(p.date.slice(0, 10))}</time></p>` : ""}${bodyHtml}</article>${nav}</main>`,
-      jsonLd: [{ "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description, datePublished: p.date || undefined, mainEntityOfPage: url,
+      jsonLd: [{ "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description, datePublished: capDate(p.date) || undefined, mainEntityOfPage: url,
         author: { "@type": "Organization", name: "Recruitly Group" }, publisher: { "@type": "Organization", name: "Recruitly Group", url: SITE } }],
     }));
     blogs++;
@@ -86,7 +88,7 @@ try {
     write(`blog/${p.slug}`, page({
       title: `${p.title} | Recruitly Group`, description, url, ogType: "article",
       body: `<main><article><h1>${esc(p.title)}</h1>${published ? `<p><time datetime="${published}">${published.slice(0, 10)}</time></p>` : ""}${clean(p.content?.html ?? "")}</article>${nav}</main>`,
-      jsonLd: [{ "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description, datePublished: published, mainEntityOfPage: url,
+      jsonLd: [{ "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description, datePublished: capDate(published), mainEntityOfPage: url,
         author: { "@type": "Organization", name: "Recruitly Group" }, publisher: { "@type": "Organization", name: "Recruitly Group", url: SITE } }],
     }));
     statics++;

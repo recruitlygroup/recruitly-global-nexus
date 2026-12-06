@@ -14,6 +14,7 @@
 
 import { readFileSync, writeFileSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
+import { fetchAllRows } from "./lib/supabase-rest.mjs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -26,6 +27,7 @@ const esc = (s) =>
 
 const entries = new Map(); // path -> { lastmod?, changefreq?, priority }
 const add = (path, priority, changefreq, lastmod) => {
+  if (lastmod && lastmod > TODAY) lastmod = TODAY; // a future <lastmod> makes search engines distrust the whole sitemap
   if (!entries.has(path)) entries.set(path, { priority, changefreq, lastmod });
 };
 
@@ -98,18 +100,27 @@ if (existsSync(join(ROOT, "src/data/italy/generated.json"))) {
   for (const u of italy.universities) add(`/study-in-italy/universities/${u.slug}`, "0.6", "weekly", lm);
 }
 
-// 4) Carry over DB-driven entries (/universities/*, /study-abroad*) from the current file.
+// 4) DB-driven entries. /study-abroad/<country> comes from COUNTRY_LIST (same data the page uses).
+//    /universities/<slug> is read from Supabase at build time so deleted records drop out of the sitemap. If the database
+//    cannot be read (offline build, missing env), fall back to carrying the previous entries over unchanged.
+const gen = readFileSync(join(ROOT, "src/data/generated.ts"), "utf8");
+for (const m of gen.matchAll(/"slug":\s*"([a-z0-9-]+)"/g)) add(`/study-abroad/${m[1]}`, "0.6", "monthly");
 let carried = [];
-if (existsSync(OUT)) {
+const dbUnis = await fetchAllRows("universities", "slug", "slug.asc");
+if (dbUnis && dbUnis.length >= 100) {
+  for (const u of dbUnis) if (/^[a-z0-9-]+$/.test(u.slug ?? "")) add(`/universities/${u.slug}`, "0.5", "monthly");
+  console.log(`generate-sitemap: ${dbUnis.length} universities read from the database`);
+} else if (existsSync(OUT)) {
   const prev = readFileSync(OUT, "utf8");
   carried = [...prev.matchAll(/<url>[\s\S]*?<\/url>/g)]
     .map((m) => m[0])
-    .filter((u) => /<loc>[^<]*\/(universities\/|study-abroad\/)/.test(u) && !/\/study-in-italy\//.test(u));
-}
-if (carried.length === 0) {
-  console.error("generate-sitemap: no /universities/ or /study-abroad entries found in the existing public/sitemap.xml.");
-  console.error("Refusing to overwrite it (would drop ~1,850 URLs). Restore the file from git and re-run.");
-  process.exit(1);
+    .filter((u) => /<loc>[^<]*\/universities\//.test(u) && !/\/study-in-italy\//.test(u));
+  if (carried.length === 0) {
+    console.error("generate-sitemap: database unreadable and no /universities/ entries in the existing public/sitemap.xml.");
+    console.error("Refusing to overwrite it (would drop ~1,800 URLs). Restore the file from git and re-run.");
+    process.exit(1);
+  }
+  console.warn(`generate-sitemap: database unreadable, carried over ${carried.length} /universities/ URLs unchanged.`);
 }
 
 // 5) Write

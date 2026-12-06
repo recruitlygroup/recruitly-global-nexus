@@ -350,7 +350,7 @@ const StudentDashboard = () => {
                   <GraduationCap className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
                   <h3 className="text-lg font-semibold text-foreground mb-2">Take Your WiseScore Assessment</h3>
                   <p className="text-muted-foreground mb-4">Find out which universities match your profile</p>
-                  <Button asChild><Link to="/educational-consultancy">Check My WiseScore <ArrowRight className="w-4 h-4 ml-2" /></Link></Button>
+                  <Button asChild><Link to="/student-recruitment">Check My WiseScore <ArrowRight className="w-4 h-4 ml-2" /></Link></Button>
                 </CardContent>
               </Card>
             )}
@@ -359,7 +359,7 @@ const StudentDashboard = () => {
               <Card><CardContent className="p-6">
                 <div className="flex items-center justify-between mb-4">
                   <h3 className="font-semibold text-foreground">Quick Summary</h3>
-                  <Link to="/educational-consultancy" className="text-sm text-primary hover:underline">Retake WiseScore →</Link>
+                  <Link to="/student-recruitment" className="text-sm text-primary hover:underline">Retake WiseScore →</Link>
                 </div>
                 <div className="grid grid-cols-2 md:grid-cols-4 gap-4 text-sm">
                   <div><span className="text-muted-foreground">Country</span><p className="font-medium">{wiseScore.target_country || "—"}</p></div>
@@ -382,7 +382,7 @@ const StudentDashboard = () => {
                 <Target className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
                 <h3 className="text-lg font-semibold mb-2">No Assessment Yet</h3>
                 <p className="text-muted-foreground mb-4">Complete your WiseScore to see admission analysis</p>
-                <Button asChild><Link to="/educational-consultancy">Take WiseScore <ArrowRight className="w-4 h-4 ml-2" /></Link></Button>
+                <Button asChild><Link to="/student-recruitment">Take WiseScore <ArrowRight className="w-4 h-4 ml-2" /></Link></Button>
               </CardContent></Card>
             ) : (
               <>
@@ -517,7 +517,7 @@ const StudentDashboard = () => {
                 <School className="w-12 h-12 text-muted-foreground mx-auto mb-4" />
                 <h3 className="text-lg font-semibold mb-2">Complete WiseScore First</h3>
                 <p className="text-muted-foreground mb-4">Take the assessment to get personalized university matches</p>
-                <Button asChild><Link to="/educational-consultancy">Check My WiseScore</Link></Button>
+                <Button asChild><Link to="/student-recruitment">Check My WiseScore</Link></Button>
               </CardContent></Card>
             )}
 

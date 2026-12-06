@@ -29,7 +29,7 @@ const ProgramsPage = () => {
   useSEO({
     title: `Study Programs${country ? ` in ${country}` : " Abroad"} | Recruitly Group`,
     description: "Search bachelor's and master's programs by country, level and field, with tuition and official links where available.",
-    canonicalUrl: `https://www.recruitlygroup.com/programs${country ? `?country=${encodeURIComponent(country)}` : ""}`,
+    canonicalUrl: "https://www.recruitlygroup.com/programs", // filter variants canonicalise to the base page
   });
 
   const set = (patch: Record<string, string | null>) => {

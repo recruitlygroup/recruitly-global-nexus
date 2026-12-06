@@ -98,7 +98,7 @@ After careful consideration, we regret to inform you that your application has n
 We encourage you to:
 👉 Keep your profile updated on our platform
 👉 Apply for other open positions
-👉 Improve your WiseScore at recruitlygroup.com/educational-consultancy
+👉 Improve your WiseScore at recruitlygroup.com/student-recruitment
 
 We will keep your profile on file for future opportunities.
 

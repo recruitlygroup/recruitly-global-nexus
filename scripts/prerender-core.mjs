@@ -1,0 +1,111 @@
+// scripts/prerender-core.mjs — runs after prerender-content.mjs ("postbuild").
+//
+// Gives every remaining indexable route its OWN static <head> (title, description, canonical, og:*) and a short crawlable body,
+// so Google no longer sees the homepage canonical in the raw HTML of /about, /jobs, /universities/<slug> and similar.
+//   1. Core pages        — literal titles below + PageSpec seo (InfoPage routes), legal pages, section hubs, roles, niche pages.
+//   2. /study-abroad/*   — from COUNTRY_LIST (same source as the page).
+//   3. /universities/*   — read from Supabase at build time (anon key). If the database cannot be read, these are skipped and
+//                          the sitemap keeps its previous entries (see generate-sitemap.mjs).
+// The React app still boots and replaces #root. Never overwrites a file an earlier prerender step already wrote.
+import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { createServer } from "vite";
+import { fetchAllRows } from "./lib/supabase-rest.mjs";
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const DIST = join(ROOT, "dist");
+const SITE = "https://www.recruitlygroup.com";
+const shellPath = join(DIST, "index.html");
+if (!existsSync(shellPath)) { console.error("prerender-core: dist/index.html missing, run `vite build` first."); process.exit(1); }
+const shell = readFileSync(shellPath, "utf8");
+
+const esc = (s) => String(s ?? "").replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+const setMeta = (html, attr, key, value) => {
+  const re = new RegExp(`(<meta\\s+${attr}="${key}"\\s+content=")[^"]*(")`);
+  return re.test(html) ? html.replace(re, (_, a, b) => `${a}${esc(value)}${b}`) : html;
+};
+let written = 0;
+const skipped = [];
+function emit(path, { title, description, body = "" }) {
+  const file = join(DIST, path, "index.html");
+  if (existsSync(file)) { skipped.push(path); return; } // an earlier step already wrote a richer page
+  const url = `${SITE}${path}`;
+  let h = shell.replace(/<title>[^<]*<\/title>/, () => `<title>${esc(title)}</title>`);
+  h = setMeta(h, "name", "description", description);
+  for (const k of ["og:title", "og:description"]) h = setMeta(h, "property", k, k === "og:title" ? title : description);
+  h = setMeta(h, "property", "og:url", url);
+  h = setMeta(h, "name", "twitter:title", title);
+  h = setMeta(h, "name", "twitter:description", description);
+  h = h.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
+  h = h.replace(/<meta\s+name="keywords"[^>]*>\s*/i, "");
+  h = h.replace('<div id="root"></div>', `<div id="root"><main><h1>${esc(title.replace(/\s*[|–-]\s*(Recruitly Group)\s*$/, ""))}</h1><p>${esc(description)}</p>${body}</main></div>`);
+  mkdirSync(join(DIST, path), { recursive: true });
+  writeFileSync(file, h);
+  written++;
+}
+
+const vite = await createServer({ root: ROOT, server: { middlewareMode: true }, appType: "custom", logLevel: "silent" });
+try {
+  // ---- 1. Core pages ----
+  const app = readFileSync(join(ROOT, "src/App.tsx"), "utf8");
+  const [{ SEEKER_PAGES }, { EMPLOYER_PAGES }, { COMPANY_PAGES }, { LEGAL }, { HUB_SECTIONS }, { homeEn }, { layoutEn }, { ROLES }, { NICHE_PAGES }, { COUNTRY_LIST }, { SITE: S }] = await Promise.all([
+    vite.ssrLoadModule("/src/data/pages/seekers.ts"), vite.ssrLoadModule("/src/data/pages/employers.ts"), vite.ssrLoadModule("/src/data/pages/company.ts"),
+    vite.ssrLoadModule("/src/data/pages/legal.ts"), vite.ssrLoadModule("/src/config/nav.ts"), vite.ssrLoadModule("/src/i18n/messages/home.ts"),
+    vite.ssrLoadModule("/src/i18n/messages/layout.ts"), vite.ssrLoadModule("/src/data/roles.ts"), vite.ssrLoadModule("/src/pages/niche/nicheData.ts"),
+    vite.ssrLoadModule("/src/data/generated.ts"), vite.ssrLoadModule("/src/config/site.ts"),
+  ]);
+  const t = { ...layoutEn, ...homeEn };
+  const INFO = { ...SEEKER_PAGES, ...EMPLOYER_PAGES, ...COMPANY_PAGES };
+
+  // Literal SEO from the page components (kept in step by hand; each line cites its source file).
+  const LITERAL = {
+    "/student-recruitment": ["Student Recruitment | Study in Europe & India – Recruitly Group", "Get expert guidance to study in Italy, Austria, Lithuania, Slovakia, Slovenia and India. WiseScore assessment, step-by-step country roadmaps, legalization and visa support."], // EducationalConsultancy.tsx
+    "/manpower-recruitment": ["Hire Top Talent from Bulgaria, Nepal, South Asia & the EU | Recruitly Group", "Recruitly Group is a Bulgarian-registered recruitment agency legally supplying skilled drivers, nurses, hospitality staff, engineers and artisans from Bulgaria, Nepal, South Asia and EU countries."], // ManpowerRecruitment.tsx
+    "/intern-recruitment": ["International Internships: Hospitality & Technical Tracks | Recruitly Group", "Pre-vetted interns from Nepal, India and the GCC for hospitality and technical roles in Greece, Cyprus, New Zealand, Australia, Japan and India. Zero placement fee to students. 2027 Intake open."], // InternRecruitment.tsx
+    "/jobs": ["International Job Board | Verified Jobs in Europe & GCC – Recruitly Group", "Browse verified job openings in Europe and GCC. Filter by country, category, and salary. Apply directly via WhatsApp or our secure application form."], // JobBoard.tsx
+    "/universities": ["Search Universities Abroad | Recruitly Group", "Search universities across Europe, Asia and North America. See official websites, admission requirements and programs."], // Universities.tsx
+    "/programs": ["Study Programs Abroad | Recruitly Group", "Search bachelor's and master's programs by country, level and field, with tuition and official links where available."], // Programs.tsx
+    "/blog": ["Blog | Tips on Study Abroad, Jobs & Travel – Recruitly Group", "Read expert articles on studying in Europe, overseas jobs, visa tips, apostille processes, and travel guides — all from Recruitly Group's blog."], // BlogArchive.tsx
+  };
+  const gm = readFileSync(join(ROOT, "src/pages/GermanyAusbildung.tsx"), "utf8").match(/useSEO\(\{\s*title:\s*"([^"]+)",\s*description:\s*"([^"]+)"/);
+  if (gm) LITERAL["/germany-ausbildung"] = [gm[1], gm[2]]; // read from the component so it cannot drift
+  for (const [p, [title, description]] of Object.entries(LITERAL)) emit(p, { title, description });
+
+  // InfoPage / LegalPage / SectionHub routes parsed from App.tsx
+  for (const m of app.matchAll(/<Route\s+path="([^":*]+)"\s+element=\{<InfoPage slug="([^"]+)"\s*\/>\}/g)) {
+    const spec = INFO[m[2]]; if (spec?.seo) emit(m[1], { title: spec.seo.title, description: spec.seo.description });
+  }
+  for (const m of app.matchAll(/<Route\s+path="([^":*]+)"\s+element=\{<LegalPage slug="([^"]+)"\s*\/>\}/g)) {
+    const d = LEGAL[m[2]]; if (d) emit(m[1], { title: `${d.title} | ${S.name}`, description: d.summary });
+  }
+  for (const m of app.matchAll(/<Route\s+path="([^":*]+)"\s+element=\{<SectionHub id="([^"]+)"\s*\/>\}/g)) {
+    const sec = HUB_SECTIONS[m[2]]; if (!sec) continue;
+    const [, ...items] = sec.items;
+    emit(m[1], { title: `${t[sec.labelKey]} | ${S.name}`, description: t[`hub.${m[2]}.sub`], body: `<ul>${items.filter((i) => !i.external).map((i) => `<li><a href="${esc(i.path)}">${esc(t[i.labelKey] ?? i.path)}</a></li>`).join("")}</ul>` });
+  }
+  for (const r of ROLES) if (t[`role.${r.slug}.title`]) emit(`/roles/${r.slug}`, { title: `${t[`role.${r.slug}.title`]} | ${S.name}`, description: t[`role.${r.slug}.sum`] });
+  for (const n of NICHE_PAGES) emit(`/specializations/${n.slug}`, { title: `${n.title} | Recruitly Group`, description: n.subtitle });
+
+  // ---- 2. /study-abroad/<country> ----
+  for (const c of COUNTRY_LIST) emit(`/study-abroad/${c.slug}`, { title: `Study in ${c.name}: Universities, Programs & Visa | Recruitly Group`, description: `Explore universities and programs in ${c.name}, with admission information and links to official university and immigration sources.`, body: `<p><a href="/universities">Search all universities</a></p>` });
+
+  // ---- 3. /universities/<slug> from the database ----
+  const unis = await fetchAllRows("universities", "slug,university_name,country,city,type,website_url", "slug.asc");
+  let uniCount = 0;
+  if (unis) {
+    for (const u of unis) {
+      if (!u.slug || !u.university_name) continue;
+      const where = [u.city, u.country, u.type].filter(Boolean).join(" · ");
+      emit(`/universities/${u.slug}`, {
+        title: `${u.university_name}, ${u.country} — Programs & Admission | Recruitly Group`,
+        description: `${u.university_name} in ${u.country}: official website, programs and admission information. Verify details with the university.`,
+        body: `<p>${esc(where)}</p>${u.website_url ? `<p><a href="${esc(u.website_url)}" rel="noopener noreferrer">Official website</a></p>` : ""}<p><a href="/universities">Search universities</a> · <a href="/programs">Search programs</a></p>`,
+      });
+      uniCount++;
+    }
+  }
+  console.log(`prerender-core: wrote ${written} pages (${uniCount} universities${unis ? "" : ": database not read, skipped"}); ${skipped.length} already existed`);
+} finally {
+  await vite.close();
+}

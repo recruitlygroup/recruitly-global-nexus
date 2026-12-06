@@ -21,7 +21,7 @@ const UniversitiesPage = () => {
   useSEO({
     title: country ? `Universities in ${country} | Recruitly Group` : "Search Universities Abroad | Recruitly Group",
     description: `Search universities${country ? ` in ${country}` : " across Europe, Asia and North America"}. See official websites, admission requirements and programs.`,
-    canonicalUrl: `https://www.recruitlygroup.com/universities${country ? `?country=${encodeURIComponent(country)}` : ""}`,
+    canonicalUrl: "https://www.recruitlygroup.com/universities", // filter variants canonicalise to the base page
   });
 
   const set = (patch: Record<string, string | null>) => {

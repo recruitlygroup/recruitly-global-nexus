@@ -52,7 +52,7 @@ const ProgramDetail = () => {
           {!official && <p className="text-sm text-muted-foreground mt-3">No official program link stored yet — search for this program on the university's website.</p>}
         </CardContent></Card>
         <Card><CardHeader><CardTitle className="text-lg">Your eligibility check</CardTitle></CardHeader><CardContent className="text-sm space-y-2">
-          {!answers ? <><p className="text-muted-foreground">Complete the free WiseScore profile to compare your profile with this university's stated minimums.</p><Button asChild size="sm"><Link to="/educational-consultancy">Start WiseScore</Link></Button></>
+          {!answers ? <><p className="text-muted-foreground">Complete the free WiseScore profile to compare your profile with this university's stated minimums.</p><Button asChild size="sm"><Link to="/student-recruitment">Start WiseScore</Link></Button></>
             : elig.overall === "unknown" ? <p>Not enough verified information to calculate this accurately. Please check the university's official admission and visa requirements.</p>
             : <p className="font-medium">{elig.overall === "likely" ? "You appear to meet the minimums we have on record." : "You may be below a stated minimum."}</p>}
           {elig.notes.map((n) => <p key={n} className="text-muted-foreground">{n}</p>)}

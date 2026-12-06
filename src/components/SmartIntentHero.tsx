@@ -36,7 +36,7 @@ const SERVICES = [
     subtitle: "University placement & visa guidance",
     icon: GraduationCap,
     color: "hsl(210 100% 50%)",
-    path: "/educational-consultancy",
+    path: "/student-recruitment",
     aiService: "education",
   },
   {
@@ -83,7 +83,7 @@ const PLACEHOLDERS = [
 const TRENDING = [
   { label: "Hire Talent Europe 🇪🇺", path: "/manpower-recruitment" },
   { label: "Caregiver Sourcing", path: "/manpower-recruitment" },
-  { label: "Study Abroad", path: "/educational-consultancy" },
+  { label: "Study Abroad", path: "/student-recruitment" },
   { label: "Agency Partnership", path: "/for-employers#agency-partner" },
   { label: "Apostille Docs", path: "/apostille-services" },
 ];
@@ -197,7 +197,7 @@ const SmartIntentHero = () => {
             size="lg"
             variant="outline"
             className="h-12 px-7 text-base border-accent/30 text-accent hover:bg-accent/5"
-            onClick={() => navigate("/educational-consultancy")}
+            onClick={() => navigate("/student-recruitment")}
           >
             Check My WiseScore <ArrowRight className="w-4 h-4 ml-1" />
           </Button>

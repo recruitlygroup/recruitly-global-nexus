@@ -13,7 +13,7 @@
     "photos": "node scripts/process-photos.mjs",
     "sitemap": "node scripts/build-italy-intel.mjs && node scripts/generate-sitemap.mjs",
     "italy:intel": "node scripts/build-italy-intel.mjs",
-    "postbuild": "node scripts/prerender-routes.mjs && node scripts/prerender-content.mjs",
+    "postbuild": "node scripts/prerender-routes.mjs && node scripts/prerender-content.mjs && node scripts/prerender-core.mjs",
     "check:au": "node scripts/check-au-todos.mjs"
   },
   "dependencies": {
