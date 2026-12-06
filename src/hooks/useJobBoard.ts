@@ -22,6 +22,10 @@ export interface Job {
   demand_level: 'HIGH' | 'NORMAL' | 'LOW';
   last_updated: string | null;
   created_at: string;
+  slug?: string | null;
+  summary?: string | null;
+  employer_name?: string | null;
+  deadline?: string | null;
 }
 
 export interface Terms {
@@ -56,6 +60,7 @@ export function useJobBoard() {
           supabase
             .from('job_listings')
             .select('*')
+            .eq('publish_state', 'published')
             .order('demand_level', { ascending: false })
             .order('last_updated', { ascending: false }),
           supabase.from('job_terms').select('*').order('country'),

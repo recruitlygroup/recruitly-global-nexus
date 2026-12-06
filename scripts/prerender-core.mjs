@@ -105,7 +105,22 @@ try {
       uniCount++;
     }
   }
-  console.log(`prerender-core: wrote ${written} pages (${uniCount} universities${unis ? "" : ": database not read, skipped"}); ${skipped.length} already existed`);
+  // ---- 4. /jobs/<slug>: published, open opportunities (needs the opportunities migration; otherwise skipped) ----
+  const jobs = await fetchAllRows("job_listings", "slug,job_title,country,summary,description,employer_name,category,salary_display,responsibilities", "slug.asc", "publish_state=eq.published&slug=not.is.null");
+  let jobCount = 0;
+  if (jobs) {
+    for (const j of jobs) {
+      if (!j.slug || !j.job_title) continue;
+      const resp = (j.responsibilities ?? "").split(/\r?\n/).map((l) => l.replace(/^[-•*\s]+/, "").trim()).filter(Boolean).slice(0, 8);
+      emit(`/jobs/${j.slug}`, {
+        title: `${j.job_title} in ${j.country} | Recruitly Group`,
+        description: (j.summary || `${j.job_title} in ${j.country}. Placement is free for workers. Apply with Recruitly Group.`).slice(0, 300),
+        body: `<h1>${esc(j.job_title)} — ${esc(j.country)}</h1>${j.employer_name ? `<p>${esc(j.employer_name)}</p>` : ""}${j.summary ? `<p>${esc(j.summary)}</p>` : ""}${j.salary_display ? `<p>Salary: ${esc(j.salary_display)}</p>` : ""}${j.description ? `<p>${esc(j.description)}</p>` : ""}${resp.length ? `<ul>${resp.map((r) => `<li>${esc(r)}</li>`).join("")}</ul>` : ""}<p><a href="/jobs">All jobs</a></p>`,
+      });
+      jobCount++;
+    }
+  }
+  console.log(`prerender-core: wrote ${written} pages (${uniCount} universities${unis ? "" : ": database not read, skipped"}; ${jobCount} jobs); ${skipped.length} already existed`);
 } finally {
   await vite.close();
 }

@@ -600,6 +600,26 @@ export type Database = {
           total_vacancies: number
           updated_at: string | null
           vacancies: number | null
+          slug: string | null
+          opportunity_type: string | null
+          employer_name: string | null
+          employer_country: string | null
+          source_country: string | null
+          summary: string | null
+          description: string | null
+          responsibilities: string | null
+          min_experience_years: number | null
+          skills: string | null
+          languages: Json | null
+          contract_period: string | null
+          working_hours: string | null
+          accommodation: string | null
+          food: string | null
+          transport: string | null
+          start_date: string | null
+          deadline: string | null
+          publish_state: string | null
+          published_at: string | null
         }
         Insert: {
           category?: string | null
@@ -621,6 +641,26 @@ export type Database = {
           total_vacancies?: number
           updated_at?: string | null
           vacancies?: number | null
+          slug?: string | null
+          opportunity_type?: string | null
+          employer_name?: string | null
+          employer_country?: string | null
+          source_country?: string | null
+          summary?: string | null
+          description?: string | null
+          responsibilities?: string | null
+          min_experience_years?: number | null
+          skills?: string | null
+          languages?: Json | null
+          contract_period?: string | null
+          working_hours?: string | null
+          accommodation?: string | null
+          food?: string | null
+          transport?: string | null
+          start_date?: string | null
+          deadline?: string | null
+          publish_state?: string | null
+          published_at?: string | null
         }
         Update: {
           category?: string | null
@@ -642,6 +682,26 @@ export type Database = {
           total_vacancies?: number
           updated_at?: string | null
           vacancies?: number | null
+          slug?: string | null
+          opportunity_type?: string | null
+          employer_name?: string | null
+          employer_country?: string | null
+          source_country?: string | null
+          summary?: string | null
+          description?: string | null
+          responsibilities?: string | null
+          min_experience_years?: number | null
+          skills?: string | null
+          languages?: Json | null
+          contract_period?: string | null
+          working_hours?: string | null
+          accommodation?: string | null
+          food?: string | null
+          transport?: string | null
+          start_date?: string | null
+          deadline?: string | null
+          publish_state?: string | null
+          published_at?: string | null
         }
         Relationships: []
       }

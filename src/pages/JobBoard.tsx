@@ -10,6 +10,7 @@
  * 6. All filters, table, search, terms modal UNCHANGED
  */
 
+import { Link } from "react-router-dom";
 import { useState, useMemo, useRef } from "react";
 import { useSEO } from "@/hooks/useSEO";
 import { motion, AnimatePresence } from "framer-motion";
@@ -103,8 +104,8 @@ const EMPTY_FORM: ApplyFormData = {
   whatsapp: "", telegram: "", position_applied: "", cv_file: null,
 };
 
-function ApplyFormModal({ open, onClose, jobTitle, country }: {
-  open: boolean; onClose: () => void; jobTitle: string; country: string;
+export function ApplyFormModal({ open, onClose, jobTitle, country, listingId }: {
+  open: boolean; onClose: () => void; jobTitle: string; country: string; listingId?: string;
 }) {
   const [form, setForm] = useState<ApplyFormData>({ ...EMPTY_FORM, position_applied: jobTitle });
   const [step, setStep] = useState<"form" | "success">("form");
@@ -140,7 +141,8 @@ function ApplyFormModal({ open, onClose, jobTitle, country }: {
         position_applied: form.position_applied,
         country_applied: country,
         status: "pending",
-      });
+        ...(listingId ? { applied_listing_id: listingId } : {}),
+      } as any);
       if (error) throw error;
 
       // 2. If CV provided, send to team via WhatsApp deep-link + show instruction
@@ -389,6 +391,11 @@ function JobRow({ job, index, isExpanded, onToggle, terms }: {
                 <span><strong className="text-foreground">Last Updated:</strong> {job.last_updated}</span>
                 <span><strong className="text-foreground">Salary:</strong> {job.salary_display}</span>
                 <span><strong className="text-foreground">Gender:</strong> {job.gender}</span>
+                {job.slug && (
+                  <Button asChild variant="outline" size="sm" className="gap-1.5">
+                    <Link to={`/jobs/${job.slug}`} onClick={e => e.stopPropagation()}>Full details</Link>
+                  </Button>
+                )}
                 <Button variant="outline" size="sm" onClick={() => setShowTerms(true)} className="gap-1.5">
                   📋 View Terms & Conditions
                 </Button>
@@ -409,6 +416,7 @@ function JobRow({ job, index, isExpanded, onToggle, terms }: {
         onClose={() => setShowApplyForm(false)}
         jobTitle={job.job_title}
         country={job.country}
+        listingId={job.id}
       />
     </>
   );

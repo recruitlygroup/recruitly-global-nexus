@@ -107,6 +107,12 @@ if (existsSync(join(ROOT, "src/data/italy/generated.json"))) {
 const gen = readFileSync(join(ROOT, "src/data/generated.ts"), "utf8");
 for (const m of gen.matchAll(/"slug":\s*"([a-z0-9-]+)"/g)) add(`/study-abroad/${m[1]}`, "0.6", "monthly");
 let carried = [];
+// Published, open job opportunities (needs the opportunities migration; silently skipped if the columns are missing).
+const dbJobs = await fetchAllRows("job_listings", "slug,updated_at", "slug.asc", "publish_state=eq.published&status=ilike.open&slug=not.is.null");
+if (dbJobs) {
+  for (const j of dbJobs) if (/^[a-z0-9-]+$/.test(j.slug ?? "")) add(`/jobs/${j.slug}`, "0.7", "weekly", (j.updated_at ?? "").slice(0, 10) || undefined);
+  console.log(`generate-sitemap: ${dbJobs.length} job pages read from the database`);
+}
 const dbUnis = await fetchAllRows("universities", "slug", "slug.asc");
 if (dbUnis && dbUnis.length >= 100) {
   for (const u of dbUnis) if (/^[a-z0-9-]+$/.test(u.slug ?? "")) add(`/universities/${u.slug}`, "0.5", "monthly");

@@ -31,7 +31,8 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import { useToast } from "@/hooks/use-toast";
-import { Plus, Pencil, Trash2, RefreshCw, Loader2, Search } from "lucide-react";
+import { Plus, Pencil, Trash2, RefreshCw, Loader2, Search, FileText } from "lucide-react";
+import OpportunityEditor from "./OpportunityEditor";
 
 interface Job {
   id: string;
@@ -49,6 +50,7 @@ interface Job {
   status: string;
   demand_level: string;
   last_updated: string | null;
+  publish_state?: string | null;
 }
 
 const EMPTY_JOB: Omit<Job, "id"> = {
@@ -95,6 +97,7 @@ export default function AdminJobsTab() {
   const [deleteId, setDeleteId] = useState<string | null>(null);
   const [form, setForm] = useState<Omit<Job, "id"> & { id?: string }>(EMPTY_JOB);
   const [isEdit, setIsEdit] = useState(false);
+  const [detailId, setDetailId] = useState<string | null>(null);
 
   const fetchJobs = async () => {
     setLoading(true);
@@ -240,7 +243,7 @@ export default function AdminJobsTab() {
           <Table>
             <TableHeader>
               <TableRow className="border-white/10 hover:bg-white/0">
-                {["Country","Category","Job Title","Vacancies","Salary","Status","Demand","Actions"].map((h) => (
+                {["Country","Category","Job Title","Vacancies","Salary","Status","Page","Demand","Actions"].map((h) => (
                   <TableHead key={h} className="text-white/60 text-xs">{h}</TableHead>
                 ))}
               </TableRow>
@@ -264,12 +267,20 @@ export default function AdminJobsTab() {
                     </button>
                   </TableCell>
                   <TableCell>
+                    <Badge className={(job.publish_state ?? "published") === "published" ? "bg-green-500/20 text-green-400 border-green-500/30" : "bg-yellow-500/20 text-yellow-300 border-yellow-500/30"}>
+                      {job.publish_state ?? "published"}
+                    </Badge>
+                  </TableCell>
+                  <TableCell>
                     <Badge className={job.demand_level === "HIGH" ? "bg-orange-500/20 text-orange-400 border-orange-500/30" : "bg-white/10 text-white/60 border-white/20"}>
                       {job.demand_level}
                     </Badge>
                   </TableCell>
                   <TableCell>
                     <div className="flex gap-2">
+                      <button onClick={() => setDetailId(job.id)} title="Role, eligibility, logistics and publishing" className="text-[#fbbf24] hover:text-yellow-300 transition-colors">
+                        <FileText className="w-4 h-4" />
+                      </button>
                       <button onClick={() => openEdit(job)} className="text-blue-400 hover:text-blue-300 transition-colors">
                         <Pencil className="w-4 h-4" />
                       </button>
@@ -282,13 +293,15 @@ export default function AdminJobsTab() {
               ))}
               {filtered.length === 0 && (
                 <TableRow>
-                  <TableCell colSpan={8} className="text-center text-white/40 py-8">No jobs found</TableCell>
+                  <TableCell colSpan={9} className="text-center text-white/40 py-8">No jobs found</TableCell>
                 </TableRow>
               )}
             </TableBody>
           </Table>
         </div>
       )}
+
+      <OpportunityEditor jobId={detailId} onClose={() => setDetailId(null)} onSaved={fetchJobs} />
 
       {/* Add/Edit Modal */}
       <Dialog open={modalOpen} onOpenChange={setModalOpen}>
