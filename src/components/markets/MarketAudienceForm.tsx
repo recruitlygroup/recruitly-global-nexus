@@ -4,7 +4,7 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { CheckCircle2, Loader2, Send } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { submitB2bLead } from "@/lib/leadSubmit";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -38,26 +38,10 @@ const MarketAudienceForm = ({ market = "australia", defaultContactType, sourcePa
     if (!f.contactType) return setError("Please tell us whether you are a direct employer or a licensed agency.");
     if (pools.length === 0) return setError("Select at least one sourcing pool.");
     setError(""); setSubmitting(true);
-    const { data, error: err } = await supabase.functions.invoke("submit-b2b-lead", {
-      body: { market, ...f, pools, sourcePage: sourcePage ?? window.location.pathname },
-    });
+    const result = await submitB2bLead({ market, ...f, pools, sourcePage: sourcePage ?? window.location.pathname });
     setSubmitting(false);
-    if (err || (data && data.error)) {
-      // Show the real reason so problems are diagnosable (status code + server message when available).
-      let reason = (data && data.error) || "";
-      let status = "";
-      const ctx = (err as { context?: Response } | null)?.context;
-      if (ctx && typeof ctx.json === "function") {
-        status = ` (code ${ctx.status})`;
-        try { const body = await ctx.clone().json(); reason = body?.error || body?.message || reason; } catch { /* no JSON body */ }
-      } else if (err) {
-        reason = "the form service could not be reached (it may not be deployed on this Supabase project)";
-      }
-      console.error("submit-b2b-lead failed", err, data);
-      setError(`We couldn't send your enquiry${reason ? `: ${reason}` : ""}${status}. Please email us or message us on WhatsApp.`);
-      return;
-    }
-    void notifyTeam(`Recruitly ${cfg.name} enquiry`, {
+    if (result.ok === false) { setError(result.error); return; }
+    if (result.via === "database") void notifyTeam(`Recruitly ${cfg.name} enquiry`, {
       subject: `New ${f.contactType === "licensed_agency" ? "agency" : "employer"} enquiry (${cfg.name}): ${f.companyName}`,
       name: f.contactName, email: f.email, phone: f.phone, company: f.companyName, abn: f.abn,
       contact_type: f.contactType, trade: f.trade, workers_needed: f.workersNeeded, timeframe: f.timeframe,

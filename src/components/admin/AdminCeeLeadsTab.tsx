@@ -45,14 +45,19 @@ const AdminCeeLeadsTab = () => {
   const [filter, setFilter] = useState<Filter>("all");
   const [noteDraft, setNoteDraft] = useState<Record<string, string>>({});
 
+  const [source, setSource] = useState<"function" | "database">("function");
   const load = useCallback(async () => {
     setRefreshing(true);
     try {
+      // Preferred: the admin-actions function. If it is down, read the table directly (admin row-level security).
       const { data, error } = await supabase.functions.invoke("admin-actions", { body: { action: "get_cee_leads" } });
-      if (error) throw error;
-      setRows((data?.leads ?? []) as LeadRow[]);
-    } catch {
-      toast({ title: "Error", description: "Failed to load CEE leads", variant: "destructive" });
+      if (!error && data?.leads) { setRows(data.leads as LeadRow[]); setSource("function"); return; }
+      const direct = await supabase.from("intent_leads").select("*").filter("metadata->>source", "eq", "cee-predictor-india")
+        .order("created_at", { ascending: false }).limit(1000);
+      if (direct.error) throw direct.error;
+      setRows((direct.data ?? []) as unknown as LeadRow[]); setSource("database");
+    } catch (e) {
+      toast({ title: "Could not load CEE leads", description: e instanceof Error ? e.message : "Check that the admin access migration has been run.", variant: "destructive" });
     } finally { setLoading(false); setRefreshing(false); }
   }, [toast]);
   useEffect(() => { void load(); }, [load]);
@@ -65,11 +70,24 @@ const AdminCeeLeadsTab = () => {
   const update = async (id: string, patch: { status?: string; note?: string }) => {
     try {
       const { error } = await supabase.functions.invoke("admin-actions", { body: { action: "update_cee_lead", lead_row_id: id, ...patch } });
-      if (error) throw error;
+      if (error) {
+        // Fallback: update the row directly (admins only, enforced by row-level security).
+        const row = rows.find((r) => r.id === id);
+        const upd: Record<string, unknown> = { updated_at: new Date().toISOString() };
+        if (patch.status) upd.status = patch.status;
+        if (patch.note?.trim()) {
+          const meta = (row?.metadata ?? {}) as Record<string, unknown>;
+          const notes = Array.isArray(meta.notes) ? [...meta.notes] : [];
+          notes.push({ at: new Date().toISOString(), by: "admin", text: patch.note.trim().slice(0, 1000) });
+          upd.metadata = { ...meta, notes };
+        }
+        const { error: e2 } = await supabase.from("intent_leads").update(upd as never).eq("id", id);
+        if (e2) throw e2;
+      }
       toast({ title: "Saved" });
       if (patch.note) setNoteDraft((d) => ({ ...d, [id]: "" }));
       await load();
-    } catch { toast({ title: "Error", description: "Could not update lead", variant: "destructive" }); }
+    } catch (e) { toast({ title: "Could not update lead", description: e instanceof Error ? e.message : undefined, variant: "destructive" }); }
   };
 
   const exportCSV = () => {

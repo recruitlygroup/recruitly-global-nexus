@@ -64,6 +64,7 @@ export default function AdminBlogTab() {
   const [slugEdited, setSlugEdited] = useState(false);
   const [preview, setPreview] = useState(false);
   const [errors, setErrors] = useState<Record<string, string>>({});
+  const [loadError, setLoadError] = useState<string | null>(null);
 
   const isEditing = !!form.originalSlug;
 
@@ -72,12 +73,9 @@ export default function AdminBlogTab() {
     try {
       const data = await listAdminPosts();
       setPosts(data);
+      setLoadError(null);
     } catch (err) {
-      toast({
-        title: "Failed to load posts",
-        description: err instanceof Error ? err.message : "Unknown error",
-        variant: "destructive",
-      });
+      setLoadError(err instanceof Error ? err.message : "Unknown error");
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -219,6 +217,16 @@ export default function AdminBlogTab() {
       {loading ? (
         <div className="flex items-center justify-center py-16 text-white/40">
           <Loader2 className="w-5 h-5 animate-spin mr-2" /> Loading posts…
+        </div>
+      ) : loadError ? (
+        <div className="rounded-xl border border-amber-500/30 bg-amber-500/10 p-5 text-sm text-amber-100 space-y-2">
+          <p className="font-semibold">The blog service did not answer, so posts cannot be loaded or published right now.</p>
+          <p className="text-amber-100/80">Technical message: {loadError}</p>
+          <ol className="list-decimal pl-5 space-y-1 text-amber-100/80">
+            <li>Open the <strong>System</strong> tab here and check <code>blog-admin</code>.</li>
+            <li>In Supabase, open Edge Functions, Logs for <code>blog-admin</code>, and deploy it if it is missing: <code>supabase functions deploy blog-admin</code>.</li>
+            <li>Check the function secrets for your GitHub repository access (token, owner, repo and branch).</li>
+          </ol>
         </div>
       ) : posts.length === 0 ? (
         <div className="text-center py-16 text-white/40 text-sm">No posts yet. Click "New Post" to write your first one.</div>

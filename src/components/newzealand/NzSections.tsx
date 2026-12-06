@@ -1,10 +1,10 @@
 // Presentational sections for the New Zealand employer hub.
+import { submitB2bLead } from "@/lib/leadSubmit";
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, Download, Loader2, Printer, ShieldCheck } from "lucide-react";
 import { Icon } from "@/components/blocks/Icon";
 import type { IconName } from "@/components/blocks/icons";
-import { supabase } from "@/integrations/supabase/client";
 import { notifyTeam } from "@/lib/notifyTeam";
 import { track } from "@/lib/track";
 import { NZ_FACTS, type NzCandidate } from "@/data/nzFacts";
@@ -127,13 +127,13 @@ export const NzGuideGate = () => {
     if (company.trim().length < 2) { setErr("Enter your company name."); return; }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim())) { setErr("Enter a valid work email."); return; }
     setBusy(true);
-    const { data, error } = await supabase.functions.invoke("submit-b2b-lead", { body: {
+    const result = await submitB2bLead({
       market: "newzealand", contactType: "direct_employer", companyName: company.trim(), contactName: "Guide download", email: email.trim(),
       trade: "Hiring guide download", workersNeeded: "n/a", timeframe: "n/a", pools: ["nepal", "bulgaria", "eu"], message: `Downloaded: ${NZ_GUIDE.title}`,
-      sourcePage: "/new-zealand#guide", honeypot: hp } });
+      sourcePage: "/new-zealand#guide", honeypot: hp });
     setBusy(false);
-    if (error || data?.error) { setErr(data?.error || "We could not unlock the guide. Please try again."); return; }
-    void notifyTeam("Recruitly New Zealand guide", { subject: `NZ guide download: ${company}`, email, company, message: NZ_GUIDE.title });
+    if (result.ok === false) { setErr(result.error); return; }
+    if (result.via === "database") void notifyTeam("Recruitly New Zealand guide", { subject: `NZ guide download: ${company}`, email, company, message: NZ_GUIDE.title });
     track("generate_lead", { market: "newzealand", form: "guide" }); track("nz_guide_unlock");
     setOpen(true);
   };
