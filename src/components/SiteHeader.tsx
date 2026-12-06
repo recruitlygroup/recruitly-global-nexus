@@ -77,7 +77,7 @@ const SiteHeader = () => {
     .map((e) => (e.type === "dropdown" ? e.section : null))
     .find((s): s is NavSection => !!s && s.id === openId);
 
-  const navLink = "flex h-16 items-center gap-1 border-b-2 px-3 text-[15px] font-semibold transition-colors xl:px-4";
+  const navLink = "flex h-16 whitespace-nowrap items-center gap-1 border-b-2 px-3 text-[15px] font-semibold transition-colors xl:px-4";
   const stateCls = (on: boolean) => (on ? "border-primary text-primary" : "border-transparent text-foreground hover:text-primary");
   const topLink = "text-[13px] font-medium text-white/80 transition-colors hover:text-white";
 

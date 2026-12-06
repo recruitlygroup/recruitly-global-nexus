@@ -93,25 +93,21 @@ export interface MenuDef {
   faq: NavItem;
 }
 
+/** "Why Recruitly" now also carries the former "How We Work" items (one dropdown instead of two). */
 const WHY_SECTION: NavSection = {
-  id: "why", labelKey: "menu.why", basePaths: ["/why-recruitly", "/employers/why-us", "/about", "/employers/jobs-for-refugees"],
+  id: "why", labelKey: "menu.why",
+  basePaths: ["/why-recruitly", "/employers/why-us", "/about", "/employers/jobs-for-refugees", "/employers/how-we-work", "/employers/small-business-support", "/employers/mvp", "/solutions/onsite-management", "/career-center", "/offices"],
   items: [
-    { labelKey: "menu.why",       path: "/why-recruitly" },
-    { labelKey: "menu.advantage", path: "/employers/why-us" },
-    { labelKey: "menu.whoWeAre",  path: "/about" },
-    { labelKey: "menu.refugees",  path: "/employers/jobs-for-refugees" },
-  ],
-};
-
-const HOW_SECTION: NavSection = {
-  id: "how", labelKey: "menu.how", basePaths: ["/employers/how-we-work", "/employers/small-business-support", "/employers/mvp", "/solutions/onsite-management", "/career-center", "/offices"],
-  items: [
+    { labelKey: "menu.why",           path: "/why-recruitly" },
+    { labelKey: "menu.advantage",     path: "/employers/why-us" },
     { labelKey: "menu.how",           path: "/employers/how-we-work" },
+    { labelKey: "menu.whoWeAre",      path: "/about" },
     { labelKey: "menu.smallBiz",      path: "/employers/small-business-support" },
     { labelKey: "menu.mvp",           path: "/employers/mvp" },
     { labelKey: "menu.onsite",        path: "/solutions/onsite-management" },
     { labelKey: "menu.careerCenter",  path: "/career-center" },
     { labelKey: "menu.branches",      path: "/offices" },
+    { labelKey: "menu.refugees",      path: "/employers/jobs-for-refugees" },
   ],
 };
 
@@ -143,7 +139,7 @@ const AUSTRALIA_SECTION: NavSection = {
 };
 
 /** New Zealand B2B market (employers + recruitment agencies). English-only labels; Bulgarian falls back to English. */
-const NEW_ZEALAND_SECTION: NavSection = {
+export const NEW_ZEALAND_SECTION: NavSection = {
   id: "newzealand", labelKey: "menu.newzealand", basePaths: ["/new-zealand", "/specializations/skilled-trades-new-zealand"],
   items: [
     { labelKey: "menu.nzOverview",  path: "/new-zealand" },
@@ -178,6 +174,38 @@ export const RESOURCES_SECTION: NavSection = {
   ],
 };
 
+/** One "Markets" dropdown for the two country B2B hubs (their other pages are linked from each hub). */
+const MARKETS_SECTION: NavSection = {
+  id: "markets", labelKey: "menu.markets", basePaths: ["/australia", "/new-zealand", "/specializations/skilled-trades-australia", "/specializations/skilled-trades-new-zealand"],
+  items: [
+    { labelKey: "menu.auOverview",   path: "/australia" },
+    { labelKey: "menu.mkAuEmployers", path: "/australia/for-employers" },
+    { labelKey: "menu.mkAuVisa",     path: "/australia/visa-pathways-overview" },
+    { labelKey: "menu.nzOverview",   path: "/new-zealand" },
+    { labelKey: "menu.mkNzEmployers", path: "/new-zealand/for-employers" },
+    { labelKey: "menu.mkNzVisa",     path: "/new-zealand/visa-pathways-overview" },
+  ],
+};
+
+const ITALY_SECTION: NavSection = {
+  id: "italy", labelKey: "menu.italy", basePaths: ["/study-in-italy"],
+  items: [
+    { labelKey: "menu.italyHub",          path: "/study-in-italy" },
+    { labelKey: "menu.italyDeadlines",    path: "/study-in-italy/deadlines" },
+    { labelKey: "menu.italyScholarships", path: "/study-in-italy/scholarships" },
+    { labelKey: "menu.italyUniversities", path: "/study-in-italy/universities" },
+  ],
+};
+
+const CEE_SECTION: NavSection = {
+  id: "cee", labelKey: "menu.cee", basePaths: ["/cee", "/ne/cee"],
+  items: [
+    { labelKey: "menu.ceeResult",   path: "/cee/result-2083" },
+    { labelKey: "menu.ceeColleges", path: "/cee/mbbs-colleges-nepal" },
+    { labelKey: "menu.ceeIndia",    path: "/student-recruitment/india" },
+  ],
+};
+
 /** Section pages rendered by <SectionHub/> (overview page of each dropdown). */
 export const HUB_SECTIONS: Record<string, NavSection> = {
   why: WHY_SECTION,
@@ -191,11 +219,9 @@ export const MENUS: Record<AudienceId, MenuDef> = {
   manpower: {
     entries: [
       { type: "dropdown", section: WHY_SECTION },
-      { type: "dropdown", section: HOW_SECTION },
       { type: "dropdown", section: SOLUTIONS_SECTION },
       { type: "dropdown", section: INDUSTRIES_SECTION },
-      { type: "dropdown", section: AUSTRALIA_SECTION },
-      { type: "dropdown", section: NEW_ZEALAND_SECTION },
+      { type: "dropdown", section: MARKETS_SECTION },
     ],
     faq: { labelKey: "menu.faq", path: "/employers/faq" },
   },
@@ -203,12 +229,9 @@ export const MENUS: Record<AudienceId, MenuDef> = {
     entries: [
       { type: "link", item: { labelKey: "menu.universities", path: "/universities" } },
       { type: "link", item: { labelKey: "menu.programs",     path: "/programs" } },
-      { type: "link", item: { labelKey: "menu.studyAbroad",  path: "/student-recruitment" } },
       { type: "link", item: { labelKey: "menu.wiseScore",    path: "/wisescore" } },
-      { type: "link", item: { labelKey: "menu.italyDeadlines", path: "/study-in-italy/deadlines" } },
-      { type: "link", item: { labelKey: "menu.italyScholarships", path: "/study-in-italy/scholarships" } },
-      { type: "link", item: { labelKey: "menu.ceeResult",    path: "/cee/result-2083" } },
-      { type: "link", item: { labelKey: "menu.ceeColleges",  path: "/cee/mbbs-colleges-nepal" } },
+      { type: "dropdown", section: ITALY_SECTION },
+      { type: "dropdown", section: CEE_SECTION },
       { type: "link", item: { labelKey: "nav.blog",          path: "/blog" } },
     ],
     faq: { labelKey: "menu.faq", path: "/job-seekers/faq" },
@@ -226,7 +249,8 @@ export const MENUS: Record<AudienceId, MenuDef> = {
 
 /** Right-hand header links (all audiences). Contact is rendered as the action button. */
 export const HEADER_RESOURCES: NavItem = { labelKey: "menu.resources", path: "/resources" };
-export const HEADER_CONTACT: NavItem = { labelKey: "menu.contact", path: "/contact" };
+/** The single persistent action button in the header (and mobile menu). */
+export const HEADER_CONTACT: NavItem = { labelKey: "menu.talk", path: "/contact" };
 
 export const SOLUTION_ITEMS: NavItem[] = SOLUTIONS_SECTION.items.slice(1);
 export const INDUSTRY_ITEMS: NavItem[] = INDUSTRIES_SECTION.items.slice(1);
