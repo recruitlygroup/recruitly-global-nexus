@@ -198,8 +198,8 @@ export function ApplyFormModal({ open, onClose, jobTitle, country, listingId }: 
               </div>
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <Label htmlFor="af-wa">WhatsApp Number</Label>
-                  <Input id="af-wa" type="tel" placeholder="+977..." value={form.whatsapp} onChange={set("whatsapp")} />
+                  <Label htmlFor="af-wa">WhatsApp Number <span className="text-destructive">*</span></Label>
+                  <Input id="af-wa" type="tel" required placeholder="+977..." value={form.whatsapp} onChange={set("whatsapp")} />
                 </div>
                 <div>
                   <Label htmlFor="af-tg">Telegram Number</Label>
