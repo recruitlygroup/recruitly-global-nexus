@@ -38,6 +38,8 @@ interface Application {
   created_at: string;
   applied_listing_id?: string | null;
   tracking_code?: string | null;
+  employer_decision?: string | null;
+  employer_note?: string | null;
 }
 
 const STATUS_OPTIONS = ALL_STATUSES;
@@ -291,6 +293,11 @@ export default function AdminJobApplicationsTab() {
                     <Badge className={STATUS_COLORS[app.status] ?? "bg-white/10 text-white/60"}>
                       {STATUS_LABEL[app.status] ?? app.status}
                     </Badge>
+                    {app.employer_decision && (
+                      <span title={app.employer_note ?? ""} className={`ml-2 text-[10px] rounded px-1.5 py-0.5 ${app.employer_decision === "pass" ? "bg-red-500/20 text-red-300" : "bg-emerald-500/20 text-emerald-300"}`}>
+                        Employer: {app.employer_decision === "interview" ? "wants interview" : app.employer_decision === "interested" ? "interested" : "passed"}
+                      </span>
+                    )}
                     <button onClick={() => openHistory(app)} title="Stage history" className="ml-2 text-white/40 hover:text-white align-middle"><History className="w-3.5 h-3.5 inline" /></button>
                   </TableCell>
                   <TableCell className="text-white/50 text-xs">
@@ -324,6 +331,24 @@ export default function AdminJobApplicationsTab() {
         <DialogContent className="sm:max-w-md">
           <DialogHeader><DialogTitle>Stage history — {history?.app.full_name}</DialogTitle></DialogHeader>
           {history?.app.tracking_code && <p className="text-sm text-muted-foreground">Tracking code: <strong className="font-mono">{history.app.tracking_code}</strong> (candidate also needs the last 4 digits of their WhatsApp number)</p>}
+          {history && (
+            <div className="space-y-1">
+              <p className="text-xs text-muted-foreground">Vacancy (needed for the employer shortlist)</p>
+              <Select value={history.app.applied_listing_id ?? "none"} onValueChange={async (v) => {
+                const id = v === "none" ? null : v;
+                const { error } = await supabase.from("job_applications").update({ applied_listing_id: id } as any).eq("id", history.app.id);
+                if (error) { toast({ title: "Error", description: error.message, variant: "destructive" }); return; }
+                setApplications(prev => prev.map(a => a.id === history.app.id ? { ...a, applied_listing_id: id } : a));
+                setHistory({ ...history, app: { ...history.app, applied_listing_id: id } });
+              }}>
+                <SelectTrigger className="h-8 text-xs"><SelectValue /></SelectTrigger>
+                <SelectContent>
+                  <SelectItem value="none">Not linked to a vacancy</SelectItem>
+                  {Object.entries(vacancies).map(([id, name]) => <SelectItem key={id} value={id}>{name}</SelectItem>)}
+                </SelectContent>
+              </Select>
+            </div>
+          )}
           <ul className="space-y-2 text-sm">
             {history?.rows.map((r, i) => (<li key={i} className="flex justify-between"><span>{stageLabel(r.to_status)}</span><span className="text-muted-foreground">{new Date(r.changed_at).toLocaleString()}</span></li>))}
             {history && history.rows.length === 0 && <li className="text-muted-foreground">No history yet</li>}
