@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
+import { relatedPosts as relatedPostsFor } from "@/lib/blogLinks";
 import { BlogPost } from "@/hooks/useHashnodeBlog";
 import { useHashnodeBlog } from "@/hooks/useHashnodeBlog";
 import { useMemo } from "react";
@@ -9,62 +10,22 @@ import { format } from "date-fns";
 interface RelatedPostsProps {
   currentPostId: string;
   currentPostTitle: string;
+  currentPostTags?: string[];
 }
 
-const RelatedPosts = ({ currentPostId, currentPostTitle }: RelatedPostsProps) => {
-  const navigate = useNavigate();
-  const { posts, loading } = useHashnodeBlog(10);
-
-  // Find related posts based on title keyword matching
+const RelatedPosts = ({ currentPostId, currentPostTitle, currentPostTags }: RelatedPostsProps) => {
+  // Look across ALL posts (not just the latest ten); same category and tags rank first.
+  const { posts, loading } = useHashnodeBlog(100000);
   const relatedPosts = useMemo(() => {
-    if (!posts || posts.length === 0) return [];
-
-    // Extract keywords from current post title
-    const titleWords = currentPostTitle
-      .toLowerCase()
-      .split(/\s+/)
-      .filter(word => word.length > 3)
-      .filter(word => !['the', 'and', 'for', 'with', 'from', 'your', 'that', 'this', 'have', 'will'].includes(word));
-
-    // Score other posts based on keyword overlap
-    const scoredPosts = posts
-      .filter(post => post.id !== currentPostId)
-      .map(post => {
-        const postTitleLower = post.title.toLowerCase();
-        const postBriefLower = post.brief.toLowerCase();
-        let score = 0;
-
-        for (const word of titleWords) {
-          if (postTitleLower.includes(word)) score += 3;
-          if (postBriefLower.includes(word)) score += 1;
-        }
-
-        return { post, score };
-      })
-      .filter(item => item.score > 0)
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 3)
-      .map(item => item.post);
-
-    // If not enough related posts, fill with recent posts
-    if (scoredPosts.length < 3) {
-      const remainingPosts = posts
-        .filter(post => post.id !== currentPostId && !scoredPosts.includes(post))
-        .slice(0, 3 - scoredPosts.length);
-      return [...scoredPosts, ...remainingPosts];
-    }
-
-    return scoredPosts;
-  }, [posts, currentPostId, currentPostTitle]);
+    const found = relatedPostsFor({ id: currentPostId, title: currentPostTitle, tags: currentPostTags }, posts, 3);
+    if (found.length >= 3) return found;
+    const rest = posts.filter((p) => p.id !== currentPostId && !found.includes(p)).slice(0, 3 - found.length);
+    return [...found, ...rest];
+  }, [posts, currentPostId, currentPostTitle, currentPostTags]);
 
   if (loading || relatedPosts.length === 0) {
     return null;
   }
-
-  const handlePostClick = (slug: string) => {
-    navigate(`/blog/${slug}`);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-  };
 
   return (
     <section className="py-12 border-t border-border/50">
@@ -85,9 +46,9 @@ const RelatedPosts = ({ currentPostId, currentPostTitle }: RelatedPostsProps) =>
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ delay: index * 0.1 }}
-              onClick={() => handlePostClick(post.slug)}
-              className="group cursor-pointer"
+              className="group"
             >
+              <Link to={`/blog/${post.slug}`} onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })} className="block">
               {/* Cover Image */}
               {post.coverImage?.url && (
                 <div className="relative aspect-video mb-4 rounded-xl overflow-hidden">
@@ -121,6 +82,7 @@ const RelatedPosts = ({ currentPostId, currentPostTitle }: RelatedPostsProps) =>
                   <ArrowRight className="w-4 h-4" />
                 </div>
               </div>
+              </Link>
             </motion.article>
           ))}
         </div>

@@ -171,13 +171,13 @@ const BlogPost = () => {
       {/* End of Post CTA */}
       <section className="py-12">
         <div className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-          <EndOfPostCTA />
+          <EndOfPostCTA title={post.title} tags={post.tags} />
         </div>
       </section>
 
       {/* Related Posts */}
       <section className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
-        <RelatedPosts currentPostId={post.id} currentPostTitle={post.title} />
+        <RelatedPosts currentPostId={post.id} currentPostTitle={post.title} currentPostTags={post.tags} />
       </section>
 
       {/* Back to Top Button */}
