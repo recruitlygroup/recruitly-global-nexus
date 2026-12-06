@@ -21,6 +21,7 @@ export function useJobListings() {
       .from("job_listings")
       .select("id, job_title, country, remaining_vacancies, status")
       .eq("status", "open")
+      .eq("publish_state", "published")
       .order("job_title")
       .then(({ data, error: err }) => {
         if (!mounted) return;

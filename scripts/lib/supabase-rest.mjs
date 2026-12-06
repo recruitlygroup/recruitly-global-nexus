@@ -15,13 +15,13 @@ function env(name) {
   return m?.[1];
 }
 
-export async function fetchAllRows(table, select, order) {
+export async function fetchAllRows(table, select, order, filter = "") {
   const url = env("VITE_SUPABASE_URL"), key = env("VITE_SUPABASE_PUBLISHABLE_KEY");
   if (!url || !key) { console.warn(`supabase-rest: VITE_SUPABASE_URL / VITE_SUPABASE_PUBLISHABLE_KEY not set; skipping ${table}.`); return null; }
   const rows = [], size = 1000;
   try {
     for (let from = 0; ; from += size) {
-      const res = await fetch(`${url}/rest/v1/${table}?select=${encodeURIComponent(select)}&order=${order}`, {
+      const res = await fetch(`${url}/rest/v1/${table}?select=${encodeURIComponent(select)}&order=${order}${filter ? `&${filter}` : ""}`, {
         headers: { apikey: key, Authorization: `Bearer ${key}`, Range: `${from}-${from + size - 1}`, "Range-Unit": "items" },
         signal: AbortSignal.timeout(20000),
       });
