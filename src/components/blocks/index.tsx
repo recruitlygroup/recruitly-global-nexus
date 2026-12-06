@@ -118,35 +118,15 @@ export const Notice = ({ tone, title, body }: NonNullable<PageSpec["notice"]>) =
   </div>
 );
 
-/* ───────────────────────── Stats (count-up) ───────────────────────── */
-const CountUp = ({ value }: { value: string }) => {
-  const m = value.match(/^(\D*)([\d,]+)(\D*)$/);
-  const [ref, seen] = useInView<HTMLSpanElement>(0.6);
-  const [n, setN] = useState(0);
-  const target = m ? parseInt(m[2].replace(/,/g, ""), 10) : 0;
-  useEffect(() => {
-    if (!m || !seen) return;
-    if (reducedMotion() || target === 0) { setN(target); return; }
-    const t0 = performance.now(); let raf = 0;
-    const tick = (t: number) => {
-      const p = Math.min(1, (t - t0) / 1100);
-      setN(Math.round(target * (1 - Math.pow(1 - p, 3))));
-      if (p < 1) raf = requestAnimationFrame(tick);
-    };
-    raf = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(raf);
-  }, [seen, target]); // eslint-disable-line react-hooks/exhaustive-deps
-  if (!m) return <span ref={ref}>{value}</span>;
-  return <span ref={ref}>{m[1]}{n.toLocaleString("en")}{m[3]}</span>;
-};
-
+/* ───────────────────────── Stats ───────────────────────── */
+// The final value is always in the HTML (no count-up): crawlers, screenshots and slow devices must never see a half-counted number.
 export const StatBand = ({ items }: { items: NonNullable<PageSpec["stats"]> }) => (
   <section className="border-b border-border bg-card">
     <dl className="page-container grid grid-cols-2 gap-y-6 py-8 md:grid-cols-4 md:divide-x md:divide-border">
       {items.map((s) => (
         <div key={s.label} className="flex flex-col md:px-6 first:md:pl-0">
           <dt className="order-2 mt-1 text-sm leading-snug text-muted-foreground">{s.label}</dt>
-          <dd className="text-4xl font-extrabold tracking-tight text-primary"><CountUp value={s.value} /></dd>
+          <dd className="text-4xl font-extrabold tracking-tight text-primary">{s.value}</dd>
         </div>
       ))}
     </dl>
