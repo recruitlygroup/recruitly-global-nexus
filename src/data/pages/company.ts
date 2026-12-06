@@ -3,12 +3,13 @@ import type { PageSpec } from "@/components/blocks/spec";
 import { SITE } from "@/config/site";
 import { APOSTILLE_SEWA, RUBISCO } from "./seekers";
 
-/** PLACEHOLDER figures — replace with verified numbers before relying on them publicly. Used on About and Advantage. */
+/** Only facts the company can stand behind today (registered office, offices, no-fee policy, hiring markets).
+ *  Replace/extend with verified numbers (placements, employers served, years active) when they are available. Used on About and Advantage. */
 export const PLACEHOLDER_STATS = [
-  { value: "1,200+", label: "Candidates supported through placement" },
-  { value: "300+", label: "Employer partners and enquiries" },
-  { value: "15+", label: "Destination countries" },
-  { value: "96%", label: "Document attestation success rate" },
+  { value: "BG", label: "Registered recruitment agency in Sofia, Bulgaria" },
+  { value: "2", label: "Offices: Sofia, Bulgaria and Kathmandu, Nepal" },
+  { value: "0", label: "Placement fee charged to workers" },
+  { value: "4", label: "Hiring markets: EU, GCC, Australia and New Zealand" },
 ];
 
 export const COMPANY_PAGES: Record<string, PageSpec> = {
