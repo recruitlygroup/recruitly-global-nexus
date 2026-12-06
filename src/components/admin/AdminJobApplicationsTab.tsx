@@ -19,7 +19,7 @@ import {
   Dialog, DialogContent, DialogHeader, DialogTitle
 } from "@/components/ui/dialog";
 import { useToast } from "@/hooks/use-toast";
-import { RefreshCw, Loader2, Mail, Phone, Download, Copy, CheckCircle2, History } from "lucide-react";
+import { RefreshCw, Loader2, Mail, Phone, Download, Copy, CheckCircle2, History, Bell } from "lucide-react";
 import { ALL_STATUSES, STAGES, TERMINALS, normalizeStage, stageLabel } from "@/lib/pipeline";
 
 interface Application {
@@ -145,6 +145,8 @@ export default function AdminJobApplicationsTab() {
   const [filterStatus, setFilterStatus] = useState("ALL");
   const [emailModal, setEmailModal] = useState<{ app: Application; status: string } | null>(null);
   const [copied, setCopied] = useState(false);
+  const [pendingAlerts, setPendingAlerts] = useState(0);
+  const [sendingAlerts, setSendingAlerts] = useState(false);
   const [vacancies, setVacancies] = useState<Record<string, string>>({});
   const [filterVacancy, setFilterVacancy] = useState("ALL");
   const [history, setHistory] = useState<{ app: Application; rows: { to_status: string; changed_at: string }[] } | null>(null);
@@ -166,6 +168,20 @@ export default function AdminJobApplicationsTab() {
       setVacancies(Object.fromEntries((data ?? []).map((j: any) => [j.id, `${j.job_title} (${j.country ?? ""})`])));
     });
   }, []);
+
+  const loadAlerts = async () => {
+    const { count } = await supabase.from("staff_alerts" as any).select("id", { count: "exact", head: true }).is("sent_at", null);
+    setPendingAlerts(count ?? 0);
+  };
+  useEffect(() => { loadAlerts(); }, []);
+  const sendAlertsNow = async () => {
+    setSendingAlerts(true);
+    const { data, error } = await supabase.functions.invoke("send-staff-alerts", { body: {} });
+    setSendingAlerts(false);
+    if (error) toast({ title: "Could not send alerts", description: "Check that send-staff-alerts is deployed and RESEND_API_KEY or LEAD_ALERT_WEBHOOK_URL is set.", variant: "destructive" });
+    else toast({ title: (data as any)?.sent ? `Sent ${(data as any).sent} alert(s)` : "No pending alerts" });
+    loadAlerts();
+  };
 
   const openHistory = async (app: Application) => {
     setHistory({ app, rows: [] });
@@ -243,6 +259,10 @@ export default function AdminJobApplicationsTab() {
               ))}
             </SelectContent>
           </Select>
+          <Button variant="outline" size="sm" onClick={sendAlertsNow} disabled={sendingAlerts} title="Email / webhook any alerts that have not been delivered yet" className="border-white/20 text-white hover:bg-white/10">
+            {sendingAlerts ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Bell className="w-4 h-4 mr-1" />}
+            Alerts{pendingAlerts > 0 ? ` (${pendingAlerts} unsent)` : ""}
+          </Button>
           <Button variant="outline" size="sm" onClick={fetchApplications} className="border-white/20 text-white hover:bg-white/10">
             <RefreshCw className="w-4 h-4 mr-1" /> Refresh
           </Button>
