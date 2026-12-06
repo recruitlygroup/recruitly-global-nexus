@@ -1,0 +1,12 @@
+do $$ begin if not exists (select from pg_roles where rolname=$q$anon$q$) then create role anon nologin; end if; if not exists (select from pg_roles where rolname=$q$authenticated$q$) then create role authenticated nologin; end if; if not exists (select from pg_roles where rolname=$q$service_role$q$) then create role service_role nologin bypassrls; end if; end $$;
+create schema auth;
+create table auth.users (id uuid primary key default gen_random_uuid());
+create function auth.uid() returns uuid language sql stable as $$ select nullif(current_setting('request.jwt.claim.sub', true), '')::uuid $$;
+create type public.user_role as enum ('student','partner','admin');
+create table public.user_roles (id uuid primary key default gen_random_uuid(), user_id uuid references auth.users(id), role public.user_role not null default 'student');
+create function public.has_role(_user_id uuid, _role public.user_role) returns boolean language sql stable security definer as $$ select exists(select 1 from public.user_roles where user_id=_user_id and role=_role) $$;
+create table public.job_listings (id uuid primary key default gen_random_uuid(), category text, country text, country_code text, created_at timestamptz default now(), demand_level text, gender text, job_title text not null, last_updated timestamptz, nationality text, remaining_vacancies int not null default 0, salary_currency text, salary_display text, salary_max numeric, salary_min numeric, status text, total_vacancies int not null default 0, updated_at timestamptz, vacancies int);
+create table public.job_applications (id uuid primary key default gen_random_uuid(), full_name text not null, date_of_birth date, current_location text, nationality text, whatsapp_number text, telegram_number text, position_applied text not null, country_applied text, trade text, status text not null default 'pending', created_at timestamptz not null default now(), updated_at timestamptz not null default now(), job_listing_id uuid references public.job_listings(id) on delete set null);
+grant usage on schema public, auth to anon, authenticated, service_role;
+grant select, insert on public.job_applications to anon;
+grant all on all tables in schema public to authenticated, service_role;
