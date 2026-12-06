@@ -165,6 +165,7 @@ export const layoutEn: Record<string, string> = {
 
   // mobile sticky bar
   "cta.bar": "Quick actions",
+  "wa.label": "Chat on WhatsApp",
 
   // placeholder pages
   "soon.eyebrow": "Coming soon",
@@ -326,6 +327,7 @@ export const layoutBg: Record<string, string> = {
   "cookie.policy": "Политика за бисквитките",
 
   "cta.bar": "Бързи действия",
+  "wa.label": "Чат в WhatsApp",
 
   "soon.eyebrow": "Очаквайте скоро",
   "soon.body": "Довършваме тази страница. Междувременно можете да разгледате актуалните обяви или да се свържете директно с нашия екип.",

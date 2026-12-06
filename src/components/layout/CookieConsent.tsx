@@ -29,10 +29,12 @@ const CookieConsent = () => {
   const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    try { if (!localStorage.getItem(KEY)) setOpen(true); } catch { setOpen(true); }
+    // Show after a short pause so the page is readable first; consent stays "denied" until the visitor chooses.
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    try { if (!localStorage.getItem(KEY)) timer = setTimeout(() => setOpen(true), 1500); } catch { timer = setTimeout(() => setOpen(true), 1500); }
     const reopen = () => setOpen(true);
     window.addEventListener(OPEN_EVENT, reopen);
-    return () => window.removeEventListener(OPEN_EVENT, reopen);
+    return () => { window.removeEventListener(OPEN_EVENT, reopen); if (timer) clearTimeout(timer); };
   }, []);
 
   const choose = (choice: "all" | "essential") => {
@@ -47,17 +49,17 @@ const CookieConsent = () => {
     <div
       role="region"
       aria-label={t("cookie.region")}
-      className="fixed inset-x-3 bottom-[4.75rem] z-[70] mx-auto max-w-xl rounded-xl border border-border bg-card p-5 shadow-popover animate-fade-in lg:inset-x-auto lg:bottom-5 lg:left-5 lg:mx-0"
+      className="fixed inset-x-3 bottom-[4.75rem] z-[70] mx-auto max-w-xl rounded-xl border border-border bg-card p-3.5 shadow-popover sm:p-5 animate-fade-in lg:inset-x-auto lg:bottom-5 lg:left-5 lg:mx-0"
     >
       <div className="flex items-start gap-3">
-        <Cookie className="mt-0.5 h-5 w-5 flex-shrink-0 text-accent" aria-hidden />
+        <Cookie className="mt-0.5 hidden h-5 w-5 flex-shrink-0 text-accent sm:block" aria-hidden />
         <div>
-          <h2 className="text-base font-bold">{t("cookie.title")}</h2>
-          <p className="mt-1 text-sm leading-relaxed text-muted-foreground">
+          <h2 className="text-sm font-bold sm:text-base">{t("cookie.title")}</h2>
+          <p className="mt-1 text-xs leading-relaxed sm:text-sm text-muted-foreground">
             {t("cookie.body")}{" "}
             <Link to="/cookies" className="font-medium text-primary underline underline-offset-2">{t("cookie.policy")}</Link>
           </p>
-          <div className="mt-4 flex flex-wrap gap-2">
+          <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:flex sm:flex-wrap">
             <Button size="sm" onClick={() => choose("all")}>{t("cookie.accept")}</Button>
             <Button size="sm" variant="secondary" onClick={() => choose("essential")}>{t("cookie.reject")}</Button>
           </div>

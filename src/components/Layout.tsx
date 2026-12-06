@@ -6,6 +6,7 @@ import SiteHeader from "./SiteHeader";
 import SiteFooter from "./SiteFooter";
 import CookieConsent from "./layout/CookieConsent";
 import MobileStickyCTA from "./layout/MobileStickyCTA";
+import WhatsAppFab from "./layout/WhatsAppFab";
 import { useI18n } from "@/i18n/I18nProvider";
 
 const Layout = () => {
@@ -25,6 +26,7 @@ const Layout = () => {
       </main>
       <SiteFooter />
       <MobileStickyCTA />
+      <WhatsAppFab />
       <CookieConsent />
     </div>
   );
