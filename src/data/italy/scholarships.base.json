@@ -1,0 +1,958 @@
+[
+ {
+  "id": "foro-italico-university-of-rome-dsu",
+  "university": "Foro Italico University of Rome",
+  "universitySlug": "foro-italico-university-of-rome",
+  "body": "LazioDisco",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into Italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-06-10",
+  "opensText": null,
+  "deadline": "2026-07-22",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "roma-tre-university-dsu",
+  "university": "Roma Tre University",
+  "universitySlug": "roma-tre-university",
+  "body": "LazioDisco",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into Italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-06-10",
+  "opensText": null,
+  "deadline": "2026-07-22",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "sapienza-university-of-rome-dsu",
+  "university": "Sapienza University of Rome",
+  "universitySlug": "sapienza-university-of-rome",
+  "body": "LazioDisco",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into Italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-06-10",
+  "opensText": null,
+  "deadline": "2026-07-22",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "tor-vergata-university-of-rome-dsu",
+  "university": "Tor Vergata University of Rome",
+  "universitySlug": "tor-vergata-university-of-rome",
+  "body": "LazioDisco",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into Italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-06-10",
+  "opensText": null,
+  "deadline": "2026-07-22",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-cassino-dsu",
+  "university": "University of Cassino",
+  "universitySlug": "university-of-cassino",
+  "body": "LazioDisco",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into Italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-06-10",
+  "opensText": null,
+  "deadline": "2026-07-22",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-tuscia-dsu",
+  "university": "University of Tuscia",
+  "universitySlug": "university-of-tuscia",
+  "body": "LazioDisco",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into Italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-06-10",
+  "opensText": null,
+  "deadline": "2026-07-22",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-palermo-dsu",
+  "university": "University of Palermo",
+  "universitySlug": "university-of-palermo",
+  "body": "ERSU Palermo",
+  "portalListed": true,
+  "docCategory": "Self Declaration (Notary)",
+  "requirements": [
+   "Self declaration on Affidation with notary public"
+  ],
+  "opens": "2026-06-07",
+  "opensText": null,
+  "deadline": "2026-07-22",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-pavia-dsu",
+  "university": "University of Pavia",
+  "universitySlug": "university-of-pavia",
+  "body": "EDISU Pavia",
+  "portalListed": true,
+  "docCategory": "Apostille + Translated + Apostilled Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into Italian",
+   "translation must be apostille too",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-06-26",
+  "opensText": null,
+  "deadline": "2026-09-15",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-genoa-dsu",
+  "university": "University of Genoa",
+  "universitySlug": "university-of-genoa",
+  "body": "ALISEO",
+  "portalListed": true,
+  "docCategory": "Self Declaration (Notary)",
+  "requirements": [
+   "Self declaration on Affidation with notary public"
+  ],
+  "opens": "2026-06-11",
+  "opensText": null,
+  "deadline": "2026-07-31",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "politecnico-di-milano-dsu",
+  "university": "Politecnico di Milano",
+  "universitySlug": "politecnico-di-milano",
+  "body": "DSU Polimi",
+  "portalListed": true,
+  "docCategory": "Self Declaration (Notary)",
+  "requirements": [
+   "Self declaration on Affidation with notary public"
+  ],
+  "opens": "2026-05-29",
+  "opensText": null,
+  "deadline": "2026-08-05",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-catania-dsu",
+  "university": "University of Catania",
+  "universitySlug": "university-of-catania",
+  "body": "ERSU Catania",
+  "portalListed": true,
+  "docCategory": "Self Declaration (Notary)",
+  "requirements": [
+   "Self declaration on Affidation with notary public"
+  ],
+  "opens": "2026-06-26",
+  "opensText": null,
+  "deadline": "2026-08-10",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "polytechnic-university-of-bari-dsu",
+  "university": "Polytechnic University of Bari",
+  "universitySlug": "polytechnic-university-of-bari",
+  "body": "Adisu Puglia",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into Italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-07-15",
+  "opensText": null,
+  "deadline": "2026-08-19",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-bari-aldo-moro-dsu",
+  "university": "University of Bari Aldo Moro",
+  "universitySlug": "university-of-bari-aldo-moro",
+  "body": "Adisu Puglia",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-07-15",
+  "opensText": null,
+  "deadline": "2026-08-19",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-foggia-dsu",
+  "university": "University of Foggia",
+  "universitySlug": "university-of-foggia",
+  "body": "Adisu Puglia",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-07-15",
+  "opensText": null,
+  "deadline": "2026-08-19",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-salento-dsu",
+  "university": "University of Salento",
+  "universitySlug": "university-of-salento",
+  "body": "Adisu Puglia",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-07-15",
+  "opensText": null,
+  "deadline": "2026-08-19",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-bologna-dsu",
+  "university": "University of Bologna",
+  "universitySlug": "university-of-bologna",
+  "body": "ERGO",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-06-23",
+  "opensText": null,
+  "deadline": "2026-08-24",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-ferrara-dsu",
+  "university": "University of Ferrara",
+  "universitySlug": "university-of-ferrara",
+  "body": "ERGO",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-06-23",
+  "opensText": null,
+  "deadline": "2026-08-24",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-modena-dsu",
+  "university": "University of Modena",
+  "universitySlug": "university-of-modena",
+  "body": "ERGO",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-06-23",
+  "opensText": null,
+  "deadline": "2026-08-24",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-parma-dsu",
+  "university": "University of Parma",
+  "universitySlug": "university-of-parma",
+  "body": "ERGO",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-06-23",
+  "opensText": null,
+  "deadline": "2026-08-24",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-messina-dsu",
+  "university": "University of Messina",
+  "universitySlug": "university-of-messina",
+  "body": "ERSU Messina",
+  "portalListed": true,
+  "docCategory": "Self Declaration (Notary)",
+  "requirements": [
+   "Self declaration on Affidation with notary public"
+  ],
+  "opens": "2026-07-15",
+  "opensText": null,
+  "deadline": "2026-08-18",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-cagliari-dsu",
+  "university": "University of Cagliari",
+  "universitySlug": "university-of-cagliari",
+  "body": "ERSU Cagliari",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": null,
+  "opensText": null,
+  "deadline": null,
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "polytechnic-university-of-turin-dsu",
+  "university": "Polytechnic University of Turin",
+  "universitySlug": "polytechnic-university-of-turin",
+  "body": "EDISU Piemonte",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-07-25",
+  "opensText": null,
+  "deadline": "2026-09-09",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-eastern-piedmont-dsu",
+  "university": "University of Eastern Piedmont",
+  "universitySlug": "university-of-eastern-piedmont",
+  "body": "EDISU Piemonte",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-07-25",
+  "opensText": null,
+  "deadline": "2026-09-09",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-turin-dsu",
+  "university": "University of Turin",
+  "universitySlug": "university-of-turin",
+  "body": "EDISU Piemonte",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-07-25",
+  "opensText": null,
+  "deadline": "2026-09-09",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-florence-dsu",
+  "university": "University of Florence",
+  "universitySlug": "university-of-florence",
+  "body": "DSU Toscana",
+  "portalListed": true,
+  "docCategory": "Apostille + Translated + Apostilled Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "translation must be apostille too",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-07-15",
+  "opensText": null,
+  "deadline": "2026-09-05",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-pisa-dsu",
+  "university": "University of Pisa",
+  "universitySlug": "university-of-pisa",
+  "body": "DSU Toscana",
+  "portalListed": true,
+  "docCategory": "Apostille + Translated + Apostilled Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "translation must be apostille too",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-07-15",
+  "opensText": null,
+  "deadline": "2026-09-05",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-siena-dsu",
+  "university": "University of Siena",
+  "universitySlug": "university-of-siena",
+  "body": "DSU Toscana",
+  "portalListed": true,
+  "docCategory": "Apostille + Translated + Apostilled Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "translation must be apostille too",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-07-15",
+  "opensText": null,
+  "deadline": "2026-09-05",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-sassari-dsu",
+  "university": "University of Sassari",
+  "universitySlug": "university-of-sassari",
+  "body": "ERSU Sassari",
+  "portalListed": true,
+  "docCategory": null,
+  "requirements": [],
+  "opens": null,
+  "opensText": null,
+  "deadline": null,
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "marche-polytechnic-university-dsu",
+  "university": "Marche Polytechnic University",
+  "universitySlug": "marche-polytechnic-university",
+  "body": "ERDIS Marche",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-06-25",
+  "opensText": null,
+  "deadline": "2026-08-26",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-camerino-dsu",
+  "university": "University of Camerino",
+  "universitySlug": "university-of-camerino",
+  "body": "ERDIS Marche",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-06-25",
+  "opensText": null,
+  "deadline": "2026-08-26",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-macerata-dsu",
+  "university": "University of Macerata",
+  "universitySlug": "university-of-macerata",
+  "body": "ERDIS Marche",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-06-25",
+  "opensText": null,
+  "deadline": "2026-08-26",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-urbino-dsu",
+  "university": "University of Urbino",
+  "universitySlug": "university-of-urbino",
+  "body": "ERDIS Marche",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-06-25",
+  "opensText": null,
+  "deadline": "2026-08-26",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-laquila-dsu",
+  "university": "University of L'Aquila",
+  "universitySlug": "university-of-laquila",
+  "body": "ADSU AQ",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-07-05",
+  "opensText": null,
+  "deadline": "2026-09-05",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-trieste-dsu",
+  "university": "University of Trieste",
+  "universitySlug": "university-of-trieste",
+  "body": "ARDIS",
+  "portalListed": true,
+  "docCategory": null,
+  "requirements": [],
+  "opens": "2026-07-15",
+  "opensText": null,
+  "deadline": "2026-08-27",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-udine-dsu",
+  "university": "University of Udine",
+  "universitySlug": "university-of-udine",
+  "body": "ARDIS",
+  "portalListed": true,
+  "docCategory": null,
+  "requirements": [],
+  "opens": "2026-07-15",
+  "opensText": null,
+  "deadline": "2026-08-27",
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-campania-luigi-vanvitelli-dsu",
+  "university": "University of Campania Luigi Vanvitelli",
+  "universitySlug": "university-of-campania-luigi-vanvitelli",
+  "body": "ADISU RC",
+  "portalListed": true,
+  "docCategory": "Self Declaration (Notary)",
+  "requirements": [
+   "Self declaration on Affidation with notary public"
+  ],
+  "opens": null,
+  "opensText": null,
+  "deadline": null,
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-naples-federico-ii-dsu",
+  "university": "University of Naples Federico II",
+  "universitySlug": "university-of-naples-federico-ii",
+  "body": "ADISU RC",
+  "portalListed": true,
+  "docCategory": "Self Declaration (Notary)",
+  "requirements": [
+   "Self declaration on Affidation with notary public"
+  ],
+  "opens": null,
+  "opensText": null,
+  "deadline": null,
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-naples-parthenope-dsu",
+  "university": "University of Naples Parthenope",
+  "universitySlug": "university-of-naples-parthenope",
+  "body": "ADISU RC",
+  "portalListed": true,
+  "docCategory": "Self Declaration (Notary)",
+  "requirements": [
+   "Self declaration on Affidation with notary public"
+  ],
+  "opens": null,
+  "opensText": null,
+  "deadline": null,
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-salerno-dsu",
+  "university": "University of Salerno",
+  "universitySlug": "university-of-salerno",
+  "body": "ADISU RC",
+  "portalListed": true,
+  "docCategory": "Self Declaration (Notary)",
+  "requirements": [
+   "Self declaration on Affidation with notary public"
+  ],
+  "opens": null,
+  "opensText": null,
+  "deadline": null,
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-milan-dsu",
+  "university": "University of Milan",
+  "universitySlug": "university-of-milan",
+  "body": "DSU Milano",
+  "portalListed": true,
+  "docCategory": "No Documents Needed",
+  "requirements": [
+   "No documents needed"
+  ],
+  "opens": null,
+  "opensText": null,
+  "deadline": null,
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-milano-bicocca-dsu",
+  "university": "University of Milano-Bicocca",
+  "universitySlug": "university-of-milano-bicocca",
+  "body": "DSU Milano-Bicocca",
+  "portalListed": true,
+  "docCategory": "No Documents Needed",
+  "requirements": [
+   "No documents needed"
+  ],
+  "opens": null,
+  "opensText": null,
+  "deadline": null,
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-padua-dsu",
+  "university": "University of Padua",
+  "universitySlug": "university-of-padua",
+  "body": "ESU Padua",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-07-15",
+  "opensText": null,
+  "deadline": null,
+  "deadlineText": "Sep",
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "ca-foscari-university-of-venice-dsu",
+  "university": "Ca' Foscari University of Venice",
+  "universitySlug": "ca-foscari-university-of-venice",
+  "body": "ESU Venezia",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": "2026-07-25",
+  "opensText": null,
+  "deadline": null,
+  "deadlineText": "Sep",
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-bergamo-dsu",
+  "university": "University of Bergamo",
+  "universitySlug": "university-of-bergamo",
+  "body": "DSU Bergamo",
+  "portalListed": false,
+  "docCategory": "Self Declaration (Notary)",
+  "requirements": [
+   "Self declaration on Affidation with notary public"
+  ],
+  "opens": null,
+  "opensText": null,
+  "deadline": null,
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-perugia-dsu",
+  "university": "University of Perugia",
+  "universitySlug": "university-of-perugia",
+  "body": "Adisu Umbria",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": null,
+  "opensText": null,
+  "deadline": null,
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-verona-dsu",
+  "university": "University of Verona",
+  "universitySlug": "university-of-verona",
+  "body": "ESU Verona",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": null,
+  "opensText": null,
+  "deadline": null,
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "dannunzio-university-of-chieti-pescara-dsu",
+  "university": "D'Annunzio University of Chieti-Pescara",
+  "universitySlug": "dannunzio-university-of-chieti-pescara",
+  "body": "ADSU Chieti Pescara",
+  "portalListed": true,
+  "docCategory": "Legalize/Apostille + Italian Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": null,
+  "opensText": null,
+  "deadline": null,
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-teramo-dsu",
+  "university": "University of Teramo",
+  "universitySlug": "university-of-teramo",
+  "body": "ADSU Teramo",
+  "portalListed": true,
+  "docCategory": "Apostille + Translated + Apostilled Translation",
+  "requirements": [
+   "Legalize/Apostille & translated into italian",
+   "translation must be apostille too",
+   "1. Family Registration Certification",
+   "2. Income and property certificate"
+  ],
+  "opens": null,
+  "opensText": null,
+  "deadline": null,
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-trento-dsu",
+  "university": "University of Trento",
+  "universitySlug": "university-of-trento",
+  "body": "Opera Universitaria",
+  "portalListed": false,
+  "docCategory": null,
+  "requirements": [],
+  "opens": null,
+  "opensText": null,
+  "deadline": null,
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-brescia-dsu",
+  "university": "University of Brescia",
+  "universitySlug": "university-of-brescia",
+  "body": "Andisu",
+  "portalListed": false,
+  "docCategory": null,
+  "requirements": [],
+  "opens": null,
+  "opensText": null,
+  "deadline": null,
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-insubria-dsu",
+  "university": "University of Insubria",
+  "universitySlug": "university-of-insubria",
+  "body": "INSUBRIA",
+  "portalListed": false,
+  "docCategory": null,
+  "requirements": [],
+  "opens": null,
+  "opensText": null,
+  "deadline": null,
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-bozen-bolzano-dsu",
+  "university": "University of Bozen-Bolzano",
+  "universitySlug": "university-of-bozen-bolzano",
+  "body": null,
+  "portalListed": false,
+  "docCategory": null,
+  "requirements": [],
+  "opens": null,
+  "opensText": null,
+  "deadline": null,
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ },
+ {
+  "id": "university-of-calabria-dsu",
+  "university": "University of Calabria",
+  "universitySlug": "university-of-calabria",
+  "body": null,
+  "portalListed": false,
+  "docCategory": null,
+  "requirements": [],
+  "opens": null,
+  "opensText": null,
+  "deadline": null,
+  "deadlineText": null,
+  "cycle": "2026/27",
+  "source": "workbook"
+ }
+]
