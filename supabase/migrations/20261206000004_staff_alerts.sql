@@ -1,6 +1,13 @@
 -- Staff alert outbox. Triggers only INSERT a row here (cheap, and they never block or fail the original write);
 -- the send-staff-alerts edge function emails / webhooks them as a digest.
 
+-- Columns the employer-decision trigger reads. Normally created by migration 3; repeated here (IF NOT EXISTS) so this
+-- file can never fail with "column employer_decision does not exist" if it is run first.
+ALTER TABLE public.job_applications
+  ADD COLUMN IF NOT EXISTS employer_decision   text,
+  ADD COLUMN IF NOT EXISTS employer_note       text,
+  ADD COLUMN IF NOT EXISTS employer_decided_at timestamptz;
+
 CREATE TABLE IF NOT EXISTS public.staff_alerts (
   id         bigserial PRIMARY KEY,
   kind       text NOT NULL,                 -- application_new | employer_decision
