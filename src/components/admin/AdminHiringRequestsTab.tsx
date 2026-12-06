@@ -119,10 +119,10 @@ export default function AdminHiringRequestsTab() {
               <SelectItem value="closed">Closed</SelectItem>
             </SelectContent>
           </Select>
-          <Button variant="outline" size="sm" onClick={fetchRequests} className="border-white/20 text-white hover:bg-white/10">
+          <Button variant="outline" size="sm" onClick={fetchRequests} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">
             <RefreshCw className="w-4 h-4 mr-1" /> Refresh
           </Button>
-          <Button variant="outline" size="sm" onClick={exportCSV} className="border-white/20 text-white hover:bg-white/10">
+          <Button variant="outline" size="sm" onClick={exportCSV} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">
             <Download className="w-4 h-4 mr-1" /> Export
           </Button>
         </div>

@@ -89,7 +89,7 @@ const AdminCeeLeadsTab = () => {
         <CardTitle className="text-white flex items-center gap-2">CEE Leads <span className="text-sm font-normal text-white/50">({counts.all})</span></CardTitle>
         <div className="flex gap-2">
           <Button onClick={exportCSV} size="sm" className="bg-[#fbbf24] text-[#0a192f] hover:bg-[#f59e0b]"><Download className="w-4 h-4 mr-2" /> Export CSV</Button>
-          <Button onClick={load} variant="outline" size="sm" disabled={refreshing} className="border-white/20 text-white hover:bg-white/10"><RefreshCw className={`w-4 h-4 mr-2 ${refreshing ? "animate-spin" : ""}`} /> Refresh</Button>
+          <Button onClick={load} variant="outline" size="sm" disabled={refreshing} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white"><RefreshCw className={`w-4 h-4 mr-2 ${refreshing ? "animate-spin" : ""}`} /> Refresh</Button>
         </div>
       </CardHeader>
       <CardContent className="space-y-4">
@@ -129,7 +129,7 @@ const AdminCeeLeadsTab = () => {
                   <div className="mt-2 flex gap-2">
                     <input value={noteDraft[r.id] ?? ""} onChange={(e) => setNoteDraft((d) => ({ ...d, [r.id]: e.target.value }))} placeholder="Add a note (e.g. called, parents want Bangalore)"
                       className="flex-1 rounded-md bg-[#0a192f] border border-white/20 px-3 py-1.5 text-xs placeholder:text-white/30" />
-                    <Button size="sm" variant="outline" disabled={!(noteDraft[r.id] ?? "").trim()} onClick={() => update(r.id, { note: noteDraft[r.id] })} className="border-white/20 text-white hover:bg-white/10">Save</Button>
+                    <Button size="sm" variant="outline" disabled={!(noteDraft[r.id] ?? "").trim()} onClick={() => update(r.id, { note: noteDraft[r.id] })} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">Save</Button>
                   </div>
                 </div>
               );

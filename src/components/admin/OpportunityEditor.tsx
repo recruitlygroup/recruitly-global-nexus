@@ -133,7 +133,7 @@ export default function OpportunityEditor({ jobId, onClose, onSaved }: Props) {
                     <Button type="button" variant="ghost" size="icon" onClick={() => set("languages", langs.filter((_, n) => n !== i))}><X className="w-4 h-4" /></Button>
                   </div>
                 ))}
-                <Button type="button" variant="outline" size="sm" className="border-white/20 text-white" onClick={() => set("languages", [...langs, { name: "", level: "required" }])}><Plus className="w-4 h-4 mr-1" />Add language</Button>
+                <Button type="button" variant="outline" size="sm" className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white" onClick={() => set("languages", [...langs, { name: "", level: "required" }])}><Plus className="w-4 h-4 mr-1" />Add language</Button>
               </div>
             </Section>
 
@@ -170,10 +170,10 @@ export default function OpportunityEditor({ jobId, onClose, onSaved }: Props) {
         )}
 
         <DialogFooter className="gap-2">
-          <Button variant="outline" className="border-white/20 text-white" onClick={onClose}>Close</Button>
-          <Button variant="outline" className="border-white/20 text-white" disabled={saving || !job} onClick={() => save()}>Save</Button>
+          <Button variant="outline" className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white" onClick={onClose}>Close</Button>
+          <Button variant="outline" className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white" disabled={saving || !job} onClick={() => save()}>Save</Button>
           {isPublished ? (
-            <Button variant="outline" className="border-red-400/40 text-red-300" disabled={saving} onClick={() => save("draft")}>Unpublish</Button>
+            <Button variant="outline" className="bg-transparent border-red-400/40 text-red-300 hover:bg-red-500/10" disabled={saving} onClick={() => save("draft")}>Unpublish</Button>
           ) : (
             <Button className="bg-[#fbbf24] text-[#0a192f] hover:bg-[#f59e0b]" disabled={saving || !ready} onClick={() => save("published")}>
               {saving && <Loader2 className="w-4 h-4 mr-1 animate-spin" />}Publish

@@ -259,14 +259,14 @@ export default function AdminJobApplicationsTab() {
               ))}
             </SelectContent>
           </Select>
-          <Button variant="outline" size="sm" onClick={sendAlertsNow} disabled={sendingAlerts} title="Email / webhook any alerts that have not been delivered yet" className="border-white/20 text-white hover:bg-white/10">
+          <Button variant="outline" size="sm" onClick={sendAlertsNow} disabled={sendingAlerts} title="Email / webhook any alerts that have not been delivered yet" className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">
             {sendingAlerts ? <Loader2 className="w-4 h-4 mr-1 animate-spin" /> : <Bell className="w-4 h-4 mr-1" />}
             Alerts{pendingAlerts > 0 ? ` (${pendingAlerts} unsent)` : ""}
           </Button>
-          <Button variant="outline" size="sm" onClick={fetchApplications} className="border-white/20 text-white hover:bg-white/10">
+          <Button variant="outline" size="sm" onClick={fetchApplications} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">
             <RefreshCw className="w-4 h-4 mr-1" /> Refresh
           </Button>
-          <Button variant="outline" size="sm" onClick={exportCSV} className="border-white/20 text-white hover:bg-white/10">
+          <Button variant="outline" size="sm" onClick={exportCSV} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">
             <Download className="w-4 h-4 mr-1" /> Export
           </Button>
         </div>

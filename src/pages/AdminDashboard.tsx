@@ -48,12 +48,10 @@ export default function AdminDashboard() {
     setStatsError(false);
     setStatsLoading(true);
     try {
-      const { data: edgeData, error: edgeErr } = await supabase.functions.invoke("admin-actions", {
-        body: { action: "get_dashboard_stats" },
-      });
-      if (edgeErr) throw new Error(edgeErr.message);
-
-      const results = await Promise.allSettled([
+      // The edge function (partners, WiseScore, consultations) and the direct table counts are independent:
+      // if the function is down or erroring, the direct counts must still show. Only the edge-derived cards stay at 0.
+      const [edge, ...results] = await Promise.allSettled([
+        supabase.functions.invoke("admin-actions", { body: { action: "get_dashboard_stats" } }),
         supabase.from("job_listings").select("*", { count: "exact", head: true }),
         supabase.from("universities").select("*", { count: "exact", head: true }),
         supabase.from("employer_hiring_requests").select("*", { count: "exact", head: true }),
@@ -61,11 +59,15 @@ export default function AdminDashboard() {
         (supabase.from("candidates") as any).select("*", { count: "exact", head: true }),
       ]);
 
+      const edgeOk = edge.status === "fulfilled" && !edge.value.error;
+      const edgeData = edgeOk ? (edge as PromiseFulfilledResult<any>).value.data : null;
       const getCount = (r: PromiseSettledResult<any>) =>
         r.status === "fulfilled" ? (r.value.count ?? 0) : 0;
+      const anyDirectFailed = results.some((r) => r.status === "rejected" || (r as PromiseFulfilledResult<any>).value?.error);
 
       if (mountedRef.current) {
         setStats({
+          ...ZERO,
           ...(edgeData ?? {}),
           jobs:            getCount(results[0]),
           universities:    getCount(results[1]),
@@ -73,6 +75,8 @@ export default function AdminDashboard() {
           jobApplications: getCount(results[3]),
           candidates:      getCount(results[4]),
         });
+        // Keep "Retry Stats" visible when any part failed, but never blank the parts that worked.
+        if (!edgeOk || anyDirectFailed) setStatsError(true);
       }
     } catch (err: any) {
       console.error("fetchStats:", err);

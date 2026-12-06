@@ -224,7 +224,7 @@ export default function AdminJobsTab() {
           </Select>
         </div>
         <div className="flex gap-2">
-          <Button variant="outline" size="sm" onClick={fetchJobs} className="border-white/20 text-white hover:bg-white/10">
+          <Button variant="outline" size="sm" onClick={fetchJobs} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">
             <RefreshCw className="w-4 h-4 mr-1" /> Refresh
           </Button>
           <Button size="sm" onClick={openAdd} className="bg-[#fbbf24] text-[#0a192f] hover:bg-[#f59e0b]">
@@ -441,7 +441,7 @@ export default function AdminJobsTab() {
             </div>
           </div>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setModalOpen(false)} className="border-white/20 text-white hover:bg-white/10">
+            <Button variant="outline" onClick={() => setModalOpen(false)} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">
               Cancel
             </Button>
             <Button onClick={handleSave} disabled={saving} className="bg-[#fbbf24] text-[#0a192f] hover:bg-[#f59e0b]">
@@ -459,7 +459,7 @@ export default function AdminJobsTab() {
           </DialogHeader>
           <p className="text-white/60">This action cannot be undone. The job listing will be permanently removed.</p>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setDeleteId(null)} className="border-white/20 text-white hover:bg-white/10">
+            <Button variant="outline" onClick={() => setDeleteId(null)} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">
               Cancel
             </Button>
             <Button onClick={handleDelete} className="bg-red-600 hover:bg-red-700 text-white">

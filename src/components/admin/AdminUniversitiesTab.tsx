@@ -324,7 +324,7 @@ export default function AdminUniversitiesTab() {
               </Select>
             </div>
             <div className="flex gap-2">
-              <Button variant="outline" size="sm" onClick={fetchUnis} className="border-white/20 text-white hover:bg-white/10">
+              <Button variant="outline" size="sm" onClick={fetchUnis} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">
                 <RefreshCw className="w-4 h-4 mr-1" /> Refresh
               </Button>
               <Button size="sm" onClick={() => { setUniForm(EMPTY_UNI); setUniEdit(false); setUniModal(true); }}
@@ -481,7 +481,7 @@ export default function AdminUniversitiesTab() {
                 </div>
               </div>
               <DialogFooter>
-                <Button variant="outline" onClick={() => setUniModal(false)} className="border-white/20 text-white hover:bg-white/10">Cancel</Button>
+                <Button variant="outline" onClick={() => setUniModal(false)} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">Cancel</Button>
                 <Button onClick={saveUni} disabled={saving} className="bg-[#fbbf24] text-[#0a192f] hover:bg-[#f59e0b]">
                   {saving ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Saving...</> : uniEdit ? "Update" : "Add"}
                 </Button>
@@ -494,7 +494,7 @@ export default function AdminUniversitiesTab() {
               <DialogHeader><DialogTitle>Delete University?</DialogTitle></DialogHeader>
               <p className="text-white/60">This cannot be undone.</p>
               <DialogFooter>
-                <Button variant="outline" onClick={() => setUniDeleteId(null)} className="border-white/20 text-white hover:bg-white/10">Cancel</Button>
+                <Button variant="outline" onClick={() => setUniDeleteId(null)} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">Cancel</Button>
                 <Button onClick={deleteUni} className="bg-red-600 hover:bg-red-700 text-white">Delete</Button>
               </DialogFooter>
             </DialogContent>
@@ -519,7 +519,7 @@ export default function AdminUniversitiesTab() {
               </Select>
             </div>
             <div className="flex gap-2">
-              <Button variant="outline" size="sm" onClick={fetchProgs} className="border-white/20 text-white hover:bg-white/10">
+              <Button variant="outline" size="sm" onClick={fetchProgs} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">
                 <RefreshCw className="w-4 h-4 mr-1" /> Refresh
               </Button>
               <Button size="sm" onClick={() => { setProgForm(EMPTY_PROG); setProgEdit(false); setProgModal(true); }}
@@ -655,7 +655,7 @@ export default function AdminUniversitiesTab() {
                 </div>
               </div>
               <DialogFooter>
-                <Button variant="outline" onClick={() => setProgModal(false)} className="border-white/20 text-white hover:bg-white/10">Cancel</Button>
+                <Button variant="outline" onClick={() => setProgModal(false)} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">Cancel</Button>
                 <Button onClick={saveProg} disabled={saving} className="bg-[#fbbf24] text-[#0a192f] hover:bg-[#f59e0b]">
                   {saving ? <><Loader2 className="w-4 h-4 mr-2 animate-spin" />Saving...</> : progEdit ? "Update" : "Add"}
                 </Button>
@@ -668,7 +668,7 @@ export default function AdminUniversitiesTab() {
               <DialogHeader><DialogTitle>Delete Program?</DialogTitle></DialogHeader>
               <p className="text-white/60">This cannot be undone.</p>
               <DialogFooter>
-                <Button variant="outline" onClick={() => setProgDeleteId(null)} className="border-white/20 text-white hover:bg-white/10">Cancel</Button>
+                <Button variant="outline" onClick={() => setProgDeleteId(null)} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">Cancel</Button>
                 <Button onClick={deleteProg} className="bg-red-600 hover:bg-red-700 text-white">Delete</Button>
               </DialogFooter>
             </DialogContent>

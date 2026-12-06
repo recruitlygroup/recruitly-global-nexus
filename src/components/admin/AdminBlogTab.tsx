@@ -207,7 +207,7 @@ export default function AdminBlogTab() {
           </p>
         </div>
         <div className="flex items-center gap-2">
-          <Button variant="outline" size="sm" onClick={load} disabled={refreshing} className="border-white/10 text-white/70 hover:text-white">
+          <Button variant="outline" size="sm" onClick={load} disabled={refreshing} className="bg-transparent border-white/10 text-white/70 hover:text-white">
             <RefreshCw className={`w-3.5 h-3.5 mr-1.5 ${refreshing ? "animate-spin" : ""}`} /> Refresh
           </Button>
           <Button size="sm" onClick={openNew} className="bg-[#fbbf24] text-[#0a192f] hover:bg-[#fbbf24]/90 font-semibold">
@@ -361,7 +361,7 @@ export default function AdminBlogTab() {
           )}
 
           <DialogFooter>
-            <Button variant="outline" onClick={() => setDialogOpen(false)} className="border-white/10 text-white/70">Cancel</Button>
+            <Button variant="outline" onClick={() => setDialogOpen(false)} className="bg-transparent border-white/10 text-white/70">Cancel</Button>
             <Button onClick={handleSave} disabled={saving || loadingPost} className="bg-[#fbbf24] text-[#0a192f] hover:bg-[#fbbf24]/90 font-semibold">
               {saving ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
               {isEditing ? "Save Changes" : "Create Post"}
@@ -380,7 +380,7 @@ export default function AdminBlogTab() {
             This permanently deletes <span className="text-white font-medium">"{deleteTarget?.title}"</span> from the repo. This can't be undone from here (though it remains in Git history).
           </p>
           <DialogFooter>
-            <Button variant="outline" onClick={() => setDeleteTarget(null)} className="border-white/10 text-white/70">Cancel</Button>
+            <Button variant="outline" onClick={() => setDeleteTarget(null)} className="bg-transparent border-white/10 text-white/70">Cancel</Button>
             <Button onClick={handleDelete} disabled={deleting} variant="destructive">
               {deleting ? <Loader2 className="w-4 h-4 animate-spin mr-2" /> : null}
               Delete
