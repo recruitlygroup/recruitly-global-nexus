@@ -21,14 +21,17 @@ export default function TrackApplication() {
   const [busy, setBusy] = useState(false);
   const [res, setRes] = useState<Result | null>(null);
   const [miss, setMiss] = useState(false);
+  const [locked, setLocked] = useState(false);
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setBusy(true); setMiss(false); setRes(null);
+    setBusy(true); setMiss(false); setLocked(false); setRes(null);
     const { data, error } = await supabase.rpc("track_application" as any, { p_code: code.trim(), p_last4: last4.trim() });
     setBusy(false);
     track("application_track", { found: !!data });
-    if (error || !data) setMiss(true); else setRes(data as unknown as Result);
+    if ((data as any)?.locked) setLocked(true);
+    else if (error || !data) setMiss(true);
+    else setRes(data as unknown as Result);
   };
 
   const stage = res ? normalizeStage(res.stage) : "";
@@ -44,6 +47,8 @@ export default function TrackApplication() {
         <div><Label htmlFor="l4">Phone, last 4</Label><Input id="l4" inputMode="numeric" value={last4} onChange={(e) => setLast4(e.target.value.replace(/\D/g, "").slice(0, 4))} maxLength={4} placeholder="1234" required /></div>
         <Button type="submit" disabled={busy || code.length < 8 || last4.length < 4}>{busy ? <Loader2 className="w-4 h-4 animate-spin" /> : "Check"}</Button>
       </form>
+
+      {locked && <p className="rounded-lg border border-destructive/40 p-3 text-sm">Too many attempts. Please wait 15 minutes and try again, or <a className="underline" href={SITE.whatsappUrl}>message us on WhatsApp</a>.</p>}
 
       {miss && <p className="rounded-lg border border-destructive/40 p-3 text-sm">We could not find an application with those details. Check the code and the last 4 digits, or <a className="underline" href={SITE.whatsappUrl}>message us on WhatsApp</a>.</p>}
 
