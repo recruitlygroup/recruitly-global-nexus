@@ -60,7 +60,7 @@ serve(async (req) => {
       const ok = await fetch("https://api.resend.com/emails", {
         method: "POST", headers: { Authorization: `Bearer ${resendKeyE}`, "Content-Type": "application/json" },
         body: JSON.stringify({ from: "Recruitly Group <noreply@recruitlygroup.com>", to: [a.to_email], subject: m.subject, html: m.html, text: m.text }),
-      }).then((r) => r.ok).catch((e) => { console.error("employer mail failed:", e); return false; });
+      }).then(async (r) => { if (!r.ok) console.error("employer mail rejected:", r.status, (await r.text()).slice(0, 300)); return r.ok; }).catch((e) => { console.error("employer mail failed:", e); return false; });
       if (ok) { await supabase.from("staff_alerts").update({ sent_at: new Date().toISOString() }).eq("id", a.id); employerSent++; }
       else { try { await supabase.rpc("bump_alert_attempts", { p_ids: [a.id] }); } catch (e) { console.error("bump attempts failed:", e); } }
     }
@@ -80,7 +80,7 @@ serve(async (req) => {
     results.push(await fetch("https://api.resend.com/emails", {
       method: "POST", headers: { Authorization: `Bearer ${resendKey}`, "Content-Type": "application/json" },
       body: JSON.stringify({ from: "Recruitly Group <noreply@recruitlygroup.com>", to, subject, html, text }),
-    }).then((r) => r.ok).catch((e) => { console.error("resend failed:", e); return false; }));
+    }).then(async (r) => { if (!r.ok) console.error("staff digest rejected:", r.status, (await r.text()).slice(0, 300)); return r.ok; }).catch((e) => { console.error("resend failed:", e); return false; }));
   }
   if (hook) {
     results.push(await fetch(hook, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ text: `${subject}\n\n${text}`, alerts }) })
