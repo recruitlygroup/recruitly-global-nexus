@@ -25,22 +25,23 @@ const load = {
   partners:      () => import("@/components/admin/AdminPartnersTab"),
   wiseengine:    () => import("@/components/admin/AdminWiseScoreTab"),
   system:        () => import("@/components/admin/AdminSystemTab"),
+  "employer-requests": () => import("@/components/admin/AdminEmployerRequestsTab"),
 };
 // Each tab is its own chunk: the dashboard opens fast and a tab's code and data load only when it is opened.
 const AdminCeeLeadsTab = lazy(load.ceeleads), AdminB2bLeadsTab = lazy(load.b2b), AdminConsultationsTab = lazy(load.consultations),
   AdminDataTab = lazy(load.wisescore), AdminHiringRequestsTab = lazy(load.hiring), AdminJobApplicationsTab = lazy(load.applications),
   AdminCandidatesTab = lazy(load.candidates), AdminJobsTab = lazy(load.jobs), AdminUniversitiesTab = lazy(load.universities),
   AdminBlogTab = lazy(load.blog), AdminBroadcastTab = lazy(load.broadcast), AdminPartnersTab = lazy(load.partners),
-  AdminWiseScoreTab = lazy(load.wiseengine), AdminSystemTab = lazy(load.system);
+  AdminWiseScoreTab = lazy(load.wiseengine), AdminSystemTab = lazy(load.system), AdminEmployerRequestsTab = lazy(load["employer-requests"]);
 
 interface DashboardStats {
   partners: number; wisescoreLeads: number; visaPredictions: number;
   consultations: number; jobs: number; universities: number;
-  hiringRequests: number; jobApplications: number; candidates: number;
+  hiringRequests: number; jobApplications: number; candidates: number; employerPending: number;
 }
 const ZERO: DashboardStats = {
   partners:0, wisescoreLeads:0, visaPredictions:0, consultations:0,
-  jobs:0, universities:0, hiringRequests:0, jobApplications:0, candidates:0,
+  jobs:0, universities:0, hiringRequests:0, jobApplications:0, candidates:0, employerPending:0,
 };
 
 export default function AdminDashboard() {
@@ -69,13 +70,14 @@ export default function AdminDashboard() {
         supabase.from("employer_hiring_requests").select("*", { count: "exact", head: true }),
         supabase.from("job_applications").select("*", { count: "exact", head: true }),
         (supabase.from("candidates") as any).select("*", { count: "exact", head: true }),
+        (supabase as any).from("employer_opportunities").select("*", { count: "exact", head: true }).eq("status", "in_review"),
       ]);
 
       const edgeOk = edge.status === "fulfilled" && !edge.value.error;
       const edgeData = edgeOk ? (edge as PromiseFulfilledResult<any>).value.data : null;
       const getCount = (r: PromiseSettledResult<any>) =>
         r.status === "fulfilled" ? (r.value.count ?? 0) : 0;
-      const anyDirectFailed = results.some((r) => r.status === "rejected" || (r as PromiseFulfilledResult<any>).value?.error);
+      const anyDirectFailed = results.slice(0, 5).some((r) => r.status === "rejected" || (r as PromiseFulfilledResult<any>).value?.error);
 
       if (mountedRef.current) {
         setStats({
@@ -86,6 +88,7 @@ export default function AdminDashboard() {
           hiringRequests:  getCount(results[2]),
           jobApplications: getCount(results[3]),
           candidates:      getCount(results[4]),
+          employerPending: getCount(results[5]),
         });
         // Keep "Retry Stats" visible when any part failed, but never blank the parts that worked.
         if (!edgeOk || anyDirectFailed) setStatsError(true);
@@ -163,6 +166,7 @@ if (!isAdmin) { navigate("/not-found", { replace: true }); return; }
       { value:"jobs", label:"Jobs", icon:Briefcase, stat:"jobs" },
       { value:"applications", label:"Applications", icon:ClipboardList, stat:"jobApplications" },
       { value:"candidates", label:"Candidates", icon:UserCheck, stat:"candidates" },
+      { value:"employer-requests", label:"Employer Requests", icon:Building2, stat:"employerPending" },
       { value:"hiring", label:"Hiring Requests", icon:Building2, stat:"hiringRequests" },
     ]},
     { title: "Education", tabs: [
@@ -187,6 +191,7 @@ if (!isAdmin) { navigate("/not-found", { replace: true }); return; }
       case "b2b": return <AdminB2bLeadsTab />;
       case "blog": return <AdminBlogTab />;
       case "system": return <AdminSystemTab />;
+      case "employer-requests": return <AdminEmployerRequestsTab />;
       case "candidates": return <AdminCandidatesTab />;
       case "broadcast": return <AdminBroadcastTab />;
       case "consultations": return <AdminConsultationsTab />;

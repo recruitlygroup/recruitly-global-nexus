@@ -37,6 +37,8 @@ const JobBoard               = lazy(() => import("./pages/JobBoard"));
 const JobDetail              = lazy(() => import("./pages/JobDetail"));
 const TrackApplication       = lazy(() => import("./pages/TrackApplication"));
 const EmployerShortlist      = lazy(() => import("./pages/EmployerShortlist"));
+const EmployerPortal         = lazy(() => import("./pages/EmployerPortal"));
+const EmployerOpportunity    = lazy(() => import("./pages/EmployerOpportunity"));
 const BlogArchive            = lazy(() => import("./pages/BlogArchive"));
 const BlogPost               = lazy(() => import("./pages/BlogPost"));
 const Auth                   = lazy(() => import("./pages/Auth"));
@@ -238,6 +240,8 @@ const App = () => (
               <Route path="/jobs/:slug"              element={<JobDetail />} />
               <Route path="/track"                   element={<TrackApplication />} />
               <Route path="/employer/shortlist/:token" element={<EmployerShortlist />} />
+              <Route path="/employer/portal"           element={<EmployerPortal />} />
+              <Route path="/employer/portal/:id"       element={<EmployerOpportunity />} />
               <Route path="/blog"                    element={<BlogArchive />} />
               <Route path="/blog/:slug"              element={<BlogPost />} />
             </Route>
