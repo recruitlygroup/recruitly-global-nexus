@@ -1,0 +1,45 @@
+# Recruitly Group
+
+> Recruitly Group is a registered recruitment agency based in Sofia, Bulgaria, with a team in Nepal. It places students in universities and internships, and recruits workers for employers in Europe and beyond. The site is available in English and Bulgarian.
+
+Recruitly connects three audiences: employers who need staff, students who want to study abroad, and job seekers. Contact: info@recruitlygroup.com, WhatsApp +977 974 320 8282.
+
+## For students
+
+- [Student recruitment](https://www.recruitlygroup.com/student-recruitment): admissions support for studying abroad, from choosing a university to the visa
+- [University directory](https://www.recruitlygroup.com/universities): searchable list of universities with programmes, tuition and requirements
+- [Programs](https://www.recruitlygroup.com/programs): degree programmes to compare
+- [Germany Ausbildung](https://www.recruitlygroup.com/germany-ausbildung): vocational training pathways in Germany
+- [Intern recruitment](https://www.recruitlygroup.com/intern-recruitment): internship placements for students
+
+## For employers
+
+- [Manpower recruitment](https://www.recruitlygroup.com/manpower-recruitment): hiring skilled and general workers from Nepal and other countries
+- [Request talent](https://www.recruitlygroup.com/employers/request-talent): tell us the roles you need to fill
+- [How we work](https://www.recruitlygroup.com/employers/how-we-work): our recruitment process for employers
+- [Employer FAQ](https://www.recruitlygroup.com/employers/faq): common questions from employers
+- [Solutions](https://www.recruitlygroup.com/solutions): permanent recruitment, temporary staffing, managed services, training and document attestation
+- [Industries](https://www.recruitlygroup.com/industries): sectors we recruit for
+
+## For job seekers
+
+- [Job board](https://www.recruitlygroup.com/jobs): current vacancies
+- [How to apply](https://www.recruitlygroup.com/job-seekers/how-to-apply): the application steps
+- [Job seeker FAQ](https://www.recruitlygroup.com/job-seekers/faq): common questions from candidates
+
+## Australia and New Zealand
+
+- [Australia](https://www.recruitlygroup.com/australia): sourcing workers for Australian employers and visa pathway overview
+- [New Zealand](https://www.recruitlygroup.com/new-zealand): sourcing workers for New Zealand employers and visa pathway overview
+
+## Resources
+
+- [Blog](https://www.recruitlygroup.com/blog): guides on studying abroad, hiring and migration
+- [Salary calculator](https://www.recruitlygroup.com/resources/salary-calculator)
+- [Why Recruitly](https://www.recruitlygroup.com/why-recruitly)
+- [About](https://www.recruitlygroup.com/about)
+
+## Optional
+
+- [Sitemap](https://www.recruitlygroup.com/sitemap.xml): every public page
+- [Schedule a call](https://www.recruitlygroup.com/schedule-a-call)
