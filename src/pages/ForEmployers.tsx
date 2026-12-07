@@ -349,6 +349,12 @@ const ForEmployers = () => {
                 Request a Custom Quote
                 <ArrowRight className="w-4 h-4" />
               </button>
+              <a
+                href="/employer/portal"
+                className="inline-flex items-center justify-center gap-2 text-white/90 hover:text-white underline underline-offset-4 font-medium px-2 py-3.5 text-base"
+              >
+                Employer portal: post an opportunity
+              </a>
             </motion.div>
 
             {/* Micro trust note */}
