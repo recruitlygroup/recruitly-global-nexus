@@ -8,7 +8,7 @@
 //   LEAD_ALERT_WEBHOOK_URL  optional. Receives POST JSON { text, lead }. Works with a Zapier/Make hook, Slack incoming webhook
 //                           (uses "text"), or a small relay to Telegram/WhatsApp.
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "https://deno.land/x/supabase_js@2.45.1/mod.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.1";
 
 const ALLOWED_ORIGINS = new Set([
   "https://www.recruitlygroup.com", "https://app.recruitlygroup.com", "https://recruitlygroup.com",

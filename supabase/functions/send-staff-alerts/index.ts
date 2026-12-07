@@ -8,7 +8,7 @@
 //
 // Deploy:  supabase functions deploy send-staff-alerts --no-verify-jwt
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "https://deno.land/x/supabase_js@2.45.1/mod.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.1";
 import { buildDigest, buildEmployerMail, type Alert } from "./digest.ts";
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-cron-secret" };
@@ -25,6 +25,11 @@ serve(async (req) => {
   const secret = Deno.env.get("ALERT_CRON_SECRET");
   const given = req.headers.get("x-cron-secret") ?? "";
   let allowed = !!secret && given.length > 0 && safeEq(given, secret);
+  // The scheduler secret may also live in Vault (checked via verify_alert_cron), so no env secret is required.
+  if (!allowed && given) {
+    const { data: ok } = await supabase.rpc("verify_alert_cron", { p_secret: given });
+    allowed = ok === true;
+  }
   if (!allowed) {
     const jwt = (req.headers.get("authorization") ?? "").replace(/^Bearer\s+/i, "");
     if (jwt) {
