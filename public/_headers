@@ -1,0 +1,19 @@
+# Cloudflare Pages response headers.
+# Vite fingerprints everything under /assets (the file name changes when the content changes), so it can be cached for a year.
+/assets/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Photos and documents keep their file names: cache for a month, and serve a stale copy while refreshing in the background.
+/images/*
+  Cache-Control: public, max-age=2592000, stale-while-revalidate=86400
+/documents/*
+  Cache-Control: public, max-age=86400, stale-while-revalidate=604800
+
+# The HTML shell must always be revalidated so a new deploy is picked up straight away.
+/index.html
+  Cache-Control: public, max-age=0, must-revalidate
+
+/*
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()

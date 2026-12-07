@@ -28,7 +28,7 @@ const WhatsAppFab = () => {
       rel="noopener noreferrer"
       onClick={() => track("whatsapp_click", { source: "floating_button", audience: key, path: pathname })}
       aria-label={t("wa.label")}
-      className="group fixed bottom-[5.25rem] right-3 z-[45] flex items-center gap-2 rounded-full bg-[#25D366] px-3.5 py-3 text-white shadow-lg transition hover:bg-[#1ebe5b] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128C7E] lg:bottom-5 lg:right-5"
+      className="group fixed bottom-[5.25rem] right-3 z-[45] flex items-center gap-2 rounded-full bg-[#0f7b63] px-3.5 py-3 text-white shadow-lg transition hover:bg-[#0b6551] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#128C7E] lg:bottom-5 lg:right-5"
     >
       <MessageCircle className="h-6 w-6" aria-hidden />
       <span className="hidden text-sm font-semibold sm:inline">{t("wa.label")}</span>

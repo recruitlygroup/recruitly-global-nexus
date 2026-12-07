@@ -6,6 +6,7 @@ Disallow: /candidate-dashboard
 Disallow: /partner-dashboard
 Disallow: /recruiter-dashboard
 Disallow: /profile-settings
+Disallow: /employer/portal
 Disallow: /auth
 Disallow: /blog/login/admin
 

@@ -4,6 +4,9 @@ import { useState } from "react";
 
 interface Props { file: string; alt: string; className?: string; }
 
+// Photos are stored as WebP (about 20x smaller than the original JPGs). Callers may still pass "name.jpg".
+const toWebp = (f: string) => f.replace(/\.jpe?g$/i, ".webp");
+
 const PhotoSlot = ({ file, alt, className = "" }: Props) => {
   const [failed, setFailed] = useState(false);
   if (failed) {
@@ -13,7 +16,7 @@ const PhotoSlot = ({ file, alt, className = "" }: Props) => {
       </div>
     );
   }
-  return <img src={`/images/photos/${file}`} alt={alt} loading="lazy" onError={() => setFailed(true)} className={`object-cover ${className}`} />;
+  return <img src={`/images/photos/${toWebp(file)}`} alt={alt} loading="lazy" decoding="async" onError={() => setFailed(true)} className={`object-cover ${className}`} />;
 };
 
 export default PhotoSlot;

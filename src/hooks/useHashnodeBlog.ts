@@ -17,18 +17,16 @@
 //   2. `src/content/blogs/*.md` — Markdown files with YAML frontmatter,
 //      written by the new GitHub-backed admin panel (see
 //      src/lib/blog-frontmatter.ts, src/lib/blog-bundled.ts,
-//      src/pages/admin/Blog*.tsx). These are inlined into the JS bundle at
-//      BUILD TIME (see blog-bundled.ts), so there is still zero runtime
-//      network dependency for public visitors — the blog renders even if
-//      GitHub is unreachable.
+//      src/pages/admin/Blog*.tsx). A small metadata index is built at BUILD
+//      TIME and each post's body is loaded on demand (see blog-bundled.ts),
+//      so there is still zero runtime network dependency for public
+//      visitors — the blog renders even if GitHub is unreachable.
 //
 // Because everything is available synchronously at import time, `loading`
 // resolves on the next tick and `error` is always null.
 
 import { useState, useEffect, useCallback } from 'react';
-import { marked } from 'marked';
-import { listPublishedPostsBundled, estimateReadTimeMinutes } from '@/lib/blog-bundled';
-import type { BlogPost as MarkdownBlogPost } from '@/lib/blog-frontmatter';
+import { listPublishedPostsBundled, getPublishedMetaBundled, loadPostBodyBundled, type BlogMeta } from '@/lib/blog-bundled';
 
 export interface BlogPost {
   id: string;
@@ -50,23 +48,22 @@ export interface BlogPost {
   tags?: string[];
 }
 
-/** Converts a Markdown-sourced (admin panel) post into the display shape used across the blog UI. */
-function toDisplayPost(post: MarkdownBlogPost): BlogPost {
+/**
+ * Markdown post metadata -> display shape. `content.html` is left EMPTY on purpose: lists, cards and search never
+ * show the body, and converting 200+ long posts to HTML on every page view was slow. The post page loads and
+ * converts just its own body (see useHashnodePost).
+ */
+function toDisplayPost(post: BlogMeta): BlogPost {
   return {
     id: `md-${post.slug}`,
     title: post.title,
     slug: post.slug,
     brief: post.excerpt ?? '',
-    content: {
-      html: marked.parse(post.body, { async: false }) as string,
-    },
+    content: { html: '' },
     coverImage: post.cover_image_url ? { url: post.cover_image_url } : undefined,
     publishedAt: post.date ?? new Date().toISOString(),
-    readTimeInMinutes: estimateReadTimeMinutes(post.body),
-    author: {
-      name: 'Recruitly Group',
-      profilePicture: undefined,
-    },
+    readTimeInMinutes: post.readTimeInMinutes,
+    author: { name: 'Recruitly Group', profilePicture: undefined },
     tags: post.category ? [post.category, ...post.tags] : post.tags,
   };
 }
@@ -120,8 +117,16 @@ export const useHashnodePost = (slug: string) => {
 
     (async () => {
       setLoading(true);
-      const all = await getMergedPosts();
-      const found = all.find((p) => p.slug === slug) ?? null;
+      let found: BlogPost | null = null;
+      const meta = getPublishedMetaBundled(slug);
+      if (meta) {
+        // A Markdown post: load only this post's body, and the Markdown converter, on demand.
+        const [body, { marked }] = await Promise.all([loadPostBodyBundled(slug), import('marked')]);
+        if (body !== null) found = { ...toDisplayPost(meta), content: { html: marked.parse(body, { async: false }) as string } };
+      } else {
+        // A hand-written post (kept in staticBlogPosts, which already carries its HTML).
+        found = (await getMergedPosts()).find((p) => p.slug === slug) ?? null;
+      }
       if (!cancelled) {
         setPost(found);
         setError(found ? null : 'Post not found');

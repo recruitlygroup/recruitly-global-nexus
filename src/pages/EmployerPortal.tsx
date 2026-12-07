@@ -46,17 +46,17 @@ function AuthCard({ onDone }: { onDone: () => void }) {
         {(["up", "in"] as const).map((m) => <button key={m} type="button" onClick={() => setMode(m)} className={`flex-1 rounded-lg py-2 border ${mode === m ? "bg-primary text-primary-foreground border-primary" : "hover:bg-muted"}`}>{m === "up" ? "Create account" : "Sign in"}</button>)}
       </div>
       {mode === "up" && <>
-        <div className="space-y-1.5"><Label>I am a</Label>
-          <Select value={f.type} onValueChange={(v) => setF((p) => ({ ...p, type: v }))}><SelectTrigger><SelectValue /></SelectTrigger><SelectContent><SelectItem value="employer">Employer hiring directly</SelectItem><SelectItem value="agency">Hiring or recruitment agency</SelectItem></SelectContent></Select></div>
-        <div className="space-y-1.5"><Label>Company name *</Label><Input value={f.company} onChange={set("company")} required /></div>
+        <div className="space-y-1.5"><Label htmlFor="ep-type">I am a</Label>
+          <Select value={f.type} onValueChange={(v) => setF((p) => ({ ...p, type: v }))}><SelectTrigger id="ep-type"><SelectValue /></SelectTrigger><SelectContent><SelectItem value="employer">Employer hiring directly</SelectItem><SelectItem value="agency">Hiring or recruitment agency</SelectItem></SelectContent></Select></div>
+        <div className="space-y-1.5"><Label htmlFor="ep-company">Company name *</Label><Input id="ep-company" autoComplete="organization" value={f.company} onChange={set("company")} required /></div>
         <div className="grid grid-cols-2 gap-3">
-          <div className="space-y-1.5"><Label>Your name *</Label><Input value={f.contact} onChange={set("contact")} required /></div>
-          <div className="space-y-1.5"><Label>Phone / WhatsApp</Label><Input value={f.phone} onChange={set("phone")} /></div>
+          <div className="space-y-1.5"><Label htmlFor="ep-contact">Your name *</Label><Input id="ep-contact" autoComplete="name" value={f.contact} onChange={set("contact")} required /></div>
+          <div className="space-y-1.5"><Label htmlFor="ep-phone">Phone / WhatsApp</Label><Input id="ep-phone" type="tel" autoComplete="tel" value={f.phone} onChange={set("phone")} /></div>
         </div>
-        <div className="space-y-1.5"><Label>Company country</Label><Input value={f.country} onChange={set("country")} placeholder="e.g. Bulgaria" /></div>
+        <div className="space-y-1.5"><Label htmlFor="ep-country">Company country</Label><Input id="ep-country" autoComplete="country-name" value={f.country} onChange={set("country")} placeholder="e.g. Bulgaria" /></div>
       </>}
-      <div className="space-y-1.5"><Label>Work email</Label><Input type="email" value={f.email} onChange={set("email")} required autoComplete="email" /></div>
-      <div className="space-y-1.5"><Label>Password</Label><Input type="password" value={f.password} onChange={set("password")} required autoComplete={mode === "in" ? "current-password" : "new-password"} /></div>
+      <div className="space-y-1.5"><Label htmlFor="ep-email">Work email</Label><Input id="ep-email" type="email" value={f.email} onChange={set("email")} required autoComplete="email" /></div>
+      <div className="space-y-1.5"><Label htmlFor="ep-password">Password</Label><Input id="ep-password" type="password" value={f.password} onChange={set("password")} required autoComplete={mode === "in" ? "current-password" : "new-password"} /></div>
       <Button type="submit" className="w-full" disabled={busy}>{busy && <Loader2 className="w-4 h-4 mr-2 animate-spin" />}{mode === "in" ? "Sign in" : "Create account"}</Button>
     </form>
   );
