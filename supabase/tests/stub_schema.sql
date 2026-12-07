@@ -10,3 +10,4 @@ create table public.job_applications (id uuid primary key default gen_random_uui
 grant usage on schema public, auth to anon, authenticated, service_role;
 grant select, insert on public.job_applications to anon;
 grant all on all tables in schema public to authenticated, service_role;
+create or replace function public.is_admin(_user_id uuid) returns boolean language sql stable security definer as $$ select public.has_role(_user_id, 'admin') $$;

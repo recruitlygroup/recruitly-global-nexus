@@ -102,3 +102,20 @@ Links expire after 60 days. Revoke a link from the same dialog if it was sent to
 | Employer link says "not available" | Expired or revoked. Create a new one. |
 | Employer shortlist is empty | No candidate on that vacancy is at Shortlisted or Selected, or the candidates were never attached to the vacancy. |
 | No alert emails | Click Alerts. If it errors, ask the developer to check the `send-staff-alerts` function and the email secrets. |
+
+
+## Employer and agency portal (employers post their own opportunities)
+
+Employers and agencies sign up at **/employer/portal**, draft opportunities section by section, and press **Submit for review**. Nothing they write is public until you approve it.
+
+**Your steps (Admin → Hiring → Employer Requests)**
+
+1. **Accounts tab**: new companies appear as *pending* (you also get a staff alert). Check the company is real, then **Approve**. Employers can draft before approval but cannot submit.
+2. **Opportunities tab → Needs review**: open a request. You can edit any field yourself; the checklist at the top shows what is missing.
+3. Choose one:
+   - **Approve and publish**: enter the demand letter / authorisation reference. This records the compliance sign-off and creates the live public listing (`/jobs/...`). Candidates then apply as usual.
+   - **Request changes**: write what to fix. The employer sees your note and can edit and resubmit.
+   - **Reject**: write the reason. The employer sees it.
+4. Live opportunities can be adjusted later: open it, edit, **Save and update live listing**.
+
+Employers can close a live opportunity themselves; it disappears from the public site immediately.
