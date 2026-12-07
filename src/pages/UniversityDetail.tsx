@@ -58,7 +58,7 @@ const UniversityDetail = () => {
             <Row k="English requirement" v={u.english_cert} />
             <Row k="Academic requirement" v={u.cgpa_requirement} />
             <Row k="Intake opens" v={u.admission_date} />
-            <Row k="Deadline" v={u.deadline ? `${u.deadline}${past ? " (date has passed — check the next intake)" : ""}` : null} />
+            <Row k="Deadline" v={u.deadline ? `${u.deadline}${past ? " (date has passed — check the next intake)" : ""}` : "Varies by programme — check the university's admissions page"} />
           </dl>
           {!u.admissions_url && <p className="text-sm text-muted-foreground mt-3">Official admissions link not stored yet — use the university website above.</p>}
         </CardContent></Card>
