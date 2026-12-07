@@ -1,7 +1,7 @@
 // submit-b2b-lead — validated, rate-limited intake for employer / agency hiring enquiries.
 // Mirrors submit-consultation (honeypot + in-memory rate limit); writes with the service role.
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
-import { createClient } from "https://deno.land/x/supabase_js@2.45.1/mod.ts";
+import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.1";
 
 const cors = {
   "Access-Control-Allow-Origin": "*",
