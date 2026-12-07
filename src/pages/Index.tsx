@@ -3,12 +3,16 @@
 //        latest insights → closing CTA. Employer-only blocks (roles, dashboard, partner banner) live on /manpower-recruitment.
 import AudienceHero from "@/components/home/AudienceHero";
 import CredentialsStrip from "@/components/home/CredentialsStrip";
-import HowItWorks from "@/components/home/HowItWorks";
-import FreeTools from "@/components/home/FreeTools";
-import LatestInsights from "@/components/blog/LatestInsights";
-import ClientTestimonials from "@/components/ClientTestimonials";
-import FinalCTA from "@/components/FinalCTA";
+import { lazy, Suspense } from "react";
 import { useSEO } from "@/hooks/useSEO";
+
+// Everything below the first screen loads after the hero has painted. "Latest insights" in particular pulls in the
+// whole blog data file (~170 KB), which used to delay the hero text on slow phones (mobile LCP 6.5 s).
+const HowItWorks = lazy(() => import("@/components/home/HowItWorks"));
+const ClientTestimonials = lazy(() => import("@/components/ClientTestimonials"));
+const FreeTools = lazy(() => import("@/components/home/FreeTools"));
+const LatestInsights = lazy(() => import("@/components/blog/LatestInsights"));
+const FinalCTA = lazy(() => import("@/components/FinalCTA"));
 
 const Index = () => {
   useSEO({
@@ -29,11 +33,13 @@ const Index = () => {
     <div className="bg-background">
       <AudienceHero />
       <CredentialsStrip />
-      <HowItWorks />
-      <ClientTestimonials />
-      <FreeTools />
-      <LatestInsights />
-      <FinalCTA />
+      <Suspense fallback={<div style={{ minHeight: 1200 }} aria-hidden="true" />}>
+        <HowItWorks />
+        <ClientTestimonials />
+        <FreeTools />
+        <LatestInsights />
+        <FinalCTA />
+      </Suspense>
     </div>
   );
 };
