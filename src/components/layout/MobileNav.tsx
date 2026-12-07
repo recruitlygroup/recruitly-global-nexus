@@ -9,7 +9,7 @@ import HeaderSearch from "@/components/layout/HeaderSearch";
 import { useI18n } from "@/i18n/I18nProvider";
 import { AUDIENCES, HEADER_CONTACT, HEADER_RESOURCES, MENUS, audienceFromPath } from "@/config/nav";
 import type { useHeaderAuth } from "@/hooks/useHeaderAuth";
-import logo from "@/assets/recruitly-logo.png";
+import logo from "@/assets/recruitly-logo.webp";
 
 type Auth = ReturnType<typeof useHeaderAuth>;
 

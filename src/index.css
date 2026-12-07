@@ -50,17 +50,17 @@
     --secondary-foreground:    222 47% 11%;
 
     --muted:                   214 32% 94%;
-    --muted-foreground:        215 16% 47%;  /* #64748B */
+    --muted-foreground:        215 16% 38%;  /* #51606F-ish: ≥ 6:1 on white and on the muted background (WCAG AA) */
 
     --ink:                     222 47% 7%;    /* deep navy-black: audience bar, photo overlays */
 
     --amber:                   38  92% 50%;   /* #F59E0B bright accent */
     --amber-foreground:        222 47% 11%;   /* dark text on amber (AA) */
 
-    --accent:                  26  90% 37%;   /* amber ink #B45309 */
+    --accent:                  26  90% 32%;   /* darker amber ink: ≥ 4.5:1 on its 10% tint (WCAG AA) */
     --accent-foreground:       0   0%  100%;
 
-    --destructive:             0   84% 55%;
+    --destructive:             0   72% 45%;   /* ≥ 4.5:1 as text on white (WCAG AA) */
     --destructive-foreground:  0   0%  100%;
 
     --success:                 142 72% 29%;

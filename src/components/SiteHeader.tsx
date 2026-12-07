@@ -15,7 +15,7 @@ import { useHeaderAuth } from "@/hooks/useHeaderAuth";
 import { useI18n } from "@/i18n/I18nProvider";
 import { AUDIENCES, HEADER_CONTACT, HEADER_RESOURCES, MENUS, audienceFromPath, type NavSection } from "@/config/nav";
 import { SITE } from "@/config/site";
-import logo from "@/assets/recruitly-logo.png";
+import logo from "@/assets/recruitly-logo.webp";
 
 const isUnder = (pathname: string, bases: string[]) => bases.some((b) => pathname === b || pathname.startsWith(b + "/"));
 
