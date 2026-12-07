@@ -9,7 +9,7 @@
 // Deploy:  supabase functions deploy send-staff-alerts --no-verify-jwt
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://deno.land/x/supabase_js@2.45.1/mod.ts";
-import { buildDigest, type Alert } from "./digest.ts";
+import { buildDigest, buildEmployerMail, type Alert } from "./digest.ts";
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-cron-secret" };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
@@ -38,11 +38,29 @@ serve(async (req) => {
   if (!allowed) return json({ error: "Not allowed" }, 403);
 
   // ---- collect ----
-  const { data: rows, error } = await supabase.from("staff_alerts").select("id,kind,title,body,link,created_at")
+  const { data: rows, error } = await supabase.from("staff_alerts").select("id,kind,title,body,link,created_at,to_email")
     .is("sent_at", null).lt("attempts", 5).order("created_at").limit(50);
   if (error) { console.error("read alerts failed:", error.message); return json({ error: "Could not read alerts" }, 500); }
-  const alerts = (rows ?? []) as Alert[];
-  if (alerts.length === 0) return json({ sent: 0 });
+  const all = (rows ?? []) as Alert[];
+  if (all.length === 0) return json({ sent: 0 });
+  const alerts = all.filter((a) => !a.to_email);       // staff digest
+  const toEmployers = all.filter((a) => !!a.to_email); // individual emails to employers
+
+  // Employer emails first: each row is marked sent only when its own email was accepted.
+  let employerSent = 0;
+  const resendKeyE = Deno.env.get("RESEND_API_KEY");
+  if (resendKeyE) {
+    for (const a of toEmployers) {
+      const m = buildEmployerMail(a);
+      const ok = await fetch("https://api.resend.com/emails", {
+        method: "POST", headers: { Authorization: `Bearer ${resendKeyE}`, "Content-Type": "application/json" },
+        body: JSON.stringify({ from: "Recruitly Group <noreply@recruitlygroup.com>", to: [a.to_email], subject: m.subject, html: m.html, text: m.text }),
+      }).then((r) => r.ok).catch((e) => { console.error("employer mail failed:", e); return false; });
+      if (ok) { await supabase.from("staff_alerts").update({ sent_at: new Date().toISOString() }).eq("id", a.id); employerSent++; }
+      else { try { await supabase.rpc("bump_alert_attempts", { p_ids: [a.id] }); } catch (e) { console.error("bump attempts failed:", e); } }
+    }
+  }
+  if (alerts.length === 0) return json({ sent: employerSent, employerEmails: employerSent });
 
   const ids = alerts.map((a) => a.id);
   const { subject, text, html } = buildDigest(alerts);
@@ -66,7 +84,7 @@ serve(async (req) => {
 
   if (results.some(Boolean)) {
     await supabase.from("staff_alerts").update({ sent_at: new Date().toISOString() }).in("id", ids);
-    return json({ sent: alerts.length });
+    return json({ sent: alerts.length + employerSent, employerEmails: employerSent });
   }
   try { await supabase.rpc("bump_alert_attempts", { p_ids: ids }); } catch (e) { console.error("bump attempts failed:", e); }
   return json({ error: "Delivery failed; will retry", pending: alerts.length }, 502);

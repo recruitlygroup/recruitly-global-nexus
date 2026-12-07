@@ -9,6 +9,7 @@ import { useToast } from "@/hooks/use-toast";
 import { useSEO } from "@/hooks/useSEO";
 import { useEmployerAccount } from "@/hooks/useEmployerAccount";
 import { SITE } from "@/config/site";
+import EmployerCandidates from "@/components/employer/EmployerCandidates";
 import { SectionForm, SectionView } from "@/components/employer/OppSections";
 import { SECTIONS, STATUS, canSubmit, editable, readiness, type EmployerOpp, type SectionKey } from "@/lib/employerOpp";
 
@@ -83,10 +84,11 @@ export default function EmployerOpportunity() {
       {opp.status === "changes_requested" && opp.review_note && <div className="mb-5 rounded-lg border border-orange-200 bg-orange-50 p-4 text-sm text-orange-900"><p className="font-semibold mb-1">Staff asked for changes</p><p className="whitespace-pre-line">{opp.review_note}</p></div>}
       {opp.status === "rejected" && opp.review_note && <div className="mb-5 rounded-lg border border-red-200 bg-red-50 p-4 text-sm text-red-900"><p className="font-semibold mb-1">Not accepted</p><p className="whitespace-pre-line">{opp.review_note}</p></div>}
       {opp.status === "in_review" && <div className="mb-5 rounded-lg border border-amber-200 bg-amber-50 p-4 text-sm text-amber-900">Our team is reviewing this. You cannot edit it while it is under review.</div>}
-      {opp.status === "live" && opp.listing_id && <div className="mb-5 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">This opportunity is live. Candidates apply through Recruitly Group and we share shortlists with you. To change a live listing, contact us.</div>}
+      {opp.status === "live" && opp.listing_id && <div className="mb-5 rounded-lg border border-emerald-200 bg-emerald-50 p-4 text-sm text-emerald-900">This opportunity is live. Candidates apply through Recruitly Group; shortlisted candidates appear below for your response. To change a live listing, contact us.</div>}
 
       <div className="grid lg:grid-cols-[1fr_280px] gap-6 items-start">
         <div className="space-y-4">
+          {opp.status === "live" && opp.listing_id && <EmployerCandidates oppId={opp.id} />}
           {SECTIONS.map((s) => (
             <section key={s.key} id={s.key} className="rounded-xl border bg-card p-5">
               <div className="flex items-center justify-between mb-2"><h2 className="font-semibold text-lg">{s.title}</h2>
