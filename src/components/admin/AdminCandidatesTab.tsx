@@ -487,12 +487,13 @@ export default function AdminCandidatesTab({ isAdmin = true }: { isAdmin?: boole
       )}
 
       <DeleteConfirmationDialog
-        open={deleteDialogOpen}
+        isOpen={deleteDialogOpen}
         onOpenChange={setDeleteDialogOpen}
+        title="Delete candidate?"
+        description="This will permanently remove the candidate and their records."
         candidateName={selectedCandidateForDelete?.full_name ?? ""}
         onConfirm={handleConfirmDelete}
         isLoading={isDeleting}
-        error={deleteError}
       />
     </div>
   );

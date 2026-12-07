@@ -14,6 +14,69 @@ export type Database = {
   }
   public: {
     Tables: {
+      broadcast_messages: {
+        Row: {
+          id: string
+          sender_id: string | null
+          subject: string
+          body: string
+          recipient_type: string
+          sent_at: string
+        }
+        Insert: {
+          id?: string
+          sender_id?: string | null
+          subject: string
+          body: string
+          recipient_type: string
+          sent_at?: string
+        }
+        Update: {
+          id?: string
+          sender_id?: string | null
+          subject?: string
+          body?: string
+          recipient_type?: string
+          sent_at?: string
+        }
+        Relationships: []
+      }
+      notifications: {
+        Row: {
+          id: string
+          user_id: string
+          type: string
+          title: string
+          body: string | null
+          link: string | null
+          is_read: boolean
+          metadata: Json | null
+          created_at: string
+        }
+        Insert: {
+          id?: string
+          user_id: string
+          type: string
+          title: string
+          body?: string | null
+          link?: string | null
+          is_read?: boolean
+          metadata?: Json | null
+          created_at?: string
+        }
+        Update: {
+          id?: string
+          user_id?: string
+          type?: string
+          title?: string
+          body?: string | null
+          link?: string | null
+          is_read?: boolean
+          metadata?: Json | null
+          created_at?: string
+        }
+        Relationships: []
+      }
       apostille_requests: {
         Row: {
           consultation_id: string | null
