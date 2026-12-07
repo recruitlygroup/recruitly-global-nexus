@@ -20,3 +20,8 @@ t("employer mail links to the portal and escapes text", () => {
   assert.ok(!m.html.includes("<b>")); assert.ok(m.html.includes("&lt;b&gt;salary"));
 });
 t("employer mail ignores external links", () => assert.match(buildEmployerMail({ ...a(1, "employer_notice", "x"), link: "https://evil.example" }).text, /recruitlygroup\.com\/employer\/portal\n/));
+t("alerts with an own-site link are clickable; external links are ignored", () => {
+  const d = buildDigest([{ ...a(1, "opportunity_submitted", "Opportunity for review: Welder"), link: "/admin-recruitly-secure?tab=employer-requests" }, { ...a(2, "x", "Evil"), link: "https://evil.example/x" }, { ...a(3, "x", "Proto"), link: "//evil.example" }]);
+  assert.ok(d.html.includes('<a href="https://www.recruitlygroup.com/admin-recruitly-secure?tab=employer-requests">Opportunity for review: Welder</a>'));
+  assert.ok(!d.html.includes("evil.example")); assert.ok(!d.text.includes("evil.example"));
+});
