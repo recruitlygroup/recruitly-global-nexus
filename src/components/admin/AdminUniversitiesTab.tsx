@@ -1,7 +1,7 @@
 // src/components/admin/AdminUniversitiesTab.tsx
 // Full CRUD for universities and university_programs tables.
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -121,18 +121,50 @@ const slugify = (t: string) => t.toLowerCase().normalize("NFKD").replace(/[\u030
 const emptyToNull = (v: unknown) => (typeof v === "string" && v.trim() === "" ? null : v);
 const toIntOrNull = (v: unknown) => { const n = parseInt(String(v ?? ""), 10); return isNaN(n) ? null : n; };
 
-// PostgREST returns max 1000 rows per request; the dataset is larger (USA alone has 1,100+), so page through it.
-async function fetchAll<T>(table: string, orderCols: string[]): Promise<{ rows: T[]; error: string | null }> {
-  const rows: T[] = []; const SIZE = 1000;
-  for (let from = 0; ; from += SIZE) {
-    let q: any = supabase.from(table as any).select("*");
-    orderCols.forEach(c => { q = q.order(c); });
-    const { data, error } = await q.range(from, from + SIZE - 1);
-    if (error) return { rows, error: error.message };
-    rows.push(...((data ?? []) as T[]));
-    if (!data || data.length < SIZE) break;
-  }
-  return { rows, error: null };
+const PAGE = 50;
+const FOCUS = ["Italy", "Slovenia", "Slovakia", "Austria"] as const;
+const OTHER = "OTHER";
+// A listing is only as useful as its facts. These are what a student needs before applying.
+const uniGaps = (u: University) => [
+  !u.link?.trim() && "link", !u.deadline && "deadline", !u.admission_fee?.trim() && "fee",
+  !u.english_cert?.trim() && "English", !u.type?.trim() && "type",
+].filter(Boolean) as string[];
+const progGaps = (p: Program) => [
+  !p.link?.trim() && !p.external_link?.trim() && "link", !p.level?.trim() && "level",
+  (!p.tuition_fee?.trim() || /^free\/tbd$/i.test(p.tuition_fee.trim())) && "tuition", !p.admission_requirement?.trim() && "requirements",
+].filter(Boolean) as string[];
+const esc = (t: string) => t.replace(/[%,()*]/g, " ").trim();
+
+
+function CountryChips({ value, onChange, counts, kind }: { value: string; onChange: (v: string) => void; counts: Record<string, { u: number; p: number }>; kind: "u" | "p" }) {
+  const chip = (v: string, label: string, n?: number) => (
+    <button key={v} type="button" onClick={() => onChange(v)} aria-pressed={value === v}
+      className={`rounded-full px-3 py-1.5 text-xs font-medium border transition-colors ${value === v ? "bg-[#fbbf24] text-[#0a192f] border-[#fbbf24]" : "bg-white/5 text-white/70 border-white/10 hover:bg-white/10"}`}>
+      {label}{n !== undefined && <span className={`ml-1.5 tabular-nums ${value === v ? "text-[#0a192f]/70" : "text-white/40"}`}>{n}</span>}
+    </button>
+  );
+  return <div className="flex flex-wrap gap-2">{FOCUS.map((c) => chip(c, c, counts[c]?.[kind]))}{chip(OTHER, "Other countries")}{chip("ALL", "All")}</div>;
+}
+
+function Pager({ page, total, onPage }: { page: number; total: number; onPage: (n: number) => void }) {
+  const pages = Math.max(1, Math.ceil(total / PAGE));
+  if (total <= PAGE) return null;
+  const btn = "bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white disabled:opacity-40";
+  return (
+    <div className="flex items-center justify-between text-sm text-white/60">
+      <span>Showing {page * PAGE + 1}–{Math.min(total, (page + 1) * PAGE)} of {total}</span>
+      <div className="flex items-center gap-2">
+        <Button variant="outline" size="sm" className={btn} disabled={page === 0} onClick={() => onPage(page - 1)}>Previous</Button>
+        <span className="tabular-nums">Page {page + 1} / {pages}</span>
+        <Button variant="outline" size="sm" className={btn} disabled={page + 1 >= pages} onClick={() => onPage(page + 1)}>Next</Button>
+      </div>
+    </div>
+  );
+}
+
+function Gaps({ items }: { items: string[] }) {
+  if (items.length === 0) return <span className="text-xs text-emerald-400">Complete</span>;
+  return <span className="text-xs text-amber-300" title={`Missing: ${items.join(", ")}`}>Missing {items.join(", ")}</span>;
 }
 
 export default function AdminUniversitiesTab() {
@@ -143,7 +175,7 @@ export default function AdminUniversitiesTab() {
   const [unis, setUnis] = useState<University[]>([]);
   const [loadingUnis, setLoadingUnis] = useState(true);
   const [uniSearch, setUniSearch] = useState("");
-  const [uniCountry, setUniCountry] = useState("ALL");
+  const [uniCountry, setUniCountry] = useState<string>("Italy");
   const [uniModal, setUniModal] = useState(false);
   const [uniForm, setUniForm] = useState<Omit<University,"id"> & { id?: string }>(EMPTY_UNI);
   const [uniEdit, setUniEdit] = useState(false);
@@ -154,31 +186,78 @@ export default function AdminUniversitiesTab() {
   const [programs, setPrograms] = useState<Program[]>([]);
   const [loadingProgs, setLoadingProgs] = useState(true);
   const [progSearch, setProgSearch] = useState("");
-  const [progCountry, setProgCountry] = useState("ALL");
+  const [progCountry, setProgCountry] = useState<string>("Italy");
   const [progModal, setProgModal] = useState(false);
   const [progForm, setProgForm] = useState<Omit<Program,"id"> & { id?: string }>(EMPTY_PROG);
   const [progEdit, setProgEdit] = useState(false);
   const [progDeleteId, setProgDeleteId] = useState<string | null>(null);
 
-  // Load universities
-  const fetchUnis = async () => {
-    setLoadingUnis(true);
-    const { rows, error } = await fetchAll<University>("universities", ["country", "university_name"]);
-    if (error) toast({ title: "Error", description: error, variant: "destructive" });
-    else setUnis(rows);
+  // Server-side paging: only the rows on screen are fetched (the table holds 1,800+ universities).
+  const [uniPage, setUniPage] = useState(0);
+  const [uniTotal, setUniTotal] = useState(0);
+  const [progPage, setProgPage] = useState(0);
+  const [progTotal, setProgTotal] = useState(0);
+  const [uniGapOnly, setUniGapOnly] = useState(false);
+  const [progGapOnly, setProgGapOnly] = useState(false);
+  const [focusCounts, setFocusCounts] = useState<Record<string, { u: number; p: number }>>({});
+  const [progsOpened, setProgsOpened] = useState(false);
+  const [parentOptions, setParentOptions] = useState<{ id: string; university_name: string; country: string }[]>([]);
+  const uniReq = useRef(0); const progReq = useRef(0);
+
+  const applyCountry = (q: any, c: string) => c === "ALL" ? q : c === OTHER ? FOCUS.reduce((qq: any, f) => qq.neq("country", f), q) : q.eq("country", c);
+
+  const fetchUnis = useCallback(async () => {
+    const id = ++uniReq.current; setLoadingUnis(true);
+    let q: any = supabase.from("universities").select("*", { count: "exact" });
+    q = applyCountry(q, uniCountry);
+    const t = esc(uniSearch); if (t) q = q.ilike("university_name", `%${t}%`);
+    if (uniGapOnly) q = q.or("link.is.null,link.eq.,deadline.is.null,admission_fee.is.null,admission_fee.eq.,english_cert.is.null,english_cert.eq.");
+    const { data, error, count } = await q.order("country").order("university_name").range(uniPage * PAGE, uniPage * PAGE + PAGE - 1);
+    if (id !== uniReq.current) return; // a newer request superseded this one
+    if (error) toast({ title: "Could not load universities", description: error.message, variant: "destructive" });
+    else { setUnis((data ?? []) as University[]); setUniTotal(count ?? 0); }
     setLoadingUnis(false);
-  };
+  }, [uniCountry, uniSearch, uniGapOnly, uniPage, toast]);
 
-  // Load programs
-  const fetchProgs = async () => {
-    setLoadingProgs(true);
-    const { rows, error } = await fetchAll<Program>("university_programs", ["country", "university_name"]);
-    if (error) toast({ title: "Error", description: error, variant: "destructive" });
-    else setPrograms(rows);
+  const fetchProgs = useCallback(async () => {
+    const id = ++progReq.current; setLoadingProgs(true);
+    let q: any = supabase.from("university_programs").select("*", { count: "exact" });
+    q = applyCountry(q, progCountry);
+    const t = esc(progSearch); if (t) q = q.or(`course_name.ilike.%${t}%,university_name.ilike.%${t}%,department.ilike.%${t}%`);
+    if (progGapOnly) q = q.or("link.is.null,link.eq.,tuition_fee.is.null,tuition_fee.ilike.free/tbd,admission_requirement.is.null,admission_requirement.eq.");
+    const { data, error, count } = await q.order("country").order("university_name").order("course_name").range(progPage * PAGE, progPage * PAGE + PAGE - 1);
+    if (id !== progReq.current) return;
+    if (error) toast({ title: "Could not load programs", description: error.message, variant: "destructive" });
+    else { setPrograms((data ?? []) as Program[]); setProgTotal(count ?? 0); }
     setLoadingProgs(false);
-  };
+  }, [progCountry, progSearch, progGapOnly, progPage, toast]);
 
-  useEffect(() => { fetchUnis(); fetchProgs(); }, []);
+  const fetchFocusCounts = useCallback(async () => {
+    const out: Record<string, { u: number; p: number }> = {};
+    await Promise.all(FOCUS.map(async (c) => {
+      const [u, p] = await Promise.all([
+        supabase.from("universities").select("*", { count: "exact", head: true }).eq("country", c),
+        supabase.from("university_programs").select("*", { count: "exact", head: true }).eq("country", c),
+      ]);
+      out[c] = { u: u.count ?? 0, p: p.count ?? 0 };
+    }));
+    setFocusCounts(out);
+  }, []);
+
+  // Typing in search waits 300 ms; changing a filter returns to page 1.
+  useEffect(() => { setUniPage(0); }, [uniCountry, uniSearch, uniGapOnly]);
+  useEffect(() => { setProgPage(0); }, [progCountry, progSearch, progGapOnly]);
+  useEffect(() => { const t = setTimeout(fetchUnis, uniSearch ? 300 : 0); return () => clearTimeout(t); }, [fetchUnis]);
+  useEffect(() => { if (!progsOpened) return; const t = setTimeout(fetchProgs, progSearch ? 300 : 0); return () => clearTimeout(t); }, [fetchProgs, progsOpened]);
+  useEffect(() => { void fetchFocusCounts(); }, [fetchFocusCounts]);
+  useEffect(() => { if (tab === "programs") setProgsOpened(true); }, [tab]);
+
+  // University names for the "add program" picker, fetched for the chosen country only.
+  useEffect(() => {
+    if (!progModal || !progForm.country) { setParentOptions([]); return; }
+    supabase.from("universities").select("id,university_name,country").eq("country", progForm.country).order("university_name").limit(500)
+      .then(({ data }) => setParentOptions((data ?? []) as any));
+  }, [progModal, progForm.country]);
 
   // University CRUD
   const saveUni = async () => {
@@ -217,7 +296,7 @@ export default function AdminUniversitiesTab() {
   const deleteUni = async () => {
     if (!uniDeleteId) return;
     await supabase.from("universities").delete().eq("id", uniDeleteId);
-    setUnis(unis.filter(u => u.id !== uniDeleteId));
+    setUnis(unis.filter(u => u.id !== uniDeleteId)); void fetchFocusCounts();
     setUniDeleteId(null);
     toast({ title: "Deleted" });
   };
@@ -242,7 +321,7 @@ export default function AdminUniversitiesTab() {
     const b = toIntOrNull(payload.base_acceptance);
     payload.base_acceptance = b === null ? null : Math.min(99, Math.max(1, b));
     // link the program to its university row so WiseScore can match it by id
-    const parent = unis.find(u => u.university_name === progForm.university_name && u.country === progForm.country);
+    const parent = parentOptions.find(u => u.university_name === progForm.university_name && u.country === progForm.country);
     if (parent) payload.university_id = parent.id;
     let error;
     if (progEdit && progForm.id) {
@@ -277,19 +356,7 @@ export default function AdminUniversitiesTab() {
     setPrograms(programs.map(p => p.id === prog.id ? { ...p, status: ns } : p));
   };
 
-  const filteredUnis = unis.filter(u => {
-    const ms = u.university_name.toLowerCase().includes(uniSearch.toLowerCase()) || u.country.toLowerCase().includes(uniSearch.toLowerCase());
-    const mc = uniCountry === "ALL" || u.country === uniCountry;
-    return ms && mc;
-  });
-
-  const filteredProgs = programs.filter(p => {
-    const ms = p.course_name.toLowerCase().includes(progSearch.toLowerCase()) ||
-      p.university_name.toLowerCase().includes(progSearch.toLowerCase()) ||
-      (p.department ?? "").toLowerCase().includes(progSearch.toLowerCase());
-    const mc = progCountry === "ALL" || p.country === progCountry;
-    return ms && mc;
-  });
+  const filteredUnis = unis; const filteredProgs = programs;
 
   const setU = (key: string, val: any) => setUniForm(prev => ({ ...prev, [key]: val }));
   const setP = (key: string, val: any) => setProgForm(prev => ({ ...prev, [key]: val }));
@@ -299,15 +366,16 @@ export default function AdminUniversitiesTab() {
       <Tabs value={tab} onValueChange={setTab}>
         <TabsList className="bg-white/5 border border-white/10">
           <TabsTrigger value="universities" className="data-[state=active]:bg-[#fbbf24] data-[state=active]:text-[#0a192f]">
-            <GraduationCap className="w-4 h-4 mr-2" /> Universities ({unis.length})
+            <GraduationCap className="w-4 h-4 mr-2" /> Universities ({uniTotal})
           </TabsTrigger>
           <TabsTrigger value="programs" className="data-[state=active]:bg-[#fbbf24] data-[state=active]:text-[#0a192f]">
-            <BookOpen className="w-4 h-4 mr-2" /> Programs ({programs.length})
+            <BookOpen className="w-4 h-4 mr-2" /> Programs ({progTotal})
           </TabsTrigger>
         </TabsList>
 
         {/* =================== UNIVERSITIES TAB =================== */}
         <TabsContent value="universities" className="space-y-4">
+          <CountryChips value={uniCountry} onChange={setUniCountry} counts={focusCounts} kind="u" />
           <div className="flex flex-wrap gap-3 items-center justify-between">
             <div className="flex gap-2 flex-wrap">
               <div className="relative">
@@ -315,16 +383,10 @@ export default function AdminUniversitiesTab() {
                 <Input placeholder="Search..." className="pl-8 bg-white/5 border-white/10 text-white w-48"
                   value={uniSearch} onChange={e => setUniSearch(e.target.value)} />
               </div>
-              <Select value={uniCountry} onValueChange={setUniCountry}>
-                <SelectTrigger className="bg-white/5 border-white/10 text-white w-36"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="ALL">All Countries</SelectItem>
-                  {COUNTRIES_LIST.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
-                </SelectContent>
-              </Select>
+              <label className="flex items-center gap-2 text-xs text-white/70 cursor-pointer select-none"><input type="checkbox" checked={uniGapOnly} onChange={e => setUniGapOnly(e.target.checked)} className="accent-[#fbbf24]" />Only incomplete</label>
             </div>
             <div className="flex gap-2">
-              <Button variant="outline" size="sm" onClick={fetchUnis} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">
+              <Button variant="outline" size="sm" onClick={() => { void fetchUnis(); void fetchFocusCounts(); }} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">
                 <RefreshCw className="w-4 h-4 mr-1" /> Refresh
               </Button>
               <Button size="sm" onClick={() => { setUniForm(EMPTY_UNI); setUniEdit(false); setUniModal(true); }}
@@ -334,14 +396,14 @@ export default function AdminUniversitiesTab() {
             </div>
           </div>
 
-          <p className="text-white/50 text-sm">{filteredUnis.length} universities</p>
+          <p className="text-white/50 text-sm">{uniTotal} universities{uniGapOnly ? " with missing details" : ""}</p>
 
           {loadingUnis ? <div className="flex justify-center py-12"><Loader2 className="w-8 h-8 animate-spin text-[#fbbf24]" /></div> : (
             <div className="rounded-lg border border-white/10 overflow-hidden overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow className="border-white/10 hover:bg-white/0">
-                    {["Country","University Name","Type","Admission Fee","Deadline","WS Rank","Base %","Status","Actions"].map(h => (
+                    {["Country","University Name","Type","Admission Fee","Deadline","Details","Status","Actions"].map(h => (
                       <TableHead key={h} className="text-white/60 text-xs">{h}</TableHead>
                     ))}
                   </TableRow>
@@ -354,8 +416,7 @@ export default function AdminUniversitiesTab() {
                       <TableCell className="text-white/60 text-sm">{uni.type}</TableCell>
                       <TableCell className="text-white/60 text-sm">{uni.admission_fee}</TableCell>
                       <TableCell className="text-white/60 text-sm">{uni.deadline ? uni.deadline.slice(0, 10) : "—"}</TableCell>
-                      <TableCell className="text-white/60 text-sm">{uni.wisescore_rank ?? "—"}</TableCell>
-                      <TableCell className="text-white/60 text-sm">{uni.base_acceptance ?? "—"}</TableCell>
+                      <TableCell><Gaps items={uniGaps(uni)} /></TableCell>
                       <TableCell>
                         <button onClick={() => toggleUniStatus(uni)}>
                           <Badge className={uni.status === "OPEN" ? "bg-green-500/20 text-green-400 border-green-500/30 cursor-pointer" : "bg-red-500/20 text-red-400 border-red-500/30 cursor-pointer"}>
@@ -376,12 +437,14 @@ export default function AdminUniversitiesTab() {
                     </TableRow>
                   ))}
                   {filteredUnis.length === 0 && (
-                    <TableRow><TableCell colSpan={9} className="text-center text-white/40 py-8">No universities found</TableCell></TableRow>
+                    <TableRow><TableCell colSpan={8} className="text-center text-white/40 py-8">No universities found</TableCell></TableRow>
                   )}
                 </TableBody>
               </Table>
             </div>
           )}
+
+          <Pager page={uniPage} total={uniTotal} onPage={setUniPage} />
 
           {/* University Modal */}
           <Dialog open={uniModal} onOpenChange={setUniModal}>
@@ -503,6 +566,7 @@ export default function AdminUniversitiesTab() {
 
         {/* =================== PROGRAMS TAB =================== */}
         <TabsContent value="programs" className="space-y-4">
+          <CountryChips value={progCountry} onChange={setProgCountry} counts={focusCounts} kind="p" />
           <div className="flex flex-wrap gap-3 items-center justify-between">
             <div className="flex gap-2 flex-wrap">
               <div className="relative">
@@ -510,13 +574,7 @@ export default function AdminUniversitiesTab() {
                 <Input placeholder="Search programs..." className="pl-8 bg-white/5 border-white/10 text-white w-48"
                   value={progSearch} onChange={e => setProgSearch(e.target.value)} />
               </div>
-              <Select value={progCountry} onValueChange={setProgCountry}>
-                <SelectTrigger className="bg-white/5 border-white/10 text-white w-36"><SelectValue /></SelectTrigger>
-                <SelectContent>
-                  <SelectItem value="ALL">All Countries</SelectItem>
-                  {COUNTRIES_LIST.map(c => <SelectItem key={c} value={c}>{c}</SelectItem>)}
-                </SelectContent>
-              </Select>
+              <label className="flex items-center gap-2 text-xs text-white/70 cursor-pointer select-none"><input type="checkbox" checked={progGapOnly} onChange={e => setProgGapOnly(e.target.checked)} className="accent-[#fbbf24]" />Only incomplete</label>
             </div>
             <div className="flex gap-2">
               <Button variant="outline" size="sm" onClick={fetchProgs} className="bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white">
@@ -529,14 +587,14 @@ export default function AdminUniversitiesTab() {
             </div>
           </div>
 
-          <p className="text-white/50 text-sm">{filteredProgs.length} programs</p>
+          <p className="text-white/50 text-sm">{progTotal} programs{progGapOnly ? " with missing details" : ""}</p>
 
           {loadingProgs ? <div className="flex justify-center py-12"><Loader2 className="w-8 h-8 animate-spin text-[#fbbf24]" /></div> : (
             <div className="rounded-lg border border-white/10 overflow-hidden overflow-x-auto">
               <Table>
                 <TableHeader>
                   <TableRow className="border-white/10 hover:bg-white/0">
-                    {["Country","University","Course","Level","Dept","Tuition","Status","Actions"].map(h => (
+                    {["Country","University","Course","Level","Tuition","Details","Status","Actions"].map(h => (
                       <TableHead key={h} className="text-white/60 text-xs">{h}</TableHead>
                     ))}
                   </TableRow>
@@ -548,8 +606,8 @@ export default function AdminUniversitiesTab() {
                       <TableCell className="text-white/60 text-sm max-w-[140px] truncate">{prog.university_name}</TableCell>
                       <TableCell className="text-white text-sm font-medium max-w-[180px] truncate">{prog.course_name}</TableCell>
                       <TableCell className="text-white/60 text-sm">{prog.level}</TableCell>
-                      <TableCell className="text-white/60 text-sm max-w-[120px] truncate">{prog.department}</TableCell>
                       <TableCell className="text-white/60 text-sm">{prog.tuition_fee}</TableCell>
+                      <TableCell><Gaps items={progGaps(prog)} /></TableCell>
                       <TableCell>
                         <button onClick={() => toggleProgStatus(prog)}>
                           <Badge className={prog.status === "OPEN" ? "bg-green-500/20 text-green-400 border-green-500/30 cursor-pointer" : "bg-red-500/20 text-red-400 border-red-500/30 cursor-pointer"}>
@@ -577,6 +635,8 @@ export default function AdminUniversitiesTab() {
             </div>
           )}
 
+          <Pager page={progPage} total={progTotal} onPage={setProgPage} />
+
           {/* Program Modal */}
           <Dialog open={progModal} onOpenChange={setProgModal}>
             <DialogContent className="bg-[#0d2137] border-white/10 text-white max-w-2xl max-h-[90vh] overflow-y-auto">
@@ -603,7 +663,7 @@ export default function AdminUniversitiesTab() {
                   <Input list="ws-uni-names" className="bg-white/5 border-white/10 text-white" value={progForm.university_name}
                     onChange={e => setP("university_name", e.target.value)} placeholder="Start typing to pick an existing university" />
                   <datalist id="ws-uni-names">
-                    {unis.filter(u => !progForm.country || u.country === progForm.country).slice(0, 400).map(u => <option key={u.id} value={u.university_name} />)}
+                    {parentOptions.map(u => <option key={u.id} value={u.university_name} />)}
                   </datalist>
                 </div>
                 <div className="col-span-2 space-y-1">
