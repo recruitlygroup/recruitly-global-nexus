@@ -1,0 +1,26 @@
+name: Daily rebuild
+
+# Re-runs the Cloudflare Pages build once a day so the pre-rendered university,
+# job and sitemap pages pick up database changes. Needs the repository secret
+# CF_DEPLOY_HOOK_URL (Cloudflare Pages > Settings > Builds > Deploy hooks).
+
+on:
+  schedule:
+    - cron: "17 21 * * *" # 21:17 UTC = about 03:02 Nepal time
+  workflow_dispatch:
+
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Trigger Cloudflare Pages deploy hook
+        env:
+          HOOK: ${{ secrets.CF_DEPLOY_HOOK_URL }}
+        run: |
+          if [ -z "$HOOK" ]; then
+            echo "CF_DEPLOY_HOOK_URL secret is not set; nothing to do." >&2
+            exit 1
+          fi
+          code=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$HOOK")
+          echo "Deploy hook responded with HTTP $code"
+          [ "$code" -ge 200 ] && [ "$code" -lt 300 ]
