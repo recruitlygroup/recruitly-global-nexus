@@ -31,7 +31,7 @@ function AuthCard({ onDone }: { onDone: () => void }) {
         if (!f.company.trim() || !f.contact.trim()) throw new Error("Company name and your name are required.");
         if (f.password.length < 8) throw new Error("Use a password of at least 8 characters.");
         const { data, error } = await supabase.auth.signUp({ email: f.email.trim(), password: f.password,
-          options: { emailRedirectTo: `${SITE.url}/employer/portal`, data: { employer_company: f.company.trim(), employer_type: f.type, employer_country: f.country.trim(), employer_contact: f.contact.trim(), employer_phone: f.phone.trim() } } });
+          options: { emailRedirectTo: `${SITE.url}/employer/portal`, data: { full_name: f.contact.trim(), whatsapp: f.phone.trim() || null, nationality: null, employer_company: f.company.trim(), employer_type: f.type, employer_country: f.country.trim(), employer_contact: f.contact.trim(), employer_phone: f.phone.trim() } } });
         if (error) throw error;
         if (data.session) onDone(); else setSent(true);
       }
