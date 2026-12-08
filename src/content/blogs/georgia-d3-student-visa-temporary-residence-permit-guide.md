@@ -1,15 +1,17 @@
-## title: "Georgia D3 Student Visa & Temporary Residence Permit Guide (2026/27): EQE Recognition, D3 Visa Steps & Residence Permit Rules"
+---
+title: "Georgia D3 Student Visa & Temporary Residence Permit Guide (2026/27): EQE Recognition, D3 Visa Steps & Residence Permit Rules"
 slug: "georgia-d3-student-visa-temporary-residence-permit-guide"
 date: 2026-11-25
 last_updated: 2026-11-25
 description: "Complete 2026/27 guide to the Georgia Category D3 Student Visa and Temporary Residence Permit for international students from Nepal, India, Sri Lanka, Bangladesh, Africa, and the GCC. Covers university admissions, EQE recognition, Ministry enrollment orders, D3 visa filing, and Public Service Hall residence permit steps."
-tags: \[Georgia D3 student visa, Georgia residence permit for students, EQE recognition Georgia, study in Georgia visa process, Temporary Residence Permit Georgia, Public Service Hall Georgia, Nepali students Georgia visa, Indian students Georgia visa, international students Georgia\]
+tags: [Georgia D3 student visa, Georgia residence permit for students, EQE recognition Georgia, study in Georgia visa process, Temporary Residence Permit Georgia, Public Service Hall Georgia, Nepali students Georgia visa, Indian students Georgia visa, international students Georgia]
 category: "Study in Georgia"
 status: "published"
 author: "Admissions & Global Mobility Team"
 read_time: "8 min read"
 featured_image_alt: "International student preparing passport, university acceptance documents, and Georgia D3 student visa application"
 schema_type: "Article, FAQPage"
+---
 
 # Georgia D3 Student Visa & Temporary Residence Permit Guide (2026/27): EQE Recognition, D3 Visa Steps & Residence Permit Rules
 
