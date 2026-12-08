@@ -4,6 +4,7 @@ import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, MessageCircle, Printer, ShieldCheck } from "lucide-react";
 import { INDIA_COLLEGES, totalFee, type IndiaCollege } from "@/data/indiaColleges";
+import { GEORGIA_COLLEGES } from "@/data/georgiaColleges";
 import { ASSUMPTIONS, predict, type Category, type CollegeResult, type Prediction, type Program, type Tier } from "@/lib/ceePredictor";
 import { lookupByRank, lookupByRoll, lookupByScore, programStats, type Standing } from "@/lib/ceeResults";
 import { track } from "@/lib/track";
@@ -181,6 +182,7 @@ const CeePredictor = ({ lang = "en" }: { lang?: "en" | "ne" }) => {
   const err = (k: string) => (errors[k] ? <p role="alert" className="text-xs text-red-700 mt-1">{errors[k]}</p> : null);
   const tierUi = pred ? TIER_UI[pred.overall] : null;
   const indiaFiltered = pred ? INDIA_COLLEGES.filter((c) => c.programs.includes(pred.program)) : [];
+  const georgiaFiltered = pred ? GEORGIA_COLLEGES.filter((c) => c.programs.includes(pred.program)) : [];
 
   return (
     <section id="cee-predictor" aria-labelledby="cee-heading" className="bg-white border-y border-border">
@@ -315,6 +317,21 @@ const CeePredictor = ({ lang = "en" }: { lang?: "en" | "ne" }) => {
                     <li>Seats for Nepali nationals and fees change every year; our counsellor confirms current availability before you pay anything.</li>
                   </ul>
                 </div>
+
+                {georgiaFiltered.length > 0 && (
+                  <div className="border-t border-white/30 pt-5">
+                    <h4 className="font-bold mb-2">🇬🇪 Named {lead.program} colleges in Georgia</h4>
+                    <div className="grid md:grid-cols-2 gap-3">
+                      {georgiaFiltered.map((c) => (
+                        <div key={c.name} className="bg-white/10 print:bg-transparent rounded-md p-3 text-sm">
+                          <p className="font-bold">{c.name}</p>
+                          <p className="opacity-90">{c.city}, Georgia · taught in English</p>
+                        </div>
+                      ))}
+                    </div>
+                    <p className="text-sm mt-3">Fees and intake dates are shared by our counsellor. You still need the MEC Eligibility Certificate before enrolling abroad.</p>
+                  </div>
+                )}
 
                 <div className="border-t border-white/30 pt-5">
                   <h4 className="text-lg font-extrabold mb-3">Why We Are Different From Every Other Consultancy in Nepal</h4>
