@@ -84,7 +84,14 @@ const AdminCeeLeadsTab = () => {
         const { error: e2 } = await supabase.from("intent_leads").update(upd as never).eq("id", id);
         if (e2) throw e2;
       }
-      toast({ title: "Saved" });
+      // Keep the email list in step: a converted lead stops receiving marketing emails; moving back resumes them.
+      if (patch.status) {
+        const email = rows.find((r) => r.id === id)?.email?.trim().toLowerCase();
+        if (email) {
+          await supabase.from("email_contacts").update({ converted_at: patch.status === "converted" ? new Date().toISOString() : null, updated_at: new Date().toISOString() }).eq("email", email);
+        }
+      }
+      toast({ title: patch.status === "converted" ? "Saved. Their marketing emails will stop." : "Saved" });
       if (patch.note) setNoteDraft((d) => ({ ...d, [id]: "" }));
       await load();
     } catch (e) { toast({ title: "Could not update lead", description: e instanceof Error ? e.message : undefined, variant: "destructive" }); }
