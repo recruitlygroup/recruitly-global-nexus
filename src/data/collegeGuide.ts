@@ -1,0 +1,117 @@
+// Searchable programme list behind /college-guide. Rows come from two sources:
+//  - Georgia: Recruitly's "Study in Georgia" partner sheet (tuition per year, application fee, duration in months).
+//  - India: Recruitly's own college fee circulars, plus each college's own published foreign-student fee page where linked in `source`.
+// Fees change every intake. Leave `tuition` undefined when no verified figure is held; the page then shows "On request".
+
+export type GuideCountry = "Georgia" | "India";
+export type GuideLevel = "Bachelor's" | "Master's" | "PhD";
+
+export interface GuideRow {
+  country: GuideCountry;
+  university: string;
+  city?: string;
+  program: string;
+  level: GuideLevel;
+  months?: number;
+  currency?: "USD" | "GEL" | "INR";
+  /** Tuition per year, in `currency`. */
+  tuition?: number;
+  applicationFee?: number;
+  intakes?: string;
+  note?: string;
+  source?: string;
+}
+
+type G = [university: string, program: string, level: GuideLevel, months: number | undefined, intakes: string, app: number, fee: number | undefined, currency?: "USD" | "GEL"];
+
+const GEORGIA: G[] = [
+  ["Alte University (AU)", "Computer Science", "Bachelor's", 48, "Spring, Fall", 200, 3500],
+  ["Alte University (AU)", "Medical Doctor (Medicine/MBBS)", "Bachelor's", 72, "Spring, Fall", 200, 5500],
+  ["Alte University (AU)", "Doctor of Dental Medicine (Dentistry)", "Bachelor's", 60, "Spring, Fall", 200, 4500],
+  ["University of Georgia (UG)", "Medical Doctor (Medicine/MBBS)", "Bachelor's", 72, "Spring, Fall", 200, 6500],
+  ["University of Georgia (UG)", "Doctor of Dental Medicine (Dentistry)", "Bachelor's", 60, "Spring, Fall", 200, 6000],
+  ["University of Georgia (UG)", "Nursing", "Bachelor's", 48, "Spring, Fall", 200, 4000],
+  ["University of Georgia (UG)", "Pharmacy", "Bachelor's", 48, "Spring, Fall", 200, 4500],
+  ["University of Georgia (UG)", "Business Administration (BBA), 4 years", "Bachelor's", 48, "Spring, Fall", 200, 4000],
+  ["University of Georgia (UG)", "Business Administration (BBA), 3 years", "Bachelor's", 48, "Spring, Fall", 200, 4500],
+  ["University of Georgia (UG)", "Information Technology (IT)", "Bachelor's", 48, "Spring, Fall", 200, 4500],
+  ["University of Georgia (UG)", "Computer Engineering", "Bachelor's", 48, "Spring, Fall", 200, 4500],
+  ["University of Georgia (UG)", "Electrical and Communication Engineering", "Bachelor's", 48, "Spring, Fall", 200, 4500],
+  ["University of Georgia (UG)", "Civil Engineering", "Bachelor's", 48, "Spring, Fall", 200, 4500],
+  ["University of Georgia (UG)", "Business Analytics, 3 years", "Bachelor's", 36, "Spring, Fall", 200, 4000],
+  ["University of Georgia (UG)", "Business Analytics, 4 years", "Bachelor's", 48, "Spring, Fall", 200, 4000],
+  ["University of Georgia (UG)", "English Philology", "Bachelor's", 48, "Spring, Fall", 200, 4000],
+  ["Ilia State University (ISU)", "Medical Doctor (Medicine/MBBS)", "Bachelor's", 72, "Spring, Fall", 200, 6200],
+  ["Ilia State University (ISU)", "Business Administration in Management (BBA)", "Bachelor's", 48, "Spring, Fall", 200, 3500],
+  ["Ilia State University (ISU)", "Computer Engineering", "Bachelor's", 48, "Spring, Fall", 200, 5000],
+  ["Ilia State University (ISU)", "Civil Engineering", "Bachelor's", 48, "Spring, Fall", 200, 4000],
+  ["Ilia State University (ISU)", "Electrical and Electronic Engineering", "Bachelor's", 48, "Spring, Fall", 200, 4000],
+  ["Ilia State University (ISU)", "Computer Science", "Bachelor's", 48, "Spring, Fall", 200, 4500],
+  ["Georgian National University SEU", "Medical Doctor (Medicine/MBBS)", "Bachelor's", 72, "Spring, Fall", 300, 5900],
+  ["Georgian National University SEU", "Doctor of Dental Medicine (Dentistry)", "Bachelor's", 60, "Spring, Fall", 300, 4900],
+  ["Georgian National University SEU", "Nursing", "Bachelor's", 48, "Spring, Fall", 300, 3500],
+  ["University of Georgia (UG)", "Business Administration (MBA)", "Master's", 24, "Spring, Fall", 200, 4000],
+  ["University of Georgia (UG)", "Information Technology (IT)", "Master's", 24, "Spring, Fall", 200, 4500],
+  ["University of Georgia (UG)", "Philology", "Master's", 24, "Spring, Fall", 200, 4000],
+  ["University of Georgia (UG)", "International Business Law", "Master's", 24, "Spring, Fall", 200, 4000],
+  ["University of Georgia (UG)", "Educational Administration", "Master's", 24, "Spring, Fall", 200, 4000],
+  ["University of Georgia (UG)", "Security Studies", "Master's", 24, "Spring, Fall", 200, 3000],
+  ["University of Georgia (UG)", "Global Governance", "Master's", 24, "Spring, Fall", 200, 3000],
+  ["University of Georgia (UG)", "Pharmaceutical Chemistry", "Master's", 48, "Spring, Fall", 200, 4500],
+  ["Ilia State University (ISU)", "Business Administration (MBA)", "Master's", 24, "Spring, Fall", 200, 4000],
+  ["Ilia State University (ISU)", "Public Health and Health Policy (MPH)", "Master's", 24, "Spring, Fall", 200, 3200],
+  ["Ilia State University (ISU)", "Applied Genetics (MSc)", "Master's", 24, "Spring, Fall", 200, 3200],
+  ["Ilia State University (ISU)", "Atmospheric and Near Space Science", "Master's", 24, "Spring, Fall", 200, 3200],
+  ["Georgian National University SEU", "Business Administration (MBA), 2 years", "Master's", 24, "Spring, Fall", 300, 13850],
+  ["Georgian National University SEU", "Business Analysis, 2 years", "Master's", 24, "Spring, Fall", 300, 13850],
+  ["Georgian National University SEU", "Financial Technology", "Master's", 24, "Spring, Fall", 300, 13850],
+  ["Georgian National University SEU", "Data Science", "Master's", 24, "Spring, Fall", 300, undefined],
+  ["Georgian National University SEU", "Executive Business Administration, 1 year", "Master's", 12, "Spring, Fall", 300, 13850],
+  ["Caucasus University (CU)", "Business Administration (MBA)", "Master's", undefined, "Summer, Fall", 300, 5000],
+  ["Caucasus University (CU)", "Information Technology Management", "Master's", undefined, "Summer, Fall", 300, 5500],
+  ["Caucasus International University (CIU)", "Global Policy and Security", "Master's", 24, "Spring, Fall", 300, 3000],
+  ["Georgian Technical University (GTU)", "Design", "Master's", 24, "Spring, Fall", 200, 12000, "GEL"],
+  ["Georgian Technical University (GTU)", "Biomedical Engineering", "Master's", 24, "Spring, Fall", 200, 12000, "GEL"],
+  ["Georgian Technical University (GTU)", "Business Administration (MBA), 2 years", "Master's", 24, "Spring, Fall", 200, 12000, "GEL"],
+  ["Georgian Technical University (GTU)", "Transportation and Mechanical Engineering", "Master's", 24, "Spring, Fall", 200, 12000, "GEL"],
+  ["Georgian Technical University (GTU)", "Viticulture and Enology", "Master's", 24, "Spring, Fall", 200, 12000, "GEL"],
+  ["Caucasus University (CU)", "Ph.D. in Economics", "PhD", undefined, "Summer, Fall", 300, 5000],
+  ["Caucasus University (CU)", "Ph.D. in Management", "PhD", undefined, "Summer, Fall", 300, 5000],
+  ["Georgian Technical University (GTU)", "Biomedical Engineering", "PhD", 36, "Spring, Fall", 200, 12000, "GEL"],
+  ["Georgian Technical University (GTU)", "Water Engineering", "PhD", 36, "Spring, Fall", 200, 12000, "GEL"],
+  ["Georgian Technical University (GTU)", "Transportation and Mechanical Engineering", "PhD", 36, "Spring, Fall", 200, 12000, "GEL"],
+  ["Grigol Robakidze University (GRUNI)", "Business Administration", "PhD", 36, "Spring, Fall", 300, 6000],
+  ["Grigol Robakidze University (GRUNI)", "Sustainable Business Management", "PhD", 36, "Spring, Fall", 300, 6000],
+];
+
+const georgiaRows: GuideRow[] = GEORGIA.map(([university, program, level, months, intakes, applicationFee, tuition, currency]) => ({
+  country: "Georgia", university, city: undefined, program, level, months, intakes, applicationFee,
+  tuition, currency: currency ?? "USD", note: applicationFee ? `Application fee ${currency ?? "USD"} ${applicationFee}` : undefined,
+}));
+
+const NURSING_NOTE = "Fee includes food and accommodation. Extras: university fee ₹10,000, uniform ₹6,000, hostel deposit ₹10,000.";
+
+const indiaRows: GuideRow[] = [
+  { country: "India", university: "Bangalore College of Nursing", city: "Chandapura, Bengaluru", program: "BSc Nursing", level: "Bachelor's", months: 48, currency: "INR", tuition: 370000, note: `Year 1 ₹3,70,000 (female) or ₹3,90,000 (male), then ₹1,65,000 or ₹1,75,000 a year. ${NURSING_NOTE}` },
+  { country: "India", university: "Gloria Group of Institutions", city: "Electronic City, Bengaluru", program: "BSc Nursing", level: "Bachelor's", months: 48, currency: "INR", tuition: 275000, note: `Year 1 ₹2,75,000, then ₹1,75,000 a year. ${NURSING_NOTE}` },
+  { country: "India", university: "Bharati Vidyapeeth College of Nursing", city: "Pune, Maharashtra", program: "BSc Nursing", level: "Bachelor's", months: 48, currency: "USD", tuition: 3550, note: "Foreign/NRI/PIO category fee for 2025-26 as published by the college.", source: "https://bvuniversity.edu.in/consangli/fee-structure" },
+  { country: "India", university: "Krupanidhi College of Nursing", city: "Bengaluru, Karnataka", program: "BSc Nursing", level: "Bachelor's", months: 48 },
+  { country: "India", university: "Kasturba Medical College (Manipal & Mangalore)", city: "Manipal / Mangalore, Karnataka", program: "MBBS", level: "Bachelor's", note: "NEET required." },
+  { country: "India", university: "Kasturba Medical College (Manipal & Mangalore)", city: "Manipal / Mangalore, Karnataka", program: "BDS", level: "Bachelor's", note: "NEET required." },
+  { country: "India", university: "M S Ramaiah Medical College", city: "Bengaluru, Karnataka", program: "MBBS", level: "Bachelor's", note: "NEET required." },
+  { country: "India", university: "JSS Medical College", city: "Mysuru, Karnataka", program: "MBBS", level: "Bachelor's", note: "NEET required." },
+  { country: "India", university: "Yenepoya Medical College", city: "Mangalore, Karnataka", program: "MBBS", level: "Bachelor's", note: "NEET required." },
+  { country: "India", university: "KLE Academy of Higher Education (J N Medical College)", city: "Belagavi, Karnataka", program: "MBBS", level: "Bachelor's", note: "NEET required." },
+  { country: "India", university: "SRM Medical College Hospital", city: "Chennai, Tamil Nadu", program: "MBBS", level: "Bachelor's", note: "NEET required." },
+  { country: "India", university: "Sharda University", city: "Greater Noida, Delhi NCR", program: "MBBS", level: "Bachelor's", note: "NEET required." },
+  { country: "India", university: "Bharati Vidyapeeth Medical College", city: "Pune, Maharashtra", program: "MBBS", level: "Bachelor's", note: "NEET required." },
+  { country: "India", university: "Symbiosis Medical College for Women", city: "Pune, Maharashtra", program: "MBBS", level: "Bachelor's", note: "NEET required." },
+];
+
+export const GUIDE_ROWS: GuideRow[] = [...georgiaRows, ...indiaRows];
+export const GUIDE_PROGRAMS = Array.from(new Set(GUIDE_ROWS.map((r) => r.program.replace(/, \d years?$/, "")))).sort();
+
+export const formatFee = (r: GuideRow): string =>
+  r.tuition === undefined ? "On request"
+    : r.currency === "INR" ? `₹${r.tuition.toLocaleString("en-IN")} (year 1)`
+    : `${r.currency} ${r.tuition.toLocaleString("en-US")} / year`;

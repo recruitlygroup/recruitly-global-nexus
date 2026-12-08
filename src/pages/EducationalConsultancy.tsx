@@ -153,6 +153,14 @@ const EducationalConsultancy = () => {
           <Link to="/italy-financial-documents" className="shrink-0 inline-flex items-center gap-2 bg-primary text-white font-bold px-6 py-3 rounded-md">Start now <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
         </section>
 
+        <section aria-labelledby="guide-heading" className="bg-white border border-accent/40 rounded-md p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <h2 id="guide-heading" className="text-xl md:text-2xl font-extrabold text-primary mb-1">Search colleges, fees and courses in Georgia and India</h2>
+            <p className="text-slate-600">Free and searchable. Tuition, duration and intakes in one table.</p>
+          </div>
+          <Link to="/college-guide" className="shrink-0 inline-flex items-center gap-2 bg-primary text-white font-bold px-6 py-3 rounded-md">Open the college guide <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
+        </section>
+
         {/* Country hubs — generated from STUDY_COUNTRIES */}
         <section aria-labelledby="destinations-heading">
           <h2 id="destinations-heading" className="text-2xl md:text-3xl font-extrabold text-primary mb-2">Choose your study destination</h2>

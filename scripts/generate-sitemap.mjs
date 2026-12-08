@@ -35,6 +35,7 @@ const add = (path, priority, changefreq, lastmod) => {
 const PAGES = [
   ["/", "1.0", "weekly"],
   ["/student-recruitment", "0.9", "monthly"],
+  ["/college-guide", "0.8", "weekly"],
   ["/manpower-recruitment", "0.9", "monthly"],
   ["/intern-recruitment", "0.8", "monthly"],
   ["/germany-ausbildung", "0.7", "monthly"],
