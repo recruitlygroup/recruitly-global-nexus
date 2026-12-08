@@ -11,6 +11,7 @@ import NotificationBell        from "@/components/shared/NotificationBell";
 
 const load = {
   ceeleads:      () => import("@/components/admin/AdminCeeLeadsTab"),
+  emaillist:     () => import("@/components/admin/AdminEmailListTab"),
   b2b:           () => import("@/components/admin/AdminB2bLeadsTab"),
   consultations: () => import("@/components/admin/AdminConsultationsTab"),
   wisescore:     () => import("@/components/admin/AdminDataTab"),
@@ -28,7 +29,7 @@ const load = {
   "employer-requests": () => import("@/components/admin/AdminEmployerRequestsTab"),
 };
 // Each tab is its own chunk: the dashboard opens fast and a tab's code and data load only when it is opened.
-const AdminCeeLeadsTab = lazy(load.ceeleads), AdminB2bLeadsTab = lazy(load.b2b), AdminConsultationsTab = lazy(load.consultations),
+const AdminCeeLeadsTab = lazy(load.ceeleads), AdminEmailListTab = lazy(load.emaillist), AdminB2bLeadsTab = lazy(load.b2b), AdminConsultationsTab = lazy(load.consultations),
   AdminDataTab = lazy(load.wisescore), AdminHiringRequestsTab = lazy(load.hiring), AdminJobApplicationsTab = lazy(load.applications),
   AdminCandidatesTab = lazy(load.candidates), AdminJobsTab = lazy(load.jobs), AdminUniversitiesTab = lazy(load.universities),
   AdminBlogTab = lazy(load.blog), AdminBroadcastTab = lazy(load.broadcast), AdminPartnersTab = lazy(load.partners),
@@ -157,6 +158,7 @@ if (!isAdmin) { navigate("/not-found", { replace: true }); return; }
   const groups: { title: string; tabs: Tab[] }[] = [
     { title: "Leads", tabs: [
       { value:"ceeleads", label:"CEE Leads", icon:GraduationCap },
+      { value:"emaillist", label:"Email list", icon:Send },
       { value:"b2b", label:"Employer Leads", icon:Building2 },
       { value:"consultations", label:"Consultations", icon:PhoneCall, stat:"consultations" },
       { value:"wisescore", label:"WiseScore Leads", icon:GraduationCap, stat:"wisescoreLeads" },
@@ -188,6 +190,7 @@ if (!isAdmin) { navigate("/not-found", { replace: true }); return; }
   const body = () => {
     switch (active.value) {
       case "ceeleads": return <AdminCeeLeadsTab />;
+      case "emaillist": return <AdminEmailListTab />;
       case "b2b": return <AdminB2bLeadsTab />;
       case "blog": return <AdminBlogTab />;
       case "system": return <AdminSystemTab />;

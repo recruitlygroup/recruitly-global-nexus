@@ -14,6 +14,60 @@ export type Database = {
   }
   public: {
     Tables: {
+      email_contacts: {
+        Row: {
+          id: string
+          email: string
+          full_name: string | null
+          list_name: string
+          attributes: Json
+          source: string
+          consent_text: string | null
+          consent_at: string
+          confirm_token: string | null
+          confirmed_at: string | null
+          unsubscribed_at: string | null
+          converted_at: string | null
+          brevo_synced_at: string | null
+          created_at: string
+          updated_at: string
+        }
+        Insert: {
+          id?: string
+          email: string
+          full_name?: string | null
+          list_name: string
+          attributes?: Json
+          source: string
+          consent_text?: string | null
+          consent_at?: string
+          confirm_token?: string | null
+          confirmed_at?: string | null
+          unsubscribed_at?: string | null
+          converted_at?: string | null
+          brevo_synced_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Update: {
+          id?: string
+          email?: string
+          full_name?: string | null
+          list_name?: string
+          attributes?: Json
+          source?: string
+          consent_text?: string | null
+          consent_at?: string
+          confirm_token?: string | null
+          confirmed_at?: string | null
+          unsubscribed_at?: string | null
+          converted_at?: string | null
+          brevo_synced_at?: string | null
+          created_at?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
       broadcast_messages: {
         Row: {
           id: string
