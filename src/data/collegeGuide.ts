@@ -16,6 +16,8 @@ export interface GuideRow {
   currency?: "USD" | "GEL" | "INR";
   /** Tuition per year, in `currency`. */
   tuition?: number;
+  /** Whole-programme fee in `currency`, when the college publishes a total instead of a yearly figure. */
+  total?: number;
   applicationFee?: number;
   intakes?: string;
   note?: string;
@@ -96,8 +98,8 @@ const indiaRows: GuideRow[] = [
   { country: "India", university: "Gloria Group of Institutions", city: "Electronic City, Bengaluru", program: "BSc Nursing", level: "Bachelor's", months: 48, currency: "INR", tuition: 275000, note: `Year 1 ₹2,75,000, then ₹1,75,000 a year. ${NURSING_NOTE}` },
   { country: "India", university: "Bharati Vidyapeeth College of Nursing", city: "Pune, Maharashtra", program: "BSc Nursing", level: "Bachelor's", months: 48, currency: "USD", tuition: 3550, note: "Foreign/NRI/PIO category fee for 2025-26 as published by the college.", source: "https://bvuniversity.edu.in/consangli/fee-structure" },
   { country: "India", university: "Krupanidhi College of Nursing", city: "Bengaluru, Karnataka", program: "BSc Nursing", level: "Bachelor's", months: 48 },
-  { country: "India", university: "Kasturba Medical College (Manipal & Mangalore)", city: "Manipal / Mangalore, Karnataka", program: "MBBS", level: "Bachelor's", note: "NEET required." },
-  { country: "India", university: "Kasturba Medical College (Manipal & Mangalore)", city: "Manipal / Mangalore, Karnataka", program: "BDS", level: "Bachelor's", note: "NEET required." },
+  { country: "India", university: "Kasturba Medical College, Manipal", city: "Manipal, Karnataka", program: "MBBS", level: "Bachelor's", currency: "USD", total: 197200, note: "Foreign/NRI category, 2026-27 batch, paid in 4 instalments (first instalment USD 49,450 including a USD 200 refundable deposit). NEET required. Check the college's current fee notice.", source: "https://evbab.manipal.edu/content/dam/manipal/mu/documents/Admissions/adm2026/KMC%20Manipal_UG_2026_Web%20Upload.pdf" },
+  { country: "India", university: "Kasturba Medical College, Mangalore", city: "Mangalore, Karnataka", program: "MBBS", level: "Bachelor's", currency: "USD", total: 148000, note: "Foreign/NRI category, 2026-27 batch, paid in 4 instalments (first instalment USD 37,150 including a USD 200 refundable deposit). NEET required. Check the college's current fee notice.", source: "https://evbab.manipal.edu/content/dam/manipal/mu/documents/Admissions/adm2026/KMC%20Mangalore_UG_2026_Web%20Upload.pdf" },
   { country: "India", university: "M S Ramaiah Medical College", city: "Bengaluru, Karnataka", program: "MBBS", level: "Bachelor's", note: "NEET required." },
   { country: "India", university: "JSS Medical College", city: "Mysuru, Karnataka", program: "MBBS", level: "Bachelor's", note: "NEET required." },
   { country: "India", university: "Yenepoya Medical College", city: "Mangalore, Karnataka", program: "MBBS", level: "Bachelor's", note: "NEET required." },
@@ -112,6 +114,7 @@ export const GUIDE_ROWS: GuideRow[] = [...georgiaRows, ...indiaRows];
 export const GUIDE_PROGRAMS = Array.from(new Set(GUIDE_ROWS.map((r) => r.program.replace(/, \d years?$/, "")))).sort();
 
 export const formatFee = (r: GuideRow): string =>
-  r.tuition === undefined ? "On request"
+  r.total !== undefined ? `${r.currency} ${r.total.toLocaleString("en-US")} total`
+    : r.tuition === undefined ? "On request"
     : r.currency === "INR" ? `₹${r.tuition.toLocaleString("en-IN")} (year 1)`
     : `${r.currency} ${r.tuition.toLocaleString("en-US")} / year`;
