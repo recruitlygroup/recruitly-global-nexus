@@ -17,10 +17,21 @@ jobs:
         env:
           HOOK: ${{ secrets.CF_DEPLOY_HOOK_URL }}
         run: |
+          # Tidy the secret: remove spaces, line breaks and wrapping quotes that sneak in when pasting.
+          HOOK=$(printf '%s' "$HOOK" | tr -d '[:space:]"'"'"'')
           if [ -z "$HOOK" ]; then
-            echo "CF_DEPLOY_HOOK_URL secret is not set; nothing to do." >&2
+            echo "CF_DEPLOY_HOOK_URL secret is not set." >&2
             exit 1
           fi
-          code=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$HOOK")
+          case "$HOOK" in
+            https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/*) ;;
+            *)
+              echo "CF_DEPLOY_HOOK_URL is not a Cloudflare deploy hook URL." >&2
+              echo "It must be ONLY the link that starts with https://api.cloudflare.com/client/v4/pages/webhooks/deploy_hooks/ (not the curl command)." >&2
+              echo "The value you saved starts with: ${HOOK:0:12}... (length ${#HOOK})" >&2
+              exit 1
+              ;;
+          esac
+          code=$(curl -s -o /dev/null -w "%{http_code}" -X POST "$HOOK" || true)
           echo "Deploy hook responded with HTTP $code"
           [ "$code" -ge 200 ] && [ "$code" -lt 300 ]
