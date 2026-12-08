@@ -1,15 +1,17 @@
-## title: "Working While Studying in Georgia (2026/27): Labour Migration Rules, Work Permits, Remote Work & Academic Balance"
+---
+title: "Working While Studying in Georgia (2026/27): Labour Migration Rules, Work Permits, Remote Work & Academic Balance"
 slug: "working-while-studying-in-georgia-2026-27"
 date: 2026-11-25
 last_updated: 2026-11-25
 description: "Complete 2026/27 guide to working while studying in Georgia for international students. Covers Georgia's 2026 Law on Labour Migration, right-to-work authorization, D3 visa and student residence permit rules, remote/freelance considerations, and balancing study with work."
-tags: \[work while studying in Georgia, part time work Georgia international students, Georgia Law on Labour Migration 2026, right to work Georgia student, D3 visa work rules Georgia, student residence permit Georgia, international students Georgia\]
+tags: [work while studying in Georgia, part time work Georgia international students, Georgia Law on Labour Migration 2026, right to work Georgia student, D3 visa work rules Georgia, student residence permit Georgia, international students Georgia]
 category: "Study in Georgia"
 status: "published"
 author: "Admissions & Global Mobility Team"
 read_time: "8 min read"
 featured_image_alt: "International university student working on a laptop while balancing coursework in Georgia"
 schema_type: "Article, FAQPage"
+---
 
 # Working While Studying in Georgia (2026/27): Labour Migration Rules, Work Permits, Remote Work & Academic Balance
 

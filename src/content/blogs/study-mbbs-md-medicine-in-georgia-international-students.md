@@ -1,15 +1,17 @@
-## title: "Study MBBS / MD Medicine in Georgia for International Students (2026/27): Tuition, WDOMS & WFME Recognition, Clinical Training & Licensing Rules"
+---
+title: "Study MBBS / MD Medicine in Georgia for International Students (2026/27): Tuition, WDOMS & WFME Recognition, Clinical Training & Licensing Rules"
 slug: "study-mbbs-md-medicine-in-georgia-international-students"
 date: 2026-11-25
 last_updated: 2026-11-25
 description: "Complete 2026/27 guide to studying Doctor of Medicine (MD / MBBS equivalent) in Georgia for international students from Nepal, India, Sri Lanka, Bangladesh, Africa, and the GCC. Covers 6-year MD structure, 2026/27 tuition fees, living costs, WFME/WDOMS recognition, and USMLE, UKMLA, NMC & MEC licensing rules."
-tags: \[study MBBS in Georgia, study MD in Georgia, medical universities in Georgia, Georgia medical tuition fees 2026, WFME accreditation Georgia, WDOMS Georgia, USMLE Georgia, NMC FMGL Georgia, MEC Nepal Georgia, Nepali medical students, Indian medical students, international students\]
+tags: [study MBBS in Georgia, study MD in Georgia, medical universities in Georgia, Georgia medical tuition fees 2026, WFME accreditation Georgia, WDOMS Georgia, USMLE Georgia, NMC FMGL Georgia, MEC Nepal Georgia, Nepali medical students, Indian medical students, international students]
 category: "Study in Georgia"
 status: "published"
 author: "Admissions & Global Mobility Team"
 read_time: "8 min read"
 featured_image_alt: "International medical students learning clinical diagnostic skills in a modern teaching hospital in Georgia"
 schema_type: "Article, FAQPage"
+---
 
 # Study MBBS / MD Medicine in Georgia for International Students (2026/27): Tuition, WDOMS & WFME Recognition, Clinical Training & Licensing Rules
 

@@ -1,15 +1,17 @@
-## title: "Student Safety, Healthcare & Insurance in Georgia (2026/27): Crime, Emergencies, Hospitals & Housing"
+---
+title: "Student Safety, Healthcare & Insurance in Georgia (2026/27): Crime, Emergencies, Hospitals & Housing"
 slug: "student-safety-healthcare-insurance-georgia-2026-27"
 date: 2026-11-25
 last_updated: 2026-11-25
 description: "Complete 2026/27 guide to student safety, healthcare, health insurance, and housing security in Georgia for international students. Covers crime and street safety, emergency number 112, health and accident insurance rules, hospitals, and campus vs. apartment living."
-tags: \[Georgia student safety 2026, healthcare in Georgia international students, Georgia health insurance requirement 2026, emergency number 112 Georgia, Tbilisi student housing safety, Batumi safety students, international students Georgia\]
+tags: [Georgia student safety 2026, healthcare in Georgia international students, Georgia health insurance requirement 2026, emergency number 112 Georgia, Tbilisi student housing safety, Batumi safety students, international students Georgia]
 category: "Study in Georgia"
 status: "published"
 author: "Admissions & Global Mobility Team"
 read_time: "8 min read"
 featured_image_alt: "International students walking safely in Tbilisi with access to modern healthcare and campus support"
 schema_type: "Article, FAQPage"
+---
 
 # Student Safety, Healthcare & Insurance in Georgia (2026/27): Crime, Emergencies, Hospitals & Housing
 

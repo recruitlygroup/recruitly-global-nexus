@@ -1,15 +1,17 @@
-## title: "Study in the Philippines for Nepali Students (2026/27): MoEST NOC, MOFA & Philippine Embassy Attestation, Top Courses & Total Cost in NPR/USD"
+---
+title: "Study in the Philippines for Nepali Students (2026/27): MoEST NOC, MOFA & Philippine Embassy Attestation, Top Courses & Total Cost in NPR/USD"
 slug: "study-in-the-philippines-for-nepali-students"
 date: 2026-11-22
 last_updated: 2026-11-22
 description: "Complete 2026/27 step-by-step guide for Nepali students planning to study Nursing, Medicine (MD), Engineering, IT, or Business in the Philippines. Covers online MoEST No Objection Certificate (NOC), MOFA Tripureshwor & Philippine Embassy New Delhi attestation, 30-day visa-free entry vs. 9(f) student visa conversion, council rules (NNC, MEC, NEC), and total budget in NPR and USD."
-tags: \[study in Philippines from Nepal, Nepali students in Philippines, MoEST NOC Philippines, MOFA attestation Nepal, Philippine Embassy New Delhi legalization, 9f student visa Nepal, study nursing in Philippines from Nepal, MBBS in Philippines for Nepali students, study abroad from Nepal\]
+tags: [study in Philippines from Nepal, Nepali students in Philippines, MoEST NOC Philippines, MOFA attestation Nepal, Philippine Embassy New Delhi legalization, 9f student visa Nepal, study nursing in Philippines from Nepal, MBBS in Philippines for Nepali students, study abroad from Nepal]
 category: "Study in Philippines"
 status: "published"
 author: "Admissions & Global Mobility Team"
 read_time: "8 min read"
 featured_image_alt: "Nepali university students reviewing admission documents and NOC approval for studying in the Philippines"
 schema_type: "Article, FAQPage"
+---
 
 # Study in the Philippines for Nepali Students (2026/27): MoEST NOC, MOFA & Philippine Embassy Attestation, Top Courses & Total Cost in NPR/USD
 
