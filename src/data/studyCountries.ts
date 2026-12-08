@@ -188,6 +188,91 @@ export const STUDY_COUNTRIES: StudyCountry[] = [
     },
   },
 
+  // ───────────────────────────── GEORGIA ─────────────────────────────
+  {
+    slug: "georgia",
+    name: "Georgia",
+    flag: "🇬🇪",
+    tagline: "English-taught medicine, dentistry, nursing, IT and business degrees with published tuition and two intakes a year.",
+    overview: {
+      intro:
+        "Georgia offers English-taught Bachelor's, Master's, PhD and MD/MBBS programmes at a lower cost than most of Europe. Tuition is published by programme, and most universities assess English through an interview rather than a mandatory IELTS or TOEFL score.",
+      paragraphs: [
+        "Our partner universities include Alte University, University of Georgia, Ilia State University, Georgian National University SEU, Caucasus University, Caucasus International University, Georgian Technical University and Grigol Robakidze University. Medicine runs 6 years and dentistry 5 years; most other Bachelor's degrees run 3 to 4 years.",
+        "Documents are translated, notarized and submitted to Georgia's Ministry of Education for recognition before your acceptance letter, invitation letter and student visa are issued. Nepali students who want to practise medicine or dentistry in Nepal must also hold the Eligibility Certificate before they enrol abroad.",
+      ],
+      highlights: [
+        { title: "Tuition", body: "Published per programme. Our partner sheet lists medicine from about USD 5,500 a year, dentistry from about USD 4,500, nursing from about USD 3,500 and IT or business from about USD 3,500. Confirm the current figure with the university." },
+        { title: "Intakes", body: "Spring and Fall intakes at our partner universities." },
+        { title: "Living costs", body: "Budget roughly USD 300 to 500 a month if you live independently. An all-inclusive package of USD 9,000 a year covers three meals a day, accommodation, Wi-Fi and utilities." },
+        { title: "Refund protection", body: "Our partner terms include a 100% refund if the visa is refused." },
+      ],
+    },
+    steps: [
+      scoreStep("Georgia"),
+      {
+        id: "documents",
+        title: "Prepare your documents",
+        summary: "Send your documents as clear PDFs. Clean files speed up the university and Ministry checks.",
+        bullets: [
+          "Passport, academic transcripts and certificates, and passport-size photos.",
+          "Name each file LastName_FirstName_TypeOfDocument.pdf.",
+          "For medicine or dentistry, apply for the Eligibility Certificate in Nepal before you enrol abroad.",
+        ],
+        links: [],
+      },
+      {
+        id: "admission",
+        title: "Apply and complete the interview",
+        summary: "Choose a programme, apply online and complete the university interview.",
+        bullets: [
+          "Apply online, then attend the interview the university schedules.",
+          "After the offer letter, pay the first fee as instructed in the offer.",
+          "Documents are then translated and notarized and submitted to the Ministry of Education.",
+          "Confirm tuition, intake dates and recognition for your exact programme in writing.",
+        ],
+        links: [],
+      },
+      {
+        id: "legalization",
+        title: "Recognition of your documents",
+        summary: "Georgia's Ministry of Education recognizes your education documents before the university can issue your acceptance letter.",
+        bullets: [
+          "The Ministry order is sent to the university, which then issues your acceptance letter.",
+          "Keep several copies of every translated and notarized document.",
+        ],
+        links: [apostilleLink],
+      },
+      {
+        id: "visa",
+        title: "Invitation letter and student visa",
+        summary: "After you pay tuition you receive your invitation letter, and then the student visa is issued.",
+        bullets: [
+          "Apply for the Category D3 study visa where required.",
+          "After arrival, apply for your Temporary Residence Permit at the Public Service Hall before your legal stay ends.",
+          "Arrange health insurance that meets Georgia's requirements.",
+        ],
+        links: [{ label: "Georgia D3 visa guide", url: "/blog/georgia-d3-student-visa-temporary-residence-permit-guide", internal: true }],
+      },
+      {
+        id: "costs",
+        title: "Plan your costs",
+        summary: "Budget for the full programme, not just the first year.",
+        bullets: [
+          "Medicine is 6 years and dentistry 5 years, so multiply the yearly tuition accordingly.",
+          "Add the application fee (USD 200 to 300 at our partner universities), living costs, insurance and visa fees.",
+          "Read our cost-of-living guide for Tbilisi and Batumi budgets.",
+        ],
+        links: [{ label: "Cost of living in Georgia", url: "/blog/cost-of-living-budget-georgia-international-students", internal: true }],
+      },
+    ],
+    blog: {
+      matchTags: ["Study in Georgia"],
+      titleKeywords: ["georgia"],
+      excludeCategories: ["Employer Guides", "State Guides", "College Partnerships"],
+    },
+  },
+
   // ───────────────────────────── ITALY ─────────────────────────────
   {
     slug: "italy",

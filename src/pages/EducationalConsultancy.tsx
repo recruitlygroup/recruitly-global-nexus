@@ -83,8 +83,8 @@ const STEPS = [
 
 const EducationalConsultancy = () => {
   useSEO({
-    title: "Student Recruitment | Study in Europe & India – Recruitly Group",
-    description: "Get expert guidance to study in Italy, Austria, Lithuania, Slovakia, Slovenia and India. WiseScore assessment, step-by-step country roadmaps, legalization and visa support.",
+    title: "Student Recruitment | Study in Europe, Georgia & India – Recruitly Group",
+    description: "Get expert guidance to study in Georgia, Italy, Austria, Lithuania, Slovakia, Slovenia and India. WiseScore assessment, step-by-step country roadmaps, legalization and visa support.",
     keywords: "study in Europe, student recruitment Nepal, university admission Europe, student visa guidance, WiseScore, study in Italy, study in Austria",
     canonicalUrl: "https://www.recruitlygroup.com/student-recruitment",
     structuredData: {
