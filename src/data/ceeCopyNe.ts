@@ -133,5 +133,6 @@ export const NE_PREDICTOR: Record<string, string> = {
   "Enter a 10-digit mobile number starting with 97 or 98.": "९७ वा ९८ बाट सुरु हुने १० अंकको मोबाइल नम्बर लेख्नुहोस्।",
   "Enter a valid email address.": "मान्य इमेल ठेगाना लेख्नुहोस्।",
   "Enter your CEE roll number, rank or score.": "आफ्नो सीईई रोल नम्बर, र‍्याङ्क वा अंक लेख्नुहोस्।",
+  "Yes, email me study-abroad updates and offers matched to my interests. I can unsubscribe at any time.": "हो, मेरो रुचिअनुसार विदेश अध्ययनका अपडेट र अफरहरू इमेलमा पठाउनुहोस्। म जुनसुकै बेला सदस्यता खारेज गर्न सक्छु।",
   "Please tick the box so we may contact you about your report.": "रिपोर्टबारे सम्पर्क गर्न हामीलाई अनुमति दिन बक्समा टिक लगाउनुहोस्।",
 };

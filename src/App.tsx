@@ -36,6 +36,7 @@ const Universities           = lazy(() => import("./pages/Universities"));
 const JobBoard               = lazy(() => import("./pages/JobBoard"));
 const JobDetail              = lazy(() => import("./pages/JobDetail"));
 const TrackApplication       = lazy(() => import("./pages/TrackApplication"));
+const ConfirmEmail           = lazy(() => import("./pages/ConfirmEmail"));
 const EmployerShortlist      = lazy(() => import("./pages/EmployerShortlist"));
 const EmployerPortal         = lazy(() => import("./pages/EmployerPortal"));
 const EmployerOpportunity    = lazy(() => import("./pages/EmployerOpportunity"));
@@ -239,6 +240,7 @@ const App = () => (
               <Route path="/jobs"                    element={<JobBoard />} />
               <Route path="/jobs/:slug"              element={<JobDetail />} />
               <Route path="/track"                   element={<TrackApplication />} />
+              <Route path="/confirm-email"           element={<ConfirmEmail />} />
               <Route path="/employer/shortlist/:token" element={<EmployerShortlist />} />
               <Route path="/employer/portal"           element={<EmployerPortal />} />
               <Route path="/employer/portal/:id"       element={<EmployerOpportunity />} />

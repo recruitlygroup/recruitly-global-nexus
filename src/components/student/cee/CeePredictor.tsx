@@ -10,6 +10,7 @@ import { track } from "@/lib/track";
 import WhatsAppChannelCta from "@/components/student/WhatsAppChannelCta";
 import { NE_PREDICTOR } from "@/data/ceeCopyNe";
 import { EMAIL_RE, NEPAL_MOBILE, submitCeeLead, whatsappUrl, type CeeLead } from "@/lib/ceeLead";
+import { subscribeEmail, MARKETING_CONSENT_TEXT, type SubscribeList } from "@/lib/emailSubscribe";
 
 const PROGRAMS: Program[] = ["MBBS", "BDS", "BSc Nursing"];
 const CATEGORIES: Category[] = ["Open", "Female", "Janajati", "Madhesi", "Dalit", "Tharu", "Muslim", "Backward Area", "Foreign"];
@@ -27,8 +28,8 @@ type Tr = (s: string) => string;
 const pctLabel = (r: CollegeResult, T: Tr) => `${TIER_UI[r.tier].dot} ${r.probability < 5 ? "<5%" : `${r.probability}%`} · ${T(TIER_UI[r.tier].word)}`;
 const inr = (n: number) => `₹${(n / 100000).toFixed(2).replace(/\.?0+$/, "")} lakh`;
 
-interface FormState { consent: boolean; website: string; fullName: string; phone: string; email: string; rollNo: string; rank: string; score: string; program: Program; category: Category; budget: (typeof BUDGETS)[number]; district: string; guardianPhone: string }
-const INITIAL: FormState = { consent: false, website: "", fullName: "", phone: "", email: "", rollNo: "", rank: "", score: "", program: "MBBS", category: "Open", budget: "Flexible / India & Abroad Options", district: "", guardianPhone: "" };
+interface FormState { consent: boolean; marketing: boolean; website: string; fullName: string; phone: string; email: string; rollNo: string; rank: string; score: string; program: Program; category: Category; budget: (typeof BUDGETS)[number]; district: string; guardianPhone: string }
+const INITIAL: FormState = { consent: false, marketing: false, website: "", fullName: "", phone: "", email: "", rollNo: "", rank: "", score: "", program: "MBBS", category: "Open", budget: "Flexible / India & Abroad Options", district: "", guardianPhone: "" };
 
 type PoolTab = "scholarship" | "paying";
 const VISIBLE = 12;
@@ -156,6 +157,10 @@ const CeePredictor = ({ lang = "en" }: { lang?: "en" | "ne" }) => {
         setLeadId(await submitCeeLead(l)); setSaveState("saved");
         track("generate_lead", { market: "nepal_cee", program, nepal_tier: p.overall, budget: f.budget, category: f.category });
       } catch { setSaveState("failed"); track("cee_lead_save_failed", { program }); } // never block the report itself
+      if (f.marketing) void subscribeEmail({
+        email: l.email, fullName: l.fullName, source: "cee-predictor", list: `CEE - ${program}` as SubscribeList,
+        attributes: { program, rank: l.rank, score: l.score, category: f.category, budget: f.budget, tier: p.overall, district: l.district },
+      });
     }
     setStanding(found); setLead(l); setPred(p); setTab("scholarship"); setShowAll(false); setSubmitting(false);
     setTimeout(() => resultRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }), 50);
@@ -222,6 +227,10 @@ const CeePredictor = ({ lang = "en" }: { lang?: "en" | "ne" }) => {
               <span>{T("I agree that Recruitly Group may contact me by phone, WhatsApp and email about my CEE report and study options. If I add a parent/guardian number, I confirm they agree to be contacted. See our ")}<Link to="/privacy" className="underline text-primary">{T("Privacy Policy")}</Link>.</span>
             </label>
             <div id="cee-consent-err">{err("consent")}</div>
+            <label className="mt-3 flex items-start gap-2 text-sm text-slate-700 cursor-pointer">
+              <input type="checkbox" className="mt-1 h-4 w-4" checked={f.marketing} onChange={(e) => set("marketing", e.target.checked)} />
+              <span>{T(MARKETING_CONSENT_TEXT)}</span>
+            </label>
           </div>
           <div className="md:col-span-2 lg:col-span-3 flex flex-col sm:flex-row sm:items-center gap-3">
             <button type="submit" disabled={submitting} className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 disabled:opacity-60 text-white font-bold px-6 py-3 rounded-md">

@@ -9,6 +9,7 @@ import { Command, CommandEmpty, CommandGroup, CommandInput, CommandItem, Command
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { toast } from "@/hooks/use-toast";
 import { supabase } from "@/integrations/supabase/client";
+import { subscribeEmail, MARKETING_CONSENT_TEXT } from "@/lib/emailSubscribe";
 import { Mascot, type MascotMood } from "./Mascot";
 import { ProgressTrack } from "./ProgressTrack";
 import {
@@ -66,6 +67,7 @@ interface Props { onComplete: (form: FormState, result: ScoreResult) => void; on
 export const WiseScoreFlow = ({ onComplete, onCancel }: Props) => {
   const [form, setForm] = useState<FormState>(EMPTY_FORM);
   const [stepIdx, setStepIdx] = useState(0);
+  const [marketing, setMarketing] = useState(false);
   const [demographics, setDemographics] = useState<Demographic[]>(FALLBACK_DEMOGRAPHICS);
   const [natOpen, setNatOpen] = useState(false);
   const [destQuery, setDestQuery] = useState("");
@@ -168,6 +170,10 @@ export const WiseScoreFlow = ({ onComplete, onCancel }: Props) => {
       stream: clean.stream, program: clean.program, ageRange: clean.ageRange, educationStatus: clean.educationStatus,
       educationGap: clean.educationGap, hasPassport: clean.hasPassport,
     } });
+    if (marketing) void subscribeEmail({
+      email: clean.email, fullName: clean.fullName, source: "wisescore", list: "Study abroad (WiseScore)",
+      attributes: { country: clean.destination, degree: clean.degree, field: clean.program, score: result.score, tier: result.tier },
+    });
     try { await Promise.race([lead, new Promise((r) => setTimeout(r, 4000))]); } catch (e) { console.warn("WiseScore lead save failed:", e); }
     setSubmitting(false);
     onComplete(clean, result);
@@ -276,6 +282,10 @@ export const WiseScoreFlow = ({ onComplete, onCancel }: Props) => {
               <Input id="ws-email" type="email" autoComplete="email" placeholder="you@email.com" value={form.email} onChange={(e) => set("email", e.target.value)}
                 onKeyDown={(e) => { if (e.key === "Enter") void submit(); }} className="h-14 rounded-2xl border-2 text-lg" />
             </div>
+            <label className="flex items-start gap-2 text-sm text-foreground/80 cursor-pointer">
+              <input type="checkbox" className="mt-1 h-4 w-4" checked={marketing} onChange={(e) => setMarketing(e.target.checked)} />
+              <span>{MARKETING_CONSENT_TEXT}</span>
+            </label>
             <Button size="lg" onClick={submit} disabled={submitting || !form.email || !form.phone} className="h-14 w-full gap-2 text-lg font-bold shadow-lg shadow-primary/25">
               {submitting ? <><Loader2 className="h-5 w-5 animate-spin" /> Matching universities…</> : <><Lock className="h-5 w-5" /> Reveal my Top 5 <Sparkles className="h-5 w-5" /></>}
             </Button>
