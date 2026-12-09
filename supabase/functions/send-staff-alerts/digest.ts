@@ -20,3 +20,13 @@ export function buildEmployerMail(a: Alert, siteUrl = "https://www.recruitlygrou
   const html = `<h2>${esc(a.title)}</h2>${a.body ? `<p style="white-space:pre-line">${esc(a.body)}</p>` : ""}<p><a href="${url}">Open the employer portal</a></p><p>Recruitly Group</p>`;
   return { subject: a.title.slice(0, 200), text, html };
 }
+
+export interface ReviewItem { title: string; company: string; url: string }
+
+/** Adds a "waiting for your decision" block with one review link per opportunity (links open a page; nothing is decided by opening them). */
+export function withReviewLinks(d: { subject: string; text: string; html: string }, items: ReviewItem[]) {
+  if (items.length === 0) return d;
+  const text = `${d.text}\n\nWaiting for your decision (links expire in 3 days):\n` + items.map((i) => `• ${i.title} (${i.company})\n  ${i.url}`).join("\n");
+  const html = d.html + `<h3>Waiting for your decision</h3><p>Open a link to read the opportunity and approve, ask for changes or reject. Links expire in 3 days.</p><ul>${items.map((i) => `<li><a href="${esc(i.url)}">${esc(i.title)}</a> · ${esc(i.company)}</li>`).join("")}</ul>`;
+  return { ...d, text, html };
+}

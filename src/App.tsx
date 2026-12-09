@@ -28,6 +28,7 @@ const InternRecruitment      = lazy(() => import("./pages/InternRecruitment"));
 const GermanyAusbildung      = lazy(() => import("./pages/GermanyAusbildung"));
 const StudentCountryHub      = lazy(() => import("./pages/StudentCountryHub"));
 const CollegeGuide           = lazy(() => import("./pages/CollegeGuide"));
+const ReviewOpportunity      = lazy(() => import("./pages/ReviewOpportunity"));
 const NicheProgram           = lazy(() => import("./pages/niche/NicheProgram"));
 const AustraliaPage          = lazy(() => import("./pages/australia/AustraliaPage"));
 const AustraliaGetStarted    = lazy(() => import("./pages/australia/AustraliaGetStarted"));
@@ -114,6 +115,7 @@ const App = () => (
               {/* Three pillars */}
               <Route path="/student-recruitment"     element={<EducationalConsultancy />} />
               <Route path="/college-guide"           element={<CollegeGuide />} />
+              <Route path="/review-opportunity"      element={<ReviewOpportunity />} />
               <Route path="/student-recruitment/:country" element={<StudentCountryHub />} />
               <Route path="/manpower-recruitment"    element={<ManpowerRecruitment />} />
               <Route path="/intern-recruitment"      element={<InternRecruitment />} />

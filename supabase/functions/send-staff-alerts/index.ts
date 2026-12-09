@@ -9,7 +9,8 @@
 // Deploy:  supabase functions deploy send-staff-alerts --no-verify-jwt
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.1";
-import { buildDigest, buildEmployerMail, type Alert } from "./digest.ts";
+import { buildDigest, buildEmployerMail, withReviewLinks, type Alert, type ReviewItem } from "./digest.ts";
+import { signToken } from "./token.ts";
 
 const cors = { "Access-Control-Allow-Origin": "*", "Access-Control-Allow-Headers": "authorization, x-client-info, apikey, content-type, x-cron-secret" };
 const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: s, headers: { ...cors, "Content-Type": "application/json" } });
@@ -68,7 +69,21 @@ serve(async (req) => {
   if (alerts.length === 0) return json({ sent: employerSent, employerEmails: employerSent });
 
   const ids = alerts.map((a) => a.id);
-  const { subject, text, html } = buildDigest(alerts);
+  let digest = buildDigest(alerts);
+  // Signed review links for opportunities waiting on staff. Skipped (digest still goes out) if the secret is not set.
+  const reviewSecret = Deno.env.get("OPP_REVIEW_SECRET");
+  if (reviewSecret && alerts.some((a) => a.kind === "opportunity_submitted")) {
+    try {
+      const { data: opps } = await supabase.from("employer_opportunities").select("id,job_title,owner_id").eq("status", "in_review").order("submitted_at").limit(10);
+      const items: ReviewItem[] = [];
+      for (const o of opps ?? []) {
+        const { data: acc } = await supabase.from("employer_accounts").select("company_name").eq("user_id", o.owner_id).maybeSingle();
+        items.push({ title: o.job_title ?? "Untitled", company: acc?.company_name ?? "Employer", url: `https://www.recruitlygroup.com/review-opportunity?t=${await signToken(reviewSecret, o.id)}` });
+      }
+      digest = withReviewLinks(digest, items);
+    } catch (e) { console.error("review links failed:", e); }
+  }
+  const { subject, text, html } = digest;
 
   const resendKey = Deno.env.get("RESEND_API_KEY");
   const hook = Deno.env.get("LEAD_ALERT_WEBHOOK_URL");
