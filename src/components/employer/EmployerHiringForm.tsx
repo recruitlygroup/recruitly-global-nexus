@@ -26,6 +26,8 @@ const ROLES = [
   "Other (describe in message)",
 ];
 
+const SOURCES = ["Nepal", "Inside the EU", "Both, or not sure yet"];
+
 const COUNTRIES = [
   "Germany", "Poland", "Croatia", "Romania", "Bulgaria",
   "Austria", "Netherlands", "Belgium", "Czech Republic",
@@ -45,6 +47,7 @@ const EmployerHiringForm = ({ onSuccess }: Props) => {
     role: "",
     quantity: "",
     target_country: "",
+    worker_source: "",
     message: "",
   });
   const [submitting, setSubmitting] = useState(false);
@@ -72,6 +75,7 @@ const EmployerHiringForm = ({ onSuccess }: Props) => {
       phone: form.phone.trim(),
       quantity: form.quantity,
       targetCountry: form.target_country,
+      details: form.worker_source ? { "Worker source": form.worker_source } : undefined,
       message: form.message,
     });
     let ok = result.ok;
@@ -79,7 +83,7 @@ const EmployerHiringForm = ({ onSuccess }: Props) => {
       // The database function could not be reached: email the team instead of losing the request.
       ok = await emailHiringRequest(`New hiring request: ${form.company_name || form.email}`, "Recruitly website hiring form", {
         name: form.contact_name, email: form.email, phone: form.phone, company: form.company_name, role: form.role,
-        quantity: form.quantity, country: form.target_country, message: form.message,
+        quantity: form.quantity, country: form.target_country, worker_source: form.worker_source, message: form.message,
       });
     }
     setSubmitting(false);
@@ -175,6 +179,18 @@ const EmployerHiringForm = ({ onSuccess }: Props) => {
             </SelectContent>
           </Select>
         </div>
+      </div>
+
+      <div>
+        <Label className={labelClass}>Where should workers come from?</Label>
+        <Select onValueChange={(v) => setForm(f => ({ ...f, worker_source: v }))} value={form.worker_source}>
+          <SelectTrigger className="mt-1 h-9 text-sm">
+            <SelectValue placeholder="Nepal, inside the EU, or both" />
+          </SelectTrigger>
+          <SelectContent>
+            {SOURCES.map(c => <SelectItem key={c} value={c} className="text-sm">{c}</SelectItem>)}
+          </SelectContent>
+        </Select>
       </div>
 
       <div>

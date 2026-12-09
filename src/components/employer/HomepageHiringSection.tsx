@@ -44,7 +44,7 @@ export default function HomepageHiringSection() {
           </span>
           <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
             Hire Qualified Workers
-            <span className="text-accent"> from South Asia & GCC</span>
+            <span className="text-accent"> from Nepal and the EU</span>
           </h2>
           <p className="text-base text-muted-foreground max-w-2xl mx-auto">
             Full visa process managed end-to-end. Triple-verified skills.

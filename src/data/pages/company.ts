@@ -10,10 +10,10 @@ export const PLACEHOLDER_STATS = SITE_STATS.map(({ value, label }) => ({ value, 
 
 export const COMPANY_PAGES: Record<string, PageSpec> = {
   about: {
-    seo: { title: "Who We Are | Recruitly Group", description: "Recruitly Group is an officially registered recruitment agency in Sofia, Bulgaria, connecting employers, students and skilled workers across the EU, Nepal and South Asia." },
+    seo: { title: "Who We Are | Recruitly Group", description: "Recruitly Group is an officially registered recruitment agency in Sofia, Bulgaria, connecting employers, students and skilled workers across the EU and Nepal." },
     hero: {
       eyebrow: "Why Recruitly", title: "Who we are",
-      lead: "An officially registered recruitment agency in Sofia, Bulgaria, connecting employers, students and skilled workers across the EU, Nepal and South Asia.",
+      lead: "An officially registered recruitment agency in Sofia, Bulgaria, connecting employers, students and skilled workers across the EU and Nepal.",
       primary: { label: "Browse openings", to: "/jobs" }, secondary: { label: "Hire talent", to: "/manpower-recruitment" },
       journey: { title: "One group, three audiences", steps: ["Students: admissions", "Manpower: skilled workers", "Interns: trained placements", "Global mobility: documents and training"] },
     },

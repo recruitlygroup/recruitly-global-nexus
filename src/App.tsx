@@ -187,6 +187,8 @@ const App = () => (
               <Route path="/career-center"                   element={<InfoPage slug="career-center" />} />
               <Route path="/employers/candidate-search"      element={<InfoPage slug="candidate-search" />} />
               <Route path="/employers/request-talent"        element={<InfoPage slug="request-talent" />} />
+              <Route path="/employers/hire-from-nepal"       element={<InfoPage slug="hire-from-nepal" />} />
+              <Route path="/employers/hire-from-the-eu"      element={<InfoPage slug="hire-from-the-eu" />} />
               <Route path="/partners"                        element={<InfoPage slug="partners" />} />
 
               {/* ── Industries, resources, job landing pages (built in later phases) ── */}

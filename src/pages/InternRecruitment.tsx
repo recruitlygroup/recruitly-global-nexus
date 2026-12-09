@@ -198,7 +198,7 @@ const HostForm = ({ location, setLocation }: { location: string; setLocation: (v
 const InternRecruitment = () => {
   useSEO({
     title: "International Internship Programs for Students: Greece, USA, France, Hong Kong, Vietnam | Recruitly Group",
-    description: "Hospitality and professional internships abroad for Nepalese and South Asian students: Greece, USA J-1, France, Hong Kong and Vietnam. Eligibility, visas and full costs shown for each programme.",
+    description: "Hospitality and professional internships abroad for Nepalese students: Greece, USA J-1, France, Hong Kong and Vietnam. Eligibility, visas and full costs shown for each programme.",
     canonicalUrl: "https://www.recruitlygroup.com/intern-recruitment",
   });
   const [location, setLocation] = useState("");
