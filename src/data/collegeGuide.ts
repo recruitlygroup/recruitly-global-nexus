@@ -3,7 +3,7 @@
 //  - India: Recruitly's own college fee circulars, plus each college's own published foreign-student fee page where linked in `source`.
 // Fees change every intake. Leave `tuition` undefined when no verified figure is held; the page then shows "On request".
 
-export type GuideCountry = "Georgia" | "India";
+export type GuideCountry = "Georgia" | "India" | "United Kingdom";
 export type GuideLevel = "Bachelor's" | "Master's" | "PhD";
 
 export interface GuideRow {
@@ -13,7 +13,7 @@ export interface GuideRow {
   program: string;
   level: GuideLevel;
   months?: number;
-  currency?: "USD" | "GEL" | "INR";
+  currency?: "USD" | "GEL" | "INR" | "GBP";
   /** Tuition per year, in `currency`. */
   tuition?: number;
   /** Whole-programme fee in `currency`, when the college publishes a total instead of a yearly figure. */
@@ -112,7 +112,23 @@ const indiaRows: GuideRow[] = [
   { country: "India", university: "Symbiosis Medical College for Women", city: "Pune, Maharashtra", program: "MBBS", level: "Bachelor's", note: "NEET required." },
 ];
 
-export const GUIDE_ROWS: GuideRow[] = [...georgiaRows, ...indiaRows];
+// United Kingdom: international (overseas) undergraduate fees for 2026/27 as published by each university. Fees are for the first year;
+// both universities say the first-year fee stays the same while you stay on the same course.
+const LBORO = "https://lboro.ac.uk/study/undergraduate/fees-funding/fees/international-fees-2026-27/";
+const SHEF = "https://www.sheffield.ac.uk/registration/tuitionfees/undergraduate_overseas_students";
+const ukRows: GuideRow[] = [
+  { country: "United Kingdom", university: "University of Sheffield", city: "Sheffield", program: "Medicine", level: "Bachelor's", months: 60, currency: "GBP", tuition: 47575, note: "2026/27 entrants; the university lists £51,380 a year for 2027/28 entry.", source: SHEF },
+  { country: "United Kingdom", university: "University of Sheffield", city: "Sheffield", program: "Dentistry", level: "Bachelor's", months: 60, currency: "GBP", tuition: 50925, note: "2026/27 entrants; the university lists £55,000 a year for 2027/28 entry.", source: SHEF },
+  { country: "United Kingdom", university: "University of Sheffield", city: "Sheffield", program: "Most other undergraduate courses", level: "Bachelor's", currency: "GBP", tuition: 25000, note: "Fees run from £25,000 to £32,100 a year depending on the course (2026/27). The figure shown is the lowest.", source: SHEF },
+  { country: "United Kingdom", university: "Loughborough University", city: "Loughborough", program: "Computer Science", level: "Bachelor's", currency: "GBP", tuition: 30700, note: "BSc/MSci, 2026/27 entry.", source: LBORO },
+  { country: "United Kingdom", university: "Loughborough University", city: "Loughborough", program: "Mechanical Engineering", level: "Bachelor's", currency: "GBP", tuition: 30700, note: "BEng/MEng, 2026/27 entry.", source: LBORO },
+  { country: "United Kingdom", university: "Loughborough University", city: "Loughborough", program: "Psychology", level: "Bachelor's", currency: "GBP", tuition: 30700, note: "BSc, 2026/27 entry.", source: LBORO },
+  { country: "United Kingdom", university: "Loughborough University", city: "Loughborough", program: "Accounting and Finance", level: "Bachelor's", currency: "GBP", tuition: 25950, note: "BSc, 2026/27 entry.", source: LBORO },
+  { country: "United Kingdom", university: "Loughborough University", city: "Loughborough", program: "Management", level: "Bachelor's", currency: "GBP", tuition: 25950, note: "BSc, 2026/27 entry.", source: LBORO },
+  { country: "United Kingdom", university: "Loughborough University", city: "Loughborough", program: "Law", level: "Bachelor's", currency: "GBP", tuition: 24700, note: "LLB, 2026/27 entry.", source: LBORO },
+];
+
+export const GUIDE_ROWS: GuideRow[] = [...georgiaRows, ...indiaRows, ...ukRows];
 export const GUIDE_PROGRAMS = Array.from(new Set(GUIDE_ROWS.map((r) => r.program.replace(/, \d years?$/, "")))).sort();
 
 export const formatFee = (r: GuideRow): string =>
