@@ -228,12 +228,12 @@ export const EMPLOYER_PAGES: Record<string, PageSpec> = {
     ] },
     comparison: { title: "Commercial terms", lead: "Terms are written into the partnership agreement before the first submission.", columns: ["Agreed term"], rows: [
       { label: "Payment terms", cells: ["Net 30"] },
-      { label: "Replacement guarantee", cells: ["60 to 90 days"] },
+      { label: "Replacement guarantee", cells: ["Typically 60 to 90 days from the start date, by role category and contract length"] },
       { label: "Candidate fees", cells: ["None. Placement is free for candidates"] },
     ] },
     faqs: { items: [
       { q: "What does Net 30 mean?", a: "Invoices are payable within 30 days." },
-      { q: "How long is the replacement guarantee?", a: "60 to 90 days. The exact period for each role is written into the agreement before work starts." },
+      { q: "How long is the replacement guarantee?", a: "Typically 60 to 90 days from the start date. It varies by role category and contract length, and the exact period is written into each partner agreement before work starts." },
       { q: "Can my agency charge candidates a fee?", a: "No. Candidates pay no placement fee, and a partnership requires the same practice on your side." },
       { q: "How do I start?", a: "Book a partner call. We will ask for your company details, the roles and countries you work in and the volumes you can handle." },
     ] },
