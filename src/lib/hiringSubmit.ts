@@ -43,7 +43,7 @@ export async function emailHiringRequest(subject: string, fromName: string, fiel
   } catch { return false; }
 }
 
-/** Sign-ups and short messages that land in intent_leads (Italy deadline alerts, site message widget), via submit-intent-lead. */
+/** Sign-ups and short messages that land in intent_leads (site message widget), via submit-intent-lead. */
 export async function submitIntentLead(body: Record<string, unknown>): Promise<{ ok: boolean; error: string }> {
   const { data, error } = await supabase.functions.invoke("submit-intent-lead", { body });
   if (!error && !data?.error) return { ok: true, error: "" };

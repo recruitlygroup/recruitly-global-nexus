@@ -9,7 +9,6 @@ import { dateStatus, fmtDate } from "@/lib/italyStatus";
 import { universityMeta } from "@/lib/italyMeta";
 import StatusBadge from "@/components/italy/StatusBadge";
 import DateCell from "@/components/italy/DateCell";
-import DeadlineAlerts from "@/components/italy/DeadlineAlerts";
 import { Disclaimer, ItalyHero } from "@/components/italy/ItalyShell";
 
 const ItalyUniversity = () => {
@@ -45,7 +44,7 @@ const ItalyUniversity = () => {
             <ul className="mt-3 space-y-2">{u.guides.map((g) => <li key={g.slug}><Link to={`/blog/${g.slug}`} className="text-primary underline">{g.title}</Link>{g.date && <span className="ml-2 text-xs text-muted-foreground">{fmtDate(String(g.date).slice(0, 10))}</span>}</li>)}</ul>}
         </section>
         <Disclaimer />
-        <div className="grid gap-6 md:grid-cols-2"><DeadlineAlerts placement={`university-${u.slug}`} />
+        <div className="grid gap-6 md:grid-cols-2">
           <div className="rounded-lg border border-border bg-card p-5"><p className="text-lg font-bold text-primary">Is {u.name} right for you?</p><p className="mt-1 text-sm text-muted-foreground">Check your admission chances with WiseScore, then talk to a counsellor. NPR 0 for counselling and seat booking.</p>
             <Link to="/wisescore" className="mt-4 inline-block rounded-md bg-primary px-5 py-2.5 font-semibold text-primary-foreground">Check my chances</Link></div></div>
       </div>

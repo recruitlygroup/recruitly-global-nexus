@@ -8,7 +8,6 @@ import { dateStatus } from "@/lib/italyStatus";
 import { ITALY_META } from "@/lib/italyMeta";
 import StatusBadge from "@/components/italy/StatusBadge";
 import DateCell from "@/components/italy/DateCell";
-import DeadlineAlerts from "@/components/italy/DeadlineAlerts";
 import { Disclaimer, ItalyHero } from "@/components/italy/ItalyShell";
 
 const ItalyScholarships = () => {
@@ -49,7 +48,6 @@ const ItalyScholarships = () => {
           </table>
         </div>
         <Disclaimer />
-        <DeadlineAlerts placement="scholarships" />
       </div></section>
     </div>
   );

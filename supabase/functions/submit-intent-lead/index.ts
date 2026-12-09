@@ -1,5 +1,5 @@
 // submit-intent-lead: server-side intake for small website sign-ups that were writing straight to intent_leads from the
-// browser (blocked by RLS, so they were silently lost): Italy deadline alerts and the site message widget.
+// browser (blocked by RLS, so they were silently lost): the site message widget.
 // Validates, rate-limits, writes with the service role and raises a staff alert.
 import { serve } from "https://deno.land/std@0.190.0/http/server.ts";
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2.45.1";
@@ -31,33 +31,6 @@ serve(async (req) => {
     const db = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
     const alert = (title: string, body: string) =>
       db.from("staff_alerts").insert({ kind: "lead", title: title.slice(0, 120), body: body.slice(0, 300), link: "/admin-recruitly-secure" }).then(() => {}, () => {});
-
-    if (source === "italy-deadline-alerts") {
-      const levels: string[] = Array.isArray(b.levels) ? b.levels.filter((l: unknown) => l === "bachelor" || l === "master") : [];
-      if (!EMAIL_RE.test(email) || email.length > 255) return bad("Enter a valid email address.");
-      if (phone && !PHONE_RE.test(phone)) return bad("Enter a valid WhatsApp number or leave it blank.");
-      if (!levels.length) return bad("Choose bachelor's, master's or both.");
-      if (b.consent !== true) return bad("Please tick the box so we may send you alerts.");
-      const placement = str(b.placement, 40);
-      const now = new Date().toISOString();
-      // Same email again: merge the levels instead of creating a duplicate row.
-      const { data: existing } = await db.from("intent_leads").select("id, metadata").eq("email", email)
-        .filter("metadata->>source", "eq", "italy-deadline-alerts").limit(1);
-      if (existing?.[0]) {
-        const m = (existing[0].metadata ?? {}) as Record<string, unknown>;
-        const merged = Array.from(new Set([...(Array.isArray(m.levels) ? (m.levels as string[]) : []), ...levels]));
-        await db.from("intent_leads").update({ metadata: { ...m, levels: merged, last_signup_at: now }, phone: phone || null }).eq("id", existing[0].id);
-        return json({ success: true });
-      }
-      const { error } = await db.from("intent_leads").insert({
-        full_name: "Italy alerts subscriber", email, phone: phone || null, route: "B2C_Student", confidence_score: 1,
-        intent_query: `Italy deadline alerts: ${levels.join(" + ")}`, detected_keywords: ["italy", "deadline-alerts", ...levels],
-        metadata: { source, placement, levels, consent_to_contact: true, consent_at: now },
-      });
-      if (error) { console.error("intent lead insert failed:", error.message); return json({ error: "We could not save your signup. Please try again in a moment." }, 500); }
-      await alert("New Italy deadline alert signup", `${email} · ${levels.join(" + ")}${phone ? " · WhatsApp " + phone : ""}`);
-      return json({ success: true });
-    }
 
     if (source === "message_widget") {
       const message = str(b.message, 500), contact = str(b.contact, 255);
