@@ -154,6 +154,11 @@ const ieRows: GuideRow[] = [
     ["Law", 48, 22070, ""],
     ["Pharmacy", 60, 20750, ""],
   ] as [string, number, number, string][]).map(([program, months, tuition, n]): GuideRow => ({ country: "Ireland", university: "Trinity College Dublin", city: "Dublin", program, level: "Bachelor's", months, currency: "EUR", tuition, note: `Non-EU tuition for 2025/26 new entrants, the latest list the university publishes here; confirm the figure for your intake.${n ? " " + n : ""}`, source: TCD })),
+  ...([
+    ["Nursing (General)", 48, 30050],
+    ["Computer Science and Information Technology", 48, 29550],
+    ["Commerce", 36, 20650],
+  ] as [string, number, number][]).map(([program, months, tuition]): GuideRow => ({ country: "Ireland", university: "University of Galway", city: "Galway", program, level: "Bachelor's", months, currency: "EUR", tuition, note: "International (non-EU) fee for 2027/28 as listed by the university. Galway's Medicine and Pharmacy rows show an obvious error (EUR 350), so ask us for those.", source: "https://www.universityofgalway.ie/courses/fees-and-funding/fees" })),
 ];
 
 // New Zealand: 2027 estimated annual international tuition (full-time, 120 points) from each university's own fee page.
