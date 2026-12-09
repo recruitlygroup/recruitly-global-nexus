@@ -89,6 +89,6 @@ Whether you are just starting out or planning your next degree step, our team is
 
 * **WhatsApp:** `+9779743208282`
 * **Portal:** `www.recruitlygroup.com`
-* **Email:** `info@recruitlygroup.com` or `recruitlygroup@gmail.com`
+* **Email:** `info@recruitlygroup.com`
 
 **[Chat With Our Team on WhatsApp (+977 9743208282) →](https://wa.me/9779743208282)**

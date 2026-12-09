@@ -96,7 +96,7 @@ export interface MenuDef {
 /** "Why Recruitly" now also carries the former "How We Work" items (one dropdown instead of two). */
 const WHY_SECTION: NavSection = {
   id: "why", labelKey: "menu.why",
-  basePaths: ["/why-recruitly", "/employers/why-us", "/about", "/employers/jobs-for-refugees", "/employers/how-we-work", "/employers/small-business-support", "/employers/mvp", "/solutions/onsite-management", "/career-center", "/offices"],
+  basePaths: ["/why-recruitly", "/employers/why-us", "/about", "/employers/jobs-for-refugees", "/employers/how-we-work", "/employers/small-business-support", "/employers/mvp", "/partners", "/solutions/onsite-management", "/career-center", "/offices"],
   items: [
     { labelKey: "menu.why",           path: "/why-recruitly" },
     { labelKey: "menu.advantage",     path: "/employers/why-us" },
@@ -104,6 +104,7 @@ const WHY_SECTION: NavSection = {
     { labelKey: "menu.whoWeAre",      path: "/about" },
     { labelKey: "menu.smallBiz",      path: "/employers/small-business-support" },
     { labelKey: "menu.mvp",           path: "/employers/mvp" },
+    { labelKey: "menu.partners",      path: "/partners" },
     { labelKey: "menu.onsite",        path: "/solutions/onsite-management" },
     { labelKey: "menu.careerCenter",  path: "/career-center" },
     { labelKey: "menu.branches",      path: "/offices" },

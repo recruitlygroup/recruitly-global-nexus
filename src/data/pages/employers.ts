@@ -214,6 +214,37 @@ export const EMPLOYER_PAGES: Record<string, PageSpec> = {
     employerCta: true,
   },
 
+  /* ───────────────────── PARTNERS ───────────────────── */
+  partners: {
+    seo: { title: "Recruitment Partners | Recruitly Group", description: "Partner with Recruitly Group: onboarding, role matching, a clear submission workflow, Net 30 payment terms and a 60 to 90 day replacement guarantee." },
+    hero: { eyebrow: "For recruitment partners", title: "Partner with Recruitly Group", lead: "For recruitment agencies and manpower companies that want a reliable international recruitment partner: clear onboarding, role matching, one submission workflow and written commercial terms.", primary: { label: "Book a partner call", to: "/schedule-a-call" }, secondary: { label: "See how we work", to: "/employers/how-we-work" }, journey: { title: "How a partnership runs", steps: ["Onboarding", "Role matching", "Candidate submission", "Placement", "Replacement cover"] } },
+    stats: PLACEHOLDER_STATS,
+    intro: { title: "A partnership built on written terms", paragraphs: ["Recruitly Group is a registered recruitment agency in Sofia, Bulgaria, with an office in Kathmandu, Nepal. We work with partner agencies and manpower companies on shared roles, so each side knows what it supplies, how candidates are submitted and what happens if a placement does not work out.", "Placement is free for candidates, and we expect our partners to work the same way."], aside: { title: "Who this is for", items: ["Agencies with employer demand that need vetted candidates", "Manpower companies that supply candidates and want access to European employers", "Partners who agree to zero candidate fees"] } },
+    timeline: { title: "From first call to placement", lead: "Four stages, each with a clear owner.", steps: [
+      { title: "Onboarding", icon: "handshake", body: "We review your company, the roles you recruit for and the markets you work in. Registration details are checked and a partnership agreement sets out responsibilities.", bullets: ["Company registration and licence details", "Roles, sectors and countries of interest", "Signed partnership agreement", "Agreed contacts on both sides"] },
+      { title: "Role matching", icon: "target", body: "Open roles are matched to the partner that fits them best: by sector, language, qualifications and location. Each role is shared with its requirements, salary and start date.", bullets: ["Role brief with duties, pay and conditions", "Required qualifications, licences and language level", "Target number of workers and start date"] },
+      { title: "Candidate submission", icon: "usercheck", body: "Partners submit candidates through one workflow so nothing is duplicated or lost. We check each file against the brief before it goes to the employer.", bullets: ["One complete file per candidate", "Identity, qualification and experience checks", "Candidate confirms the role and that no fee is charged", "Status updates through to interview and offer"] },
+      { title: "Placement and aftercare", icon: "refresh", body: "Once the employer accepts a candidate, we manage documents and arrival with you. If a placement ends early, the replacement guarantee applies.", bullets: ["Document and permit preparation", "Travel and arrival coordination", "Replacement cover inside the guarantee window"] },
+    ] },
+    comparison: { title: "Commercial terms", lead: "Terms are written into the partnership agreement before the first submission.", columns: ["Agreed term"], rows: [
+      { label: "Payment terms", cells: ["Net 30"] },
+      { label: "Replacement guarantee", cells: ["60 to 90 days"] },
+      { label: "Candidate fees", cells: ["None. Placement is free for candidates"] },
+    ] },
+    faqs: { items: [
+      { q: "What does Net 30 mean?", a: "Invoices are payable within 30 days." },
+      { q: "How long is the replacement guarantee?", a: "60 to 90 days. The exact period for each role is written into the agreement before work starts." },
+      { q: "Can my agency charge candidates a fee?", a: "No. Candidates pay no placement fee, and a partnership requires the same practice on your side." },
+      { q: "How do I start?", a: "Book a partner call. We will ask for your company details, the roles and countries you work in and the volumes you can handle." },
+    ] },
+    related: { title: "Related pages", items: [
+      { label: "How we work", body: "The process from brief to arrival.", to: "/employers/how-we-work" },
+      { label: "Master Vendor Program", body: "One accountable partner for larger employers.", to: "/employers/mvp" },
+      { label: "Security and scams", body: "How to verify Recruitly Group.", to: "/security-and-scams" },
+    ] },
+    closing: { title: "Talk to us about a partnership", body: "Tell us the roles, countries and volumes you work with, and we will respond with how we would run it together.", primary: { label: "Book a partner call", to: "/schedule-a-call" } },
+  },
+
   /* ───────────────────── SEGMENTS ───────────────────── */
   "small-business-support": {
     seo: { title: "Small Business Support | Recruitly Group", description: "International hiring without an HR department: Recruitly handles sourcing, screening, documents and onboarding for small employers." },

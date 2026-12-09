@@ -66,6 +66,7 @@ const PAGES = [
   ["/job-seekers/faq", "0.6", "monthly"],
   ["/employers/why-us", "0.7", "monthly"],
   ["/employers/how-we-work", "0.7", "monthly"],
+  ["/partners", "0.8", "monthly"],
   ["/employers/faq", "0.6", "monthly"],
   ["/about", "0.6", "monthly"],
   ["/contact", "0.6", "monthly"],

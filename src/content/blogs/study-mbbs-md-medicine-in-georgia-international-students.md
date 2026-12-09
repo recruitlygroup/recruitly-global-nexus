@@ -108,6 +108,6 @@ Get personalized help comparing universities, preparing your application file, a
 
 * **Portal:** `www.recruitlygroup.com`
 
-* **Email:** `info@recruitlygroup.com` or `recruitlygroup@gmail.com`
+* **Email:** `info@recruitlygroup.com`
 
 [**Contact Our Admissions Team on WhatsApp (+977 9743208282) →**](https://wa.me/9779743208282)

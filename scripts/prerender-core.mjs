@@ -11,6 +11,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createServer } from "vite";
+import { fitTitle, fitDescription } from "./lib/seo-limits.mjs";
 import { fetchAllRows } from "./lib/supabase-rest.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
@@ -27,7 +28,8 @@ const setMeta = (html, attr, key, value) => {
 };
 let written = 0;
 const skipped = [];
-function emit(path, { title, description, body = "" }) {
+function emit(path, { title: rawTitle, description: rawDesc, body = "" }) {
+  const title = fitTitle(rawTitle), description = fitDescription(rawDesc);
   const file = join(DIST, path, "index.html");
   if (existsSync(file)) { skipped.push(path); return; } // an earlier step already wrote a richer page
   const url = `${SITE}${path}`;
@@ -39,7 +41,7 @@ function emit(path, { title, description, body = "" }) {
   h = setMeta(h, "name", "twitter:description", description);
   h = h.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
   h = h.replace(/<meta\s+name="keywords"[^>]*>\s*/i, "");
-  h = h.replace('<div id="root"></div>', `<div id="root"><main><h1>${esc(title.replace(/\s*[|–-]\s*(Recruitly Group)\s*$/, ""))}</h1><p>${esc(description)}</p>${body}</main></div>`);
+  h = h.replace('<div id="root"></div>', `<div id="root"><main><h1>${esc(rawTitle.replace(/\s*[|–-]\s*(Recruitly Group)\s*$/, ""))}</h1><p>${esc(description)}</p>${body}</main></div>`);
   mkdirSync(join(DIST, path), { recursive: true });
   writeFileSync(file, h);
   written++;
@@ -126,7 +128,7 @@ try {
   }
   // ---- 0. Homepage: dist/index.html is both the shell and "/", so it is rewritten last with a crawlable body ----
   {
-    const T = "Recruitly Group | Registered Recruitment Agency in Sofia, Bulgaria";
+    const T = "Recruitly Group | Recruitment Agency, Sofia, Bulgaria";
     const homeBody = `<main><h1>International manpower recruitment for employers in Europe and beyond</h1><p>Recruitly Group is an officially registered recruitment agency in Sofia, Bulgaria, with an office in Kathmandu, Nepal. Placement is free for workers.</p><ul><li><a href="/employers/request-talent">Employers: request talent</a> (<a href="/manpower-recruitment">how hiring works</a>)</li><li><a href="/student-recruitment">Students: study abroad</a></li><li><a href="/jobs">Job seekers: browse verified jobs</a></li><li><a href="/intern-recruitment">Internships</a></li></ul></main>`;
     const home = readFileSync(shellPath, "utf8").replace('<div id="root"></div>', `<div id="root">${homeBody}</div>`);
     if (home !== shell) { writeFileSync(shellPath, home); }

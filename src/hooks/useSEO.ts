@@ -1,3 +1,4 @@
+import { fitTitle, fitDescription } from "@/lib/seoLimits";
 import { useEffect } from "react";
 
 interface SEOProps {
@@ -15,8 +16,8 @@ interface SEOProps {
 const BASE_URL = "https://www.recruitlygroup.com";
 
 export const useSEO = ({
-  title,
-  description,
+  title: rawTitle,
+  description: rawDescription,
   keywords,
   ogImage = `${BASE_URL}/og-image.jpg`,
   ogType = "website",
@@ -24,6 +25,8 @@ export const useSEO = ({
   noIndex = false,
   structuredData,
 }: SEOProps) => {
+  const title = fitTitle(rawTitle);
+  const description = fitDescription(rawDescription);
   useEffect(() => {
     document.title = title;
 

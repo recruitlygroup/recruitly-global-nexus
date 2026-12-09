@@ -91,6 +91,6 @@ Reach out to our team for guidance on universities, living options, insurance/vi
 
 * **Portal:** `www.recruitlygroup.com`
 
-* **Email:** `info@recruitlygroup.com` or `recruitlygroup@gmail.com`
+* **Email:** `info@recruitlygroup.com`
 
 [**Chat With Our Team on WhatsApp (+977 9743208282) →**](https://wa.me/9779743208282)

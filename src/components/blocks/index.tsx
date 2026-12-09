@@ -122,7 +122,7 @@ export const Notice = ({ tone, title, body }: NonNullable<PageSpec["notice"]>) =
 // The final value is always in the HTML (no count-up): crawlers, screenshots and slow devices must never see a half-counted number.
 export const StatBand = ({ items }: { items: NonNullable<PageSpec["stats"]> }) => (
   <section className="border-b border-border bg-card">
-    <dl className="page-container grid grid-cols-2 gap-y-6 py-8 md:grid-cols-4 md:divide-x md:divide-border">
+    <dl className={`page-container grid grid-cols-2 gap-y-6 py-8 md:divide-x md:divide-border ${items.length >= 5 ? "md:grid-cols-5" : "md:grid-cols-4"}`}>
       {items.map((s) => (
         <div key={s.label} className="flex flex-col md:px-6 first:md:pl-0">
           <dt className="order-2 mt-1 text-sm leading-snug text-muted-foreground">{s.label}</dt>
