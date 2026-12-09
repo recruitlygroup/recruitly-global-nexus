@@ -244,6 +244,9 @@ const App = () => (
               <Route path="/study-in-georgia/deadlines" element={<CountryDeadlines slug="georgia" />} />
               <Route path="/study-in-georgia/universities" element={<CountryUniversities slug="georgia" />} />
               <Route path="/study-in-georgia/universities/:uni" element={<CountryUniversityPage slug="georgia" />} />
+              <Route path="/study-in-austria/deadlines" element={<CountryDeadlines slug="austria" />} />
+              <Route path="/study-in-austria/universities" element={<CountryUniversities slug="austria" />} />
+              <Route path="/study-in-austria/universities/:uni" element={<CountryUniversityPage slug="austria" />} />
               <Route path="/study-in-slovakia/deadlines" element={<CountryDeadlines slug="slovakia" />} />
               <Route path="/study-in-slovakia/universities" element={<CountryUniversities slug="slovakia" />} />
               <Route path="/study-in-slovakia/universities/:uni" element={<CountryUniversityPage slug="slovakia" />} />
