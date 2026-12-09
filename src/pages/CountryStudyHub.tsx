@@ -7,7 +7,8 @@ import BlogCard from "@/components/blog/BlogCard";
 import { useSEO } from "@/hooks/useSEO";
 import { useHashnodeBlog } from "@/hooks/useHashnodeBlog";
 import { SITE } from "@/config/site";
-import { STUDY_COUNTRY_NAV } from "@/config/nav";
+import { INTEL_COUNTRIES, STUDY_COUNTRY_NAV } from "@/config/nav";
+import { COUNTRY_INTEL } from "@/data/countryIntel/georgia";
 import { STUDY_COUNTRIES, filterPostsByCountry, getStudyCountry } from "@/data/studyCountries";
 import NotFound from "./NotFound";
 
@@ -24,9 +25,11 @@ const CountryStudyHub = ({ slug }: { slug: string }) => {
   const dbCountry = STUDY_COUNTRY_NAV.find((c) => c.slug === slug)?.dbCountry ?? country.name;
   const q = encodeURIComponent(dbCountry);
   const guides = filterPostsByCountry(posts, country).slice(0, 6);
+  const intel = COUNTRY_INTEL[slug];
   const tools = [
+    ...(INTEL_COUNTRIES.includes(slug) ? [{ to: `/study-in-${slug}/deadlines`, t: "Deadlines and intakes", b: "Intake windows and fees, checked against official university pages." }] : []),
     { to: `/student-recruitment/${slug}`, t: "Step-by-step roadmap", b: `${country.steps.length} steps from your first WiseScore to the ${country.name} visa.` },
-    { to: `/universities?country=${q}`, t: `Universities in ${country.name}`, b: "Official websites, admission requirements and programs." },
+    { to: INTEL_COUNTRIES.includes(slug) ? `/study-in-${slug}/universities` : `/universities?country=${q}`, t: `Universities in ${country.name}`, b: "Official websites, admission requirements and programs." },
     { to: `/programs?country=${q}`, t: `Programs in ${country.name}`, b: "Bachelor's and master's programs with tuition where available." },
     { to: `/blog?country=${slug}`, t: `${country.name} guides`, b: "Visa, costs, documents and university guides." },
     { to: "/wisescore", t: "WiseScore", b: `Check your admission chances for ${country.name}.` },
@@ -38,7 +41,8 @@ const CountryStudyHub = ({ slug }: { slug: string }) => {
         <Link to="/wisescore" className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white font-bold px-6 py-3 rounded-md">Check my WiseScore <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
       </PageHero>
       <section className="section"><div className="page-container space-y-12">
-        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">{tools.map((x) => (
+        {intel?.notices.map((n) => (<div key={n.title} className="rounded-lg border border-amber-300 bg-amber-50 p-4 text-amber-950"><p className="font-bold">{n.title}</p><p className="mt-1 text-sm">{n.body}</p><p className="mt-2 text-xs"><a href={n.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">Source: {n.sourceLabel}</a></p></div>))}
+        <ul className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">{tools.map((x) => (
           <li key={x.to}><Link to={x.to} className="group block h-full rounded-lg border border-border bg-card p-4 hover:border-primary">
             <p className="flex items-center gap-1 font-bold text-primary">{x.t} <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden /></p>
             <p className="mt-1 text-sm text-muted-foreground">{x.b}</p></Link></li>))}</ul>

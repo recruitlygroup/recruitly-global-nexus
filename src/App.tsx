@@ -21,6 +21,9 @@ import { I18nProvider } from "./i18n/I18nProvider";
 import { EMPLOYER_DASHBOARD_URL, APOSTILLE_SEWA_URL } from "./config/nav";
 
 // ── Lazy imports ──────────────────────────────────────────────────────────────
+const CountryDeadlines        = lazy(() => import("./pages/country/CountryIntelPages").then((m) => ({ default: () => <m.CountryDeadlines slug="georgia" /> })));
+const CountryUniversities      = lazy(() => import("./pages/country/CountryIntelPages").then((m) => ({ default: () => <m.CountryUniversities slug="georgia" /> })));
+const CountryUniversityPage    = lazy(() => import("./pages/country/CountryIntelPages").then((m) => ({ default: () => <m.CountryUniversityPage slug="georgia" /> })));
 const CountryStudyHub        = lazy(() => import("./pages/CountryStudyHub"));
 const Index                  = lazy(() => import("./pages/Index"));
 const EducationalConsultancy = lazy(() => import("./pages/EducationalConsultancy"));
@@ -238,6 +241,9 @@ const App = () => (
               <Route path="/wisescore"               element={<WiseScore />} />
               <Route path="/study-in-india" element={<CountryStudyHub slug="india" />} />
               <Route path="/study-in-georgia" element={<CountryStudyHub slug="georgia" />} />
+              <Route path="/study-in-georgia/deadlines" element={<CountryDeadlines />} />
+              <Route path="/study-in-georgia/universities" element={<CountryUniversities />} />
+              <Route path="/study-in-georgia/universities/:uni" element={<CountryUniversityPage />} />
               <Route path="/study-in-austria" element={<CountryStudyHub slug="austria" />} />
               <Route path="/study-in-lithuania" element={<CountryStudyHub slug="lithuania" />} />
               <Route path="/study-in-slovakia" element={<CountryStudyHub slug="slovakia" />} />
