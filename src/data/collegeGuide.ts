@@ -131,6 +131,7 @@ const ukRows: GuideRow[] = [
 // Ireland: non-EU (international) undergraduate fees as published by each university. UCC publishes 2027/28 totals (tuition plus
 // capitation), which is the year a student applying now would enter; UL's list is for 2026/27. Other Irish universities are added once read from their own pages.
 const UCC = "https://www.ucc.ie/en/financeoffice/fees/schedules/internationalundergraduatefees202728/";
+const TCD = "https://tcd.ie/academicregistry/assets/PDF/fees-and-payments/ug-25-26.pdf";
 const UL = "https://www.ul.ie/gaeilge/group/152/content/100139";
 const ucc = (program: string, months: number, tuition: number, note = ""): GuideRow => ({ country: "Ireland", university: "University College Cork (UCC)", city: "Cork", program, level: "Bachelor's", months, currency: "EUR", tuition, note: `Total annual non-EU fee for 2027/28 entry, including capitation.${note ? " " + note : ""}`, source: UCC });
 const ieRows: GuideRow[] = [
@@ -141,6 +142,14 @@ const ieRows: GuideRow[] = [
   ucc("Computer Science", 48, 28314),
   ucc("Commerce", 48, 22814),
   { country: "Ireland", university: "University of Limerick (UL)", city: "Limerick", program: "Nursing (General)", level: "Bachelor's", months: 48, currency: "EUR", tuition: 29000, note: "Non-EU fee for 2026/27 as listed by the university; the same fee is listed for Intellectual Disability and Mental Health nursing.", source: UL },
+  ...([
+    ["Medicine", 60, 57000, "Listed as a maximum of €57,000."],
+    ["Dental Science", 60, 57000, "Listed as a maximum of €57,000."],
+    ["Nursing (General)", 48, 24890, ""],
+    ["Computer Science", 48, 28900, ""],
+    ["Law", 48, 22070, ""],
+    ["Pharmacy", 60, 20750, ""],
+  ] as [string, number, number, string][]).map(([program, months, tuition, n]): GuideRow => ({ country: "Ireland", university: "Trinity College Dublin", city: "Dublin", program, level: "Bachelor's", months, currency: "EUR", tuition, note: `Non-EU tuition for 2025/26 new entrants, the latest list the university publishes here; confirm the figure for your intake.${n ? " " + n : ""}`, source: TCD })),
 ];
 
 export const GUIDE_ROWS: GuideRow[] = [...georgiaRows, ...indiaRows, ...ukRows, ...ieRows];
