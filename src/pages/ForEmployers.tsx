@@ -2,7 +2,7 @@
  * src/pages/ForEmployers.tsx
  *
  * Full production "For Employers" landing page.
- * Audience: European HR managers & business owners hiring from Nepal and the EU.
+ * Audience: European HR managers & business owners hiring from Nepal, the GCC and the EU.
  * Tone: Calm, expert, professional, trustworthy.
  * Constraints strictly followed:
  *   - No pricing, no fee details
@@ -105,7 +105,7 @@ const PROCESS_STEPS = [
     step: "02",
     icon: Award,
     title: "Candidate Sourcing & Triple Verification",
-    desc: "We identify candidates from our qualified network in Nepal and the EU. Each candidate undergoes document verification, skills assessment, and behavioural reference checks before you see a single profile.",
+    desc: "We identify candidates from our qualified network in Nepal, the GCC and the EU. Each candidate undergoes document verification, skills assessment, and behavioural reference checks before you see a single profile.",
     timing: "Weeks 2–4",
   },
   {
@@ -267,8 +267,8 @@ const ForEmployers = () => {
   const [showQuoteForm, setShowQuoteForm] = useState(false);
 
   useSEO({
-    title: "Hire Workers from Nepal and the EU | Recruitly Group",
-    description: "Recruitly Group helps European employers in Germany, Poland, Croatia and beyond hire qualified, visa-processed workers from Nepal and the EU. Fully managed immigration, triple-verified skills, zero fees to candidates. Book a free 30-minute strategy session.",
+    title: "Hire Workers from Nepal, the GCC and the EU | Recruitly Group",
+    description: "Recruitly Group helps European employers in Germany, Poland, Croatia and beyond hire qualified, visa-processed workers from Nepal, the GCC and the EU. Fully managed immigration, triple-verified skills, zero fees to candidates. Book a free 30-minute strategy session.",
     keywords: "hire workers from Nepal Germany, Nepal recruitment EU, ethical international recruitment, immigration consultancy employers, manpower recruitment Poland Croatia, truck drivers Germany Nepal, caregivers Germany South Asia",
     canonicalUrl: "https://www.recruitlygroup.com/for-employers",
   });
@@ -317,7 +317,7 @@ const ForEmployers = () => {
             >
               Hire Qualified Workers
               <br />
-              <span className="text-blue-400">from Nepal and the EU.</span>
+              <span className="text-blue-400">from Nepal, the GCC and the EU.</span>
               <br />
               Fully Managed. Fully Compliant.
             </motion.h1>

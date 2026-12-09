@@ -16,14 +16,14 @@ const WHY_EU = [
   { icon: BadgeCheck, metric: "€0",        title: "Placement fee for workers", body: "Candidates are never charged to be placed." },
   { icon: Shield,     metric: "Legal",     title: "Compliant sourcing",  body: "Bulgarian-registered agency supplying talent under applicable rules." },
   { icon: Users,      metric: "Vetted",    title: "Pre-screened talent", body: "Interviewed and document-verified before you see a profile." },
-  { icon: Globe,      metric: "3 regions", title: "Bulgaria, Nepal, EU", body: "Skilled talent from multiple source markets." },
+  { icon: Globe,      metric: "4 regions", title: "Bulgaria, Nepal, the GCC, EU", body: "Skilled talent from multiple source markets." },
 ];
 
 const ManpowerRecruitment = () => {
   useSEO({
-    title: "Hire Top Talent from Bulgaria, Nepal & the EU | Recruitly Group",
+    title: "Hire Top Talent from Bulgaria, Nepal, the GCC & the EU | Recruitly Group",
     description:
-      "Recruitly Group is a Bulgarian-registered recruitment agency legally supplying skilled drivers, nurses, hospitality staff, engineers and artisans from Bulgaria, Nepal and EU countries.",
+      "Recruitly Group is a Bulgarian-registered recruitment agency legally supplying skilled drivers, nurses, hospitality staff, engineers and artisans from Bulgaria, Nepal, the GCC and EU countries.",
     canonicalUrl: "https://www.recruitlygroup.com/manpower-recruitment",
   });
 
@@ -32,7 +32,7 @@ const ManpowerRecruitment = () => {
       <PageHero
         eyebrow="Manpower Recruitment"
         title="Hire top talent, supplied legally and fast"
-        subtitle="Recruitly is a Bulgarian-registered recruitment agency capable of legally supplying skilled talent from Bulgaria, Nepal and EU countries."
+        subtitle="Recruitly is a Bulgarian-registered recruitment agency capable of legally supplying skilled talent from Bulgaria, Nepal, the GCC and EU countries."
         photo="hero-team.jpg" photoAlt="Skilled workers placed by Recruitly"
       >
         <Link to="/schedule-a-call" className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white font-bold px-6 py-3 rounded-md">

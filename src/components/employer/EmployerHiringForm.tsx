@@ -26,7 +26,7 @@ const ROLES = [
   "Other (describe in message)",
 ];
 
-const SOURCES = ["Nepal", "Inside the EU", "Both, or not sure yet"];
+const SOURCES = ["Nepal", "Bulgaria or inside the EU", "Gulf (GCC)", "More than one, or not sure yet"];
 
 const COUNTRIES = [
   "Germany", "Poland", "Croatia", "Romania", "Bulgaria",
@@ -185,7 +185,7 @@ const EmployerHiringForm = ({ onSuccess }: Props) => {
         <Label className={labelClass}>Where should workers come from?</Label>
         <Select onValueChange={(v) => setForm(f => ({ ...f, worker_source: v }))} value={form.worker_source}>
           <SelectTrigger className="mt-1 h-9 text-sm">
-            <SelectValue placeholder="Nepal, inside the EU, or both" />
+            <SelectValue placeholder="Nepal, the EU, the Gulf or a mix" />
           </SelectTrigger>
           <SelectContent>
             {SOURCES.map(c => <SelectItem key={c} value={c} className="text-sm">{c}</SelectItem>)}

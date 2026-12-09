@@ -42,7 +42,7 @@ const SERVICES = [
   {
     id: "recruitment",
     title: "Hire Talent",
-    subtitle: "Top talent from Nepal and the EU",
+    subtitle: "Top talent from Nepal, the GCC and the EU",
     icon: Building2,
     color: "hsl(160 70% 42%)",
     path: "/manpower-recruitment",
@@ -175,7 +175,7 @@ const SmartIntentHero = () => {
           className="text-lg sm:text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed"
         >
           Global immigration consultancy & talent acquisition partner — Study Abroad, Work Visas,
-          Hire Top Talent from Nepal and the EU, Apostille Services.
+          Hire Top Talent from Nepal, the GCC and the EU, Apostille Services.
         </motion.p>
 
         {/* Dual CTAs */}
@@ -368,7 +368,7 @@ const SmartIntentHero = () => {
           <DialogHeader>
             <DialogTitle className="text-2xl font-bold">Post a Hiring Requirement</DialogTitle>
             <DialogDescription>
-              Top talent from Nepal and the EU, ready for deployment with complete documents.
+              Top talent from Nepal, the GCC and the EU, ready for deployment with complete documents.
               We respond within <strong>24 hours</strong>.
             </DialogDescription>
           </DialogHeader>
