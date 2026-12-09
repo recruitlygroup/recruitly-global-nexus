@@ -331,6 +331,9 @@ export const STUDY_COUNTRY_NAV: { slug: string; name: string; dbCountry: string 
   { slug: "slovenia", name: "Slovenia", dbCountry: "Slovenia" },
 ];
 
+/** Countries that have verified deadline and university pages (src/data/countryIntel). */
+export const INTEL_COUNTRIES = ["georgia"];
+
 export const countryFromPath = (pathname: string) => {
   const m = pathname.match(/^\/(?:student-recruitment\/|study-in-)([a-z-]+)(?:\/|$)/);
   return m ? STUDY_COUNTRY_NAV.find((c) => c.slug === m[1]) : undefined;
@@ -344,8 +347,9 @@ export const countrySection = (c: { slug: string; name: string; dbCountry: strin
     basePaths: [`/study-in-${c.slug}`, `/student-recruitment/${c.slug}`],
     items: [
       { labelKey: "menu.italyHub", label: `${c.name} overview`, path: `/study-in-${c.slug}` },
+      ...(INTEL_COUNTRIES.includes(c.slug) ? [{ labelKey: "menu.italyDeadlines", label: "Deadlines and intakes", path: `/study-in-${c.slug}/deadlines` }] : []),
       { labelKey: "menu.italyRoadmap", label: "Step-by-step roadmap", path: `/student-recruitment/${c.slug}` },
-      { labelKey: "menu.universities", label: `Universities in ${c.name}`, path: `/universities?country=${q}` },
+      { labelKey: "menu.universities", label: `Universities in ${c.name}`, path: INTEL_COUNTRIES.includes(c.slug) ? `/study-in-${c.slug}/universities` : `/universities?country=${q}` },
       { labelKey: "menu.programs", label: `Programs in ${c.name}`, path: `/programs?country=${q}` },
       { labelKey: "nav.blog", label: `${c.name} guides`, path: `/blog?country=${c.slug}` },
       { labelKey: "menu.wiseScore", path: "/wisescore" },
