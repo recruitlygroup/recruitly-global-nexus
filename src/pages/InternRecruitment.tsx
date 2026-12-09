@@ -255,6 +255,7 @@ const InternRecruitment = () => {
                 <p className="font-bold">{c.main}</p>
                 <p className="text-sm text-slate-600">{c.also}</p>
                 <p className="text-sm text-slate-600 mt-3 mb-5 leading-relaxed">{c.note}</p>
+                {c.name === "Greece" && <Link to="/intern-recruitment/greece" className="mb-3 text-sm font-bold underline text-primary">How the Greece internship works</Link>}
                 <button type="button" onClick={() => pick(c.name)}
                   className={`mt-auto w-full inline-flex items-center justify-center gap-2 font-bold px-4 py-3 rounded-md text-white ${c.flagship ? "bg-accent hover:bg-accent/90" : "bg-primary hover:bg-primary/90"}`}>
                   {c.cta} <ArrowRight className="w-4 h-4" aria-hidden="true" />

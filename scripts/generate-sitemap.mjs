@@ -38,6 +38,7 @@ const PAGES = [
   ["/college-guide", "0.8", "weekly"],
   ["/manpower-recruitment", "0.9", "monthly"],
   ["/intern-recruitment", "0.8", "monthly"],
+  ["/intern-recruitment/greece", "0.8", "monthly"],
   ["/germany-ausbildung", "0.7", "monthly"],
   ["/jobs", "0.9", "daily"],
   ["/universities", "0.8", "monthly"],
