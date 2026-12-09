@@ -32,3 +32,9 @@ verify_jwt = false
 
 [functions.submit-hiring-request]
 verify_jwt = false
+
+[functions.submit-intent-lead]
+verify_jwt = false
+
+[functions.submit-job-application]
+verify_jwt = false

@@ -16,7 +16,7 @@ import { useSEO } from "@/hooks/useSEO";
 import { motion, AnimatePresence } from "framer-motion";
 import { Search, X, RefreshCw, MessageCircle, Briefcase, CheckCircle2, Upload, Loader2, ArrowRight } from "lucide-react";
 import { useJobBoard, Job, Terms } from "@/hooks/useJobBoard";
-import { newTrackingCode } from "@/lib/pipeline";
+import { submitJobApplication } from "@/lib/hiringSubmit";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
@@ -132,22 +132,13 @@ export function ApplyFormModal({ open, onClose, jobTitle, country, listingId }: 
     }
     setSubmitting(true);
     try {
-      // 1. Store text data in Supabase (no CV stored in DB)
-      const code = newTrackingCode();
-      const { error } = await supabase.from("job_applications").insert({
-        full_name: form.full_name,
-        date_of_birth: form.date_of_birth || null,
-        current_location: form.current_location || null,
-        nationality: form.nationality || null,
-        whatsapp_number: form.whatsapp || null,
-        telegram_number: form.telegram || null,
-        position_applied: form.position_applied,
-        country_applied: country,
-        status: "pending",
-        tracking_code: code,
-        ...(listingId ? { applied_listing_id: listingId } : {}),
-      } as any);
-      if (error) throw error;
+      // 1. Save the text data through the submit-job-application function (no CV stored in DB)
+      const res = await submitJobApplication({
+        fullName: form.full_name, dateOfBirth: form.date_of_birth, currentLocation: form.current_location, nationality: form.nationality,
+        whatsapp: form.whatsapp, telegram: form.telegram, positionApplied: form.position_applied, countryApplied: country, listingId,
+      });
+      if (!res.ok) throw new Error(res.error);
+      const code = res.trackingCode;
 
       // 2. If CV provided, send to team via WhatsApp deep-link + show instruction
       // (CV is NOT stored in DB — user is guided to email it)
@@ -155,7 +146,7 @@ export function ApplyFormModal({ open, onClose, jobTitle, country, listingId }: 
       setStep("success");
     } catch (err) {
       console.error(err);
-      toast({ title: "Submission failed", description: "Please try again or contact us on WhatsApp.", variant: "destructive" });
+      toast({ title: "Submission failed", description: err instanceof Error && err.message ? err.message : "Please try again or contact us on WhatsApp.", variant: "destructive" });
     } finally {
       setSubmitting(false);
     }
