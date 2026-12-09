@@ -118,6 +118,24 @@ try {
     }));
   }
 
+  // ---- /study-in-<country> front doors (same data CountryStudyHub renders; Italy has its own hub) ----
+  for (const c of STUDY_COUNTRIES.filter((x) => x.slug !== "italy")) {
+    const url = `${SITE}/study-in-${c.slug}`;
+    const q = encodeURIComponent(c.name);
+    const body = `<main><nav aria-label="Breadcrumb"><a href="/student-recruitment">Student recruitment</a> / ${esc(c.name)}</nav><h1>Study in ${esc(c.name)}: universities, programs and guides</h1><p>${esc(c.tagline)}</p>`
+      + `<ul><li><a href="/student-recruitment/${c.slug}">Step-by-step roadmap</a></li><li><a href="/universities?country=${q}">Universities in ${esc(c.name)}</a></li><li><a href="/programs?country=${q}">Programs in ${esc(c.name)}</a></li><li><a href="/blog?country=${c.slug}">${esc(c.name)} guides</a></li><li><a href="/wisescore">WiseScore: check your chances</a></li></ul>`
+      + `<section><h2>Why study in ${esc(c.name)}</h2><p>${esc(c.overview.intro)}</p>${c.overview.highlights.slice(0, 3).map((h) => `<h3>${esc(h.title)}</h3><p>${esc(h.body)}</p>`).join("")}</section>`
+      + `<section><h2>Other destinations</h2><ul>${STUDY_COUNTRIES.filter((o) => o.slug !== c.slug).map((o) => `<li><a href="${o.slug === "italy" ? "/study-in-italy" : `/study-in-${o.slug}`}">Study in ${esc(o.name)}</a></li>`).join("")}</ul></section>${nav}</main>`;
+    write(`study-in-${c.slug}`, page({
+      title: `Study in ${c.name}: Universities, Programs, Guides | Recruitly Group`,
+      description: `${c.tagline} Universities, programs, guides and a step-by-step application roadmap for ${c.name}.`,
+      url, body,
+      jsonLd: [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Student recruitment", item: `${SITE}/student-recruitment` },
+        { "@type": "ListItem", position: 2, name: `Study in ${c.name}`, item: url } ] }],
+    }));
+  }
+
   // ---- CEE landing pages (content from the same data files the React page uses) ----
   const { CEE_PAGES, CEE_FACTS } = await vite.ssrLoadModule("/src/data/ceePages.ts");
   const { NEPAL_COLLEGES } = await vite.ssrLoadModule("/src/data/nepalColleges.ts");

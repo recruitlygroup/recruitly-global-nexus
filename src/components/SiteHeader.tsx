@@ -13,7 +13,7 @@ import HeaderSearch from "@/components/layout/HeaderSearch";
 import MobileNav from "@/components/layout/MobileNav";
 import { useHeaderAuth } from "@/hooks/useHeaderAuth";
 import { useI18n } from "@/i18n/I18nProvider";
-import { AUDIENCES, HEADER_CONTACT, HEADER_RESOURCES, MENUS, audienceFromPath, type NavSection } from "@/config/nav";
+import { AUDIENCES, HEADER_CONTACT, HEADER_RESOURCES, MENUS, audienceFromPath, entriesForPath, type NavSection } from "@/config/nav";
 import { SITE } from "@/config/site";
 import logo from "@/assets/recruitly-logo.webp";
 
@@ -27,6 +27,7 @@ const SiteHeader = () => {
 
   const { active: activeAudience, menu: menuId } = audienceFromPath(pathname);
   const menu = MENUS[menuId];
+  const entries = entriesForPath(menuId, pathname);
 
   const [openId, setOpenId] = useState<string | null>(null);
   const [searchOpen, setSearchOpen] = useState(false);
@@ -73,7 +74,7 @@ const SiteHeader = () => {
     if ((openId || searchOpen) && next && !e.currentTarget.contains(next)) closeAll();
   };
 
-  const activeSection: NavSection | undefined = menu.entries
+  const activeSection: NavSection | undefined = entries
     .map((e) => (e.type === "dropdown" ? e.section : null))
     .find((s): s is NavSection => !!s && s.id === openId);
 
@@ -140,14 +141,14 @@ const SiteHeader = () => {
         {/* Desktop navigation */}
         <nav aria-label={t("header.mainNav")} className="hidden flex-1 lg:block">
           <ul className="flex items-center">
-            {menu.entries.map((entry) => {
+            {entries.map((entry) => {
               if (entry.type === "link") {
                 const { item } = entry;
                 const here = pathname === item.path.split("#")[0];
                 return (
                   <li key={item.path}>
                     <Link to={item.path} aria-current={here ? "page" : undefined} className={`${navLink} ${stateCls(here)}`}>
-                      {t(item.labelKey)}
+                      {item.label ?? t(item.labelKey)}
                     </Link>
                   </li>
                 );
@@ -170,7 +171,7 @@ const SiteHeader = () => {
                     onClick={() => onToggle(section.id)}
                     className={`${navLink} ${stateCls(isOpen || current)}`}
                   >
-                    {t(section.labelKey)}
+                    {section.label ?? t(section.labelKey)}
                     <ChevronDown className={`h-4 w-4 transition-transform motion-reduce:transition-none ${isOpen ? "rotate-180" : ""}`} aria-hidden />
                   </button>
                 </li>

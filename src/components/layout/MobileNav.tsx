@@ -7,7 +7,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from "@/
 import { Button } from "@/components/ui/button";
 import HeaderSearch from "@/components/layout/HeaderSearch";
 import { useI18n } from "@/i18n/I18nProvider";
-import { AUDIENCES, HEADER_CONTACT, HEADER_RESOURCES, MENUS, audienceFromPath } from "@/config/nav";
+import { AUDIENCES, HEADER_CONTACT, HEADER_RESOURCES, MENUS, audienceFromPath, entriesForPath } from "@/config/nav";
 import type { useHeaderAuth } from "@/hooks/useHeaderAuth";
 import logo from "@/assets/recruitly-logo.webp";
 
@@ -22,6 +22,7 @@ const MobileNav = ({ auth }: { auth: Auth }) => {
 
   const { active, menu: menuId } = audienceFromPath(pathname);
   const menu = MENUS[menuId];
+  const entries = entriesForPath(menuId, pathname);
 
   const linkCls = "flex items-center py-2.5 text-[15px] font-medium text-foreground hover:text-primary";
   const rootLinkCls = "flex items-center border-b border-border py-4 text-base font-semibold text-foreground hover:text-primary";
@@ -63,24 +64,24 @@ const MobileNav = ({ auth }: { auth: Auth }) => {
 
         <nav aria-label={t("header.mainNav")} className="flex-1 px-5 py-1">
           <Accordion type="single" collapsible>
-            {menu.entries.map((entry) => {
+            {entries.map((entry) => {
               if (entry.type === "link") {
                 return (
                   <Link key={entry.item.path} to={entry.item.path} onClick={close} className={rootLinkCls}>
-                    {t(entry.item.labelKey)}
+                    {entry.item.label ?? t(entry.item.labelKey)}
                   </Link>
                 );
               }
               const { section } = entry;
               return (
                 <AccordionItem key={section.id} value={section.id} className="border-border">
-                  <AccordionTrigger className="py-4 text-base font-semibold hover:no-underline">{t(section.labelKey)}</AccordionTrigger>
+                  <AccordionTrigger className="py-4 text-base font-semibold hover:no-underline">{section.label ?? t(section.labelKey)}</AccordionTrigger>
                   <AccordionContent>
                     <ul className="pb-2">
                       {section.items.map((item, i) => (
                         <li key={item.path + item.labelKey}>
                           <Link to={item.path} onClick={close} className={`${linkCls} ${i === 0 ? "font-semibold text-primary" : ""}`}>
-                            {t(item.labelKey)}
+                            {item.label ?? t(item.labelKey)}
                           </Link>
                         </li>
                       ))}
