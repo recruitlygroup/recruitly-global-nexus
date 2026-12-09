@@ -108,7 +108,7 @@ const stat = readFileSync(join(ROOT, "src/data/staticBlogPosts.ts"), "utf8");
 for (const m of stat.matchAll(/^\s*slug:\s*"([a-z0-9-]+)"/gm)) add(`/blog/${m[1]}`, "0.6", "monthly");
 
 // 3a) Verified country pages (src/data/countryIntel/<country>.ts)
-for (const c of ["georgia", "slovakia", "austria", "lithuania"]) {
+for (const c of ["georgia", "slovakia", "austria", "lithuania", "slovenia"]) {
   const src = readFileSync(join(ROOT, `src/data/countryIntel/${c}.ts`), "utf8");
   add(`/study-in-${c}/deadlines`, "0.8", "weekly"); add(`/study-in-${c}/universities`, "0.7", "monthly");
   for (const m of src.matchAll(/^ {6}slug: "([a-z0-9-]+)", name:/gm)) add(`/study-in-${c}/universities/${m[1]}`, "0.6", "monthly");
