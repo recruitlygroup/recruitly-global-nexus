@@ -33,6 +33,10 @@ interface HiringRequest {
   phone: string | null;
   company_name: string | null;
   message: string | null;
+  source?: string | null;
+  contact_name?: string | null;
+  job_title?: string | null;
+  details?: Record<string, string> | null;
   status: string;
   created_at: string;
 }
@@ -77,10 +81,11 @@ export default function AdminHiringRequestsTab() {
 
   const exportCSV = () => {
     const rows = [
-      ["Role","Quantity","Country","Deadline","Email","Phone","Company","Message","Status","Submitted"],
+      ["Source","Role","Quantity","Country","Deadline","Contact","Email","Phone","Company","Message","Details","Status","Submitted"],
       ...requests.map(r => [
-        r.role, r.quantity ?? "", r.target_country ?? "", r.deadline ?? "",
-        r.email, r.phone ?? "", r.company_name ?? "", (r.message ?? "").replace(/,/g, ";"),
+        r.source ?? "website", r.role, r.quantity ?? "", r.target_country ?? "", r.deadline ?? "",
+        r.contact_name ?? "", r.email, r.phone ?? "", r.company_name ?? "", (r.message ?? "").replace(/[,\n]/g, ";"),
+        Object.entries(r.details ?? {}).map(([k, v]) => `${k}: ${v}`).join(" | ").replace(/,/g, ";"),
         r.status, new Date(r.created_at).toLocaleDateString()
       ])
     ];
@@ -145,7 +150,17 @@ export default function AdminHiringRequestsTab() {
             <TableBody>
               {filtered.map(req => (
                 <TableRow key={req.id} className="border-white/10 hover:bg-white/5">
-                  <TableCell className="text-white text-sm font-medium">{req.role}</TableCell>
+                  <TableCell className="text-white text-sm font-medium">
+                    {req.role}
+                    {req.source && req.source !== "website" && <Badge className="ml-2 bg-white/10 text-white/70 text-[10px]">{req.source}</Badge>}
+                    {(req.message || (req.details && Object.keys(req.details).length > 0)) && (
+                      <details className="mt-1 text-xs font-normal text-white/60">
+                        <summary className="cursor-pointer text-white/50">Details</summary>
+                        {req.message && <p className="mt-1 whitespace-pre-wrap">{req.message}</p>}
+                        {Object.entries(req.details ?? {}).map(([k, v]) => <p key={k}><span className="text-white/40">{k}:</span> {v}</p>)}
+                      </details>
+                    )}
+                  </TableCell>
                   <TableCell className="text-white/70 text-sm text-center">{req.quantity ?? "—"}</TableCell>
                   <TableCell className="text-white/70 text-sm">{req.target_country ?? "—"}</TableCell>
                   <TableCell className="text-white/60 text-sm">{req.deadline ?? "—"}</TableCell>
@@ -154,6 +169,7 @@ export default function AdminHiringRequestsTab() {
                       <a href={`mailto:${req.email}`} className="flex items-center gap-1 text-blue-400 hover:underline">
                         <Mail className="w-3 h-3" />{req.email}
                       </a>
+                      {req.contact_name && <span className="text-white/60">{req.contact_name}{req.job_title ? `, ${req.job_title}` : ""}</span>}
                       {req.phone && (
                         <a href={`tel:${req.phone}`} className="flex items-center gap-1 text-white/60 hover:text-white">
                           <Phone className="w-3 h-3" />{req.phone}

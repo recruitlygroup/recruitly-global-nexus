@@ -2,7 +2,7 @@
 // Premium UI upgrade: cleaner inputs, better focus states, improved spacing
 
 import { useState } from "react";
-import { supabase } from "@/integrations/supabase/client";
+import { submitHiringRequest, emailHiringRequest } from "@/lib/hiringSubmit";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -63,21 +63,28 @@ const EmployerHiringForm = ({ onSuccess }: Props) => {
     }
     setError("");
     setSubmitting(true);
-    const { error: err } = await supabase.from("employer_hiring_requests").insert([{
+    const result = await submitHiringRequest({
+      source: "website",
       role: form.role,
       email: form.email.trim(),
-      company_name: form.company_name.trim() || null,
-      quantity: form.quantity ? parseInt(form.quantity) : null,
-      target_country: form.target_country || null,
-      message: [
-        form.contact_name ? `Contact: ${form.contact_name}` : "",
-        form.phone        ? `Phone: ${form.phone}` : "",
-        form.message,
-      ].filter(Boolean).join("\n") || null,
-    }]);
+      companyName: form.company_name.trim(),
+      contactName: form.contact_name.trim(),
+      phone: form.phone.trim(),
+      quantity: form.quantity,
+      targetCountry: form.target_country,
+      message: form.message,
+    });
+    let ok = result.ok;
+    if (!result.ok && !result.validation) {
+      // The database function could not be reached: email the team instead of losing the request.
+      ok = await emailHiringRequest(`New hiring request: ${form.company_name || form.email}`, "Recruitly website hiring form", {
+        name: form.contact_name, email: form.email, phone: form.phone, company: form.company_name, role: form.role,
+        quantity: form.quantity, country: form.target_country, message: form.message,
+      });
+    }
     setSubmitting(false);
-    if (err) {
-      setError("Submission failed. Please try again or WhatsApp us.");
+    if (!ok) {
+      setError(result.validation ? result.error : "Submission failed. Please try again or WhatsApp us.");
     } else {
       setDone(true);
       onSuccess?.();

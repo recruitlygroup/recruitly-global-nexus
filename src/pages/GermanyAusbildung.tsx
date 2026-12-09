@@ -8,8 +8,8 @@ import { Link } from "react-router-dom";
 import { ArrowRight, ArrowLeft, CheckCircle2, Loader2, Send } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import { useSEO } from "@/hooks/useSEO";
+import { submitHiringRequest, emailHiringRequest } from "@/lib/hiringSubmit";
 
-const WEB3FORMS_KEY = "4fb30386-6a59-42c3-9477-add9efb13dad";
 
 const TRACKS = [
   { t: "Nursing (Pflege)", b: "Training to work in nursing and patient care. Requirements and recognition steps vary, so we confirm them for each cohort." },
@@ -88,7 +88,6 @@ const InterestForm = () => {
     const email = String(fd.get("email") || "");
     const g = (k: string) => String(fd.get(k) || "");
     const payload: Record<string, string> = {
-      access_key: WEB3FORMS_KEY,
       subject: "New Germany Ausbildung Interest: Recruitly",
       from_name: "Recruitly Germany Ausbildung Page",
       "Organisation Name": g("org"),
@@ -105,20 +104,21 @@ const InterestForm = () => {
       "Additional Notes": g("notes"),
     };
     setStatus("sending");
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const json = await res.json();
-      if (res.ok && json.success) {
-        setStatus("done");
-        setTimeout(() => { thanksRef.current?.focus(); thanksRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }, 0);
-      } else throw new Error(json.message);
-    } catch {
+    const { access_key: _k, subject, from_name, ...fields } = payload;
+    const [saved, mailed] = await Promise.all([
+      submitHiringRequest({
+        source: "germany-ausbildung", role: tracks.join(", "), email, companyName: g("org"), contactName: g("contact"), jobTitle: g("jobtitle"),
+        phone: g("phone"), quantity: g("count"), targetCountry: g("loc"), message: g("notes"),
+        details: { "Type of organisation": g("otype"), "Preferred start": g("period"), "Employer provides": provides.join(", ") },
+      }),
+      emailHiringRequest(subject, from_name, fields),
+    ]);
+    if (saved.ok || mailed) {
+      setStatus("done");
+      setTimeout(() => { thanksRef.current?.focus(); thanksRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }, 0);
+    } else {
       setStatus("error");
-      setMsg("Submission failed. Please try again, or WhatsApp us on +977 974 320 8282.");
+      setMsg(saved.validation ? saved.error : "Submission failed. Please try again, or WhatsApp us on +977 974 320 8282.");
     }
   };
 

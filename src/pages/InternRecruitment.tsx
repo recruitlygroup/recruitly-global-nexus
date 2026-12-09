@@ -6,8 +6,8 @@ import { ArrowRight, CheckCircle2, Loader2, Send } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import { useSEO } from "@/hooks/useSEO";
 import { INTERN_COUNTRIES, type InternStatus } from "@/data/internCountries";
+import { submitHiringRequest, emailHiringRequest } from "@/lib/hiringSubmit";
 
-const WEB3FORMS_KEY = "4fb30386-6a59-42c3-9477-add9efb13dad";
 
 /* ───────── Data ───────── */
 
@@ -116,7 +116,6 @@ const HostForm = ({ location, setLocation }: { location: string; setLocation: (v
     if (roles.length === 0) { setMsg('Please select at least one role under "Roles Needed".'); return; }
     const email = String(fd.get("email") || "");
     const payload: Record<string, string> = {
-      access_key: WEB3FORMS_KEY,
       subject: "New Host Inquiry: Recruitly Intern Recruitment",
       from_name: "Recruitly Intern Recruitment Page",
       "Property / Company Name": String(fd.get("company") || ""),
@@ -134,20 +133,23 @@ const HostForm = ({ location, setLocation }: { location: string; setLocation: (v
       "Additional Notes": String(fd.get("notes") || ""),
     };
     setStatus("sending");
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify(payload),
-      });
-      const json = await res.json();
-      if (res.ok && json.success) {
-        setStatus("done");
-        setTimeout(() => { thanksRef.current?.focus(); thanksRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }, 0);
-      } else throw new Error(json.message);
-    } catch {
+    // Save to the database (shows in the admin Hiring tab) and email the team. Success if either one worked.
+    const { access_key: _k, subject, from_name, ...fields } = payload;
+    const [saved, mailed] = await Promise.all([
+      submitHiringRequest({
+        source: "intern-host", role: roles.join(", "), email, companyName: String(fd.get("company") || ""),
+        contactName: String(fd.get("contact") || ""), jobTitle: String(fd.get("jobtitle") || ""), phone: String(fd.get("phone") || ""),
+        quantity: String(fd.get("count") || ""), targetCountry: location, message: String(fd.get("notes") || ""),
+        details: { "Type of establishment": String(fd.get("type") || ""), "Start period and duration": String(fd.get("period") || ""), "Host provides": provides.join(", ") },
+      }),
+      emailHiringRequest(subject, from_name, fields),
+    ]);
+    if (saved.ok || mailed) {
+      setStatus("done");
+      setTimeout(() => { thanksRef.current?.focus(); thanksRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }, 0);
+    } else {
       setStatus("error");
-      setMsg("Submission failed. Please try again, or WhatsApp us on +977 974 320 8282.");
+      setMsg(saved.validation ? saved.error : "Submission failed. Please try again, or WhatsApp us on +977 974 320 8282.");
     }
   };
 
