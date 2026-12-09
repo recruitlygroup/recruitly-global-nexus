@@ -5,37 +5,45 @@ import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Loader2, Send } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import { useSEO } from "@/hooks/useSEO";
+import { INTERN_COUNTRIES, type InternStatus } from "@/data/internCountries";
 
 const WEB3FORMS_KEY = "4fb30386-6a59-42c3-9477-add9efb13dad";
 
 /* ───────── Data ───────── */
 
-const COUNTRIES = [
-  { name: "Greece", flag: "🇬🇷", badge: "Flagship · 2027 Intake Open", flagship: true, tag: "European Hospitality Internship",
-    main: "Hospitality & Culinary", also: "Also: Agriculture & Dairy, Caregiving",
-    note: "Seasonal placements for the 2027 Season in 4- and 5-star properties. Stipend, accommodation and meals are agreed with the host before selection.",
-    cta: "Request Interns for Greece" },
-  { name: "Cyprus", flag: "🇨🇾", badge: "2027 Season · Enquire", flagship: false, tag: "European Hospitality Internship",
-    main: "Hospitality & Culinary", also: "Roles: Kitchen, F&B Service, Front Office, Housekeeping",
-    note: "Seasonal placements for the 2027 Season in 4- and 5-star hotels. Duration, stipend and accommodation are agreed with the host before selection.",
-    cta: "Request Interns for Cyprus" },
-  { name: "New Zealand", flag: "🇳🇿", badge: "Programme", flagship: false,
-    main: "Hospitality & Culinary", also: "Also: Agriculture & Dairy, Caregiving",
-    note: "Duration and stipend are set per programme and confirmed in writing before selection.",
-    cta: "Request Interns for New Zealand" },
-  { name: "Australia", flag: "🇦🇺", badge: "Subclass 407", flagship: false,
-    main: "Hospitality & Culinary", also: "Also: Automotive & Heavy Diesel, Construction & Welding",
-    note: "Built around a formal training plan for the Subclass 407 Training Visa. Stipend per host agreement.",
-    cta: "Request Interns for Australia" },
-  { name: "Japan", flag: "🇯🇵", badge: "Programme", flagship: false,
-    main: "Hospitality & Culinary", also: "Also: Caregiving, Automotive & Heavy Diesel",
-    note: "Duration and allowance depend on the programme route and are confirmed before selection.",
-    cta: "Request Interns for Japan" },
-  { name: "India", flag: "🇮🇳", badge: "Programme", flagship: false,
-    main: "Hospitality & Culinary", also: "Also: Agriculture & Dairy, Automotive & Heavy Diesel",
-    note: "Industry-training formats suited to college calendars. Stipend set by the host.",
-    cta: "Request Interns for India" },
+type Card = {
+  key: string; name: string; flag: string; badge: string; status: InternStatus; flagship?: boolean;
+  category: string; summary: string; highlights: string[];
+  /** Set when the destination has its own page. Otherwise the card opens the enquiry form. */
+  to?: string;
+};
+
+// Destinations with a page come from src/data/internCountries.ts, so a new country appears here automatically.
+const PAGE_CARDS: Card[] = INTERN_COUNTRIES.map((c) => ({
+  key: c.slug, name: c.name, flag: c.flag, badge: c.statusLabel, status: c.status, flagship: c.slug === "greece",
+  category: c.card.category, summary: c.card.summary, highlights: c.card.highlights, to: `/intern-recruitment/${c.slug}`,
+}));
+
+// Destinations we run enquiries for but have no confirmed programme page yet. They are shown as "Enquire", never as open vacancies.
+const ENQUIRY_CARDS: Card[] = [
+  { key: "cyprus", name: "Cyprus", flag: "🇨🇾", badge: "2027 Season · Enquire", status: "enquire", category: "European hospitality internship",
+    summary: "Seasonal hotel placements for the 2027 season. Duration, stipend and accommodation are agreed with the host before selection.",
+    highlights: ["Kitchen, F&B service, front office, housekeeping", "Programme page in preparation"] },
+  { key: "new-zealand", name: "New Zealand", flag: "🇳🇿", badge: "Enquire", status: "enquire", category: "Hospitality and care internship",
+    summary: "Duration and stipend are set per programme and confirmed in writing before selection.",
+    highlights: ["Hospitality, agriculture and caregiving tracks", "Programme page in preparation"] },
+  { key: "australia", name: "Australia", flag: "🇦🇺", badge: "Subclass 407 · Enquire", status: "enquire", category: "Training visa internship",
+    summary: "Built around a formal training plan for the Subclass 407 Training Visa. Stipend per host agreement.",
+    highlights: ["Hospitality, automotive, construction tracks", "Programme page in preparation"] },
+  { key: "japan", name: "Japan", flag: "🇯🇵", badge: "Enquire", status: "enquire", category: "Hospitality and care internship",
+    summary: "Duration and allowance depend on the programme route and are confirmed before selection.",
+    highlights: ["Hospitality, caregiving and automotive tracks", "Programme page in preparation"] },
+  { key: "india", name: "India", flag: "🇮🇳", badge: "Enquire", status: "enquire", category: "Industry training",
+    summary: "Industry-training formats suited to college calendars. Stipend set by the host.",
+    highlights: ["Hospitality, agriculture and automotive tracks", "Programme page in preparation"] },
 ];
+
+const CARDS: Card[] = [...PAGE_CARDS, ...ENQUIRY_CARDS];
 
 // Full literal class names so Tailwind can see them (no string interpolation).
 const CARD_SPAN = "lg:col-span-2";
@@ -44,7 +52,7 @@ const BENEFITS = [
   { t: "Seasonal coverage", b: "Secure peak-season headcount months ahead, with confirmed start dates." },
   { t: "Pre-vetted talent", b: "Students are screened, interviewed and trained before they are shortlisted to you." },
   { t: "Low risk", b: "A written programme, a fixed duration and an institution behind every intern. Issues come to us first." },
-  { t: "Ethical model", b: "Students pay no placement fee. No debt-bonded hiring and no hidden charges." },
+  { t: "Ethical model", b: "No placement fee for Greece students, no debt-bonded hiring and no hidden charges. Partner fees are published." },
   { t: "Full documentation support", b: "Training agreements, visa files, insurance and arrival logistics prepared and tracked." },
   { t: "Culturally adaptable teams", b: "Service-minded, multilingual interns used to international guests and demanding shifts." },
 ];
@@ -203,8 +211,8 @@ const HostForm = ({ location, setLocation }: { location: string; setLocation: (v
 
 const InternRecruitment = () => {
   useSEO({
-    title: "International Internships: Hospitality & Technical Tracks | Recruitly Group",
-    description: "Pre-vetted interns from Nepal, India and the GCC for hospitality and technical roles in Greece, Cyprus, New Zealand, Australia, Japan and India. Zero placement fee to students. 2027 Intake open.",
+    title: "International Internship Programs for Students: Greece, USA, France, Hong Kong, Vietnam | Recruitly Group",
+    description: "Hospitality and professional internships abroad for Nepalese and South Asian students: Greece, USA J-1, France, Hong Kong and Vietnam. Eligibility, visas and full costs shown for each programme.",
     canonicalUrl: "https://www.recruitlygroup.com/intern-recruitment",
   });
   const [location, setLocation] = useState("");
@@ -220,49 +228,54 @@ const InternRecruitment = () => {
       <PageHero
         eyebrow="2027 Intake Open"
         title="International internships in hospitality and technical trades"
-        subtitle="Pre-vetted interns from Nepal, India and the GCC for hotels, resorts and businesses in Greece, Cyprus, New Zealand, Australia, Japan and India. Hospitality & Culinary is our flagship track, alongside Agriculture & Dairy, Automotive & Heavy Diesel, Construction & Welding, and Caregiving."
+        subtitle="Internship programmes for students from Nepal, India and the GCC, and pre-vetted interns for hotels, resorts and businesses. Choose a destination to see who can apply, the visa route and what it costs. Hospitality & Culinary is our flagship track."
         photo="interns.jpg" photoAlt="Interns in hands-on training"
       >
         <div className="flex flex-col sm:flex-row gap-3 mb-4">
           <a href="#host-inquiry" className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-white font-bold px-6 py-3 rounded-md">Request Interns / Become a Host <ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
           <a href="#institutions" className="inline-flex items-center justify-center border-2 border-white text-white hover:bg-white hover:text-primary font-bold px-6 py-3 rounded-md">Partner as an Institution</a>
         </div>
-        <p className="text-sm text-white/80">Zero placement fee to students · Structured programmes · Visa &amp; documentation support</p>
+        <p className="text-sm text-white/80">Structured programmes · Visa &amp; documentation support · Every fee shown before you apply</p>
       </PageHero>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-16">
         {/* B · Intro */}
         <section aria-label="Introduction" className="space-y-3 max-w-4xl">
-          <p className="text-lg text-slate-700 leading-relaxed">Recruitly Group places pre-vetted interns from Nepal, India and the GCC into hospitality and selected technical roles across six destinations. Every placement follows a structured programme with a written training plan, visa and documentation support, and a clear start and end date.</p>
-          <p className="text-lg text-slate-700 leading-relaxed">We work on an ethical, employer-pays model. Students are never charged a placement fee. Hosts pay an agreed service fee for confirmed placements, and partner institutions pay a transparent Programme Fee for facilitation.</p>
+          <p className="text-lg text-slate-700 leading-relaxed">Recruitly Group places pre-vetted interns from Nepal, India and the GCC into hospitality and selected technical roles abroad. Every placement follows a structured programme with a written training plan, visa and documentation support, and a clear start and end date.</p>
+          <p className="text-lg text-slate-700 leading-relaxed">Our Greece programme is employer-pays: students pay no placement fee, and hosts pay an agreed service fee for confirmed placements. Programmes run with a partner sponsor (Hong Kong, Vietnam, France, USA) carry partner fees, and we publish them on each page. Institutions pay a transparent Programme Fee for facilitation.</p>
         </section>
 
         {/* C · Country cards */}
         <section id="programmes" aria-labelledby="programmes-h" className="scroll-mt-24 -mt-6">
           <h2 id="programmes-h" className="text-2xl md:text-3xl font-extrabold text-primary mb-2">Choose your internship destination</h2>
-          <p className="text-slate-600 mb-8 max-w-2xl">Six internship programmes, one process. Select a destination to start your request.</p>
-          <div className="grid md:grid-cols-2 lg:grid-cols-6 gap-5">
-            {COUNTRIES.map((c) => (
-              <article key={c.name}
-                className={`flex flex-col bg-white rounded-md p-6 ${CARD_SPAN} ${c.flagship ? "border-2 border-amber shadow-lg" : "border border-border"}`}>
-                <div className="flex items-center justify-between gap-2 mb-3">
-                  <span className="text-4xl leading-none" aria-hidden="true">{c.flag}</span>
-                  <span className={`text-[11px] font-bold uppercase tracking-wider px-2 py-1 rounded-sm whitespace-nowrap ${c.flagship ? "bg-accent text-white" : "bg-slate-100 text-slate-600"}`}>{c.badge}</span>
-                </div>
-                <h3 className="text-lg font-extrabold text-primary mb-1">Internship in {c.name}</h3>
-                {c.tag ? <p className="text-xs font-semibold text-accent mb-2">{c.tag}</p> : <div className="mb-1" />}
-                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">Main track</p>
-                <p className="font-bold">{c.main}</p>
-                <p className="text-sm text-slate-600">{c.also}</p>
-                <p className="text-sm text-slate-600 mt-3 mb-5 leading-relaxed">{c.note}</p>
-                {c.name === "Greece" && <Link to="/intern-recruitment/greece" className="mb-3 text-sm font-bold underline text-primary">How the Greece internship works</Link>}
-                <button type="button" onClick={() => pick(c.name)}
-                  className={`mt-auto w-full inline-flex items-center justify-center gap-2 font-bold px-4 py-3 rounded-md text-white ${c.flagship ? "bg-accent hover:bg-accent/90" : "bg-primary hover:bg-primary/90"}`}>
-                  {c.cta} <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                </button>
-              </article>
-            ))}
-          </div>
+          <p className="text-slate-600 mb-8 max-w-2xl">Select a destination to see the programme, who can apply, the visa route and the full cost. Destinations marked Enquire have no confirmed programme page yet.</p>
+          <ul className="grid md:grid-cols-2 lg:grid-cols-6 gap-5">
+            {CARDS.map((c) => {
+              const label = c.to ? "View programme" : `Enquire about ${c.name}`;
+              const stretch = "after:absolute after:inset-0 after:content-[''] focus:outline-none";
+              return (
+                <li key={c.key} className={`group relative flex flex-col bg-white rounded-md p-6 transition hover:-translate-y-0.5 hover:shadow-lg focus-within:ring-2 focus-within:ring-primary ${CARD_SPAN} ${c.flagship ? "border-2 border-amber shadow-lg" : "border border-border hover:border-primary"}`}>
+                  <div className="flex items-center justify-between gap-2 mb-3">
+                    <span className="text-4xl leading-none" aria-hidden="true">{c.flag}</span>
+                    <span className={`text-[11px] font-bold uppercase tracking-wider px-2 py-1 rounded-sm text-right ${c.flagship ? "bg-accent text-white" : c.status === "enquire" ? "bg-blue-50 text-blue-900" : "bg-slate-100 text-slate-600"}`}>{c.badge}</span>
+                  </div>
+                  <h3 className="text-lg font-extrabold text-primary mb-1">
+                    {c.to
+                      ? <Link to={c.to} className={stretch}>Internship in {c.name}</Link>
+                      : <button type="button" onClick={() => pick(c.name)} className={`${stretch} text-left`}>Internship in {c.name}</button>}
+                  </h3>
+                  <p className="text-xs font-semibold text-accent mb-3">{c.category}</p>
+                  <p className="text-sm text-slate-600 leading-relaxed mb-3">{c.summary}</p>
+                  <ul className="space-y-1.5 text-sm text-slate-700 mb-5">
+                    {c.highlights.map((h) => <li key={h} className="flex gap-2"><CheckCircle2 className="w-4 h-4 text-green-700 shrink-0 mt-0.5" aria-hidden="true" />{h}</li>)}
+                  </ul>
+                  <span aria-hidden="true" className={`mt-auto w-full inline-flex items-center justify-center gap-2 font-bold px-4 py-3 rounded-md text-white transition group-hover:gap-3 ${c.flagship ? "bg-accent" : "bg-primary"}`}>
+                    {label} <ArrowRight className="w-4 h-4" />
+                  </span>
+                </li>
+              );
+            })}
+          </ul>
           <aside aria-labelledby="ger-h" className="mt-6 bg-white border border-dashed border-primary rounded-md p-6 md:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div>
               <span className="inline-block bg-primary text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-sm mb-3">Beyond internships · Coming soon</span>
@@ -311,7 +324,7 @@ const InternRecruitment = () => {
         {/* G · Trust */}
         <section aria-labelledby="trust-h">
           <h2 id="trust-h" className="text-2xl md:text-3xl font-extrabold text-primary mb-3">An ethical model you can verify</h2>
-          <p className="text-slate-600 max-w-3xl leading-relaxed mb-8">Students pay no placement fee. Hosts pay an agreed service fee for confirmed placements. Institutions pay a transparent Programme Fee for facilitation. Any third-party costs, such as visa fees, insurance or travel, are listed in writing before a student accepts a place.</p>
+          <p className="text-slate-600 max-w-3xl leading-relaxed mb-8">Greece students pay no placement fee, and hosts pay an agreed service fee for confirmed placements. Partner-sponsored programmes show their advertised fees on each page. Institutions pay a transparent Programme Fee for facilitation. Any third-party costs, such as visa fees, insurance or travel, are listed in writing before a student accepts a place.</p>
           <div className="grid md:grid-cols-3 gap-5">
             {[
               { t: "Hosts receive", l: ["Pre-vetted, interviewed candidates", "A shortlist you approve", "Training agreement and documentation", "A named contact throughout"] },
