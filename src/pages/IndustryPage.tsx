@@ -11,7 +11,7 @@ export const toSpec = (i: Industry): PageSpec => ({
   features: { title: `Roles we recruit for in ${i.title.toLowerCase()}`, cols: 3, items: i.roles.map((r) => ({ icon: r.icon, title: r.title, body: r.body })) },
   flow: { title: "How a hire works", nodes: [
     { title: i.journey[0], icon: "clipboard", body: "You share the role, numbers and dates." },
-    { title: "Sourcing and screening", icon: "search", body: "Bulgaria, Nepal and the EU." },
+    { title: "Sourcing and screening", icon: "search", body: "Bulgaria, Nepal, the GCC and the EU." },
     { title: "Candidate files and video demos", icon: "video", body: "See qualifications and skills first." },
     { title: "Documents attested", icon: "stamp", kind: "partner", tag: "Apostille Sewa", body: "Ward, MOFA and embassy steps." },
     { title: "Arrival and onboarding", icon: "plane", kind: "end", body: "Travel and first-weeks support." },

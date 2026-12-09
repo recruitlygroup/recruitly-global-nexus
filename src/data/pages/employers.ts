@@ -14,7 +14,7 @@ const PROCESS_STEPS: PageSpec["timeline"] = {
   lead: "Every placement follows the same transparent path, so you always know what happens next.",
   steps: [
     { title: "Brief", body: "You tell us the role, number of workers, start date, pay and housing.", icon: "clipboard" },
-    { title: "Sourcing", body: "We search Bulgaria, Nepal and EU countries, in line with applicable immigration and labour rules." },
+    { title: "Sourcing", body: "We search Bulgaria, Nepal, the GCC and EU countries, in line with applicable immigration and labour rules." },
     { title: "Screening", body: "Candidates are interviewed and their qualifications and documents are checked.", tag: "Rubisco Tech for skills" },
     { title: "Shortlist and video demonstrations", body: "You receive complete candidate files and short videos that show real skills before you commit." },
     { title: "Interviews", body: "Your team interviews the shortlist. We arrange the schedule and interpreters." },
@@ -67,7 +67,7 @@ export const EMPLOYER_PAGES: Record<string, PageSpec> = {
     seo: { title: "Recruitment Outsourcing | Recruitly Group", description: "Let Recruitly run all or part of your international recruitment pipeline: sourcing, screening and documentation as an extension of your HR team." },
     hero: { eyebrow: "Solutions", title: "Recruitment outsourcing as an extension of your HR team", lead: "We can run all or part of your recruitment pipeline: sourcing, screening and documentation.", primary: BOOK, secondary: BRIEF },
     flow: { title: "Pick the stages you want us to own", lead: "Outsource one stage or the whole chain.", nodes: [
-      { title: "Sourcing", icon: "search", body: "Finding candidates in Bulgaria, Nepal and the EU." },
+      { title: "Sourcing", icon: "search", body: "Finding candidates in Bulgaria, Nepal, the GCC and the EU." },
       { title: "Screening", icon: "usercheck", body: "Interviews, skills checks and document verification." },
       { title: "Shortlisting", icon: "video", body: "Candidate files and video demonstrations." },
       { title: "Documentation", icon: "stamp", kind: "partner", tag: "Apostille Sewa", body: "Attestation, permits and visas." },
@@ -131,7 +131,7 @@ export const EMPLOYER_PAGES: Record<string, PageSpec> = {
       { icon: "languages", title: "Language and training support", body: "Preparation helps candidates meet the standard, not just describe it." },
       { icon: "heart", title: "Respectful process", body: "Clear communication and dignity at every step." },
       { icon: "eye", title: "Transparent decisions", body: "Candidates hear why a role is or is not a fit." },
-      { icon: "users", title: "Diverse talent pools", body: "We recruit across Bulgaria, Nepal and the EU." },
+      { icon: "users", title: "Diverse talent pools", body: "We recruit across Bulgaria, Nepal, the GCC and the EU." },
     ] },
     related: { title: "Related pages", items: [{ label: "Equal opportunity policy", to: "/equal-opportunity" }, { label: "Jobs for refugees", to: "/employers/jobs-for-refugees" }] },
   },
@@ -139,7 +139,7 @@ export const EMPLOYER_PAGES: Record<string, PageSpec> = {
   /* ───────────────────── WHY / HOW ───────────────────── */
   "advantage": {
     seo: { title: "The Recruitly Advantage | Recruitly Group", description: "Why EU employers choose Recruitly: legal, compliant sourcing, complete candidate files, video demonstrations and document attestation support." },
-    hero: { eyebrow: "Why Recruitly", title: "The Recruitly advantage", lead: "A Bulgarian-registered agency that can legally supply skilled talent from Bulgaria, Nepal and EU countries.", primary: BOOK, secondary: BRIEF, journey: { title: "What sets us apart", steps: ["Legal supply", "Complete files", "Video demos", "Verified documents", "Prepared workers"] } },
+    hero: { eyebrow: "Why Recruitly", title: "The Recruitly advantage", lead: "A Bulgarian-registered agency that can legally supply skilled talent from Bulgaria, Nepal, the GCC and EU countries.", primary: BOOK, secondary: BRIEF, journey: { title: "What sets us apart", steps: ["Legal supply", "Complete files", "Video demos", "Verified documents", "Prepared workers"] } },
     stats: PLACEHOLDER_STATS,
     features: { title: "Six reasons employers choose us", cols: 3, items: [
       { icon: "shield", title: "Legal and compliant", body: "A registered agency in Sofia, Bulgaria." },
@@ -158,7 +158,7 @@ export const EMPLOYER_PAGES: Record<string, PageSpec> = {
     hero: { eyebrow: "How we work", title: "A transparent process, step by step", lead: "From your first brief to your new colleague's first shift, you see what happens and what comes next.", primary: BOOK, secondary: BRIEF, journey: { title: "The Recruitly process", steps: SEVEN.slice(0, 6) } },
     flow: { title: "Process at a glance", nodes: [
       { title: "Brief", icon: "clipboard", body: "Role, numbers, dates, pay." },
-      { title: "Source and screen", icon: "search", body: "Bulgaria, Nepal, EU." },
+      { title: "Source and screen", icon: "search", body: "Bulgaria, Nepal, the GCC, EU." },
       { title: "Shortlist", icon: "video", body: "Files and video demos." },
       { title: "Documents", icon: "stamp", kind: "partner", tag: "Apostille Sewa", body: "Attested and visa-ready." },
       { title: "Arrival", icon: "plane", kind: "end", body: "Travel and onboarding." },
@@ -172,7 +172,7 @@ export const EMPLOYER_PAGES: Record<string, PageSpec> = {
     hero: { eyebrow: "For employers", title: "Employer FAQ", lead: "Quick answers about how we recruit, what you receive and how to begin.", primary: BOOK, secondary: BRIEF },
     faqs: { title: "Common questions", items: [
       { q: "How do I start?", a: "Book a short consultation. After that, you can submit hiring requests and browse candidate files in the Employer Dashboard, or write to info@recruitlygroup.com." },
-      { q: "Where do you source candidates?", a: "Bulgaria, Nepal and EU countries, in line with applicable immigration and labour rules." },
+      { q: "Where do you source candidates?", a: "Bulgaria, Nepal, the GCC and EU countries, in line with applicable immigration and labour rules." },
       { q: "What do I receive before I decide?", a: "Complete candidate files and video demonstrations of skills." },
       { q: "Who handles document attestation?", a: "Our partner Apostille Sewa coordinates ward and municipality, MOFA Nepal and embassy legalisation." },
       { q: "Can candidates be trained first?", a: "Yes. Rubisco Tech offers CTEVT-certified courses and we can discuss custom skills." },
@@ -249,7 +249,7 @@ export const EMPLOYER_PAGES: Record<string, PageSpec> = {
     seo: { title: "Hire Workers Inside the EU | Recruitly Group", description: "Recruit workers who are already in the EU: Bulgarian and EU candidates with no work permit needed inside the EU, screened to your role brief." },
     hero: { eyebrow: "Sourcing market", title: "Hire workers already inside the EU", lead: "For roles you need filled fast, we recruit candidates in Bulgaria and other EU countries. They screen against your brief like any Recruitly shortlist.", primary: BOOK, secondary: BRIEF, journey: { title: "How EU hiring runs", steps: ["Brief", "Source in the EU", "Screen and shortlist", "Interview", "Start"] } },
     stats: PLACEHOLDER_STATS,
-    intro: { title: "A faster route when you can hire inside the EU", paragraphs: ["Citizens of EU member states can work in another member state without a work permit, so there is no permit application and no overseas travel to arrange. You get the same screening and file-based shortlist as with Nepal hiring.", "Many employers combine both: EU candidates for roles that must start quickly, and Nepal recruitment for larger or longer-term needs."], aside: { title: "Where this fits", items: ["Roles that need to start quickly", "Seasonal peaks", "Teams that need local-language staff", "Employers who want one agency for both routes"] } },
+    intro: { title: "A faster route when you can hire inside the EU", paragraphs: ["Citizens of EU member states can work in another member state without a work permit, so there is no permit application and no overseas travel to arrange. You get the same screening and file-based shortlist as with Nepal hiring.", "Many employers combine routes: EU candidates for roles that must start quickly, and Nepal or Gulf recruitment for larger or longer-term needs."], aside: { title: "Where this fits", items: ["Roles that need to start quickly", "Seasonal peaks", "Teams that need local-language staff", "Employers who want one agency for both routes"] } },
     features: { title: "What you get", cols: 3, items: [
       { icon: "usercheck", title: "Screened against your brief", body: "Candidates are checked for qualifications, licences and language level before interviews." },
       { icon: "clock", title: "Short route to start", body: "No work permit step for EU citizens, so the hiring time is mostly screening and interviews." },

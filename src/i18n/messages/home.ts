@@ -64,7 +64,7 @@ export const homeEn: Record<string, string> = {
 
   // ── Homepage: Who we are ────────────────────────────────────────────────
   "home.who.title": "Who we are",
-  "home.who.body": "Recruitly Group is an officially registered recruitment agency in Sofia, Bulgaria. We connect employers, students and skilled workers across the EU and Nepal — legally, transparently and with no placement fee charged to workers.",
+  "home.who.body": "Recruitly Group is an officially registered recruitment agency in Sofia, Bulgaria. We connect employers, students and skilled workers across the EU, Nepal and the GCC — legally, transparently and with no placement fee charged to workers.",
   "home.who.link": "Read our story",
   "home.who.photoAlt": "Recruitly Group team meeting employers and candidates",
   "home.who.student": "Admission guidance and eligibility scoring powered by WiseScore AI.",
@@ -100,7 +100,7 @@ export const homeEn: Record<string, string> = {
   "role.industries": "Related industries",
   "role.process": "How it works",
   "role.step1": "Brief: you tell us who you need.",
-  "role.step2": "Sourcing in Bulgaria, Nepal and the EU.",
+  "role.step2": "Sourcing in Bulgaria, Nepal, the GCC and the EU.",
   "role.step3": "Screening and document verification.",
   "role.step4": "Shortlist with candidate files and video demonstrations.",
   "role.step5": "Interviews with your team.",
@@ -183,7 +183,7 @@ export const homeBg: Record<string, string> = {
   "hub.resources.sub": "Инструменти и анализи, които да ви помогнат да планирате, остойностите и защитите подбора си.",
 
   "home.who.title": "Кои сме ние",
-  "home.who.body": "Recruitly Group е официално регистрирана агенция за подбор в София, България. Свързваме работодатели, студенти и квалифицирани работници в ЕС, Непал – законно, прозрачно и без такса за назначаване от работниците.",
+  "home.who.body": "Recruitly Group е официално регистрирана агенция за подбор в София, България. Свързваме работодатели, студенти и квалифицирани работници в ЕС, Непал и страните от Персийския залив (GCC) – законно, прозрачно и без такса за назначаване от работниците.",
   "home.who.link": "Прочетете нашата история",
   "home.who.photoAlt": "Екипът на Recruitly Group на среща с работодатели и кандидати",
   "home.who.student": "Насоки за кандидатстване и оценка на допустимостта с WiseScore AI.",
@@ -217,7 +217,7 @@ export const homeBg: Record<string, string> = {
   "role.industries": "Свързани индустрии",
   "role.process": "Как работи",
   "role.step1": "Заявка: вие ни казвате кого търсите.",
-  "role.step2": "Търсене в България, Непал и ЕС.",
+  "role.step2": "Търсене в България, Непал, Персийския залив (GCC) и ЕС.",
   "role.step3": "Подбор и проверка на документите.",
   "role.step4": "Кратък списък с досиета на кандидатите и видеодемонстрации.",
   "role.step5": "Интервюта с вашия екип.",
