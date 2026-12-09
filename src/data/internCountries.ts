@@ -1,4 +1,5 @@
 import { INTERN_PROGRAMS } from "./internPrograms";
+import { INTERN_PATHWAYS } from "./internPathways";
 
 // One entry per internship destination page: /intern-recruitment/:slug.
 // To add a country, add an entry here (and its slug to scripts/generate-sitemap.mjs). The page template renders every section that has content.
@@ -176,6 +177,7 @@ export const INTERN_COUNTRIES: InternCountry[] = [
     ],
   },
   ...INTERN_PROGRAMS,
+  ...INTERN_PATHWAYS,
 ];
 
 export const getInternCountry = (slug: string | undefined) =>

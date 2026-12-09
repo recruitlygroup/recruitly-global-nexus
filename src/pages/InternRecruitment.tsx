@@ -25,20 +25,7 @@ const PAGE_CARDS: Card[] = INTERN_COUNTRIES.map((c) => ({
 }));
 
 // Destinations we run enquiries for but have no confirmed programme page yet. They are shown as "Enquire", never as open vacancies.
-const ENQUIRY_CARDS: Card[] = [
-  { key: "cyprus", name: "Cyprus", flag: "🇨🇾", badge: "2027 Season · Enquire", status: "enquire", category: "European hospitality internship",
-    summary: "Seasonal hotel placements for the 2027 season. Duration, stipend and accommodation are agreed with the host before selection.",
-    highlights: ["Kitchen, F&B service, front office, housekeeping", "Programme page in preparation"] },
-  { key: "australia", name: "Australia", flag: "🇦🇺", badge: "Subclass 407 · Enquire", status: "enquire", category: "Training visa internship",
-    summary: "Built around a formal training plan for the Subclass 407 Training Visa. Stipend per host agreement.",
-    highlights: ["Hospitality, automotive, construction tracks", "Programme page in preparation"] },
-  { key: "japan", name: "Japan", flag: "🇯🇵", badge: "Enquire", status: "enquire", category: "Hospitality and care internship",
-    summary: "Duration and allowance depend on the programme route and are confirmed before selection.",
-    highlights: ["Hospitality, caregiving and automotive tracks", "Programme page in preparation"] },
-  { key: "india", name: "India", flag: "🇮🇳", badge: "Enquire", status: "enquire", category: "Industry training",
-    summary: "Industry-training formats suited to college calendars. Stipend set by the host.",
-    highlights: ["Hospitality, agriculture and automotive tracks", "Programme page in preparation"] },
-];
+const ENQUIRY_CARDS: Card[] = [];
 
 const CARDS: Card[] = [...PAGE_CARDS, ...ENQUIRY_CARDS];
 
