@@ -25,3 +25,11 @@ t("alerts with an own-site link are clickable; external links are ignored", () =
   assert.ok(d.html.includes('<a href="https://www.recruitlygroup.com/admin-recruitly-secure?tab=employer-requests">Opportunity for review: Welder</a>'));
   assert.ok(!d.html.includes("evil.example")); assert.ok(!d.text.includes("evil.example"));
 });
+
+import { withReviewLinks } from "./digest";
+t("review links: none leaves digest unchanged", () => { const b = { subject: "s", text: "t", html: "<p>h</p>" }; assert.equal(withReviewLinks(b, []), b); });
+t("review links: escaped in html, plain in text", () => {
+  const d = withReviewLinks({ subject: "s", text: "t", html: "<p>h</p>" }, [{ title: "Cook <b>", company: "A & B", url: "https://x.test/r?t=a.b" }]);
+  assert.match(d.html, /Cook &lt;b&gt;/); assert.match(d.html, /A &amp; B/); assert.match(d.html, /href="https:\/\/x\.test\/r\?t=a\.b"/);
+  assert.match(d.text, /https:\/\/x\.test\/r\?t=a\.b/);
+});

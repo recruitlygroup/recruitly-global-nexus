@@ -26,3 +26,6 @@ verify_jwt = false
 
 [functions.submit-cee-lead]
 verify_jwt = false
+
+[functions.opportunity-review]
+verify_jwt = false
