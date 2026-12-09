@@ -1,16 +1,12 @@
 // Company pages: about, careers, investors.
+import { SITE_STATS } from "../proof";
 import type { PageSpec } from "@/components/blocks/spec";
 import { SITE } from "@/config/site";
 import { APOSTILLE_SEWA, RUBISCO } from "./seekers";
 
 /** Only facts the company can stand behind today (registered office, offices, no-fee policy, hiring markets).
  *  Replace/extend with verified numbers (placements, employers served, years active) when they are available. Used on About and Advantage. */
-export const PLACEHOLDER_STATS = [
-  { value: "BG", label: "Registered recruitment agency in Sofia, Bulgaria" },
-  { value: "2", label: "Offices: Sofia, Bulgaria and Kathmandu, Nepal" },
-  { value: "0", label: "Placement fee charged to workers" },
-  { value: "4", label: "Hiring markets: EU, GCC, Australia and New Zealand" },
-];
+export const PLACEHOLDER_STATS = SITE_STATS.map(({ value, label }) => ({ value, label }));
 
 export const COMPANY_PAGES: Record<string, PageSpec> = {
   about: {

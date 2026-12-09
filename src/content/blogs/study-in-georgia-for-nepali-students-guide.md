@@ -96,6 +96,6 @@ Reach out to our admissions team for one-on-one guidance on programs, fees, docu
 
 * **WhatsApp:** `+9779743208282`
 * **Portal:** `www.recruitlygroup.com`
-* **Email:** `info@recruitlygroup.com` or `recruitlygroup@gmail.com`
+* **Email:** `info@recruitlygroup.com`
 
 **[Chat With Our Team on WhatsApp (+977 9743208282) →](https://wa.me/9779743208282)**

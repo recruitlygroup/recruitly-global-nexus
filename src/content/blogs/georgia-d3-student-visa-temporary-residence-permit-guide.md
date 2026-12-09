@@ -95,7 +95,7 @@ Our team helps students prepare clean PDF documentation, coordinate admissions a
 
 * **Portal:** `www.recruitlygroup.com`
 
-* **Email:** `info@recruitlygroup.com` or `recruitlygroup@gmail.com`
+* **Email:** `info@recruitlygroup.com`
 
 [**Message Our Admissions Team on WhatsApp (+977 9743208282) →**](https://wa.me/9779743208282)
 

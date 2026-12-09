@@ -11,6 +11,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { fitTitle, fitDescription } from "./lib/seo-limits.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const DIST = join(ROOT, "dist");
@@ -32,13 +33,14 @@ let count = 0;
 for (const [path, m] of Object.entries(routes)) {
   const url = `${SITE}${path}`;
   let html = shell;
-  html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(m.title)}</title>`);
-  html = setMeta(html, "name", "description", m.description);
-  html = setMeta(html, "property", "og:title", m.title);
-  html = setMeta(html, "property", "og:description", m.description);
+  const ft = fitTitle(m.title), fd = fitDescription(m.description);
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(ft)}</title>`);
+  html = setMeta(html, "name", "description", fd);
+  html = setMeta(html, "property", "og:title", ft);
+  html = setMeta(html, "property", "og:description", fd);
   html = setMeta(html, "property", "og:url", url);
-  html = setMeta(html, "name", "twitter:title", m.title);
-  html = setMeta(html, "name", "twitter:description", m.description);
+  html = setMeta(html, "name", "twitter:title", ft);
+  html = setMeta(html, "name", "twitter:description", fd);
   html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
   const siblings = Object.entries(routes).filter(([p]) => p !== path).map(([p, r]) => `<li><a href="${p}">${esc(r.title)}</a></li>`).join("");
   html = html.replace('<div id="root"></div>', `<div id="root"></div><noscript><h1>${esc(m.title)}</h1><p>${esc(m.description)}</p><ul>${siblings}</ul></noscript>`);

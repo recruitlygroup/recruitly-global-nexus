@@ -6,6 +6,7 @@
 // Crawlers that do not execute JavaScript (WhatsApp, Facebook, Bing, LLM crawlers) therefore see the full content.
 // The React app still boots and replaces #root, so users get the normal interactive page. The static body mirrors the
 // content the React page renders (same markdown, same data files) — it must never differ materially from it.
+import { fitTitle, fitDescription } from "./lib/seo-limits.mjs";
 import { readFileSync, writeFileSync, mkdirSync, readdirSync, existsSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -25,7 +26,8 @@ const setMeta = (html, attr, key, value) => {
   return re.test(html) ? html.replace(re, `$1${esc(value)}$2`) : html;
 };
 
-function page({ title, description, url, ogType = "website", body, jsonLd = [], alternates = [], htmlLang = "en", ogImage = null, ogImageAlt = "" }) {
+function page({ title: rawTitle, description: rawDesc, url, ogType = "website", body, jsonLd = [], alternates = [], htmlLang = "en", ogImage = null, ogImageAlt = "" }) {
+  const title = fitTitle(rawTitle), description = fitDescription(rawDesc);
   let h = shell.replace(/<title>[^<]*<\/title>/, `<title>${esc(title)}</title>`);
   h = setMeta(h, "name", "description", description);
   h = setMeta(h, "property", "og:title", title);
