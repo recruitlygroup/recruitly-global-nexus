@@ -9,24 +9,25 @@ export interface IntakeStatus { status: "open" | "closing-soon" | "upcoming" | "
 
 /** Status of a recurring intake relative to `now`: the next deadline is the first one that has not passed. */
 export const intakeStatus = (w: IntakeWindow, now: Date): IntakeStatus => {
-  if (w.kind === "rolling" || !w.deadline) return { status: "rolling", label: "Rolling: no fixed deadline", deadline: null };
+  if (w.kind === "rolling" || (!w.deadline && !w.deadlineDate)) return { status: "rolling", label: "Rolling: no fixed deadline", deadline: null };
   const long = (d: Date) => d.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   if (w.deadlineDate) {
     const dl = new Date(`${w.deadlineDate}T23:59:59Z`); const days = Math.ceil((dl.getTime() - now.getTime()) / DAY);
     if (days < 0) return { status: "closed", label: `Closed ${long(dl)}`, deadline: dl };
+    if (!w.opensDate && days > 30) return { status: "upcoming", label: `Deadline: ${long(dl)}`, deadline: dl };
     if (w.opensDate && now < new Date(`${w.opensDate}T00:00:00Z`)) return { status: "upcoming", label: `Opens ${long(new Date(`${w.opensDate}T00:00:00Z`))}`, deadline: dl };
     if (days <= 30) return { status: "closing-soon", label: `Closing soon: ${long(dl)} (${days} day${days === 1 ? "" : "s"} left)`, deadline: dl };
     return { status: "open", label: `Open until ${long(dl)}`, deadline: dl };
   }
   const y = now.getUTCFullYear();
-  let dl = at(y, w.deadline); if (dl < now) dl = at(y + 1, w.deadline);
+  let dl = at(y, w.deadline!); if (dl < now) dl = at(y + 1, w.deadline!);
   const days = Math.ceil((dl.getTime() - now.getTime()) / DAY);
   const fmt = dl.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   if (w.opens) {
     let op = at(dl.getUTCFullYear(), w.opens); if (op > dl) op = at(dl.getUTCFullYear() - 1, w.opens);
     if (now < op) return { status: "upcoming", label: `Opens ${op.toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" })}`, deadline: dl };
   }
-  if (!w.opens && days > 120) return { status: "upcoming", label: `Next deadline: ${fmt}`, deadline: dl };
+  if (!w.opens && days > 30) return { status: "upcoming", label: `Deadline: ${fmt}`, deadline: dl };
   if (days <= 30) return { status: "closing-soon", label: `Closing soon: ${fmt} (${days} day${days === 1 ? "" : "s"} left)`, deadline: dl };
   return { status: "open", label: `Open until ${fmt}`, deadline: dl };
 };
