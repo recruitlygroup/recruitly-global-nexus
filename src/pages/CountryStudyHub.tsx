@@ -8,7 +8,7 @@ import { useSEO } from "@/hooks/useSEO";
 import { useHashnodeBlog } from "@/hooks/useHashnodeBlog";
 import { SITE } from "@/config/site";
 import { INTEL_COUNTRIES, STUDY_COUNTRY_NAV } from "@/config/nav";
-import { COUNTRY_INTEL } from "@/data/countryIntel/georgia";
+import { COUNTRY_INTEL } from "@/data/countryIntel";
 import { STUDY_COUNTRIES, filterPostsByCountry, getStudyCountry } from "@/data/studyCountries";
 import NotFound from "./NotFound";
 

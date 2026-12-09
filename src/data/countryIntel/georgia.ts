@@ -60,4 +60,3 @@ export const GEORGIA_INTEL: CountryIntel = {
     },
   ],
 };
-export const COUNTRY_INTEL: Record<string, CountryIntel> = { georgia: GEORGIA_INTEL };

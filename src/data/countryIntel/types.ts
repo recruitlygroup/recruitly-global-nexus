@@ -3,9 +3,13 @@
 export interface IntakeWindow {
   label: string;                 // "Fall intake"
   kind: "window" | "deadline" | "rolling";
-  /** Recurring month-day (MM-DD) because the university publishes the dates without a year. */
+  /** Recurring month-day (MM-DD) when the university publishes dates without a year. */
   opens: string | null;
   deadline: string | null;
+  /** Exact dates (YYYY-MM-DD) when the university publishes a specific intake. These win over the recurring fields. */
+  opensDate?: string; deadlineDate?: string;
+  /** Entrance exam or interview date, as published. */
+  exam?: string;
   note?: string;
   sourceUrl: string;
 }

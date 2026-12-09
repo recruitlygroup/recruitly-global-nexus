@@ -136,29 +136,30 @@ try {
     }));
   }
 
-  // ---- Verified Georgia deadline + university pages (src/data/countryIntel/georgia.ts) ----
-  {
-    const { GEORGIA_INTEL: G } = await vite.ssrLoadModule("/src/data/countryIntel/georgia.ts");
+  // ---- Verified deadline + university pages for each country in src/data/countryIntel ----
+  const { COUNTRY_INTEL } = await vite.ssrLoadModule("/src/data/countryIntel/index.ts");
+  for (const G of Object.values(COUNTRY_INTEL)) {
     const md = (v) => { if (!v) return ""; const [m, d] = v.split("-").map(Number); return `${d} ${["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][m - 1]}`; };
-    const when = (w) => (w.kind === "window" ? `${md(w.opens)} to ${md(w.deadline)} each year` : w.kind === "deadline" ? `deadline ${md(w.deadline)} each year` : "rolling, no fixed deadline");
+    const iso = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+    const when = (w) => (w.deadlineDate ? `${w.opensDate ? `${iso(w.opensDate)} to ` : "deadline "}${iso(w.deadlineDate)}${w.exam ? `; exam ${w.exam}` : ""}` : w.kind === "window" ? `${md(w.opens)} to ${md(w.deadline)} each year` : w.kind === "deadline" ? `deadline ${md(w.deadline)} each year` : "rolling, no fixed deadline");
     const notices = G.notices.map((n) => `<section><h2>${esc(n.title)}</h2><p>${esc(n.body)}</p><p><a href="${n.sourceUrl}">Source: ${esc(n.sourceLabel)}</a></p></section>`).join("");
     const crumbs = (name, path) => ({ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
-      { "@type": "ListItem", position: 1, name: "Study in Georgia", item: `${SITE}/study-in-georgia` }, { "@type": "ListItem", position: 2, name, item: `${SITE}${path}` } ] });
-    const rows = G.universities.flatMap((u) => u.intakes.map((w) => `<tr><td><a href="/study-in-georgia/universities/${u.slug}">${esc(u.name)}</a></td><td>${esc(w.label)}</td><td>${esc(when(w))}</td><td>${esc(u.applicationFee ?? "Not published")}</td></tr>`)).join("");
-    write("study-in-georgia/deadlines", page({
-      title: "Georgia Admission Deadlines and Intakes | Recruitly Group", description: "Intake windows, deadlines and application fees for universities in Georgia, checked against official university pages.",
-      url: `${SITE}/study-in-georgia/deadlines`, jsonLd: [crumbs("Deadlines and intakes", "/study-in-georgia/deadlines")],
-      body: `<main><h1>Georgia admission deadlines and intakes</h1><p>Checked against official university pages on ${G.verifiedOn}. Dates repeat each year.</p>${notices}<table><thead><tr><th>University</th><th>Intake</th><th>Dates</th><th>Application fee</th></tr></thead><tbody>${rows}</tbody></table>${nav}</main>`,
+      { "@type": "ListItem", position: 1, name: `Study in ${G.name}`, item: `${SITE}/study-in-${G.slug}` }, { "@type": "ListItem", position: 2, name, item: `${SITE}${path}` } ] });
+    const rows = G.universities.flatMap((u) => u.intakes.map((w) => `<tr><td><a href="/study-in-${G.slug}/universities/${u.slug}">${esc(u.name)}</a></td><td>${esc(w.label)}</td><td>${esc(when(w))}</td><td>${esc(u.applicationFee ?? "Not published")}</td></tr>`)).join("");
+    write(`study-in-${G.slug}/deadlines`, page({
+      title: `${G.name} Admission Deadlines and Intakes | Recruitly Group`, description: `Intake windows, deadlines and application fees for universities in ${G.name}, checked against official university pages.`,
+      url: `${SITE}/study-in-${G.slug}/deadlines`, jsonLd: [crumbs("Deadlines and intakes", `/study-in-${G.slug}/deadlines`)],
+      body: `<main><h1>${esc(G.name)} admission deadlines and intakes</h1><p>Checked against official university pages on ${G.verifiedOn}. Dates repeat each year.</p>${notices}<table><thead><tr><th>University</th><th>Intake</th><th>Dates</th><th>Application fee</th></tr></thead><tbody>${rows}</tbody></table>${nav}</main>`,
     }));
-    write("study-in-georgia/universities", page({
-      title: "Universities in Georgia: Fees, Intakes, How to Apply | Recruitly Group", description: `${G.universities.length} universities in Georgia with application fees, intakes and how to apply, checked against official pages.`,
-      url: `${SITE}/study-in-georgia/universities`, jsonLd: [crumbs("Universities", "/study-in-georgia/universities")],
-      body: `<main><h1>Universities in Georgia</h1>${notices}<ul>${G.universities.map((u) => `<li><a href="/study-in-georgia/universities/${u.slug}">${esc(u.name)}</a> (${esc(u.type)}, ${esc(u.city)}): ${esc(u.programs.join(", "))}</li>`).join("")}</ul>${nav}</main>`,
+    write(`study-in-${G.slug}/universities`, page({
+      title: `Universities in ${G.name}: Fees, Intakes, How to Apply | Recruitly Group`, description: `${G.universities.length} universities in ${G.name} with application fees, intakes and how to apply, checked against official pages.`,
+      url: `${SITE}/study-in-${G.slug}/universities`, jsonLd: [crumbs("Universities", `/study-in-${G.slug}/universities`)],
+      body: `<main><h1>Universities in ${esc(G.name)}</h1>${notices}<ul>${G.universities.map((u) => `<li><a href="/study-in-${G.slug}/universities/${u.slug}">${esc(u.name)}</a> (${esc(u.type)}, ${esc(u.city)}): ${esc(u.programs.join(", "))}</li>`).join("")}</ul>${nav}</main>`,
     }));
     for (const u of G.universities) {
-      write(`study-in-georgia/universities/${u.slug}`, page({
+      write(`study-in-${G.slug}/universities/${u.slug}`, page({
         title: `${u.name}: Intakes, Fees, How to Apply | Recruitly Group`, description: `${u.name} in ${u.city}: intakes, application fee, English requirement and how international students apply. Checked against official pages.`,
-        url: `${SITE}/study-in-georgia/universities/${u.slug}`, jsonLd: [crumbs(u.name, `/study-in-georgia/universities/${u.slug}`)],
+        url: `${SITE}/study-in-${G.slug}/universities/${u.slug}`, jsonLd: [crumbs(u.name, `/study-in-${G.slug}/universities/${u.slug}`)],
         body: `<main><h1>${esc(u.name)}</h1><p>${esc(u.type)} university in ${esc(u.city)}. ${esc(u.programs.join(", "))}.</p>${u.type === "Public" ? notices : ""}<h2>Intakes and deadlines</h2>${u.intakes.length ? `<ul>${u.intakes.map((w) => `<li>${esc(w.label)}: ${esc(when(w))}${w.note ? `. ${esc(w.note)}` : ""}</li>`).join("")}</ul>` : "<p>Not yet verified from an official page.</p>"}<h2>Application fee</h2><p>${esc(u.applicationFee ?? "Not published")}${u.applicationFeeNote ? `. ${esc(u.applicationFeeNote)}` : ""}</p><h2>How to apply</h2><ol>${u.process.map((x) => `<li>${esc(x)}</li>`).join("")}</ol><ul>${u.notes.map((x) => `<li>${esc(x)}</li>`).join("")}</ul><p><a href="${u.officialUrl}">Official admissions page</a></p>${nav}</main>`,
       }));
     }
