@@ -4,12 +4,12 @@
 import type { InternCountry } from "./internCountries";
 
 const TBC = "To be confirmed";
-const PARTNER_FEE_NOTE = "These are the partner's advertised prices, shown so you can see the full cost before you apply. They are provisional until confirmed in your written offer.";
+// (partner fee note removed)
 
 const partnerProcess = [
   { t: "Check eligibility", b: "Message a counsellor. We check your institution, course, age and English level against the programme and visa rules." },
   { t: "Apply and interview", b: "We prepare your profile. The partner and the host interview you online before any offer is made." },
-  { t: "Offer and costs in writing", b: "You receive the offer, the fee schedule and what is included. Nothing is paid until you have read them." },
+  { t: "Offer in writing", b: "You receive the written offer with the allowance, accommodation and what is included before you commit." },
   { t: "Visa, travel and arrival", b: "We guide the visa file, insurance and travel, and stay in contact during the placement." },
 ];
 
@@ -31,9 +31,9 @@ export const INTERN_PROGRAMS: InternCountry[] = [
     eyebrow: "Partner programme · 6 months",
     title: "Hospitality internship in Hong Kong",
     subtitle: "A six-month placement in a Hong Kong hotel for students of hospitality, hotel, tourism, culinary and cruise-line courses. This page shows what the partner advertises and what Hong Kong immigration requires.",
-    metaDescription: "Hospitality internship in Hong Kong: 6 months, HKD 7,000 monthly allowance, hotel departments, eligibility, training visa rules, fees and how to apply from Nepal.",
+    metaDescription: "Hospitality internship in Hong Kong: 6 months, HKD 7,000 monthly allowance, hotel departments, eligibility, training visa rules and how to apply from Nepal.",
     lastReviewed: "9 December 2026",
-    heroNote: "Partner programme fees are shown on this page",
+    heroNote: "Zero placement fee to students",
     overview: [
       "This programme places enrolled hospitality students in hotels in Hong Kong for six months. Interns rotate through one department and receive a monthly allowance, shift meals, a uniform and airport transfers.",
       "Hong Kong treats any on-the-job internship as training that needs a visa or entry permit, whether paid or unpaid. The host company applies to the Immigration Department, and the decision is theirs, so we never promise an outcome.",
@@ -97,18 +97,6 @@ export const INTERN_PROGRAMS: InternCountry[] = [
       ],
       footnote: "Processing time and visa fees are " + TBC.toLowerCase() + " for each intake.",
     },
-    fees: [
-      {
-        heading: "Programme fees (advertised)",
-        intro: PARTNER_FEE_NOTE,
-        columns: ["Item", "Amount", "Status"],
-        rows: [
-          ["Registration fee", "USD 300", "Currency to be confirmed"],
-          ["Programme fee", "USD 2,200", "Currency to be confirmed"],
-        ],
-        footnote: "Not confirmed as included or excluded: visa costs, airfare, insurance beyond the minor outpatient cover, accommodation cost and personal expenses. We list each one in writing before you accept.",
-      },
-    ],
     documents: {
       heading: "Documents you will need",
       items: ["Valid passport", "Proof of current enrolment from your institution", "Academic transcripts", "CV and passport photographs", "Evidence of English level", "Any further documents the host or the Immigration Department asks for. The final list is confirmed per intake."],
@@ -119,7 +107,6 @@ export const INTERN_PROGRAMS: InternCountry[] = [
       { q: "How much will I receive each month?", a: "The partner advertises an allowance of HKD 7,000 per month. Whether this is gross or net, and what you pay for accommodation, is confirmed in your written offer." },
       { q: "Is accommodation free?", a: "No. Accommodation is advertised as available at a cost. Meals are provided during your shifts." },
       { q: "Do I need a visa?", a: "Yes. Hong Kong requires a training visa or entry permit for an internship, sponsored by the host company." },
-      { q: "What do I pay to apply?", a: "The partner advertises a registration fee of USD 300 and a programme fee of USD 2,200. The currency is being confirmed. See the fee table and ask us for the written breakdown." },
       { q: "Can you guarantee the visa or a place at a named hotel?", a: "No. The Immigration Department decides the visa and the host decides the placement." },
     ],
     sources: [
@@ -146,10 +133,10 @@ export const INTERN_PROGRAMS: InternCountry[] = [
     },
     eyebrow: "Partner programme · 3 to 6 months",
     title: "Hospitality internship in Vietnam",
-    subtitle: "Resort internships on Phu Quoc island for students of hospitality courses, with shared accommodation, meals on shift and an allowance. Advertised prices and the Vietnamese rules are set out below.",
-    metaDescription: "Hospitality internship in Vietnam: Phu Quoc resorts, 3 or 6 months, up to USD 300 allowance, free shared housing, fees, visa and work permit rules for Nepalese students.",
+    subtitle: "Resort internships on Phu Quoc island for students of hospitality courses, with shared accommodation, meals on shift and an allowance.",
+    metaDescription: "Hospitality internship in Vietnam: Phu Quoc resorts, 3 or 6 months, up to USD 300 allowance, free shared housing, visa and work permit rules for Nepalese students.",
     lastReviewed: "9 December 2026",
-    heroNote: "Partner programme fees are shown on this page",
+    heroNote: "Zero placement fee to students",
     overview: [
       "This programme places enrolled hospitality students in resorts on Phu Quoc island. Interns work in one department, live in shared accommodation provided by the host and eat on shift.",
       "Vietnam has no internship-specific work visa. How a student enters and which paperwork the host files depends on the stay and the visa type, so we confirm the route with the host for every intake before a student pays anything.",
@@ -210,20 +197,6 @@ export const INTERN_PROGRAMS: InternCountry[] = [
       ],
       footnote: "Vietnam changed its foreign-worker rules in 2025. We recheck them before each intake.",
     },
-    fees: [
-      {
-        heading: "Programme fees (advertised)",
-        intro: PARTNER_FEE_NOTE,
-        columns: ["Duration", "Programme fee", "Currency"],
-        rows: [
-          ["Up to 3 months", "1,450", "USD"],
-          ["Up to 6 months", "1,900", "USD"],
-          ["Up to 12 months", "2,300", "USD"],
-          ["Registration fee", "300", "USD. Whether it is charged on top of the programme fee is to be confirmed"],
-        ],
-        footnote: "Not confirmed as included or excluded: visa and exemption costs, international airfare, insurance and personal expenses. We list each one in writing before you accept.",
-      },
-    ],
     documents: {
       heading: "Documents you will need",
       items: ["Valid passport", "Proof of current enrolment from your institution", "Academic transcripts", "CV and passport photographs", "Evidence of English level", "Internship agreement and any documents the host needs for the visa. The final list is confirmed per intake."],
@@ -235,7 +208,6 @@ export const INTERN_PROGRAMS: InternCountry[] = [
       { q: "How much will I be paid?", a: "The partner advertises an allowance of up to USD 300 a month. The exact amount and whether it is gross or net is stated in your offer." },
       { q: "Can I stay longer than 3 or 6 months?", a: "An extension of up to 6 months is advertised. It depends on the host and on the visa that applies to your stay, so it is not guaranteed." },
       { q: "Can I just enter Phu Quoc visa-free?", a: "The Phu Quoc visa exemption is a 30-day tourist exemption. It does not cover a longer internship, so the correct visa route is confirmed with the host." },
-      { q: "What does it cost?", a: "The advertised programme fee is USD 1,450 for up to 3 months, USD 1,900 for up to 6 months and USD 2,300 for up to 12 months, plus a USD 300 registration fee that may be charged separately. We confirm the written breakdown before you accept." },
     ],
     sources: [
       { label: "Vietnam Government news: Decree 219/2025 work permit exemptions", url: "https://en.baochinhphu.vn/fresh-regulations-on-work-permit-issuance-to-foreign-workers-111250808104813884.htm" },
@@ -262,9 +234,9 @@ export const INTERN_PROGRAMS: InternCountry[] = [
     eyebrow: "Partner programme · 6 months",
     title: "Hotel internship in France",
     subtitle: "A six-month internship in a French hotel for students of hospitality, tourism and culinary courses. French law treats this as a study placement, not a job, and the rules for it are set out below.",
-    metaDescription: "Hotel internship in France for hospitality students: 6 months, allowance up to EUR 680, stagiaire visa and internship agreement rules, fees and how to apply from Nepal.",
+    metaDescription: "Hotel internship in France for hospitality students: 6 months, allowance up to EUR 680, stagiaire visa and internship agreement rules and how to apply from Nepal.",
     lastReviewed: "9 December 2026",
-    heroNote: "Partner programme fees are shown on this page",
+    heroNote: "Zero placement fee to students",
     overview: [
       "In France an internship (stage) is a period of study in a workplace. It is arranged by a three-party agreement between the student, the student's institution and the host, and it does not give the intern the status of an employee.",
       "Because of that, only students who are enrolled at an institution that signs the agreement can take part. Recent graduates without an institution behind them generally cannot.",
@@ -324,20 +296,6 @@ export const INTERN_PROGRAMS: InternCountry[] = [
       ],
       footnote: "The visa fee and processing time are " + TBC.toLowerCase() + ". France-Visas shows the current fee for your situation. French authorities decide every visa.",
     },
-    fees: [
-      {
-        heading: "Programme fees (advertised)",
-        intro: PARTNER_FEE_NOTE,
-        columns: ["Item", "Amount", "Currency"],
-        rows: [
-          ["Registration fee", "400", "USD"],
-          ["Placement fee", "1,700", "USD"],
-          ["Programme fee", "1,000", "USD"],
-          ["Total advertised", "3,100", "USD"],
-        ],
-        footnote: "Not confirmed as included or excluded: visa fee, airfare, insurance, housing cost and personal expenses. We list each one in writing before you accept.",
-      },
-    ],
     documents: {
       heading: "Documents you will need",
       items: ["Valid passport", "Proof of current enrolment", "Academic transcripts", "Internship agreement signed by you, your institution and the host", "Proof of resources and housing in France", "CV, photographs and English evidence", "Any further documents on the France-Visas checklist"],
@@ -369,14 +327,14 @@ export const INTERN_PROGRAMS: InternCountry[] = [
     card: {
       category: "Study-linked internship · up to 6 months",
       summary: "Practical work placements for students whose course requires them, under the New Zealand Student and Trainee Work Visa.",
-      highlights: ["Visa stay of up to 6 months", "Paid placements must meet NZ minimum wage", "Hosts, fees and intakes to be confirmed"],
+      highlights: ["Visa stay of up to 6 months", "Paid placements must meet NZ minimum wage", "Hosts and intakes to be confirmed"],
     },
     eyebrow: "Pathway page · programme details in preparation",
     title: "Internship in New Zealand for hospitality students",
     subtitle: "New Zealand allows overseas students to do practical work experience that their own course requires. This page explains the visa route and pay rules. We have no confirmed host list, fee or intake dates for it yet, so those are marked to be confirmed.",
     metaDescription: "Internship in New Zealand for overseas students: the Student and Trainee Work Visa, 6-month limit, minimum wage rules and what must be confirmed before you apply.",
     lastReviewed: "9 December 2026",
-    heroNote: "No fee is charged until a written offer is confirmed",
+    heroNote: "Zero placement fee to students",
     overview: [
       "New Zealand has no general internship visa. An overseas student who needs practical work experience as part of their study or training can apply for a Student and Trainee Work Visa, and the experience must be directly related to the course.",
       "That makes this a study-linked route. It is not open to anyone who only wants work experience, and it depends on your institution confirming that the placement is a course requirement.",
@@ -385,7 +343,7 @@ export const INTERN_PROGRAMS: InternCountry[] = [
       { label: "Visa", value: "Student and Trainee Work Visa" },
       { label: "Maximum stay", value: "Up to 6 months for student practical training" },
       { label: "Pay if paid", value: "At least NZD 23.95 per hour (adult minimum)" },
-      { label: "Hosts, fees, intakes", value: TBC },
+      { label: "Hosts and intakes", value: TBC },
     ],
     terms: {
       heading: "Pay, duration and conditions",
@@ -423,10 +381,9 @@ export const INTERN_PROGRAMS: InternCountry[] = [
     fees: [
       {
         heading: "Costs",
-        intro: "We have no partner fee schedule for New Zealand, so nothing is advertised here. Costs are listed in writing before you accept an offer.",
+        intro: "Official costs are set by the authorities. Anything else is listed in writing before you accept an offer.",
         columns: ["Item", "Amount", "Status"],
         rows: [
-          ["Recruitly or partner programme fee", TBC, "Not yet set"],
           ["Visa application fee", TBC, "Set by Immigration New Zealand"],
           ["Airfare, insurance and personal expenses", TBC, "Vary by traveller"],
         ],
@@ -473,9 +430,9 @@ export const INTERN_PROGRAMS: InternCountry[] = [
     eyebrow: "J-1 exchange visitor programmes",
     title: "J-1 internships and traineeships in the USA",
     subtitle: "The United States runs two exchange categories for work-based learning: the J-1 Intern for students and recent graduates, and the J-1 Trainee for people with professional experience. Hospitality placements are advertised below.",
-    metaDescription: "J-1 internship and J-1 trainee USA for international students: eligibility, 12 and 18 month limits, hospitality placements, SEVIS and visa fees, and how to apply from Nepal.",
+    metaDescription: "J-1 internship and J-1 trainee USA for international students: eligibility, 12 and 18 month limits, hospitality placements, official visa costs and how to apply from Nepal.",
     lastReviewed: "9 December 2026",
-    heroNote: "Partner programme fees are shown on this page",
+    heroNote: "Zero placement fee to students",
     overview: [
       "Both categories are exchange programmes run under the US State Department. Both need a US sponsor organisation that issues the DS-2019 form, and a signed training plan (DS-7002) that sets out what you will learn. Neither is a way to take an ordinary job.",
       "An internship is education-led: it gives a student practical experience in their field of study. A traineeship is professional training for someone who already has a degree and work experience, to build skills they will use back home.",
@@ -594,33 +551,10 @@ export const INTERN_PROGRAMS: InternCountry[] = [
         "You apply for a J-1 visa at a US embassy or consulate with the DS-2019 form from your sponsor, proof that the SEVIS fee is paid, and your training plan.",
         "J-1 medical insurance is required during the programme. Either the sponsor or you arrange it, depending on the programme.",
         "US entry restrictions by nationality change often. We check your passport country against the current rules before you pay any fee, and we do not promise a visa.",
-        "The consular officer decides every visa. A refused visa does not make the sponsor's fees refundable unless the offer says so.",
+        "The consular officer decides every visa.",
       ],
-      footnote: "The US official fees below are separate from the partner's fees.",
     },
     fees: [
-      {
-        heading: "Hospitality: advertised partner fees",
-        intro: PARTNER_FEE_NOTE,
-        columns: ["Duration", "Registration", "Programme fee", "SEVIS (as advertised)"],
-        rows: [
-          ["Up to 5 months", "USD 100", "USD 2,800", "USD 220"],
-          ["5.1 to 8 months", "USD 100", "USD 3,300", "USD 220"],
-          ["8.1 to 12 months", "USD 100", "USD 4,075", "USD 220"],
-        ],
-      },
-      {
-        heading: "Other professional fields: advertised partner fees",
-        intro: PARTNER_FEE_NOTE,
-        columns: ["Duration", "Registration", "Programme fee", "SEVIS (as advertised)"],
-        rows: [
-          ["Up to 5 months", "USD 100", "USD 2,900", "USD 220"],
-          ["5.1 to 8 months", "USD 100", "USD 3,950", "USD 220"],
-          ["8.1 to 12 months", "USD 100", "USD 4,650", "USD 220"],
-          ["12.1 to 18 months", "USD 100", "USD 5,150", "USD 220"],
-        ],
-        footnote: "The 12.1 to 18 month band applies to trainee programmes outside hospitality, since hospitality is limited to 12 months.",
-      },
       {
         heading: "Official US costs, checked separately",
         intro: "These are set by US agencies, not by Recruitly or the partner. We checked them on 9 December 2026.",
@@ -642,14 +576,14 @@ export const INTERN_PROGRAMS: InternCountry[] = [
     process: [
       { t: "Choose Intern or Trainee", b: "Message a counsellor. We check your studies, graduation date and work experience against both categories." },
       { t: "Match with a host", b: "The sponsor and host interview you. A training plan is written and signed by you, the host and the sponsor." },
-      { t: "Costs and DS-2019", b: "You receive the written fee schedule. After payment, the sponsor issues the DS-2019." },
-      { t: "Visa interview and travel", b: "You pay the SEVIS and visa fees, attend the consular interview, and we help with insurance and travel." },
+      { t: "Offer and DS-2019", b: "You receive the written offer. After you accept, the sponsor issues the DS-2019." },
+      { t: "Visa interview and travel", b: "You pay the official SEVIS and visa fees, attend the consular interview, and we help with insurance and travel." },
     ],
     videos: [],
     faqs: [
       { q: "What is the difference between a J-1 Intern and a J-1 Trainee?", a: "An intern is a current student or a graduate of the last 12 months, doing practical experience in their field. A trainee has a degree plus a year of related work, or five years of experience, and does professional training. Interns can stay up to 12 months, trainees up to 18, but hospitality is capped at 12 for both." },
       { q: "Can I extend my hospitality placement beyond 12 months?", a: "No. Sponsors apply a 12-month limit to hospitality and tourism programmes in both categories." },
-      { q: "Is the brochure's SEVIS fee of USD 220 correct?", a: "It matches the current official fee for J-1 interns and trainees. A lower fee applies only to au pair, camp counselor and summer work travel participants." },
+      { q: "How much is the SEVIS fee?", a: "USD 220 is the current official fee for J-1 interns and trainees. A lower fee applies only to au pair, camp counselor and summer work travel participants." },
       { q: "Is the 6+6 programme a 12-month placement?", a: "Not yet confirmed. We are checking with the sponsor what the second 6 months means. Until then, treat each placement as 6 months." },
       { q: "Can you guarantee a J-1 visa?", a: "No. A US consular officer decides each visa, and US entry rules by nationality can change." },
     ],

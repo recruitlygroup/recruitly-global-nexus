@@ -49,7 +49,7 @@ const BENEFITS = [
   { t: "Seasonal coverage", b: "Secure peak-season headcount months ahead, with confirmed start dates." },
   { t: "Pre-vetted talent", b: "Students are screened, interviewed and trained before they are shortlisted to you." },
   { t: "Low risk", b: "A written programme, a fixed duration and an institution behind every intern. Issues come to us first." },
-  { t: "Ethical model", b: "No placement fee for Greece students, no debt-bonded hiring and no hidden charges. Partner fees are published." },
+  { t: "Ethical model", b: "Students pay no placement fee. No debt-bonded hiring and no hidden charges." },
   { t: "Full documentation support", b: "Training agreements, visa files, insurance and arrival logistics prepared and tracked." },
   { t: "Culturally adaptable teams", b: "Service-minded, multilingual interns used to international guests and demanding shifts." },
 ];
@@ -232,20 +232,20 @@ const InternRecruitment = () => {
           <a href="#host-inquiry" className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-white font-bold px-6 py-3 rounded-md">Request Interns / Become a Host <ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
           <a href="#institutions" className="inline-flex items-center justify-center border-2 border-white text-white hover:bg-white hover:text-primary font-bold px-6 py-3 rounded-md">Partner as an Institution</a>
         </div>
-        <p className="text-sm text-white/80">Structured programmes · Visa &amp; documentation support · Every fee shown before you apply</p>
+        <p className="text-sm text-white/80">Structured programmes · Visa &amp; documentation support · Zero placement fee to students</p>
       </PageHero>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-16">
         {/* B · Intro */}
         <section aria-label="Introduction" className="space-y-3 max-w-4xl">
           <p className="text-lg text-slate-700 leading-relaxed">Recruitly Group places pre-vetted interns from Nepal, India and the GCC into hospitality and selected technical roles abroad. Every placement follows a structured programme with a written training plan, visa and documentation support, and a clear start and end date.</p>
-          <p className="text-lg text-slate-700 leading-relaxed">Our Greece programme is employer-pays: students pay no placement fee, and hosts pay an agreed service fee for confirmed placements. Programmes run with a partner sponsor (Hong Kong, Vietnam, France, USA) carry partner fees, and we publish them on each page. Institutions pay a transparent Programme Fee for facilitation.</p>
+          <p className="text-lg text-slate-700 leading-relaxed">We work on an ethical, employer-pays model. Students are never charged a placement fee. Hosts pay an agreed service fee for confirmed placements, and partner institutions pay a transparent Programme Fee for facilitation.</p>
         </section>
 
         {/* C · Country cards */}
         <section id="programmes" aria-labelledby="programmes-h" className="scroll-mt-24 -mt-6">
           <h2 id="programmes-h" className="text-2xl md:text-3xl font-extrabold text-primary mb-2">Choose your internship destination</h2>
-          <p className="text-slate-600 mb-8 max-w-2xl">Select a destination to see the programme, who can apply, the visa route and the full cost. Destinations marked Enquire have no confirmed programme page yet.</p>
+          <p className="text-slate-600 mb-8 max-w-2xl">Select a destination to see the programme, who can apply, the visa route and what you need to apply. Destinations marked Enquire have no confirmed programme page yet.</p>
           <ul className="grid md:grid-cols-2 lg:grid-cols-6 gap-5">
             {CARDS.map((c) => {
               const label = c.to ? "View programme" : `Enquire about ${c.name}`;
@@ -321,7 +321,7 @@ const InternRecruitment = () => {
         {/* G · Trust */}
         <section aria-labelledby="trust-h">
           <h2 id="trust-h" className="text-2xl md:text-3xl font-extrabold text-primary mb-3">An ethical model you can verify</h2>
-          <p className="text-slate-600 max-w-3xl leading-relaxed mb-8">Greece students pay no placement fee, and hosts pay an agreed service fee for confirmed placements. Partner-sponsored programmes show their advertised fees on each page. Institutions pay a transparent Programme Fee for facilitation. Any third-party costs, such as visa fees, insurance or travel, are listed in writing before a student accepts a place.</p>
+          <p className="text-slate-600 max-w-3xl leading-relaxed mb-8">Students pay no placement fee. Hosts pay an agreed service fee for confirmed placements. Institutions pay a transparent Programme Fee for facilitation. Any third-party costs, such as visa fees, insurance or travel, are listed in writing before a student accepts a place.</p>
           <div className="grid md:grid-cols-3 gap-5">
             {[
               { t: "Hosts receive", l: ["Pre-vetted, interviewed candidates", "A shortlist you approve", "Training agreement and documentation", "A named contact throughout"] },

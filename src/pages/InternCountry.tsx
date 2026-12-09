@@ -295,7 +295,7 @@ const InternCountry = () => {
           <ul className="list-disc pl-5 space-y-1 text-sm">
             {c.sources.map((s) => <li key={s.url}><a href={s.url} target="_blank" rel="noopener noreferrer" className="underline text-primary">{s.label}</a></li>)}
           </ul>
-          <p className="text-sm text-slate-600 mt-3">Fees, dates and hosts marked as advertised come from the programme partner and are confirmed in your written offer. Visa decisions are made by the authorities of each country.</p>
+          <p className="text-sm text-slate-600 mt-3">Dates, allowances and hosts marked as advertised come from the programme partner and are confirmed in your written offer. Visa decisions are made by the authorities of each country.</p>
         </section>
 
         <section className="bg-ink text-white rounded-md p-8 md:p-12 text-center">
