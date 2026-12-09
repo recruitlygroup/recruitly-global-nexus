@@ -39,8 +39,8 @@ const AudienceHero = () => {
           <p className="mb-4 inline-block rounded-sm bg-amber px-3 py-1 text-sm font-semibold text-amber-foreground">
             {tr("Registered recruitment agency · Sofia, Bulgaria · Kathmandu, Nepal", "Регистрирана агенция за подбор · София, България · Катманду, Непал")}
           </p>
-          <h1 id="home-hero" className="text-4xl text-white md:text-5xl">{tr("Recruitment for employers, students and job seekers", "Подбор за работодатели, студенти и търсещи работа")}</h1>
-          <p className="mx-auto mt-4 max-w-2xl text-lg text-white/90">{tr("Choose your path. Each one starts with a single step.", "Изберете своя път. Всеки започва с една стъпка.")}</p>
+          <h1 id="home-hero" className="text-4xl text-white md:text-5xl">{tr("International manpower recruitment for employers in Europe and beyond", "Международен подбор на работна сила за работодатели в Европа и извън нея")}</h1>
+          <p className="mx-auto mt-4 max-w-2xl text-lg text-white/90">{tr("Students and job seekers: choose your path below. Each one starts with a single step.", "Студенти и кандидати за работа: изберете своя път по-долу. Всеки започва с една стъпка.")}</p>
         </div>
         <ul className="mt-10 grid gap-4 md:grid-cols-3">
           {paths.map((p) => (

@@ -118,10 +118,10 @@ export const homeEn: Record<string, string> = {
   "home.testi.videoCaption": "Client story",
 
   // ── Homepage: closing CTA ───────────────────────────────────────────────
-  "home.cta.title": "Are you ready to experience the Recruitly Group difference?",
-  "home.cta.body": "Share the roles you need to fill and we will come back with a plan.",
-  "home.cta.primary": "Get in Touch",
-  "home.cta.secondary": "Partner With Us",
+  "home.cta.title": "Tell us which roles you need to fill",
+  "home.cta.body": "Share the roles, numbers and start dates. We come back with a plan: where the workers come from, how they are screened and how the paperwork is handled.",
+  "home.cta.primary": "Request talent",
+  "home.cta.secondary": "Book a call",
 };
 
 export const homeBg: Record<string, string> = {
@@ -232,8 +232,8 @@ export const homeBg: Record<string, string> = {
   "home.testi.sample": "Пример",
   "home.testi.videoCaption": "История на клиент",
 
-  "home.cta.title": "Готови ли сте да изпитате разликата на Recruitly Group?",
-  "home.cta.body": "Споделете кои позиции трябва да попълните и ще се върнем с план.",
-  "home.cta.primary": "Свържете се с нас",
-  "home.cta.secondary": "Станете наш партньор",
+  "home.cta.title": "Кажете ни кои позиции трябва да попълните",
+  "home.cta.body": "Споделете позициите, броя и началните дати. Ще се върнем с план: откъде идват работниците, как се проверяват и как се уреждат документите.",
+  "home.cta.primary": "Заявете кадри",
+  "home.cta.secondary": "Резервирайте разговор",
 };
