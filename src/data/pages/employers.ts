@@ -240,6 +240,7 @@ export const EMPLOYER_PAGES: Record<string, PageSpec> = {
       { label: "How to hire Nepali workers for Bulgaria", body: "Employer guide.", to: "/blog/how-to-hire-nepali-workers-for-bulgaria" },
       { label: "How to hire Nepali workers for Romania", body: "Employer guide.", to: "/blog/how-to-hire-nepali-workers-for-romania" },
       { label: "Hire from the EU", body: "Workers already inside the EU.", to: "/employers/hire-from-the-eu" },
+      { label: "Hire from the GCC", body: "Experienced workers already in the Gulf.", to: "/employers/hire-from-the-gcc" },
     ] },
     hiringForm: { title: "Tell us what you need from Nepal", lead: "Share the role, numbers and country. We reply with a plan." },
     employerCta: true,
@@ -264,10 +265,42 @@ export const EMPLOYER_PAGES: Record<string, PageSpec> = {
     ] },
     related: { title: "Read more", items: [
       { label: "Hire workers from Nepal", body: "Our own Kathmandu recruitment office.", to: "/employers/hire-from-nepal" },
+      { label: "Hire workers from the GCC", body: "Experienced workers already in the Gulf.", to: "/employers/hire-from-the-gcc" },
       { label: "EU Single Permit Directive: employer guide", body: "What employers need to know.", to: "/blog/eu-single-permit-directive-employer-guide" },
       { label: "Hire Bulgarian workers in Slovenia", body: "Cross-border EU hiring.", to: "/blog/hire-bulgarian-workers-slovenia" },
     ] },
     hiringForm: { title: "Tell us what you need inside the EU", lead: "Share the role, numbers and country. We reply with a plan." },
+    employerCta: true,
+  },
+
+  "hire-from-the-gcc": {
+    seo: { title: "Hire Experienced Workers from the GCC | Recruitly Group", description: "Hire experienced workers already in the Gulf: drivers, trades and hospitality staff with GCC licences, trade certificates and service records, verified before interview." },
+    hero: { eyebrow: "Sourcing market", title: "Hire experienced workers from the Gulf (GCC)", lead: "We recruit an experienced expatriate workforce already working in the UAE, Qatar, Saudi Arabia, Kuwait, Bahrain and Oman. Licences, trade certificates and service records are verified before you interview anyone.", primary: BOOK, secondary: BRIEF, journey: { title: "How GCC hiring runs", steps: ["Source in the Gulf", "Verify records", "Video and trade test", "Employer interview", "Start"] } },
+    stats: PLACEHOLDER_STATS,
+    intro: { title: "Candidates who have already worked abroad", paragraphs: ["Workers sourced from the Gulf already have multi-year international work experience, proven workplace discipline and verified trade or driving skills. That reduces the time it takes to onboard them.", "We source directly from active transport, construction and hospitality hubs across six GCC countries. The employer pays for the service: candidates are charged no placement fee."], aside: { title: "Source countries", items: ["United Arab Emirates", "Qatar", "Saudi Arabia", "Kuwait", "Bahrain", "Oman"] } },
+    features: { title: "Roles we recruit", cols: 3, items: [
+      { icon: "truck", title: "Transport and logistics", body: "Heavy truck drivers, bus drivers, forklift operators and warehouse staff." },
+      { icon: "hardhat", title: "Construction and technical trades", body: "Welders, electricians, HVAC technicians, scaffolders and heavy equipment operators." },
+      { icon: "utensils", title: "Hospitality and facility services", body: "Housekeeping, kitchen staff and commercial cleaners." },
+    ] },
+    timeline: { title: "How we source and screen", lead: "Every candidate passes four stages before an employer interview is scheduled.", steps: [
+      { title: "Direct sourcing", icon: "search", body: "We recruit directly from active GCC transport, construction and hospitality hubs." },
+      { title: "Verification", icon: "badge", body: "We verify GCC driving licences, trade certificates and employer service records.", bullets: ["Driving licences", "Trade certificates", "Previous employer service records"] },
+      { title: "Screening", icon: "video", body: "Candidates complete video screening and practical trade-test verification, and their documents are checked for compliance.", bullets: ["Video screening", "Practical trade-test verification", "Document compliance checks"] },
+      { title: "Employer interview", icon: "handshake", body: "You interview only candidates who have passed every earlier stage. The employer pays for the service and candidates pay no placement fee." },
+    ] },
+    faqs: { title: "Hiring from the GCC: common questions", items: [
+      { q: "Which countries do candidates come from?", a: "Candidates are experienced workers already working in the UAE, Qatar, Saudi Arabia, Kuwait, Bahrain and Oman." },
+      { q: "What is checked before I interview?", a: "GCC driving licences, trade certificates and employer service records are verified. Candidates also complete video screening, practical trade-test verification and document compliance checks." },
+      { q: "Do candidates pay a fee?", a: "No. We work on an employer-pays model, and candidates are charged a placement fee of €0." },
+      { q: "Which roles are available?", a: "Heavy truck and bus drivers, forklift operators, warehouse staff, welders, electricians, HVAC technicians, scaffolders, heavy equipment operators, housekeeping, kitchen staff and commercial cleaners." },
+    ] },
+    hiringForm: { title: "Tell us what you need from the Gulf", lead: "Share the role, numbers and country. We reply with a plan." },
+    related: { title: "Other sourcing markets", items: [
+      { label: "Hire workers from Nepal", body: "Our own Kathmandu recruitment office.", to: "/employers/hire-from-nepal" },
+      { label: "Hire workers inside the EU", body: "Candidates already in Bulgaria and the EU.", to: "/employers/hire-from-the-eu" },
+      { label: "How we work", body: "The process from brief to arrival.", to: "/employers/how-we-work" },
+    ] },
     employerCta: true,
   },
 

@@ -27,6 +27,7 @@ const EMPLOYER_ITEMS: NavItem[] = [
   { labelKey: "nav.candidateSearch", descKey: "nav.candidateSearch.d", path: "/employers/candidate-search", icon: UserSearch },
   { labelKey: "nav.hireNepal",       descKey: "nav.hireNepal.d",       path: "/employers/hire-from-nepal",  icon: Globe },
   { labelKey: "nav.hireEu",          descKey: "nav.hireEu.d",          path: "/employers/hire-from-the-eu", icon: Building2 },
+  { labelKey: "nav.hireGcc",          descKey: "nav.hireGcc.d",         path: "/employers/hire-from-the-gcc", icon: Handshake },
   { labelKey: "nav.requestTalent",   descKey: "nav.requestTalent.d",   path: "/employers/request-talent",   icon: MessageSquare },
 ];
 const EMPLOYER_MORE: NavItem[] = [
