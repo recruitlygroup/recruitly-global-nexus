@@ -62,7 +62,7 @@ try {
   const LITERAL = {
     "/student-recruitment": ["Student Recruitment | Study in Europe & India – Recruitly Group", "Get expert guidance to study in Italy, Austria, Lithuania, Slovakia, Slovenia and India. WiseScore assessment, step-by-step country roadmaps, legalization and visa support."], // EducationalConsultancy.tsx
     "/manpower-recruitment": ["Hire Top Talent from Bulgaria, Nepal, South Asia & the EU | Recruitly Group", "Recruitly Group is a Bulgarian-registered recruitment agency legally supplying skilled drivers, nurses, hospitality staff, engineers and artisans from Bulgaria, Nepal, South Asia and EU countries."], // ManpowerRecruitment.tsx
-    "/intern-recruitment": ["International Internships: Hospitality & Technical Tracks | Recruitly Group", "Pre-vetted interns from Nepal, India and the GCC for hospitality and technical roles in Greece, Cyprus, New Zealand, Australia, Japan and India. Zero placement fee to students. 2027 Intake open."], // InternRecruitment.tsx
+    "/intern-recruitment": ["International Internship Programs for Students: Greece, USA, France, Hong Kong, Vietnam | Recruitly Group", "Hospitality and professional internships abroad for Nepalese and South Asian students: Greece, USA J-1, France, Hong Kong and Vietnam. Eligibility, visas and full costs shown for each programme."], // InternRecruitment.tsx
     "/jobs": ["International Job Board | Verified Jobs in Europe & GCC – Recruitly Group", "Browse verified job openings in Europe and GCC. Filter by country, category, and salary. Apply directly via WhatsApp or our secure application form."], // JobBoard.tsx
     "/universities": ["Search Universities Abroad | Recruitly Group", "Search universities across Europe, Asia and North America. See official websites, admission requirements and programs."], // Universities.tsx
     "/programs": ["Study Programs Abroad | Recruitly Group", "Search bachelor's and master's programs by country, level and field, with tuition and official links where available."], // Programs.tsx
@@ -86,6 +86,10 @@ try {
   }
   for (const r of ROLES) if (t[`role.${r.slug}.title`]) emit(`/roles/${r.slug}`, { title: `${t[`role.${r.slug}.title`]} | ${S.name}`, description: t[`role.${r.slug}.sum`] });
   for (const n of NICHE_PAGES) emit(`/specializations/${n.slug}`, { title: `${n.title} | Recruitly Group`, description: n.subtitle });
+
+  // ---- 1b. /intern-recruitment/<country> from src/data/internCountries.ts ----
+  const { INTERN_COUNTRIES } = await vite.ssrLoadModule("/src/data/internCountries.ts");
+  for (const c of INTERN_COUNTRIES) emit(`/intern-recruitment/${c.slug}`, { title: `${c.title} | ${S.name}`, description: c.metaDescription, body: `<p>${esc(c.subtitle)}</p><ul>${c.keyFacts.map((f) => `<li>${esc(f.label)}: ${esc(f.value)}</li>`).join("")}</ul><p><a href="/intern-recruitment">All internship programmes</a></p>` });
 
   // ---- 2. /study-abroad/<country> ----
   for (const c of COUNTRY_LIST) emit(`/study-abroad/${c.slug}`, { title: `Study in ${c.name}: Universities, Programs & Visa | Recruitly Group`, description: `Explore universities and programs in ${c.name}, with admission information and links to official university and immigration sources.`, body: `<p><a href="/universities">Search all universities</a></p>` });

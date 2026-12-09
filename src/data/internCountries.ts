@@ -1,3 +1,5 @@
+import { INTERN_PROGRAMS } from "./internPrograms";
+
 // One entry per internship destination page: /intern-recruitment/:slug.
 // To add a country, add an entry here (and its slug to scripts/generate-sitemap.mjs). The page template renders every section that has content.
 // Legal facts on a page were checked against the primary source named in `sources`; "per our immigration lawyer" marks what is not yet checked.
@@ -7,6 +9,23 @@ export interface InternVideo { id: string; title: string }
 export interface InternHotelTier { tier: string; beds: string; note: string }
 export interface InternLaw { law: string; covers: string }
 export interface InternFaq { q: string; a: string }
+export type InternStatus = "open" | "upcoming" | "enquire";
+export interface InternFact { label: string; value: string; note?: string }
+export interface InternHost { name: string; place?: string; note?: string }
+/** A table such as a fee schedule. Every cell is a plain string so it can show "To be confirmed". */
+export interface InternTable { heading: string; intro?: string; columns: string[]; rows: string[][]; footnote?: string }
+/** One placement offer inside a country page, e.g. one USA hotel advertisement. Never merge offers from different employers. */
+export interface InternProgramme {
+  id: string;
+  title: string;
+  /** "passed" = the advertised start dates are over; shown as a past intake, never as a vacancy. */
+  status: InternStatus | "passed";
+  statusLabel: string;
+  summary: string;
+  facts: InternFact[];
+  hosts?: InternHost[];
+  notes?: string[];
+}
 
 export interface InternCountry {
   slug: string;
@@ -17,9 +36,28 @@ export interface InternCountry {
   subtitle: string;
   metaDescription: string;
   lastReviewed: string;
+  /** Directory card: availability is only "open" or "upcoming" when verified. Otherwise "enquire". */
+  status: InternStatus;
+  statusLabel: string;
+  card: { category: string; summary: string; highlights: string[] };
+  /** Line under the hero buttons. */
+  heroNote: string;
+  /** Show the "Request interns as a hotel" button. Only Greece is run as a host-led programme today. */
+  hotelCta?: boolean;
+  ctaTitle?: string;
   overview: string[];
   /** Short facts shown as tiles under the hero. */
   keyFacts: { label: string; value: string }[];
+  /** Section order on the page is fixed by the template; each block renders only when present. */
+  positions?: { heading: string; items: string[]; fields?: { heading: string; items: string[] } };
+  hosts?: { heading: string; intro: string; items: InternHost[]; footnote?: string };
+  terms?: { heading: string; rows: InternFact[]; footnote?: string };
+  benefits?: { heading: string; items: string[] };
+  programmes?: { heading: string; intro: string; items: InternProgramme[] };
+  comparison?: InternTable;
+  visa?: { heading: string; points: string[]; footnote?: string };
+  fees?: InternTable[];
+  documents?: { heading: string; items: string[] };
   candidate?: { heading: string; points: string[] };
   hotelTiers?: { heading: string; intro: string; rows: InternHotelTier[]; footnote: string };
   hostRules?: { heading: string; points: string[] };
@@ -33,11 +71,23 @@ export interface InternCountry {
   sources: InternSource[];
 }
 
+
+
 export const INTERN_COUNTRIES: InternCountry[] = [
   {
     slug: "greece",
     name: "Greece",
     flag: "🇬🇷",
+    status: "open",
+    statusLabel: "Flagship · 2027 intake open",
+    card: {
+      category: "European hospitality internship",
+      summary: "Structured hotel internships under Greek internship law, with every file prepared and tracked by us.",
+      highlights: ["Qualifying 3 to 5-star and boutique hotels", "Internship permit under Law 5038/2023", "No placement fee to students"],
+    },
+    heroNote: "Zero placement fee to students",
+    hotelCta: true,
+    ctaTitle: "Ready for the Greece 2027 intake?",
     eyebrow: "Flagship · 2027 intake open",
     title: "Hospitality internship in Greece",
     subtitle: "Structured hotel internships for hospitality, culinary and tourism students from Nepal, India and the GCC. Placed in qualifying hotels under Greek internship law, with every file prepared and tracked by us.",
@@ -125,6 +175,7 @@ export const INTERN_COUNTRIES: InternCountry[] = [
       { label: "Hellenic Chamber of Hotels: boutique hotel exception", url: "https://www.grhotels.gr/praktiki-askisi-spoudaston-spoudastrion-kai-katartizomenon-iek-tourismou-ypourgeiou-tourismou-therous-2024/" },
     ],
   },
+  ...INTERN_PROGRAMS,
 ];
 
 export const getInternCountry = (slug: string | undefined) =>
