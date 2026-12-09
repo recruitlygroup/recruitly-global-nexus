@@ -332,7 +332,7 @@ export const STUDY_COUNTRY_NAV: { slug: string; name: string; dbCountry: string 
 ];
 
 /** Countries that have verified deadline and university pages (src/data/countryIntel). */
-export const INTEL_COUNTRIES = ["georgia", "slovakia", "austria", "lithuania"];
+export const INTEL_COUNTRIES = ["georgia", "slovakia", "austria", "lithuania", "slovenia"];
 
 export const countryFromPath = (pathname: string) => {
   const m = pathname.match(/^\/(?:student-recruitment\/|study-in-)([a-z-]+)(?:\/|$)/);
