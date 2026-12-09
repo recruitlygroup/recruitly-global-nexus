@@ -3,7 +3,7 @@
 //  - India: Recruitly's own college fee circulars, plus each college's own published foreign-student fee page where linked in `source`.
 // Fees change every intake. Leave `tuition` undefined when no verified figure is held; the page then shows "On request".
 
-export type GuideCountry = "Georgia" | "India" | "United Kingdom";
+export type GuideCountry = "Georgia" | "India" | "United Kingdom" | "Ireland";
 export type GuideLevel = "Bachelor's" | "Master's" | "PhD";
 
 export interface GuideRow {
@@ -13,7 +13,7 @@ export interface GuideRow {
   program: string;
   level: GuideLevel;
   months?: number;
-  currency?: "USD" | "GEL" | "INR" | "GBP";
+  currency?: "USD" | "GEL" | "INR" | "GBP" | "EUR";
   /** Tuition per year, in `currency`. */
   tuition?: number;
   /** Whole-programme fee in `currency`, when the college publishes a total instead of a yearly figure. */
@@ -128,7 +128,22 @@ const ukRows: GuideRow[] = [
   { country: "United Kingdom", university: "Loughborough University", city: "Loughborough", program: "Law", level: "Bachelor's", currency: "GBP", tuition: 24700, note: "LLB, 2026/27 entry.", source: LBORO },
 ];
 
-export const GUIDE_ROWS: GuideRow[] = [...georgiaRows, ...indiaRows, ...ukRows];
+// Ireland: non-EU (international) undergraduate fees as published by each university. UCC publishes 2027/28 totals (tuition plus
+// capitation), which is the year a student applying now would enter; UL's list is for 2026/27. Other Irish universities are added once read from their own pages.
+const UCC = "https://www.ucc.ie/en/financeoffice/fees/schedules/internationalundergraduatefees202728/";
+const UL = "https://www.ul.ie/gaeilge/group/152/content/100139";
+const ucc = (program: string, months: number, tuition: number, note = ""): GuideRow => ({ country: "Ireland", university: "University College Cork (UCC)", city: "Cork", program, level: "Bachelor's", months, currency: "EUR", tuition, note: `Total annual non-EU fee for 2027/28 entry, including capitation.${note ? " " + note : ""}`, source: UCC });
+const ieRows: GuideRow[] = [
+  ucc("Medicine", 60, 54414),
+  ucc("Dentistry", 60, 55214, "Bench fees apply on top."),
+  ucc("Nursing (General)", 48, 25614),
+  ucc("Pharmacy", 60, 23314),
+  ucc("Computer Science", 48, 28314),
+  ucc("Commerce", 48, 22814),
+  { country: "Ireland", university: "University of Limerick (UL)", city: "Limerick", program: "Nursing (General)", level: "Bachelor's", months: 48, currency: "EUR", tuition: 29000, note: "Non-EU fee for 2026/27 as listed by the university; the same fee is listed for Intellectual Disability and Mental Health nursing.", source: UL },
+];
+
+export const GUIDE_ROWS: GuideRow[] = [...georgiaRows, ...indiaRows, ...ukRows, ...ieRows];
 export const GUIDE_PROGRAMS = Array.from(new Set(GUIDE_ROWS.map((r) => r.program.replace(/, \d years?$/, "")))).sort();
 
 export const formatFee = (r: GuideRow): string =>
