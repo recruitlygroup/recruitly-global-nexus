@@ -29,3 +29,6 @@ verify_jwt = false
 
 [functions.opportunity-review]
 verify_jwt = false
+
+[functions.submit-hiring-request]
+verify_jwt = false
