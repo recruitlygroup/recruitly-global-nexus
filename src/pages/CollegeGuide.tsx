@@ -13,8 +13,8 @@ const CollegeGuide = () => {
   const [level, setLevel] = useState<"" | GuideLevel>("");
 
   useSEO({
-    title: "College Guide: Fees and Programmes in Georgia, India, the UK and Ireland | Recruitly Group",
-    description: "Search tuition fees, duration, intakes and application fees for universities in Georgia, India, the UK and Ireland. Free, updated each intake, with a counsellor on WhatsApp.",
+    title: "College Guide: Fees and Programmes in Georgia, India, the UK, Ireland and New Zealand | Recruitly Group",
+    description: "Search tuition fees, duration, intakes and application fees for universities in Georgia, India, the UK, Ireland and New Zealand. Free, updated each intake, with a counsellor on WhatsApp.",
     canonicalUrl: "https://www.recruitlygroup.com/college-guide",
   });
 
@@ -33,7 +33,7 @@ const CollegeGuide = () => {
   return (
     <div className="bg-background min-h-screen pt-24 pb-16">
       <div className="max-w-6xl mx-auto px-4 sm:px-6">
-        <h1 className="text-3xl md:text-4xl font-extrabold text-primary mb-2">College guide: Georgia, India, the UK and Ireland</h1>
+        <h1 className="text-3xl md:text-4xl font-extrabold text-primary mb-2">College guide: Georgia, India, the UK, Ireland and New Zealand</h1>
         <p className="text-slate-600 max-w-3xl mb-6">
           Search programmes, tuition, duration and intakes. Fees are per year unless stated and change every intake, so a counsellor confirms the current figure before you pay anything. Seat availability for Nepali nationals also changes yearly.
         </p>
@@ -45,7 +45,7 @@ const CollegeGuide = () => {
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search a college or course, e.g. nursing, MBBS, Tbilisi" className={`${field} w-full pl-9`} />
           </label>
           <select aria-label="Country" value={country} onChange={(e) => setCountry(e.target.value as "" | GuideCountry)} className={field}>
-            <option value="">All countries</option><option>Georgia</option><option>India</option><option>United Kingdom</option><option>Ireland</option>
+            <option value="">All countries</option><option>Georgia</option><option>India</option><option>United Kingdom</option><option>Ireland</option><option>New Zealand</option>
           </select>
           <select aria-label="Level" value={level} onChange={(e) => setLevel(e.target.value as "" | GuideLevel)} className={field}>
             <option value="">All levels</option><option>Bachelor's</option><option>Master's</option><option>PhD</option>

@@ -3,7 +3,7 @@
 //  - India: Recruitly's own college fee circulars, plus each college's own published foreign-student fee page where linked in `source`.
 // Fees change every intake. Leave `tuition` undefined when no verified figure is held; the page then shows "On request".
 
-export type GuideCountry = "Georgia" | "India" | "United Kingdom" | "Ireland";
+export type GuideCountry = "Georgia" | "India" | "United Kingdom" | "Ireland" | "New Zealand";
 export type GuideLevel = "Bachelor's" | "Master's" | "PhD";
 
 export interface GuideRow {
@@ -13,7 +13,7 @@ export interface GuideRow {
   program: string;
   level: GuideLevel;
   months?: number;
-  currency?: "USD" | "GEL" | "INR" | "GBP" | "EUR";
+  currency?: "USD" | "GEL" | "INR" | "GBP" | "EUR" | "NZD";
   /** Tuition per year, in `currency`. */
   tuition?: number;
   /** Whole-programme fee in `currency`, when the college publishes a total instead of a yearly figure. */
@@ -152,7 +152,23 @@ const ieRows: GuideRow[] = [
   ] as [string, number, number, string][]).map(([program, months, tuition, n]): GuideRow => ({ country: "Ireland", university: "Trinity College Dublin", city: "Dublin", program, level: "Bachelor's", months, currency: "EUR", tuition, note: `Non-EU tuition for 2025/26 new entrants, the latest list the university publishes here; confirm the figure for your intake.${n ? " " + n : ""}`, source: TCD })),
 ];
 
-export const GUIDE_ROWS: GuideRow[] = [...georgiaRows, ...indiaRows, ...ukRows, ...ieRows];
+// New Zealand: 2027 estimated annual international tuition (full-time, 120 points) from each university's own fee page.
+// Both universities charge a separate compulsory Student Services Fee (Auckland: NZ$1,158 for 2027).
+const AKL = "https://www.auckland.ac.nz/en/study/fees-and-money-matters/tuition-fees/international-student-fees/undergraduate-international-fees.html";
+const akl = (program: string, tuition: number, note = ""): GuideRow => ({ country: "New Zealand", university: "University of Auckland", city: "Auckland", program, level: "Bachelor's", currency: "NZD", tuition, note: `Estimated 2027 tuition for a full year (120 points), before the Student Services Fee of about NZ$1,158.${note ? " " + note : ""}`, source: AKL });
+const nzRows: GuideRow[] = [
+  akl("Bachelor of Nursing", 44959, "Shown rounded to the dollar."),
+  akl("Bachelor of Health Sciences", 44959),
+  akl("Bachelor of Engineering (Honours)", 60910, "Shown rounded to the dollar."),
+  akl("Bachelor of Commerce", 51020, "Shown rounded to the dollar."),
+  akl("Bachelor of Laws", 49578),
+  akl("Bachelor of Architectural Studies", 54755, "Shown rounded to the dollar."),
+  akl("Bachelor of Arts", 42236, "Shown rounded to the dollar. Performance and science-based Arts courses cost more."),
+  akl("Bachelor of Science", 49582, "Shown rounded to the dollar; the fee runs up to NZ$60,910 depending on the subjects."),
+  { country: "New Zealand", university: "University of Otago", city: "Dunedin", program: "Health Sciences First Year (HSFY)", level: "Bachelor's", months: 12, currency: "NZD", tuition: 45415, intakes: "Semester 1", note: "2027 annual fee for 126 points, as listed by the university. Medicine, Dentistry and other degrees are priced separately; ask us.", source: "https://www.otago.ac.nz/courses/fees/international-tuition-fees/health-sciences" },
+];
+
+export const GUIDE_ROWS: GuideRow[] = [...georgiaRows, ...indiaRows, ...ukRows, ...ieRows, ...nzRows];
 export const GUIDE_PROGRAMS = Array.from(new Set(GUIDE_ROWS.map((r) => r.program.replace(/, \d years?$/, "")))).sort();
 
 export const formatFee = (r: GuideRow): string =>
