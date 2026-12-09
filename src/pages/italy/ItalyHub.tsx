@@ -8,7 +8,6 @@ import { ITALY, sortCalls } from "@/lib/italyIntel";
 import { dateStatus, fmtDate } from "@/lib/italyStatus";
 import { ITALY_META } from "@/lib/italyMeta";
 import StatusBadge from "@/components/italy/StatusBadge";
-import DeadlineAlerts from "@/components/italy/DeadlineAlerts";
 import { ItalyHero } from "@/components/italy/ItalyShell";
 
 const ItalyHub = () => {
@@ -36,7 +35,6 @@ const ItalyHub = () => {
               <StatusBadge r={r} /></li>))}</ul>}
           <p className="mt-3"><Link to="/study-in-italy/deadlines" className="font-semibold text-primary underline">See every deadline →</Link></p></div>
         {guides.length > 0 && <div><h2 className="text-2xl">Latest university guides</h2><ul className="mt-3 grid gap-3 md:grid-cols-2">{guides.map((g) => (<li key={g.slug} className="rounded-lg border border-border bg-card p-4"><Link to={`/blog/${g.slug}`} className="font-semibold text-primary underline">{g.title}</Link><p className="mt-1 text-xs text-muted-foreground">{g.uni}{g.date ? ` · ${fmtDate(String(g.date).slice(0, 10))}` : ""}</p></li>))}</ul></div>}
-        <DeadlineAlerts placement="hub" />
       </div></section>
     </div>
   );

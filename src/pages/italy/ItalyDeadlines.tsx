@@ -8,7 +8,6 @@ import { dateStatus, type CallStatus } from "@/lib/italyStatus";
 import { ITALY_META } from "@/lib/italyMeta";
 import StatusBadge from "@/components/italy/StatusBadge";
 import DateCell from "@/components/italy/DateCell";
-import DeadlineAlerts from "@/components/italy/DeadlineAlerts";
 import { Disclaimer, ItalyHero } from "@/components/italy/ItalyShell";
 
 type Filter = "active" | "all" | CallStatus;
@@ -71,7 +70,6 @@ const ItalyDeadlines = () => {
         <p className="text-xs text-muted-foreground">Academic requirements are shown as we researched them; some CGPA lines apply to specific countries (for example Pakistan). Ask us how a requirement applies to you.</p>
         <Disclaimer />
         <div className="grid gap-6 md:grid-cols-2">
-          <DeadlineAlerts placement="deadlines" />
           <div className="rounded-lg border border-border bg-card p-5"><p className="text-lg font-bold text-primary">Not sure which call fits you?</p>
             <p className="mt-1 text-sm text-muted-foreground">Check your admission chances for Italy with WiseScore, then talk to a counsellor. Recruitly Group charges NPR 0 for counselling and seat booking.</p>
             <Link to="/wisescore" className="mt-4 inline-block rounded-md bg-primary px-5 py-2.5 font-semibold text-primary-foreground">Check my chances</Link></div>
