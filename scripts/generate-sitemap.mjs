@@ -43,6 +43,7 @@ const PAGES = [
   ["/intern-recruitment/vietnam", "0.7", "monthly"],
   ["/intern-recruitment/france", "0.7", "monthly"],
   ["/intern-recruitment/usa", "0.8", "monthly"],
+  ["/intern-recruitment/new-zealand", "0.6", "monthly"],
   ["/germany-ausbildung", "0.7", "monthly"],
   ["/jobs", "0.9", "daily"],
   ["/universities", "0.8", "monthly"],
