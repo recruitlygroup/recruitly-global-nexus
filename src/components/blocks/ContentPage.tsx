@@ -1,4 +1,5 @@
 // Renders a PageSpec in a fixed, Adecco-style order: hero → proof → explanation → visual process → conversion.
+import EmployerHiringForm from "@/components/employer/EmployerHiringForm";
 import { useLocation } from "react-router-dom";
 import { useSEO } from "@/hooks/useSEO";
 import { SITE } from "@/config/site";
@@ -38,6 +39,11 @@ const ContentPage = ({ spec: source, noIndex = false }: { spec: PageSpec; noInde
       {spec.checklists && <Checklists c={spec.checklists} />}
       {spec.comparison && <Comparison c={spec.comparison} />}
       {spec.apply && <ApplyOptions />}
+      {spec.hiringForm && (
+        <Section title={spec.hiringForm.title} lead={spec.hiringForm.lead}>
+          <div className="max-w-xl rounded-md border border-border bg-card p-6"><EmployerHiringForm /></div>
+        </Section>
+      )}
       {spec.employerCta && <Section><EmployerDashboardCTA /></Section>}
       {spec.faqs && <Faqs f={spec.faqs} />}
       {spec.related && <Related r={spec.related} />}

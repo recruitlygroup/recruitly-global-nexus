@@ -30,6 +30,8 @@ export interface PageSpec {
   comparison?: { title: string; lead?: string; columns: string[]; highlight?: number; rows: { label: string; cells: (string | boolean)[] }[] };
   apply?: boolean;
   employerCta?: boolean;
+  /** Shows the shared hiring-request form (saved to the admin Hiring tab). */
+  hiringForm?: { title: string; lead?: string };
   faqs?: { title?: string; items: { q: string; a: string }[] };
   related?: { title: string; items: { label: string; body?: string; to: string }[] };
   closing?: { title: string; body: string; primary?: Cta };

@@ -2,7 +2,7 @@
 // Single source of truth for the header mega-menu, mobile drawer AND footer.
 // Paths follow the sitemap: lowercase-hyphenated, audience first, no trailing slash.
 import {
-  ClipboardList, Users, Building2, HelpCircle, Search, Handshake, Settings2, UserCheck, LayoutDashboard,
+  ClipboardList, Globe, Users, Building2, HelpCircle, Search, Handshake, Settings2, UserCheck, LayoutDashboard,
   UserSearch, MessageSquare, Info, Briefcase, MapPin, Newspaper, Mail, ShieldAlert, Calculator, TrendingDown, BarChart3,
   type LucideIcon,
 } from "lucide-react";
@@ -25,6 +25,8 @@ const EMPLOYER_ITEMS: NavItem[] = [
   { labelKey: "nav.whyUs",           descKey: "nav.whyUs.d",           path: "/employers/why-us",           icon: UserCheck },
   { labelKey: "nav.howWeWork",       descKey: "nav.howWeWork.d",       path: "/employers/how-we-work",      icon: Settings2 },
   { labelKey: "nav.candidateSearch", descKey: "nav.candidateSearch.d", path: "/employers/candidate-search", icon: UserSearch },
+  { labelKey: "nav.hireNepal",       descKey: "nav.hireNepal.d",       path: "/employers/hire-from-nepal",  icon: Globe },
+  { labelKey: "nav.hireEu",          descKey: "nav.hireEu.d",          path: "/employers/hire-from-the-eu", icon: Building2 },
   { labelKey: "nav.requestTalent",   descKey: "nav.requestTalent.d",   path: "/employers/request-talent",   icon: MessageSquare },
 ];
 const EMPLOYER_MORE: NavItem[] = [
