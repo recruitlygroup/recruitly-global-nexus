@@ -15,7 +15,7 @@ const FinalCTA = () => {
         <p className="mx-auto mt-5 max-w-xl text-lg text-white/90">{t("home.cta.body")}</p>
         <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
           <Button asChild variant="amber" size="lg" className="rounded-sm">
-            <Link to="/contact">{t("home.cta.primary")}</Link>
+            <Link to="/employers/request-talent">{t("home.cta.primary")}</Link>
           </Button>
           <Button asChild size="lg" variant="outline" className="rounded-sm border-2 border-white bg-transparent text-white hover:bg-white hover:text-ink">
             <Link to="/schedule-a-call">{t("home.cta.secondary")}</Link>

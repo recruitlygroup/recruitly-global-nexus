@@ -51,7 +51,8 @@ function page({ title, description, url, ogType = "website", body, jsonLd = [], 
 const capDate = (d) => { if (!d) return d; const day = String(d).slice(0, 10); const today = new Date().toISOString().slice(0, 10); return /^\d{4}-\d{2}-\d{2}$/.test(day) && day > today ? today : d; };
 const write = (path, html) => { const dir = join(DIST, path); mkdirSync(dir, { recursive: true }); writeFileSync(join(dir, "index.html"), html); };
 // Same safety rule as the runtime sanitiser: no scripts/styles/images in the static body.
-const clean = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, "").replace(/<img[^>]*>/gi, "");
+// Post bodies sometimes carry their own <h1>; the page already has one, so demote them to <h2>.
+const clean = (html) => html.replace(/<(script|style)[\s\S]*?<\/\1>/gi, "").replace(/<img[^>]*>/gi, "").replace(/<h1(\s[^>]*)?>/gi, "<h2$1>").replace(/<\/h1>/gi, "</h2>");
 const nav = `<nav><a href="/">Home</a> · <a href="/blog">Blog</a> · <a href="/student-recruitment">Student recruitment</a> · <a href="/student-recruitment/india">Study in India</a> · <a href="/cee/result-2083">CEE result 2083</a></nav>`;
 
 const vite = await createServer({ root: ROOT, server: { middlewareMode: true }, appType: "custom", logLevel: "silent" });

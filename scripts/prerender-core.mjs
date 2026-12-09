@@ -124,6 +124,13 @@ try {
       jobCount++;
     }
   }
+  // ---- 0. Homepage: dist/index.html is both the shell and "/", so it is rewritten last with a crawlable body ----
+  {
+    const T = "Recruitly Group | Registered Recruitment Agency in Sofia, Bulgaria";
+    const homeBody = `<main><h1>International manpower recruitment for employers in Europe and beyond</h1><p>Recruitly Group is an officially registered recruitment agency in Sofia, Bulgaria, with an office in Kathmandu, Nepal. Placement is free for workers.</p><ul><li><a href="/employers/request-talent">Employers: request talent</a> (<a href="/manpower-recruitment">how hiring works</a>)</li><li><a href="/student-recruitment">Students: study abroad</a></li><li><a href="/jobs">Job seekers: browse verified jobs</a></li><li><a href="/intern-recruitment">Internships</a></li></ul></main>`;
+    const home = readFileSync(shellPath, "utf8").replace('<div id="root"></div>', `<div id="root">${homeBody}</div>`);
+    if (home !== shell) { writeFileSync(shellPath, home); }
+  }
   console.log(`prerender-core: wrote ${written} pages (${uniCount} universities${unis ? "" : ": database not read, skipped"}; ${jobCount} jobs); ${skipped.length} already existed`);
 } finally {
   await vite.close();
