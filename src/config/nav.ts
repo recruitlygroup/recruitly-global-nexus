@@ -10,7 +10,7 @@ import {
 export const EMPLOYER_DASHBOARD_URL = "https://dashboard.recruitlygroup.com";
 export const APOSTILLE_SEWA_URL = "https://apostillesewa.com";
 
-export interface NavItem { labelKey: string; descKey?: string; path: string; external?: boolean; icon?: LucideIcon }
+export interface NavItem { labelKey: string; /** Literal text that replaces t(labelKey) (used by per-country menus). */ label?: string; descKey?: string; path: string; external?: boolean; icon?: LucideIcon }
 
 // ── Items ────────────────────────────────────────────────────────────────────
 const SEEKER_ITEMS: NavItem[] = [
@@ -63,7 +63,7 @@ export interface Audience {
 }
 
 export const AUDIENCES: Audience[] = [
-  { id: "student",  labelKey: "pillar.student",  shortKey: "aud.student.s",  path: "/student-recruitment",  basePaths: ["/student-recruitment", "/study-abroad", "/universities", "/programs", "/cee", "/study-in-italy"] },
+  { id: "student",  labelKey: "pillar.student",  shortKey: "aud.student.s",  path: "/student-recruitment",  basePaths: ["/student-recruitment", "/study-abroad", "/universities", "/programs", "/cee", "/study-in-italy", "/study-in-india", "/study-in-georgia", "/study-in-austria", "/study-in-lithuania", "/study-in-slovakia", "/study-in-slovenia"] },
   { id: "manpower", labelKey: "pillar.manpower", shortKey: "aud.manpower.s", path: "/manpower-recruitment", basePaths: ["/manpower-recruitment", "/employers", "/why-recruitly", "/solutions", "/industries", "/roles", "/specializations", "/resources", "/career-center"] },
   { id: "intern",   labelKey: "pillar.intern",   shortKey: "aud.intern.s",   path: "/intern-recruitment",   basePaths: ["/intern-recruitment"] },
 ];
@@ -82,6 +82,8 @@ export const audienceFromPath = (pathname: string): { active: AudienceId | null;
 export interface NavSection {
   id: string;
   labelKey: string;
+  /** Literal text that replaces t(labelKey) (used by per-country menus). */
+  label?: string;
   /** First item is the section overview ("Why Recruitly" → /why-recruitly). */
   items: NavItem[];
   basePaths: string[];
@@ -192,9 +194,10 @@ const MARKETS_SECTION: NavSection = {
 };
 
 const ITALY_SECTION: NavSection = {
-  id: "italy", labelKey: "menu.italy", basePaths: ["/study-in-italy"],
+  id: "italy", labelKey: "menu.italy", basePaths: ["/study-in-italy", "/student-recruitment/italy"],
   items: [
     { labelKey: "menu.italyHub",          path: "/study-in-italy" },
+    { labelKey: "menu.italyRoadmap",      path: "/student-recruitment/italy" },
     { labelKey: "menu.italyDeadlines",    path: "/study-in-italy/deadlines" },
     { labelKey: "menu.italyScholarships", path: "/study-in-italy/scholarships" },
     { labelKey: "menu.italyUniversities", path: "/study-in-italy/universities" },
@@ -234,7 +237,6 @@ export const MENUS: Record<AudienceId, MenuDef> = {
       { type: "link", item: { labelKey: "menu.universities", path: "/universities" } },
       { type: "link", item: { labelKey: "menu.programs",     path: "/programs" } },
       { type: "link", item: { labelKey: "menu.wiseScore",    path: "/wisescore" } },
-      { type: "dropdown", section: ITALY_SECTION },
       { type: "dropdown", section: CEE_SECTION },
       { type: "link", item: { labelKey: "nav.blog",          path: "/blog" } },
     ],
@@ -314,3 +316,49 @@ const FLAT: NavItem[] = [
 /** Translation key for a known path (used by placeholder pages for their title). */
 export const findNavLabelKey = (path: string): string | undefined =>
   FLAT.find((i) => !i.external && i.path === path)?.labelKey;
+
+
+// ── Per-country study menus ──────────────────────────────────────────────────
+// A "Study in <Country>" dropdown appears in the student menu only while the visitor is on that country's pages
+// (/student-recruitment/<slug> or /study-in-<slug>/...). Keep this list in step with STUDY_COUNTRIES.
+export const STUDY_COUNTRY_NAV: { slug: string; name: string; dbCountry: string }[] = [
+  { slug: "india", name: "India", dbCountry: "India" },
+  { slug: "georgia", name: "Georgia", dbCountry: "Georgia" },
+  { slug: "italy", name: "Italy", dbCountry: "Italy" },
+  { slug: "austria", name: "Austria", dbCountry: "Austria" },
+  { slug: "lithuania", name: "Lithuania", dbCountry: "Lithuania" },
+  { slug: "slovakia", name: "Slovakia", dbCountry: "Slovakia" },
+  { slug: "slovenia", name: "Slovenia", dbCountry: "Slovenia" },
+];
+
+export const countryFromPath = (pathname: string) => {
+  const m = pathname.match(/^\/(?:student-recruitment\/|study-in-)([a-z-]+)(?:\/|$)/);
+  return m ? STUDY_COUNTRY_NAV.find((c) => c.slug === m[1]) : undefined;
+};
+
+export const countrySection = (c: { slug: string; name: string; dbCountry: string }): NavSection => {
+  if (c.slug === "italy") return ITALY_SECTION;
+  const q = encodeURIComponent(c.dbCountry);
+  return {
+    id: `country-${c.slug}`, labelKey: "menu.italy", label: `Study in ${c.name}`,
+    basePaths: [`/study-in-${c.slug}`, `/student-recruitment/${c.slug}`],
+    items: [
+      { labelKey: "menu.italyHub", label: `${c.name} overview`, path: `/study-in-${c.slug}` },
+      { labelKey: "menu.italyRoadmap", label: "Step-by-step roadmap", path: `/student-recruitment/${c.slug}` },
+      { labelKey: "menu.universities", label: `Universities in ${c.name}`, path: `/universities?country=${q}` },
+      { labelKey: "menu.programs", label: `Programs in ${c.name}`, path: `/programs?country=${q}` },
+      { labelKey: "nav.blog", label: `${c.name} guides`, path: `/blog?country=${c.slug}` },
+      { labelKey: "menu.wiseScore", path: "/wisescore" },
+    ],
+  };
+};
+
+/** Menu entries for the current page: the student menu gains the country dropdown on country pages. */
+export const entriesForPath = (menuId: AudienceId, pathname: string): MenuEntry[] => {
+  const base = MENUS[menuId].entries;
+  const c = menuId === "student" ? countryFromPath(pathname) : undefined;
+  if (!c) return base;
+  const at = base.findIndex((e) => e.type === "dropdown");
+  const entry: MenuEntry = { type: "dropdown", section: countrySection(c) };
+  return at < 0 ? [...base, entry] : [...base.slice(0, at), entry, ...base.slice(at)];
+};
