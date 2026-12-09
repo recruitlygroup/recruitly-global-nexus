@@ -5,9 +5,9 @@ import { ExternalLink, ShieldAlert } from "lucide-react";
 import PageHero from "@/components/PageHero";
 import { useSEO } from "@/hooks/useSEO";
 import { SITE } from "@/config/site";
-import { COUNTRY_INTEL } from "@/data/countryIntel/georgia";
+import { COUNTRY_INTEL } from "@/data/countryIntel";
 import type { CountryIntel, IntelUniversity } from "@/data/countryIntel/types";
-import { BADGE, intakeStatus, mdText } from "@/lib/countryIntelStatus";
+import { BADGE, intakeStatus, repeatsText, whenText } from "@/lib/countryIntelStatus";
 import NotFound from "../NotFound";
 
 const fmt = (d: string) => new Date(d).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" });
@@ -30,7 +30,7 @@ export const CountryDeadlines = ({ slug }: { slug: string }) => {
   useSEO({ title: `${c?.name ?? "Country"} Admission Deadlines and Intakes`, description: c ? `Intake windows, deadlines and application fees for universities in ${c.name}, checked against official university pages.` : "Deadlines", canonicalUrl: `${SITE.url}${base(slug)}/deadlines`, noIndex: !c });
   if (!c) return <NotFound />;
   const rows = c.universities.flatMap((u) => u.intakes.map((w) => ({ u, w, s: intakeStatus(w, now) })));
-  const order = { "closing-soon": 0, open: 1, upcoming: 2, rolling: 3, unknown: 4 } as const;
+  const order = { "closing-soon": 0, open: 1, upcoming: 2, rolling: 3, unknown: 4, closed: 5 } as const;
   rows.sort((a, b) => order[a.s.status] - order[b.s.status] || (a.s.deadline?.getTime() ?? 9e15) - (b.s.deadline?.getTime() ?? 9e15));
   const none = c.universities.filter((u) => u.intakes.length === 0);
   return (
@@ -43,11 +43,11 @@ export const CountryDeadlines = ({ slug }: { slug: string }) => {
           <tbody>{rows.map(({ u, w, s }) => (<tr key={u.slug + w.label} className="border-t border-border align-top">
             <td className="p-3"><Link to={`${base(slug)}/universities/${u.slug}`} className="font-semibold text-primary underline">{u.name}</Link><p className="text-xs text-muted-foreground">{u.type} university, {u.city}</p></td>
             <td className="p-3">{w.label}</td>
-            <td className="p-3">{w.kind === "window" ? `${mdText(w.opens)} to ${mdText(w.deadline)}` : w.kind === "deadline" ? `Deadline ${mdText(w.deadline)}` : "No fixed date"}<span className="block text-xs text-muted-foreground">Repeats each year</span></td>
+            <td className="p-3">{whenText(w)}<span className="block text-xs text-muted-foreground">{repeatsText(w)}</span></td>
             <td className="p-3"><span className={`inline-block rounded px-2 py-0.5 text-xs font-semibold ${BADGE[s.status]}`}>{s.label}</span></td>
             <td className="p-3">{u.applicationFee ?? "Not published"}</td></tr>))}</tbody></table></div>
         {none.length > 0 && <p className="text-sm text-muted-foreground">Not listed because we have not verified their dates yet: {none.map((u) => u.name).join(", ")}. <Link to="/contact" className="font-semibold text-primary underline">Ask a counsellor</Link>.</p>}
-        <p className="text-sm text-muted-foreground">The dates repeat every year as the universities publish them without a year, so the status above is worked out from today's date. Rolling means the university takes applications without a fixed cut-off.</p>
+        <p className="text-sm text-muted-foreground">Where a university publishes dates without a year they repeat every year, and the status above is worked out from today's date. Rolling means no fixed cut-off. "Specific intake" rows are for the intake named in the row.</p>
         <Disclaimer />
       </div></section>
     </div>
@@ -92,7 +92,7 @@ export const CountryUniversityPage = ({ slug }: { slug: string }) => {
           <h2 className="text-2xl">Intakes and deadlines</h2>
           {u.intakes.length === 0 ? <p className="text-muted-foreground">We have not verified this university's dates from an official page yet, so we publish none.</p> :
             <ul className="space-y-3">{u.intakes.map((w) => { const s = intakeStatus(w, now); return (<li key={w.label} className="rounded-lg border border-border bg-card p-4">
-              <p className="font-semibold">{w.label}: {w.kind === "window" ? `${mdText(w.opens)} to ${mdText(w.deadline)}` : w.kind === "deadline" ? `deadline ${mdText(w.deadline)}` : "no fixed deadline"}</p>
+              <p className="font-semibold">{w.label}: {whenText(w)}</p>
               <span className={`mt-1 inline-block rounded px-2 py-0.5 text-xs font-semibold ${BADGE[s.status]}`}>{s.label}</span>
               {w.note && <p className="mt-2 text-sm text-muted-foreground">{w.note}</p>}
               <p className="mt-1 text-xs"><a href={w.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">Official source</a></p></li>); })}</ul>}
