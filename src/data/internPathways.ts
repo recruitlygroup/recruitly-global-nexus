@@ -149,10 +149,12 @@ export const INTERN_PATHWAYS: InternCountry[] = [
       points: [
         "The Training visa (subclass 407) is granted for the duration of the approved training, generally up to two years.",
         "The host applies to be an approved temporary activities sponsor. An approved sponsorship lasts up to five years.",
+        "Since 11 March 2026 the sponsorship and the nomination must both be approved before a visa application can be lodged.",
+        "From 12 November 2026 applicants must be outside Australia when they apply and when the visa is granted.",
         "The sponsor then nominates you with a detailed training plan covering objectives, content, duration and who trains you.",
         "The Department of Home Affairs decides every application. We prepare the file and do not promise approval.",
       ],
-      footnote: "Visa and nomination fees and processing time: " + TBC.toLowerCase() + ". The Department of Home Affairs publishes the current figures.",
+      footnote: "Plan well ahead. Migration advisers report that nomination takes months and that, in August 2026, the visa stage alone was 50% decided within 11 months and 90% within 18 months. The Department of Home Affairs publishes current processing times.",
     },
     fees: [
       {
@@ -160,8 +162,9 @@ export const INTERN_PATHWAYS: InternCountry[] = [
         intro: "Official costs are set by the authorities. Anything else is listed in writing before you accept an offer.",
         columns: ["Item", "Amount", "Status"],
         rows: [
-          ["Visa application charge", TBC, "Set by the Department of Home Affairs"],
-          ["Sponsorship and nomination fees", TBC, "Usually paid by the host; confirmed in writing"],
+          ["Visa application charge (main applicant)", "AUD 535", "2026-27 charge as reported from Home Affairs pricing data; confirm before lodging"],
+          ["Sponsorship application (host)", "About AUD 420", "Reported figure; usually paid by the host"],
+          ["Nomination (host, per trainee)", "About AUD 170", "Reported figure; usually paid by the host"],
           ["Airfare, insurance and personal expenses", TBC, "Vary by traveller"],
         ],
       },
@@ -174,12 +177,16 @@ export const INTERN_PATHWAYS: InternCountry[] = [
       { q: "Is there an open Australian placement I can join now?", a: "Not yet confirmed. The host has to be an approved sponsor with a training plan, and we have no confirmed host or intake dates to list." },
       { q: "Is the Training visa the same as the Working Holiday visa?", a: "No. The Working Holiday and Work and Holiday visas are for citizens of eligible countries and are not an internship route. The Training visa needs an approved sponsor and a training plan." },
       { q: "How long can I stay?", a: "The visa is granted for the length of the approved training, generally up to two years." },
+      { q: "How long does the process take?", a: "Long. The host's sponsorship and the nomination must be approved first, and the visa can only be lodged after that. Migration advisers report nomination taking months and the visa stage taking up to 18 months for most applicants, so do not plan around a short timeline." },
+      { q: "Can I apply from inside Australia?", a: "Not from 12 November 2026. Applicants must be outside Australia when they apply and when the visa is granted." },
       { q: "Can I just do work experience instead of training?", a: "The main purpose of the visa must be training. A plan that looks like ordinary employment can be refused." },
       { q: "Can you guarantee the visa?", a: "No. The Department of Home Affairs decides every application." },
     ],
     sources: [
       { label: "Department of Home Affairs: Training visa (subclass 407)", url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/training-407" },
       { label: "Department of Home Affairs: occupational training types", url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/training-407/occupational-training-types" },
+      { label: "Fragomen: stricter application requirements for the Training visa", url: "https://www.fragomen.com/insights/australia-stricter-application-requirements-introduced-for-training-visa.html" },
+      { label: "WIDEN Migration: Training (407) visa charges 2026-27", url: "https://www.widen.com.au/visa-fees/407/" },
       { label: "Australian National University: Training visa (subclass 407) for applicants", url: "https://services.anu.edu.au/human-resources/recruit/training-visa-subclass-407-and-temporary-activity-visa-subclass-408/visa-applicants-training-visa-subclass-407" },
     ],
   },
@@ -212,13 +219,13 @@ export const INTERN_PATHWAYS: InternCountry[] = [
     terms: {
       heading: "Pay, duration and conditions",
       rows: [
-        { label: "Duration", value: "Up to 1 year for a paid internship", note: "Under the Designated Activities route a paid internship is limited to one year and to no longer than half of the total study period at the university. This is described by a Japanese immigration law firm, so we confirm it against the Immigration Services Agency for each case." },
+        { label: "Duration", value: "Up to 1 year for a paid internship", note: "Under the Designated Activities route (Notification No. 9) a paid internship is limited to one year and to no longer than half of the total study period at the university. Unpaid internships of more than 90 days fall under Cultural Activities, and unpaid stays of up to 90 days under Temporary Visitor." },
         { label: "Allowance or wage", value: TBC },
         { label: "Accommodation and meals", value: TBC },
         { label: "Host employers", value: TBC },
         { label: "Intake dates", value: TBC },
       ],
-      footnote: "Where no academic credit is granted, an internship can instead fall under a different category such as the summer-job type of Designated Activities, so the exact route is decided case by case.",
+      footnote: "Where the internship is not part of the university's credit-earning curriculum, it generally falls under the summer-job type of Designated Activities instead, so the exact route is decided case by case.",
     },
     candidate: {
       heading: "Who can apply",
@@ -235,7 +242,7 @@ export const INTERN_PATHWAYS: InternCountry[] = [
       points: [
         "A foreign national must hold a status of residence that matches the purpose of the internship before starting it.",
         "The three main categories are Designated Activities, Cultural Activities and Temporary Visitor (short stay). Which one applies depends on pay and duration.",
-        "The host applies for a Certificate of Eligibility in Japan, normally with the university agreement attached.",
+        "The host (or the university) applies for a Certificate of Eligibility at the regional immigration bureau, with the internship agreement, proof of enrolment and university approval attached. The visa is then issued on that certificate.",
         "The Immigration Services Agency decides every application. We prepare the file and do not promise approval.",
       ],
       footnote: "Visa fee and processing time: " + TBC.toLowerCase() + ". Check the Japanese embassy that serves you for current figures.",
@@ -264,6 +271,8 @@ export const INTERN_PATHWAYS: InternCountry[] = [
     ],
     sources: [
       { label: "Ministry of Foreign Affairs of Japan: long-stay visas", url: "https://www.mofa.go.jp/j_info/visit/visa/long/index.html" },
+      { label: "Study in Japan (Japanese government): internships", url: "https://www.studyinjapan.go.jp/en/work-in-japan/internships/index.html" },
+      { label: "Embassy of Japan in Germany: internships and visas", url: "https://www.de.emb-japan.go.jp/files/100875033.pdf" },
       { label: "ACROSEED Immigration Lawyer's Office: internship visa requirements in Japan", url: "https://hr.visajapan.jp/qa/q_intern5.html" },
       { label: "ACROSEED Immigration Lawyer's Office: international internships and visa Q&A", url: "https://hr.visajapan.jp/qa/q_intern8.html" },
     ],
@@ -298,7 +307,7 @@ export const INTERN_PATHWAYS: InternCountry[] = [
       heading: "Pay, duration and conditions",
       rows: [
         { label: "Duration", value: "Up to 1 year", note: "The visa cannot be extended inside India. You must leave before it expires." },
-        { label: "Allowance or wage", value: TBC, note: "Some Indian consulates state a minimum remuneration for interns at companies. Earnings are subject to Indian income tax. We confirm the current rule with the consulate before any offer." },
+        { label: "Allowance or wage", value: "Minimum applies at companies", note: "Indian missions state a minimum remuneration for interns at a company, and the figure differs by mission: INR 3.6 lakh a year on some pages and INR 7.8 lakh a year on others. There is no minimum for internships at educational institutions, NGOs and foreign missions. Earnings are subject to Indian income tax. We confirm the figure with your mission before any offer." },
         { label: "Accommodation and meals", value: TBC },
         { label: "Host employers", value: TBC },
         { label: "Intake dates", value: TBC },
@@ -346,6 +355,7 @@ export const INTERN_PATHWAYS: InternCountry[] = [
       { q: "Is there an open India placement I can join now?", a: "Not yet confirmed. We have no verified host list or intake dates for India, so we take enquiries and tell you when a placement is confirmed." },
       { q: "Can I extend the Intern visa or switch to a work visa in India?", a: "No. It cannot be extended in India or converted into another visa. You would have to leave and apply again for a different visa category." },
       { q: "Can I take a job with the same company after the internship?", a: "Not straight after. Interns cannot take up employment in India immediately after completing the internship programme." },
+      { q: "Does the intern have to be paid?", a: "For an internship at a company, Indian missions require a minimum remuneration, and the stated figure differs by mission (INR 3.6 lakh or INR 7.8 lakh a year). Internships at educational institutions and NGOs have no minimum. Check the figure with the mission that serves you." },
       { q: "Are all sectors open?", a: "No. Some strategic sectors are excluded, and NGO internships need extra clearance." },
       { q: "Can you guarantee the visa?", a: "No. Indian authorities decide every application." },
     ],
@@ -353,6 +363,8 @@ export const INTERN_PATHWAYS: InternCountry[] = [
       { label: "Embassy of India, Netherlands: Intern visa", url: "https://www.indianembassynetherlands.gov.in/page/intern-visa/" },
       { label: "Consulate General of India, San Francisco: internship visas", url: "https://www.cgisf.gov.in/page/internship-visas/" },
       { label: "High Commission of India, Kuala Lumpur: Intern visa", url: "https://www.hcikl.gov.in/home/Visa-Consular/VISA-Information-Visa-Services/Intern-Visa" },
+      { label: "Embassy of India, Brussels: Intern visa checklist", url: "https://www.indianembassybrussels.gov.in/pdf/Checkct%20list%20for%20Student%20(Intern%20Visa).pdf" },
+      { label: "Consulate General of India, Milan: visa fees and intern rules", url: "https://cgimilan.gov.in/page/v-fee" },
       { label: "Consulate General of India, Shanghai: Intern visa", url: "https://www.cgishanghai.gov.in/InternVisa" },
     ],
   },
