@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, X, Send, Loader2, CheckCircle2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import { supabase } from "@/integrations/supabase/client";
+import { submitIntentLead } from "@/lib/hiringSubmit";
 
 type Step = "idle" | "open" | "submitting" | "done";
 
@@ -18,13 +18,8 @@ const MessageWidget = () => {
     if (!message.trim()) { setError("Please enter a message."); return; }
     setError(""); setStep("submitting");
     try {
-      await supabase.from("intent_leads").insert([{
-        full_name: name.trim() || null,
-        email: contact.includes("@") ? contact.trim() : null,
-        intent_query: message.trim().substring(0, 500),
-        route: "DirectMessage", confidence_score: 1, detected_keywords: [],
-        metadata: { source: "message_widget", contact },
-      }]);
+      const res = await submitIntentLead({ source: "message_widget", fullName: name.trim(), contact: contact.trim(), message: message.trim() });
+      if (!res.ok) throw new Error(res.error);
       setStep("done");
     } catch {
       setError("Something went wrong. Please try WhatsApp instead.");

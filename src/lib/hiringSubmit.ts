@@ -42,3 +42,23 @@ export async function emailHiringRequest(subject: string, fromName: string, fiel
     return res.ok && json?.success !== false;
   } catch { return false; }
 }
+
+/** Sign-ups and short messages that land in intent_leads (Italy deadline alerts, site message widget), via submit-intent-lead. */
+export async function submitIntentLead(body: Record<string, unknown>): Promise<{ ok: boolean; error: string }> {
+  const { data, error } = await supabase.functions.invoke("submit-intent-lead", { body });
+  if (!error && !data?.error) return { ok: true, error: "" };
+  const ctx = (error as { context?: Response } | null)?.context;
+  let message: string = data?.error ?? "";
+  if (ctx && typeof ctx.clone === "function") { try { message = (await ctx.clone().json())?.error || message; } catch { /* no JSON body */ } }
+  return { ok: false, error: message || "We could not save your request right now. Please try again, or message us on WhatsApp." };
+}
+
+/** Candidate job application (/jobs Apply form), saved by submit-job-application. Returns the tracking code. */
+export async function submitJobApplication(body: Record<string, unknown>): Promise<{ ok: boolean; error: string; trackingCode: string }> {
+  const { data, error } = await supabase.functions.invoke("submit-job-application", { body });
+  if (!error && data?.success && data?.trackingCode) return { ok: true, error: "", trackingCode: String(data.trackingCode) };
+  const ctx = (error as { context?: Response } | null)?.context;
+  let message: string = data?.error ?? "";
+  if (ctx && typeof ctx.clone === "function") { try { message = (await ctx.clone().json())?.error || message; } catch { /* no JSON body */ } }
+  return { ok: false, error: message || "We could not save your application. Please try again or message us on WhatsApp.", trackingCode: "" };
+}

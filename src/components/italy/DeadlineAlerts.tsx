@@ -1,8 +1,8 @@
-// "Get deadline alerts" signup: gives students a reason to come back. Stored in intent_leads (anonymous insert is allowed by RLS).
+// "Get deadline alerts" signup: gives students a reason to come back. Saved by the submit-intent-lead edge function (intent_leads is closed to direct anonymous inserts).
 import { useState } from "react";
 import { Link } from "react-router-dom";
 import { Bell, CheckCircle2, Loader2 } from "lucide-react";
-import { supabase } from "@/integrations/supabase/client";
+import { submitIntentLead } from "@/lib/hiringSubmit";
 import { track } from "@/lib/track";
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -21,13 +21,9 @@ const DeadlineAlerts = ({ placement }: { placement: string }) => {
     if (!consent) return setErr("Please tick the box so we may send you alerts.");
     if (hp) { setDone(true); return; }
     setBusy(true);
-    const { error } = await supabase.from("intent_leads").insert([{
-      full_name: "Italy alerts subscriber", email: email.trim(), phone: phone.trim() || null, route: "B2C_Student", confidence_score: 1,
-      intent_query: `Italy deadline alerts: ${levels.join(" + ")}`, detected_keywords: ["italy", "deadline-alerts", ...levels],
-      metadata: { source: "italy-deadline-alerts", placement, levels, consent_to_contact: true, consent_at: new Date().toISOString() },
-    }]);
+    const res = await submitIntentLead({ source: "italy-deadline-alerts", email: email.trim(), phone: phone.trim(), levels, placement, consent: true, honeypot: hp });
     setBusy(false);
-    if (error) return setErr("We could not save your signup. Please try again in a moment.");
+    if (!res.ok) return setErr(res.error);
     track("generate_lead", { market: "italy_alerts", placement, levels: levels.join(",") });
     setDone(true);
   };
