@@ -359,6 +359,105 @@ export const INTERN_PROGRAMS: InternCountry[] = [
     ],
   },
 
+  /* ───────────────────────── New Zealand ───────────────────────── */
+  {
+    slug: "new-zealand",
+    name: "New Zealand",
+    flag: "🇳🇿",
+    status: "enquire",
+    statusLabel: "Enquire",
+    card: {
+      category: "Study-linked internship · up to 6 months",
+      summary: "Practical work placements for students whose course requires them, under the New Zealand Student and Trainee Work Visa.",
+      highlights: ["Visa stay of up to 6 months", "Paid placements must meet NZ minimum wage", "Hosts, fees and intakes to be confirmed"],
+    },
+    eyebrow: "Pathway page · programme details in preparation",
+    title: "Internship in New Zealand for hospitality students",
+    subtitle: "New Zealand allows overseas students to do practical work experience that their own course requires. This page explains the visa route and pay rules. We have no confirmed host list, fee or intake dates for it yet, so those are marked to be confirmed.",
+    metaDescription: "Internship in New Zealand for overseas students: the Student and Trainee Work Visa, 6-month limit, minimum wage rules and what must be confirmed before you apply.",
+    lastReviewed: "9 December 2026",
+    heroNote: "No fee is charged until a written offer is confirmed",
+    overview: [
+      "New Zealand has no general internship visa. An overseas student who needs practical work experience as part of their study or training can apply for a Student and Trainee Work Visa, and the experience must be directly related to the course.",
+      "That makes this a study-linked route. It is not open to anyone who only wants work experience, and it depends on your institution confirming that the placement is a course requirement.",
+    ],
+    keyFacts: [
+      { label: "Visa", value: "Student and Trainee Work Visa" },
+      { label: "Maximum stay", value: "Up to 6 months for student practical training" },
+      { label: "Pay if paid", value: "At least NZD 23.95 per hour (adult minimum)" },
+      { label: "Hosts, fees, intakes", value: TBC },
+    ],
+    terms: {
+      heading: "Pay, duration and conditions",
+      rows: [
+        { label: "Duration", value: "Up to 6 months", note: "This is the visa limit for a student doing practical training. The length of your placement is set by your course and the host." },
+        { label: "Paid internship", value: "At least the minimum wage", note: "A paid internship needs a written fixed-term employment agreement. The adult minimum wage is NZD 23.95 per hour from 1 April 2026. A lower training or starting-out rate of NZD 19.16 applies only to eligible workers." },
+        { label: "Unpaid internship", value: "Not treated as employment", note: "Volunteers and unpaid interns are not covered by employment law. Whether an unpaid placement is allowed on your visa, and whether it is fair, is checked case by case." },
+        { label: "Accommodation and meals", value: TBC },
+        { label: "Host employers", value: TBC },
+        { label: "Intake dates", value: TBC },
+      ],
+      footnote: "If an employer deducts accommodation or meals from pay, the deduction and the minimum wage rules apply. We never accept an arrangement that breaks them.",
+    },
+    candidate: {
+      heading: "Who can apply",
+      points: [
+        "A student whose home course makes practical work experience a requirement. Your institution must be able to confirm this in writing.",
+        "The work must be directly related to your study. A hospitality student is placed in a hospitality role, not in unrelated work.",
+        "A written offer of practical work experience from the New Zealand host.",
+        "Enough money to live on during the stay, or an acceptable sponsor.",
+        "Health and character requirements, as for any New Zealand visa.",
+        "Age, English level and other partner conditions: " + TBC.toLowerCase() + ".",
+      ],
+    },
+    visa: {
+      heading: "Visa and immigration",
+      points: [
+        "The Student and Trainee Work Visa lets a student stay for up to 6 months to do practical work experience that completes a study or training requirement.",
+        "The host or education provider supports the application with a written employment agreement or letter of offer, and the work must be relevant to the student's study.",
+        "The visa is for students whose course requires the placement. It is a different route from the Working Holiday Visa, which is limited to citizens of eligible countries.",
+        "Immigration New Zealand decides every application. We prepare the file and do not promise approval.",
+      ],
+      footnote: "Visa fee and processing time: " + TBC.toLowerCase() + ". Immigration New Zealand publishes the current figures.",
+    },
+    fees: [
+      {
+        heading: "Costs",
+        intro: "We have no partner fee schedule for New Zealand, so nothing is advertised here. Costs are listed in writing before you accept an offer.",
+        columns: ["Item", "Amount", "Status"],
+        rows: [
+          ["Recruitly or partner programme fee", TBC, "Not yet set"],
+          ["Visa application fee", TBC, "Set by Immigration New Zealand"],
+          ["Airfare, insurance and personal expenses", TBC, "Vary by traveller"],
+        ],
+      },
+    ],
+    documents: {
+      heading: "Documents you will need",
+      items: ["Valid passport", "Letter from your institution confirming the placement is a course requirement", "Academic transcripts", "Written offer or employment agreement from the New Zealand host", "Proof of funds or a sponsor", "Medical and police certificates if asked", "CV and English evidence"],
+    },
+    process: [
+      { t: "Check your course", b: "Send us your course outline. We check whether practical work experience is a requirement and can be confirmed by your institution." },
+      { t: "Host match", b: "When a confirmed New Zealand host is available for your field, we put you forward for interview." },
+      { t: "Offer and costs in writing", b: "You receive the offer, the pay terms and every cost before you commit." },
+      { t: "Visa and travel", b: "We guide the visa file and travel. Immigration New Zealand decides the visa." },
+    ],
+    videos: [],
+    faqs: [
+      { q: "Is there an open New Zealand internship I can join now?", a: "Not yet confirmed. We have no verified host list or intake dates for New Zealand, so we take enquiries and tell you when a placement is confirmed." },
+      { q: "How long can I stay?", a: "The Student and Trainee Work Visa allows up to 6 months for a student doing practical training." },
+      { q: "Do I need to be paid?", a: "A paid internship must meet at least the minimum wage, which is NZD 23.95 per hour from 1 April 2026, with a written fixed-term agreement. Unpaid interns are not employees, and whether an unpaid placement suits your visa is checked case by case." },
+      { q: "Can I come as a graduate?", a: "The visa route is for students whose study or training requires the placement. A graduate would need a different route, so ask us before you pay anything." },
+      { q: "Can you guarantee the visa?", a: "No. Immigration New Zealand decides every application." },
+    ],
+    sources: [
+      { label: "Immigration New Zealand: Student and Trainee Work Visa", url: "https://www.immigration.govt.nz/new-zealand-visas/apply-for-a-visa/visa-factsheet/student-and-trainee-work-visa" },
+      { label: "Immigration New Zealand: visas for working in New Zealand", url: "https://immigration.govt.nz/work/visas-for-working-in-new-zealand" },
+      { label: "Employment New Zealand: volunteers, internships and studentships", url: "https://www.employment.govt.nz/starting-employment/types-of-worker/volunteers-internships-and-studentships" },
+      { label: "Employment New Zealand: minimum wage from 1 April 2026", url: "https://www.employment.govt.nz/news-and-updates/minimum-wage-is-increasing-on-1-april-2026" },
+    ],
+  },
+
   /* ───────────────────────── USA ───────────────────────── */
   {
     slug: "usa",
