@@ -20,7 +20,7 @@ const Notices = ({ c }: { c: CountryIntel }) => (
       <p className="mt-2 text-xs"><a href={n.sourceUrl} target="_blank" rel="noopener noreferrer" className="underline">Source: {n.sourceLabel}</a></p>
     </div>))}</>
 );
-const Disclaimer = () => <p className="rounded-md border border-border bg-secondary/50 p-4 text-sm text-muted-foreground">Compiled from the universities' own pages. Only facts we could read there are shown; anything a university does not publish is marked as not published. This is general information, not immigration or legal advice. Recruitly Group charges NPR 0 for counselling and seat booking.</p>;
+const Disclaimer = () => <p className="rounded-md border border-border bg-secondary/50 p-4 text-sm text-muted-foreground">Compiled from the universities' own pages. Only facts we could read there are shown; where a university has not yet published a figure, we show the latest confirmed 2026/27 figure or say who to ask, and update it when the university does. This is general information, not immigration or legal advice. Recruitly Group charges NPR 0 for counselling and seat booking.</p>;
 
 const useIntel = (slug: string) => COUNTRY_INTEL[slug];
 const base = (slug: string) => `/study-in-${slug}`;
@@ -45,7 +45,7 @@ export const CountryDeadlines = ({ slug }: { slug: string }) => {
             <td className="p-3">{w.label}</td>
             <td className="p-3">{whenText(w)}<span className="block text-xs text-muted-foreground">{repeatsText(w)}</span></td>
             <td className="p-3"><span className={`inline-block rounded px-2 py-0.5 text-xs font-semibold ${BADGE[s.status]}`}>{s.label}</span></td>
-            <td className="p-3">{u.applicationFee ?? "Not published"}</td></tr>))}</tbody></table></div>
+            <td className="p-3">{u.applicationFee ?? "Ask your counsellor"}</td></tr>))}</tbody></table></div>
         {none.length > 0 && <p className="text-sm text-muted-foreground">Not listed because we have not verified their dates yet: {none.map((u) => u.name).join(", ")}. <Link to="/contact" className="font-semibold text-primary underline">Ask a counsellor</Link>.</p>}
         <p className="text-sm text-muted-foreground">Where a university publishes dates without a year they repeat every year, and the status above is worked out from today's date. Rolling means no fixed cut-off. "Specific intake" rows are for the intake named in the row.</p>
         <Disclaimer />
@@ -67,7 +67,7 @@ export const CountryUniversities = ({ slug }: { slug: string }) => {
           <Link to={`${base(slug)}/universities/${u.slug}`} className="text-lg font-bold text-primary underline">{u.name}</Link>
           <p className="text-sm text-muted-foreground">{u.type} university, {u.city}</p>
           <p className="mt-2 text-sm">{u.programs.join(", ")}</p>
-          <p className="mt-1 text-sm text-muted-foreground">Application fee: {u.applicationFee ?? "not published"}{u.verified === "unverified" ? ". Dates not yet verified." : ""}</p></li>))}</ul>
+          <p className="mt-1 text-sm text-muted-foreground">Application fee: {u.applicationFee ?? "ask your counsellor"}{u.verified === "unverified" ? ". Dates not yet verified." : ""}</p></li>))}</ul>
         <Disclaimer />
       </div></section>
     </div>
@@ -75,7 +75,7 @@ export const CountryUniversities = ({ slug }: { slug: string }) => {
 };
 
 const Row = ({ k, v, note }: { k: string; v: string | null; note?: string }) => (
-  <div className="border-t border-border py-3"><dt className="text-sm font-semibold text-primary">{k}</dt><dd className="mt-1">{v ?? <span className="text-muted-foreground">Not published</span>}{note && <span className="mt-1 block text-sm text-muted-foreground">{note}</span>}</dd></div>
+  <div className="border-t border-border py-3"><dt className="text-sm font-semibold text-primary">{k}</dt><dd className="mt-1">{v ?? <span className="text-muted-foreground">Ask your counsellor</span>}{note && <span className="mt-1 block text-sm text-muted-foreground">{note}</span>}</dd></div>
 );
 
 export const CountryUniversityPage = ({ slug }: { slug: string }) => {
