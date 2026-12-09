@@ -1,0 +1,359 @@
+// Pathway pages: Cyprus, Australia, Japan, India. These explain the official visa route and rules only.
+// We hold no confirmed host list, allowance or intake dates for them, so those are marked "To be confirmed".
+import type { InternCountry } from "./internCountries";
+
+const TBC = "To be confirmed";
+
+const pathwayProcess = [
+  { t: "Check eligibility", b: "Message a counsellor with your course, year and experience. We check them against the visa route and the partner's conditions." },
+  { t: "Host match", b: "When a confirmed host is available for your field, we put you forward for interview. Until then we take enquiries only." },
+  { t: "Offer and costs in writing", b: "You receive the written offer, the pay terms and every cost before you commit." },
+  { t: "Visa and travel", b: "We guide the visa file and travel. The immigration authority decides the visa, and we do not promise approval." },
+];
+
+const base = { status: "enquire" as const, statusLabel: "Enquire", heroNote: "Zero placement fee to students", lastReviewed: "9 December 2026", videos: [], process: pathwayProcess };
+
+export const INTERN_PATHWAYS: InternCountry[] = [
+  /* ───────────────────────── Cyprus ───────────────────────── */
+  {
+    ...base,
+    slug: "cyprus",
+    name: "Cyprus",
+    flag: "🇨🇾",
+    card: {
+      category: "European hospitality traineeship",
+      summary: "Cyprus admits non-EU students and recent graduates for traineeships under an EU directive. Hosts and 2027 season dates are to be confirmed.",
+      highlights: ["Open to current students and graduates of up to 2 years", "Host must cover subsistence and accommodation responsibility", "Hosts and intakes to be confirmed"],
+    },
+    eyebrow: "Pathway page · programme details in preparation",
+    title: "Traineeship in Cyprus for hospitality students",
+    subtitle: "Cyprus allows non-EU students and recent graduates to complete a training programme there. This page explains the route. We have no confirmed host list, allowance or season dates yet, so those are marked to be confirmed.",
+    metaDescription: "Traineeship in Cyprus for non-EU students and graduates: who is eligible, the host's responsibilities, how the entry permit works and what is still to be confirmed.",
+    overview: [
+      "Cyprus applies EU Directive 2016/801 to training programmes longer than 90 days. A non-EU national who is studying for a higher education degree, or who graduated no more than two years ago, can be admitted for a traineeship.",
+      "The application is made through the host and the Civil Registry and Migration Department, and it cannot be made from inside Cyprus on a tourist visa. We are preparing hotel placements for the 2027 season and will list them here only when they are confirmed.",
+    ],
+    keyFacts: [
+      { label: "Who", value: "Students, or graduates of up to 2 years" },
+      { label: "Route", value: "Trainee entry and residence permit (EU Directive 2016/801)" },
+      { label: "Apply from", value: "Outside Cyprus, or on a valid residence permit" },
+      { label: "Hosts and 2027 dates", value: TBC },
+    ],
+    terms: {
+      heading: "Pay, duration and conditions",
+      rows: [
+        { label: "Duration", value: TBC, note: "The permit is for the length of the training programme. Seasonal hotel placements are planned, and the length is agreed with the host." },
+        { label: "Allowance or wage", value: TBC, note: "Paid placements need the host to apply for permission to employ. Unpaid traineeships follow a separate permit procedure. We confirm which applies before you accept." },
+        { label: "Accommodation and meals", value: TBC },
+        { label: "Host employers", value: TBC },
+        { label: "Season dates", value: TBC },
+      ],
+      footnote: "The host must show that it accepts responsibility for the trainee's subsistence and accommodation during the stay, and that the trainee has enough resources to cover training costs.",
+    },
+    candidate: {
+      heading: "Who can apply",
+      points: [
+        "A student enrolled in a higher education degree outside the EU, or a graduate of up to 2 years.",
+        "A training agreement with a Cyprus host that sets out the programme.",
+        "Proof of enough money for living costs, as the authorities require.",
+        "Health insurance and a clean police record.",
+        "Age, English level and partner conditions: " + TBC.toLowerCase() + ".",
+      ],
+    },
+    visa: {
+      heading: "Visa and immigration",
+      points: [
+        "Training programmes longer than 90 days follow the EU trainee rules, which Cyprus transposed into national law.",
+        "A traineeship application is submitted and examined either while you are outside Cyprus or while you hold a valid residence permit. It cannot be submitted if you are in Cyprus on a tourist or visitor visa.",
+        "The host takes responsibility for your subsistence and accommodation during the stay.",
+        "The Civil Registry and Migration Department decides every application. We prepare the file and do not promise approval.",
+      ],
+      footnote: "Permit fees and processing time: " + TBC.toLowerCase() + ". Check the Civil Registry and Migration Department for current figures.",
+    },
+    fees: [
+      {
+        heading: "Costs",
+        intro: "Official costs are set by the authorities. Anything else is listed in writing before you accept an offer.",
+        columns: ["Item", "Amount", "Status"],
+        rows: [
+          ["Visa or entry permit and residence permit", TBC, "Set by the Cyprus authorities"],
+          ["Airfare, insurance and personal expenses", TBC, "Vary by traveller"],
+        ],
+      },
+    ],
+    documents: {
+      heading: "Documents you will need",
+      items: ["Valid passport", "Proof of enrolment or graduation certificate", "Signed training agreement with the host", "Proof of sufficient funds", "Health insurance", "Police certificate", "Medical certificate if required"],
+    },
+    faqs: [
+      { q: "Is there an open Cyprus placement I can join now?", a: "Not yet confirmed. We are preparing 2027 season hotel placements and will confirm hosts and dates before taking any commitment from you." },
+      { q: "Can graduates apply?", a: "Yes, under the EU trainee rules a graduate of up to two years can be admitted, as long as the training programme and host meet the requirements." },
+      { q: "Can I arrive as a tourist and sort the permit out there?", a: "No. A traineeship application cannot be submitted by someone who is in Cyprus on a tourist or visitor visa." },
+      { q: "Is the traineeship paid?", a: TBC + ". Paid and unpaid placements follow different permit procedures, and we confirm which applies in writing before you accept." },
+      { q: "Can you guarantee the visa?", a: "No. The Cyprus authorities decide every application." },
+    ],
+    sources: [
+      { label: "EU Immigration Portal: trainee in Cyprus", url: "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/trainee-cyprus_en" },
+      { label: "Civil Registry and Migration Department: training programme for third-country nationals", url: "https://moi.gov.cy/moi/CRMD/crmd.nsf/All/84C79ED61731413BC2258920003CD9D3" },
+    ],
+  },
+
+  /* ───────────────────────── Australia ───────────────────────── */
+  {
+    ...base,
+    slug: "australia",
+    name: "Australia",
+    flag: "🇦🇺",
+    card: {
+      category: "Training visa placement",
+      summary: "Australia has no general internship visa. Structured workplace training can run under the Training visa (subclass 407) with an approved sponsor and a training plan.",
+      highlights: ["Subclass 407, stay up to 2 years", "Needs an approved sponsor and a written training plan", "Hosts and intakes to be confirmed"],
+    },
+    eyebrow: "Pathway page · programme details in preparation",
+    title: "Workplace training in Australia: the Training visa (subclass 407)",
+    subtitle: "Australia has no general internship visa. This page explains the Training visa route and what a host must prepare. We have no confirmed host list or intake dates yet, so those are marked to be confirmed.",
+    metaDescription: "Workplace training in Australia on the Training visa (subclass 407): sponsor and training plan requirements, stay length and what is still to be confirmed.",
+    overview: [
+      "The Training visa (subclass 407) lets a person stay in Australia for structured, workplace-based occupational training or professional development. It is not a general work visa, and the main purpose must be training.",
+      "The Australian host first becomes an approved temporary activities sponsor, then nominates the trainee with a written training plan. That makes this a host-led route. We take enquiries and will list placements here only when a host is confirmed.",
+    ],
+    keyFacts: [
+      { label: "Visa", value: "Training visa (subclass 407)" },
+      { label: "Maximum stay", value: "Up to 2 years, matching the approved training" },
+      { label: "Needed", value: "Approved sponsor, nomination and training plan" },
+      { label: "Hosts and intakes", value: TBC },
+    ],
+    terms: {
+      heading: "Pay, duration and conditions",
+      rows: [
+        { label: "Duration", value: "Up to 2 years", note: "The stay matches the training plan the Department of Home Affairs approves. Some state it should be a minimum of 30 hours a week with at least 70 per cent workplace-based, so check the current rules for your type of training." },
+        { label: "Allowance or wage", value: TBC },
+        { label: "Accommodation and meals", value: TBC },
+        { label: "Host employers", value: TBC },
+        { label: "Intake dates", value: TBC },
+      ],
+      footnote: "A training plan that describes work indistinguishable from ordinary employment is a common reason for refusal. We only support placements built around real training.",
+    },
+    candidate: {
+      heading: "Who can apply",
+      points: [
+        "Aged 18 or over when the visa decision is made.",
+        "Sponsored by an approved Australian temporary activities sponsor, with a current approved nomination where the sponsor is not a government agency.",
+        "A training plan that fits the type of occupational training: to meet registration or professional requirements, to improve skills in your occupation or field of study, or for capacity building overseas.",
+        "Health and character requirements, as for any Australian visa.",
+        "Age range, English level and partner conditions: " + TBC.toLowerCase() + ".",
+      ],
+    },
+    visa: {
+      heading: "Visa and immigration",
+      points: [
+        "The Training visa (subclass 407) is granted for the duration of the approved training, generally up to two years.",
+        "The host applies to be an approved temporary activities sponsor. An approved sponsorship lasts up to five years.",
+        "The sponsor then nominates you with a detailed training plan covering objectives, content, duration and who trains you.",
+        "The Department of Home Affairs decides every application. We prepare the file and do not promise approval.",
+      ],
+      footnote: "Visa and nomination fees and processing time: " + TBC.toLowerCase() + ". The Department of Home Affairs publishes the current figures.",
+    },
+    fees: [
+      {
+        heading: "Costs",
+        intro: "Official costs are set by the authorities. Anything else is listed in writing before you accept an offer.",
+        columns: ["Item", "Amount", "Status"],
+        rows: [
+          ["Visa application charge", TBC, "Set by the Department of Home Affairs"],
+          ["Sponsorship and nomination fees", TBC, "Usually paid by the host; confirmed in writing"],
+          ["Airfare, insurance and personal expenses", TBC, "Vary by traveller"],
+        ],
+      },
+    ],
+    documents: {
+      heading: "Documents you will need",
+      items: ["Valid passport", "Academic transcripts and certificates", "Evidence of work experience in your field", "Written training plan from the host", "English language evidence", "Police certificate", "Health examination if required"],
+    },
+    faqs: [
+      { q: "Is there an open Australian placement I can join now?", a: "Not yet confirmed. The host has to be an approved sponsor with a training plan, and we have no confirmed host or intake dates to list." },
+      { q: "Is the Training visa the same as the Working Holiday visa?", a: "No. The Working Holiday and Work and Holiday visas are for citizens of eligible countries and are not an internship route. The Training visa needs an approved sponsor and a training plan." },
+      { q: "How long can I stay?", a: "The visa is granted for the length of the approved training, generally up to two years." },
+      { q: "Can I just do work experience instead of training?", a: "The main purpose of the visa must be training. A plan that looks like ordinary employment can be refused." },
+      { q: "Can you guarantee the visa?", a: "No. The Department of Home Affairs decides every application." },
+    ],
+    sources: [
+      { label: "Department of Home Affairs: Training visa (subclass 407)", url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/training-407" },
+      { label: "Department of Home Affairs: occupational training types", url: "https://immi.homeaffairs.gov.au/visas/getting-a-visa/visa-listing/training-407/occupational-training-types" },
+      { label: "Australian National University: Training visa (subclass 407) for applicants", url: "https://services.anu.edu.au/human-resources/recruit/training-visa-subclass-407-and-temporary-activity-visa-subclass-408/visa-applicants-training-visa-subclass-407" },
+    ],
+  },
+
+  /* ───────────────────────── Japan ───────────────────────── */
+  {
+    ...base,
+    slug: "japan",
+    name: "Japan",
+    flag: "🇯🇵",
+    card: {
+      category: "University-linked internship",
+      summary: "Overseas university students can intern in Japan under a formal agreement between their university and the host company. Hosts and dates are to be confirmed.",
+      highlights: ["Needs a university and host agreement", "Visa depends on pay and length", "Hosts and intakes to be confirmed"],
+    },
+    eyebrow: "Pathway page · programme details in preparation",
+    title: "Internship in Japan for university students",
+    subtitle: "Japan treats internships as a university-linked activity. This page explains the route in plain terms. We have no confirmed host list, allowance or intake dates yet, so those are marked to be confirmed.",
+    metaDescription: "Internship in Japan for overseas university students: the university and host agreement, which visa applies depending on pay and length, and what is still to be confirmed.",
+    overview: [
+      "In Japan an internship is generally a structured programme run as part of a university's curriculum. There has to be a formal agreement between the host company and the student's own university.",
+      "The visa category depends on whether the internship is paid and how long it lasts. It can fall under Designated Activities, Cultural Activities or the short-stay temporary visitor status. Japan's Ministry of Foreign Affairs lists paid internships among the Designated Activities long-stay visas.",
+    ],
+    keyFacts: [
+      { label: "Who", value: "Students of a university, with a university agreement" },
+      { label: "Visa", value: "Depends on pay and length of stay" },
+      { label: "Paid internships", value: "Up to one year, and no more than half of your study period" },
+      { label: "Hosts and intakes", value: TBC },
+    ],
+    terms: {
+      heading: "Pay, duration and conditions",
+      rows: [
+        { label: "Duration", value: "Up to 1 year for a paid internship", note: "Under the Designated Activities route a paid internship is limited to one year and to no longer than half of the total study period at the university. This is described by a Japanese immigration law firm, so we confirm it against the Immigration Services Agency for each case." },
+        { label: "Allowance or wage", value: TBC },
+        { label: "Accommodation and meals", value: TBC },
+        { label: "Host employers", value: TBC },
+        { label: "Intake dates", value: TBC },
+      ],
+      footnote: "Where no academic credit is granted, an internship can instead fall under a different category such as the summer-job type of Designated Activities, so the exact route is decided case by case.",
+    },
+    candidate: {
+      heading: "Who can apply",
+      points: [
+        "A student enrolled at a university whose institution is willing to sign an internship agreement with the host.",
+        "A placement that fits your field of study.",
+        "A written offer and programme description from the Japanese host.",
+        "Health and character requirements, as for any Japanese visa.",
+        "Language level, age and partner conditions: " + TBC.toLowerCase() + ".",
+      ],
+    },
+    visa: {
+      heading: "Visa and immigration",
+      points: [
+        "A foreign national must hold a status of residence that matches the purpose of the internship before starting it.",
+        "The three main categories are Designated Activities, Cultural Activities and Temporary Visitor (short stay). Which one applies depends on pay and duration.",
+        "The host applies for a Certificate of Eligibility in Japan, normally with the university agreement attached.",
+        "The Immigration Services Agency decides every application. We prepare the file and do not promise approval.",
+      ],
+      footnote: "Visa fee and processing time: " + TBC.toLowerCase() + ". Check the Japanese embassy that serves you for current figures.",
+    },
+    fees: [
+      {
+        heading: "Costs",
+        intro: "Official costs are set by the authorities. Anything else is listed in writing before you accept an offer.",
+        columns: ["Item", "Amount", "Status"],
+        rows: [
+          ["Visa fee", TBC, "Set by the Japanese authorities"],
+          ["Airfare, insurance and personal expenses", TBC, "Vary by traveller"],
+        ],
+      },
+    ],
+    documents: {
+      heading: "Documents you will need",
+      items: ["Valid passport", "Proof of university enrolment", "Internship agreement between your university and the host", "Programme description and offer from the host", "Certificate of Eligibility once issued", "Proof of funds", "Health insurance"],
+    },
+    faqs: [
+      { q: "Is there an open Japan placement I can join now?", a: "Not yet confirmed. We have no verified host list or intake dates for Japan, so we take enquiries and tell you when a placement is confirmed." },
+      { q: "Can graduates do an internship in Japan?", a: "The standard route is for current university students with a university agreement. Whether a graduate can qualify depends on the case, so ask us before paying anything." },
+      { q: "How long can an internship last?", a: "A paid internship on Designated Activities is limited to one year and to half of your total study period. Shorter stays can fall under other categories." },
+      { q: "Do I need Japanese?", a: TBC + ". It depends on the host and the role." },
+      { q: "Can you guarantee the visa?", a: "No. The Japanese immigration authorities decide every application." },
+    ],
+    sources: [
+      { label: "Ministry of Foreign Affairs of Japan: long-stay visas", url: "https://www.mofa.go.jp/j_info/visit/visa/long/index.html" },
+      { label: "ACROSEED Immigration Lawyer's Office: internship visa requirements in Japan", url: "https://hr.visajapan.jp/qa/q_intern5.html" },
+      { label: "ACROSEED Immigration Lawyer's Office: international internships and visa Q&A", url: "https://hr.visajapan.jp/qa/q_intern8.html" },
+    ],
+  },
+
+  /* ───────────────────────── India ───────────────────────── */
+  {
+    ...base,
+    slug: "india",
+    name: "India",
+    flag: "🇮🇳",
+    card: {
+      category: "Industry internship",
+      summary: "India has a dedicated Intern visa for internships with Indian companies, educational institutions and NGOs. Hosts and dates are to be confirmed.",
+      highlights: ["Intern visa for up to 1 year, not extendable", "Cannot be converted to another visa", "Hosts and intakes to be confirmed"],
+    },
+    eyebrow: "Pathway page · programme details in preparation",
+    title: "Internship in India: the Intern visa",
+    subtitle: "India has a dedicated Intern visa. This page explains the rules published by Indian missions. We have no confirmed host list, allowance or intake dates yet, so those are marked to be confirmed.",
+    metaDescription: "Internship in India for foreign students and graduates: how the Intern visa works, validity, restrictions, registration and what is still to be confirmed.",
+    overview: [
+      "India introduced an Intern visa in 2017 for foreigners who intend to intern with Indian companies, educational institutions or NGOs. Before that, interns needed an employment or business visa.",
+      "The visa is for a genuine, time-limited internship. It is granted for the length of the internship or one year, whichever is shorter, and it cannot be converted into any other visa.",
+    ],
+    keyFacts: [
+      { label: "Visa", value: "Intern visa" },
+      { label: "Validity", value: "Internship length or 1 year, whichever is shorter" },
+      { label: "Extension or conversion", value: "Not permitted" },
+      { label: "Hosts and intakes", value: TBC },
+    ],
+    terms: {
+      heading: "Pay, duration and conditions",
+      rows: [
+        { label: "Duration", value: "Up to 1 year", note: "The visa cannot be extended inside India. You must leave before it expires." },
+        { label: "Allowance or wage", value: TBC, note: "Some Indian consulates state a minimum remuneration for interns at companies. Earnings are subject to Indian income tax. We confirm the current rule with the consulate before any offer." },
+        { label: "Accommodation and meals", value: TBC },
+        { label: "Host employers", value: TBC },
+        { label: "Intake dates", value: TBC },
+      ],
+      footnote: "Interns cannot take up employment in India straight after the internship. The visa cannot be converted into an employment visa, so a later job requires applying from outside India.",
+    },
+    candidate: {
+      heading: "Who can apply",
+      points: [
+        "A foreign national with a confirmed internship at an Indian company, educational institution or NGO.",
+        "A host that gives an undertaking about the intern's departure.",
+        "Not a national of a country barred from the category: Pakistani nationals cannot be granted an Intern visa.",
+        "Prior clearance from the Ministry of Home Affairs may be needed for some nationalities and for NGO internships.",
+        "Interns are not granted visas for certain strategic sectors such as defence, space and telecom.",
+        "Age, English level and partner conditions: " + TBC.toLowerCase() + ".",
+      ],
+    },
+    visa: {
+      heading: "Visa and immigration",
+      points: [
+        "The Intern visa is for internships with Indian companies, educational institutions and NGOs.",
+        "It is valid for the internship duration or one year, whichever is shorter, and cannot be extended or converted.",
+        "Your passport must normally be valid for at least six months, and Indian missions publish a document checklist.",
+        "Register with the Foreigners Regional Registration Office within 14 days of arrival where the stay exceeds 180 days. Wording varies by mission, so check yours.",
+        "Indian authorities decide every application. We prepare the file and do not promise approval.",
+      ],
+      footnote: "Visa fee and processing time: " + TBC.toLowerCase() + ". Check the Indian mission that serves you for current figures. Processing for NGO internships is reported to be longer.",
+    },
+    fees: [
+      {
+        heading: "Costs",
+        intro: "Official costs are set by the authorities. Anything else is listed in writing before you accept an offer.",
+        columns: ["Item", "Amount", "Status"],
+        rows: [
+          ["Visa fee", TBC, "Set by the Indian mission"],
+          ["Airfare, insurance and personal expenses", TBC, "Vary by traveller"],
+        ],
+      },
+    ],
+    documents: {
+      heading: "Documents you will need",
+      items: ["Passport valid for at least six months", "Internship offer letter from the Indian host", "Host undertaking on departure", "Academic transcripts", "Proof of financial support", "Passport photos meeting the online application rules"],
+    },
+    faqs: [
+      { q: "Is there an open India placement I can join now?", a: "Not yet confirmed. We have no verified host list or intake dates for India, so we take enquiries and tell you when a placement is confirmed." },
+      { q: "Can I extend the Intern visa or switch to a work visa in India?", a: "No. It cannot be extended in India or converted into another visa. You would have to leave and apply again for a different visa category." },
+      { q: "Can I take a job with the same company after the internship?", a: "Not straight after. Interns cannot take up employment in India immediately after completing the internship programme." },
+      { q: "Are all sectors open?", a: "No. Some strategic sectors are excluded, and NGO internships need extra clearance." },
+      { q: "Can you guarantee the visa?", a: "No. Indian authorities decide every application." },
+    ],
+    sources: [
+      { label: "Embassy of India, Netherlands: Intern visa", url: "https://www.indianembassynetherlands.gov.in/page/intern-visa/" },
+      { label: "Consulate General of India, San Francisco: internship visas", url: "https://www.cgisf.gov.in/page/internship-visas/" },
+      { label: "High Commission of India, Kuala Lumpur: Intern visa", url: "https://www.hcikl.gov.in/home/Visa-Consular/VISA-Information-Visa-Services/Intern-Visa" },
+      { label: "Consulate General of India, Shanghai: Intern visa", url: "https://www.cgishanghai.gov.in/InternVisa" },
+    ],
+  },
+];
