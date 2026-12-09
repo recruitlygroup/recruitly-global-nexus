@@ -1,7 +1,7 @@
 // Searchable programme list behind /college-guide. Rows come from two sources:
 //  - Georgia: Recruitly's "Study in Georgia" partner sheet (tuition per year, application fee, duration in months).
 //  - India: Recruitly's own college fee circulars, plus each college's own published foreign-student fee page where linked in `source`.
-// Fees change every intake. Leave `tuition` undefined when no verified figure is held; the page then shows "On request".
+// Fees change every intake. Leave `tuition` undefined when no verified figure is held; the page then shows "Contact our counsellor for the updated fee".
 
 export type GuideCountry = "Georgia" | "India" | "United Kingdom" | "Ireland" | "New Zealand";
 export type GuideLevel = "Bachelor's" | "Master's" | "PhD";
@@ -159,6 +159,15 @@ const ieRows: GuideRow[] = [
     ["Computer Science and Information Technology", 48, 29550],
     ["Commerce", 36, 20650],
   ] as [string, number, number][]).map(([program, months, tuition]): GuideRow => ({ country: "Ireland", university: "University of Galway", city: "Galway", program, level: "Bachelor's", months, currency: "EUR", tuition, note: "International (non-EU) fee for 2027/28 as listed by the university. Galway's Medicine and Pharmacy rows show an obvious error (EUR 350), so ask us for those.", source: "https://www.universityofgalway.ie/courses/fees-and-funding/fees" })),
+  ...([
+    ["Dublin City University (DCU)", "Dublin", "Nursing (General)", 48],
+    ["Dublin City University (DCU)", "Dublin", "Computer Science", 48],
+    ["University College Dublin (UCD)", "Dublin", "Medicine", 60],
+    ["University College Dublin (UCD)", "Dublin", "Nursing", 48],
+    ["University College Dublin (UCD)", "Dublin", "Computer Science", 48],
+    ["University of Galway", "Galway", "Medicine (MB BCh BAO)", 60],
+    ["University of Galway", "Galway", "Pharmacy", 48],
+  ] as [string, string, string, number][]).map(([university, city, program, months]): GuideRow => ({ country: "Ireland", university, city, program, level: "Bachelor's", months, note: "Contact our counsellor for the updated international fee." })),
 ];
 
 // New Zealand: 2027 estimated annual international tuition (full-time, 120 points) from each university's own fee page.
@@ -175,6 +184,8 @@ const nzRows: GuideRow[] = [
   akl("Bachelor of Arts", 42236, "Shown rounded to the dollar. Performance and science-based Arts courses cost more."),
   akl("Bachelor of Science", 49582, "Shown rounded to the dollar; the fee runs up to NZ$60,910 depending on the subjects."),
   { country: "New Zealand", university: "University of Otago", city: "Dunedin", program: "Health Sciences First Year (HSFY)", level: "Bachelor's", months: 12, currency: "NZD", tuition: 45415, intakes: "Semester 1", note: "2027 annual fee for 126 points, as listed by the university. Medicine, Dentistry and other degrees are priced separately; ask us.", source: "https://www.otago.ac.nz/courses/fees/international-tuition-fees/health-sciences" },
+  { country: "New Zealand", university: "University of Otago", city: "Dunedin", program: "Medicine (MBChB)", level: "Bachelor's", note: "Contact our counsellor for the updated international fee. Places for international students are limited." },
+  { country: "New Zealand", university: "University of Otago", city: "Dunedin", program: "Dentistry (BDS)", level: "Bachelor's", note: "Contact our counsellor for the updated international fee." },
 ];
 
 export const GUIDE_ROWS: GuideRow[] = [...georgiaRows, ...indiaRows, ...ukRows, ...ieRows, ...nzRows];
@@ -182,6 +193,6 @@ export const GUIDE_PROGRAMS = Array.from(new Set(GUIDE_ROWS.map((r) => r.program
 
 export const formatFee = (r: GuideRow): string =>
   r.total !== undefined ? `${r.currency} ${r.total.toLocaleString("en-US")} total`
-    : r.tuition === undefined ? "On request"
+    : r.tuition === undefined ? "Contact our counsellor for the updated fee"
     : r.currency === "INR" ? `₹${r.tuition.toLocaleString("en-IN")} (year 1)`
     : `${r.currency} ${r.tuition.toLocaleString("en-US")} / year`;
