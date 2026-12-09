@@ -206,29 +206,12 @@ const Auth = () => {
           nationality: nationality || null,
         });
 
-        // Insert role row — using dbRole which maps to the DB enum value.
-        // The sanitize_user_role_insert trigger enforces status='pending'
-        // and blocks is_verified=true, so no need to set those here.
-        const { error: roleError } = await supabase.from("user_roles").insert({
-          user_id:   data.user.id,
-          role:      selectedRole.dbRole as any,
-          full_name: fullName.trim(),
-          phone:     whatsapp.trim() || null,
+        // The student role row is created by the database trigger on sign-up (handle_new_user_role),
+        // so the browser must not insert it: that insert is blocked by RLS and only produced a false error.
+        toast({
+          title:       "Account Created! 🎉",
+          description: "Please check your email to verify your account.",
         });
-
-        if (roleError) {
-          console.error("user_roles INSERT error:", roleError);
-          toast({
-            title:       "Role Assignment Issue",
-            description: `Account created but role setup failed: ${roleError.message}. Contact support if this persists.`,
-            variant:     "destructive",
-          });
-        } else {
-          toast({
-            title:       "Account Created! 🎉",
-            description: "Please check your email to verify your account.",
-          });
-        }
 
         // Reset form and switch to login
         setAuthMode("login");
