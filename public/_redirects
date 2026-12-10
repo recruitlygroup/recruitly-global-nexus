@@ -13,7 +13,6 @@
 /australia/skilled-trades           /specializations/skilled-trades-australia   301
 /new-zealand/skilled-trades         /specializations/skilled-trades-new-zealand 301
 /dashboard/italy-financial          /italy-financial-documents           301
-/job-seekers/companies/*            /job-seekers/companies               301
 /for-employers                      https://dashboard.recruitlygroup.com 301
 /apostille-services                 https://apostillesewa.com            301
 /services/verifydocs/*              https://apostillesewa.com            301

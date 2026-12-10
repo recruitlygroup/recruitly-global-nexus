@@ -1,6 +1,5 @@
 User-agent: *
 Allow: /
-Disallow: /admin-recruitly-secure
 Disallow: /dashboard
 Disallow: /candidate-dashboard
 Disallow: /partner-dashboard
@@ -9,6 +8,5 @@ Disallow: /profile-settings
 Disallow: /employer/portal
 Disallow: /review-opportunity
 Disallow: /auth
-Disallow: /blog/login/admin
 
 Sitemap: https://www.recruitlygroup.com/sitemap.xml

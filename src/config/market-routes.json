@@ -483,5 +483,65 @@
     "title": "Skilled Trades Recruitment New Zealand | Electricians, Plumbers, Welders",
     "description": "Electricians, plumbers, builders, welders, mechanics and chefs sourced from Nepal, Bulgaria and the EU, pre-screened and shown on video for New Zealand employers.",
     "priority": "0.8"
+  },
+  "/industries/automotive": {
+    "title": "Automotive Recruitment | Recruitly Group",
+    "description": "Technicians and production teams for vehicle plants, suppliers and workshops.",
+    "priority": "0.7"
+  },
+  "/industries/aeronautics-mobility": {
+    "title": "Aeronautics and Mobility Recruitment | Recruitly Group",
+    "description": "Drivers, logistics teams and technical staff for transport and mobility operators.",
+    "priority": "0.7"
+  },
+  "/industries/catering-hospitality": {
+    "title": "Catering and Hospitality Recruitment | Recruitly Group",
+    "description": "Hotel, restaurant and catering staff for seasonal and permanent positions.",
+    "priority": "0.7"
+  },
+  "/industries/construction": {
+    "title": "Construction Recruitment | Recruitly Group",
+    "description": "Certified trades and site teams for building and infrastructure projects.",
+    "priority": "0.7"
+  },
+  "/industries/energy": {
+    "title": "Energy Recruitment | Recruitly Group",
+    "description": "Electricians, technicians and engineers for energy and utilities projects.",
+    "priority": "0.7"
+  },
+  "/industries/financial-institutions-consulting": {
+    "title": "Financial Institutions and Consulting Recruitment | Recruitly Group",
+    "description": "Office, support and professional staff for finance and advisory firms, sourced on request.",
+    "priority": "0.7"
+  },
+  "/industries/food-industry": {
+    "title": "Food Industry Recruitment | Recruitly Group",
+    "description": "Dairy, agriculture and food-processing workers, many trained through our Rubisco Tech partnership.",
+    "priority": "0.7"
+  },
+  "/resources/salary-calculator": {
+    "title": "Hiring Cost Calculator | Recruitly Group",
+    "description": "Estimate the total cost of employing international workers: salary, employer contributions, housing and one-off relocation costs.",
+    "priority": "0.6"
+  },
+  "/resources/cost-of-turnover": {
+    "title": "Cost of Staff Turnover Calculator | Recruitly Group",
+    "description": "Calculate what employee turnover costs your business each year, including recruitment, training and lost productivity.",
+    "priority": "0.6"
+  },
+  "/resources/market-report": {
+    "title": "Hiring Market Report | Recruitly Group",
+    "description": "Where Recruitly Group is actively recruiting: roles, destinations and typical entry requirements across Europe, Australia, New Zealand and the Gulf.",
+    "priority": "0.6"
+  },
+  "/schedule-a-call": {
+    "title": "Book a Hiring Consultation | Recruitly Group",
+    "description": "Schedule a call with Recruitly Group to hire skilled workers, interns or partner on student recruitment.",
+    "priority": "0.8"
+  },
+  "/wisescore": {
+    "title": "WiseScore – Free Study Abroad Admission Chance Calculator | Recruitly Group",
+    "description": "Find out your admission chances in 2 minutes. Pick your destination, answer a few questions and get your Top 5 matching universities with acceptance chances.",
+    "priority": "0.7"
   }
 }

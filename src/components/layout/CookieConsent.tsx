@@ -10,7 +10,7 @@ import { useI18n } from "@/i18n/I18nProvider";
 const KEY = "recruitly.cookie-consent"; // "all" | "essential"
 const OPEN_EVENT = "recruitly:open-cookie-settings";
 
-declare global { interface Window { dataLayer?: unknown[] } }
+declare global { interface Window { dataLayer?: unknown[]; __loadGtm?: () => void } }
 
 export const openCookieSettings = () => window.dispatchEvent(new Event(OPEN_EVENT));
 
@@ -22,6 +22,8 @@ function gtag(..._args: unknown[]) {
 
 const applyConsent = (choice: "all" | "essential") => {
   gtag("consent", "update", { analytics_storage: choice === "all" ? "granted" : "denied" });
+  // Tag Manager is only loaded once the visitor accepts, so "Essential only" sends nothing to Google.
+  if (choice === "all") window.__loadGtm?.();
 };
 
 const CookieConsent = () => {

@@ -107,14 +107,15 @@
     <!-- ═══ GOOGLE TAG MANAGER — HEAD ═════════════════════════════════════ -->
     <!-- IMPORTANT: Replace GTM-XXXXXXX with your actual GTM container ID  -->
     <!-- Get it from tagmanager.google.com → Admin → Container ID           -->
-    <!-- GTM is injected after the page is idle (or 3s at most), so it never competes with the first paint / LCP image.
+    <!-- GTM is loaded only after the visitor chooses "Accept all" (or already did on an earlier visit), so "Essential only" sends nothing to Google, and it never competes with the first paint / LCP image.
          Events pushed to dataLayer before it loads are queued and processed once it does. -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});
     var load=function(){if(w.__gtmLoaded)return;w.__gtmLoaded=1;var f=d.getElementsByTagName(s)[0],
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);};
-    if('requestIdleCallback' in w){w.requestIdleCallback(load,{timeout:3000});}else{w.addEventListener('load',function(){setTimeout(load,1500);});}
+    w.__loadGtm=load;var ok=false;try{ok=localStorage.getItem('recruitly.cookie-consent')==='all';}catch(e){}
+    if(ok){if('requestIdleCallback' in w){w.requestIdleCallback(load,{timeout:3000});}else{w.addEventListener('load',function(){setTimeout(load,1500);});}}
     })(window,document,'script','dataLayer','GTM-MW5QW8XS');</script>
     <!-- End GTM Head -->
 
@@ -132,8 +133,7 @@
   <body>
     <!-- ═══ GOOGLE TAG MANAGER — BODY (immediately after <body>) ═════════ -->
     <!-- IMPORTANT: Replace GTM-XXXXXXX with your actual GTM container ID  -->
-    <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-MW5QW8XS"
-    height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+    <!-- No GTM <noscript> fallback: visitors without JavaScript cannot give cookie consent, so they are not tracked. -->
     <!-- End GTM Body -->
 
     <div id="root"></div>

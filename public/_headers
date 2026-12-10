@@ -13,7 +13,16 @@
 /index.html
   Cache-Control: public, max-age=0, must-revalidate
 
+# Admin logins are kept out of search results with a header, not by listing them in robots.txt (which would publish their addresses).
+/admin-recruitly-secure*
+  X-Robots-Tag: noindex, nofollow
+/blog/login/admin*
+  X-Robots-Tag: noindex, nofollow
+
 /*
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Frame-Options: SAMEORIGIN
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()
