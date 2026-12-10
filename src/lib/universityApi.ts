@@ -13,6 +13,7 @@ export interface UniListItem {
   type: string | null; website_url: string | null; data_status: DataStatus; status: string | null;
 }
 export interface UniDetail extends UniListItem {
+  has_detail?: boolean | null;
   city: string | null; admissions_url: string | null; source_url: string | null; verified_at: string | null;
   admission_fee: string | null; english_cert: string | null; admission_date: string | null; deadline: string | null;
   cgpa_requirement: string | null; fee_numeric: number | null;

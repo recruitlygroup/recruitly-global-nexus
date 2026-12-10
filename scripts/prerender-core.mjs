@@ -97,7 +97,7 @@ try {
   for (const c of COUNTRY_LIST) emit(`/study-abroad/${c.slug}`, { title: `Study in ${c.name}: Universities, Programs & Visa | Recruitly Group`, description: `Explore universities and programs in ${c.name}, with admission information and links to official university and immigration sources.`, body: `<p><a href="/universities">Search all universities</a></p>` });
 
   // ---- 3. /universities/<slug> from the database ----
-  const unis = await fetchAllRows("universities", "slug,university_name,country,city,type,website_url", "slug.asc");
+  const unis = await fetchAllRows("universities", "slug,university_name,country,city,type,website_url", "slug.asc", "has_detail=eq.true");
   let uniCount = 0;
   if (unis) {
     for (const u of unis) {

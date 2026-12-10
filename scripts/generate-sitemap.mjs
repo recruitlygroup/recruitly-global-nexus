@@ -135,7 +135,8 @@ if (dbJobs) {
   for (const j of dbJobs) if (/^[a-z0-9-]+$/.test(j.slug ?? "")) add(`/jobs/${j.slug}`, "0.7", "weekly", (j.updated_at ?? "").slice(0, 10) || undefined);
   console.log(`generate-sitemap: ${dbJobs.length} job pages read from the database`);
 }
-const dbUnis = await fetchAllRows("universities", "slug", "slug.asc");
+// Only universities with real admission details are listed; near-empty records are thin content and stay out of the sitemap.
+const dbUnis = await fetchAllRows("universities", "slug", "slug.asc", "has_detail=eq.true");
 if (dbUnis && dbUnis.length >= 100) {
   for (const u of dbUnis) if (/^[a-z0-9-]+$/.test(u.slug ?? "")) add(`/universities/${u.slug}`, "0.5", "monthly");
   console.log(`generate-sitemap: ${dbUnis.length} universities read from the database`);
