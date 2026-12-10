@@ -321,13 +321,15 @@ function JobRow({ job, index, isExpanded, onToggle, terms }: {
       >
         <td className="px-3 py-3 whitespace-nowrap">
           <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-semibold" style={{ background: cc.bg, color: cc.text }}>
-            {cc.flag} {job.country}
+            {cc.flag} <span className="hidden sm:inline">{job.country}</span><span className="sr-only sm:hidden">{job.country}</span>
           </span>
         </td>
         <td className="px-3 py-3">
           <span className="text-sm font-medium text-foreground">{job.job_title}</span>
+          {/* On phones the Salary column is hidden, so show it (and the status) under the title. */}
+          <span className="mt-0.5 block text-xs text-muted-foreground md:hidden">{[job.country, job.salary_display].filter(Boolean).join(" · ")}{isClosed ? " · Closed" : ""}</span>
         </td>
-        <td className="px-3 py-3 text-center">
+        <td className="px-3 py-3 text-center hidden sm:table-cell">
           <span className="text-sm font-bold text-accent">{job.vacancies}</span>
         </td>
         <td className="px-3 py-3 hidden sm:table-cell">
@@ -339,7 +341,7 @@ function JobRow({ job, index, isExpanded, onToggle, terms }: {
         <td className="px-3 py-3 hidden lg:table-cell">
           <span className="text-xs text-muted-foreground">{job.nationality}</span>
         </td>
-        <td className="px-3 py-3 whitespace-nowrap">
+        <td className="px-3 py-3 whitespace-nowrap hidden sm:table-cell">
           {isHigh ? (
             <Badge variant="outline" className="bg-orange-50 text-orange-700 border-orange-200 text-xs font-bold">🔥 HIGH DEMAND</Badge>
           ) : isClosed ? (
@@ -589,11 +591,11 @@ export default function JobBoard() {
             </div>
           ) : (
             <div className="overflow-x-auto rounded-lg border border-border bg-card shadow-sm">
-              <table className="w-full min-w-[700px]">
+              <table className="w-full md:min-w-[700px]">
                 <thead>
                   <tr className="border-b border-border bg-muted/50">
                     {["Country", "Job Title", "Vacancies", "Gender", "Salary", "Nationality", "Status", "Apply"].map(h => (
-                      <th key={h} className={`px-3 py-3 text-left text-xs font-bold uppercase tracking-wider text-muted-foreground ${h === "Gender" ? "hidden sm:table-cell" : h === "Salary" ? "hidden md:table-cell" : h === "Nationality" ? "hidden lg:table-cell" : ""} ${h === "Vacancies" ? "text-center" : ""}`}>
+                      <th key={h} className={`px-3 py-3 text-left text-xs font-bold uppercase tracking-wider text-muted-foreground ${h === "Gender" || h === "Vacancies" || h === "Status" ? "hidden sm:table-cell" : h === "Salary" ? "hidden md:table-cell" : h === "Nationality" ? "hidden lg:table-cell" : ""} ${h === "Vacancies" ? "text-center" : ""}`}>
                         {h}
                       </th>
                     ))}

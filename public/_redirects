@@ -13,6 +13,10 @@
 /australia/skilled-trades           /specializations/skilled-trades-australia   301
 /new-zealand/skilled-trades         /specializations/skilled-trades-new-zealand 301
 /dashboard/italy-financial          /italy-financial-documents           301
+/universities/bismark-state-college                   /universities/bismarck-state-college                  301
+/universities/university-of-louisiana-at-lafeyette    /universities/university-of-louisiana-at-lafayette    301
+/universities/odz-university-of-technology            /universities/lodz-university-of-technology           301
+/universities/wrocaw-university-of-technology         /universities/wroclaw-university-of-technology        301
 /for-employers                      https://dashboard.recruitlygroup.com 301
 /apostille-services                 https://apostillesewa.com            301
 /services/verifydocs/*              https://apostillesewa.com            301

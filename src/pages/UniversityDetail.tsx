@@ -10,7 +10,7 @@ import { PageShell, DataStatusBadge, ExtLink, Notice, UNI_NOTICE, VisaSource, Pr
 import { Reveal } from "@/components/motion/Reveal";
 import { COUNTRY_LIST } from "@/data/generated";
 
-const Row = ({ k, v }: { k: string; v?: string | null }) => (
+const Row = ({ k, v }: { k: string; v?: string | null }) => !v ? null : (
   <div className="flex justify-between gap-4 py-2 border-b border-border last:border-0 text-sm"><dt className="text-muted-foreground">{k}</dt><dd className="text-right text-foreground">{v || <span className="text-muted-foreground">Not available</span>}</dd></div>
 );
 
@@ -24,7 +24,8 @@ const UniversityDetail = () => {
     title: u ? `${u.university_name}, ${u.country} — Programs & Admission | Recruitly Group` : "University | Recruitly Group",
     description: u ? `${u.university_name} in ${u.country}: official website, programs and admission information. Verify details with the university.` : "University information",
     canonicalUrl: `https://www.recruitlygroup.com/universities/${slug}`,
-    noIndex: !!uni.data === false && !uni.isLoading,
+    // Records with no admission details and no programmes are thin content: keep them out of search results.
+    noIndex: (!!uni.data === false && !uni.isLoading) || (!!u && !u.has_detail && progs.isSuccess && (progs.data?.rows.length ?? 0) === 0),
   });
 
   if (uni.isError) return <PageShell><ErrorState onRetry={() => uni.refetch()} /></PageShell>;
@@ -53,13 +54,17 @@ const UniversityDetail = () => {
 
       <Reveal delay={0.08}><div className="grid gap-6 lg:grid-cols-2 mt-6">
         <Card><CardHeader><CardTitle className="text-lg">Admission information</CardTitle></CardHeader><CardContent>
-          <dl>
+          {u.has_detail ? (
+            <dl>
             <Row k="Application fee" v={u.admission_fee} />
             <Row k="English requirement" v={u.english_cert} />
             <Row k="Academic requirement" v={u.cgpa_requirement} />
             <Row k="Intake opens" v={u.admission_date} />
             <Row k="Deadline" v={u.deadline ? `${u.deadline}${past ? " (date has passed — check the next intake)" : ""}` : "Varies by programme — check the university's admissions page"} />
-          </dl>
+            </dl>
+          ) : (
+            <p className="text-sm text-muted-foreground">We have not verified this university's fees, English and academic requirements or deadlines yet, so we do not show guesses. Use the official website and admissions links above, or ask a counsellor to check the current intake for you.</p>
+          )}
           {!u.admissions_url && <p className="text-sm text-muted-foreground mt-3">Official admissions link not stored yet — use the university website above.</p>}
         </CardContent></Card>
 
