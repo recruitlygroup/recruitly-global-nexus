@@ -8,6 +8,7 @@
 // Public marketing pages keep the Layout (header + footer).
 // Dashboard pages render fullscreen with their own headers.
 
+import { LocalizedRoutes, LangUrlSync } from "@/components/layout/LangRouting";
 import ScrollToTop from "@/components/layout/ScrollToTop";
 import { lazy, Suspense, useEffect } from "react";
 import { Toaster }           from "@/components/ui/toaster";
@@ -110,8 +111,9 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
+        <LangUrlSync />
         <Suspense fallback={<PageLoader />}>
-          <Routes>
+          <LocalizedRoutes>
 
             {/* ── PUBLIC MARKETING ROUTES — with Layout (header + footer) ── */}
             <Route element={<Layout />}>
@@ -341,7 +343,7 @@ const App = () => (
 
             {/* ── 404 ── */}
             <Route path="*" element={<NotFound />} />
-          </Routes>
+          </LocalizedRoutes>
         </Suspense>
       </BrowserRouter>
     </TooltipProvider>

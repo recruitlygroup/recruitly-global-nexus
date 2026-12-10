@@ -1,3 +1,4 @@
+import { localizeCanonical } from "@/lib/langPath";
 import { fitTitle, fitDescription } from "@/lib/seoLimits";
 import { useEffect } from "react";
 
@@ -60,7 +61,7 @@ export const useSEO = ({
     setMeta('meta[property="og:description"]', description);
     setMeta('meta[property="og:type"]', ogType);
     setMeta('meta[property="og:image"]', ogImage);
-    setMeta('meta[property="og:url"]', canonicalUrl || window.location.href);
+    setMeta('meta[property="og:url"]', localizeCanonical(canonicalUrl || `${BASE_URL}${window.location.pathname}`, window.location.pathname));
     setMeta('meta[property="og:site_name"]', "Recruitly Group");
 
     setMeta('meta[name="twitter:card"]', "summary_large_image");
@@ -69,7 +70,7 @@ export const useSEO = ({
     setMeta('meta[name="twitter:image"]', ogImage);
 
     // Canonical always reflects the current route (no query/hash) unless a page passes its own.
-    setLink("canonical", canonicalUrl || `${BASE_URL}${window.location.pathname}`);
+    setLink("canonical", localizeCanonical(canonicalUrl || `${BASE_URL}${window.location.pathname}`, window.location.pathname));
 
     // JSON-LD: set when provided, REMOVE when not — otherwise the previous route's schema lingers after navigation.
     const existing = document.querySelector('script[data-seo="structured-data"]') as HTMLScriptElement | null;

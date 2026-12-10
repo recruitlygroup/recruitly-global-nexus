@@ -15,6 +15,8 @@ interface I18nCtx {
 const Ctx = createContext<I18nCtx | null>(null);
 
 const detect = (): Lang => {
+  // A /bg/... URL is Bulgarian whatever was saved before (this is what search engines and shared links open).
+  if (typeof window !== "undefined" && (window.location.pathname === "/bg" || window.location.pathname.startsWith("/bg/"))) return "bg";
   try {
     const saved = localStorage.getItem(STORAGE_KEY);
     if (saved === "en" || saved === "bg") return saved;

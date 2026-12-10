@@ -10,6 +10,7 @@
  * 6. All filters, table, search, terms modal UNCHANGED
  */
 
+import { useTr } from "@/i18n/useTr";
 import { Link } from "react-router-dom";
 import { useState, useMemo, useRef } from "react";
 import { useSEO } from "@/hooks/useSEO";
@@ -304,6 +305,7 @@ function TableSkeleton() {
 function JobRow({ job, index, isExpanded, onToggle, terms }: {
   job: Job; index: number; isExpanded: boolean; onToggle: () => void; terms: Terms[];
 }) {
+  const { tr } = useTr();
   const [showTerms, setShowTerms] = useState(false);
   const [showApplyForm, setShowApplyForm] = useState(false);
   const cc = COUNTRY_CONFIG[job.country] || { flag: "🌍", color: "hsl(220, 10%, 50%)", bg: "hsl(220, 10%, 94%)", text: "hsl(220, 10%, 30%)" };
@@ -327,7 +329,7 @@ function JobRow({ job, index, isExpanded, onToggle, terms }: {
         <td className="px-3 py-3">
           <span className="text-sm font-medium text-foreground">{job.job_title}</span>
           {/* On phones the Salary column is hidden, so show it (and the status) under the title. */}
-          <span className="mt-0.5 block text-xs text-muted-foreground md:hidden">{[job.country, job.salary_display].filter(Boolean).join(" · ")}{isClosed ? " · Closed" : ""}</span>
+          <span className="mt-0.5 block text-xs text-muted-foreground md:hidden">{[job.country, job.salary_display].filter(Boolean).join(" · ")}{isClosed ? ` · ${tr("Closed","Закрита")}` : ""}</span>
         </td>
         <td className="px-3 py-3 text-center hidden sm:table-cell">
           <span className="text-sm font-bold text-accent">{job.vacancies}</span>
@@ -343,11 +345,11 @@ function JobRow({ job, index, isExpanded, onToggle, terms }: {
         </td>
         <td className="px-3 py-3 whitespace-nowrap hidden sm:table-cell">
           {isHigh ? (
-            <Badge variant="outline" className="bg-orange-50 text-orange-700 border-orange-200 text-xs font-bold">🔥 HIGH DEMAND</Badge>
+            <Badge variant="outline" className="bg-orange-50 text-orange-700 border-orange-200 text-xs font-bold">🔥 {tr("HIGH DEMAND","ГОЛЯМО ТЪРСЕНЕ")}</Badge>
           ) : isClosed ? (
-            <Badge variant="secondary" className="text-xs font-bold">CLOSED</Badge>
+            <Badge variant="secondary" className="text-xs font-bold">{tr("CLOSED","ЗАКРИТА")}</Badge>
           ) : (
-            <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200 text-xs font-bold">✅ OPEN</Badge>
+            <Badge variant="outline" className="bg-emerald-50 text-emerald-700 border-emerald-200 text-xs font-bold">✅ {tr("OPEN","ОТВОРЕНА")}</Badge>
           )}
         </td>
         <td className="px-3 py-3">
@@ -355,7 +357,7 @@ function JobRow({ job, index, isExpanded, onToggle, terms }: {
           <DropdownMenu>
             <DropdownMenuTrigger asChild onClick={e => e.stopPropagation()}>
               <Button size="sm" className="gap-1.5" disabled={isClosed}>
-                <Briefcase className="w-3.5 h-3.5" /> Apply
+                <Briefcase className="w-3.5 h-3.5" /> {tr("Apply","Кандидатствай")}
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end" className="w-52">
@@ -365,8 +367,8 @@ function JobRow({ job, index, isExpanded, onToggle, terms }: {
               >
                 <MessageCircle className="w-4 h-4 text-green-600" />
                 <div>
-                  <p className="font-semibold text-sm">Quick WhatsApp</p>
-                  <p className="text-xs text-muted-foreground">Chat instantly</p>
+                  <p className="font-semibold text-sm">{tr("Quick WhatsApp","Бързо през WhatsApp")}</p>
+                  <p className="text-xs text-muted-foreground">{tr("Chat instantly","Пишете веднага")}</p>
                 </div>
               </DropdownMenuItem>
               <DropdownMenuItem
@@ -375,8 +377,8 @@ function JobRow({ job, index, isExpanded, onToggle, terms }: {
               >
                 <Briefcase className="w-4 h-4 text-accent" />
                 <div>
-                  <p className="font-semibold text-sm">Apply with Form</p>
-                  <p className="text-xs text-muted-foreground">Full application</p>
+                  <p className="font-semibold text-sm">{tr("Apply with Form","Кандидатствай с формуляр")}</p>
+                  <p className="text-xs text-muted-foreground">{tr("Full application","Пълна кандидатура")}</p>
                 </div>
               </DropdownMenuItem>
             </DropdownMenuContent>
@@ -389,13 +391,13 @@ function JobRow({ job, index, isExpanded, onToggle, terms }: {
           <motion.tr initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }}>
             <td colSpan={8} className="px-4 py-3 bg-muted/30">
               <div className="flex flex-wrap items-center gap-4 text-sm text-muted-foreground">
-                <span><strong className="text-foreground">Category:</strong> {job.category}</span>
-                <span><strong className="text-foreground">Last Updated:</strong> {job.last_updated}</span>
-                <span><strong className="text-foreground">Salary:</strong> {job.salary_display}</span>
-                <span><strong className="text-foreground">Gender:</strong> {job.gender}</span>
+                <span><strong className="text-foreground">{tr("Category:","Категория:")}</strong> {job.category}</span>
+                <span><strong className="text-foreground">{tr("Last Updated:","Последна промяна:")}</strong> {job.last_updated}</span>
+                <span><strong className="text-foreground">{tr("Salary:","Заплата:")}</strong> {job.salary_display}</span>
+                <span><strong className="text-foreground">{tr("Gender:","Пол:")}</strong> {job.gender}</span>
                 {job.slug && (
                   <Button asChild variant="outline" size="sm" className="gap-1.5">
-                    <Link to={`/jobs/${job.slug}`} onClick={e => e.stopPropagation()}>Full details</Link>
+                    <Link to={`/jobs/${job.slug}`} onClick={e => e.stopPropagation()}>{tr("Full details","Пълна информация")}</Link>
                   </Button>
                 )}
                 <Button variant="outline" size="sm" onClick={() => setShowTerms(true)} className="gap-1.5">
@@ -424,14 +426,18 @@ function JobRow({ job, index, isExpanded, onToggle, terms }: {
   );
 }
 
+const HEADER_BG: Record<string, string> = { Country: "Държава", "Job Title": "Длъжност", Vacancies: "Места", Gender: "Пол", Salary: "Заплата", Nationality: "Националност", Status: "Статус", Apply: "Кандидатствай" };
+const headerLabel = (h: string, tr: (en: string, bg: string) => string) => tr(h, HEADER_BG[h] ?? h);
+
 // ── Main Page (unchanged structure) ──────────────────────────────────────────
 
 export default function JobBoard() {
+  const { tr, lang } = useTr();
   useSEO({
-    title: "International Job Board | Verified Jobs in Europe & GCC – Recruitly Group",
-    description: "Browse verified job openings in Europe and GCC. Filter by country, category, and salary. Apply directly via WhatsApp or our secure application form. Recruitly Group — your trusted global recruitment partner.",
+    title: tr("International Job Board | Verified Jobs in Europe & GCC – Recruitly Group", "Международна борса за работа | Проверени обяви в Европа и GCC – Recruitly Group"),
+    description: tr("Browse verified job openings in Europe and GCC. Filter by country, category, and salary. Apply directly via WhatsApp or our secure application form. Recruitly Group — your trusted global recruitment partner.", "Разгледайте проверени обяви за работа в Европа и страните от Персийския залив (GCC). Филтрирайте по държава, категория и заплата. Кандидатствайте директно през WhatsApp или чрез защитения ни формуляр. Recruitly Group — вашият надежден партньор за международен подбор."),
     keywords: "international jobs, jobs in Europe, GCC jobs, work abroad, overseas employment, truck driver jobs Europe, caregiver jobs Germany, factory jobs Romania, work permit",
-    canonicalUrl: "https://www.recruitlygroup.com/jobs",
+    canonicalUrl: `https://www.recruitlygroup.com${lang === "bg" ? "/bg" : ""}/jobs`,
   });
 
   const { jobs, terms, loading, error, refetch } = useJobBoard();
@@ -478,14 +484,14 @@ export default function JobBoard() {
       <section className="pt-24 pb-12 sm:pt-32 sm:pb-16 text-center px-4">
         <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }}>
           <Badge variant="secondary" className="mb-6 gap-2 px-4 py-1.5">
-            <Briefcase className="w-4 h-4" /> Live International Job Board
+            <Briefcase className="w-4 h-4" /> {tr("Live International Job Board","Международна борса за работа на живо")}
           </Badge>
           <h1 className="text-3xl sm:text-5xl font-bold text-foreground mb-4 leading-tight">
-            Find Your Next{" "}
-            <span className="text-accent">International Career</span>
+            {tr("Find Your Next","Намерете следващата си")}{" "}
+            <span className="text-accent">{tr("International Career","международна кариера")}</span>
           </h1>
           <p className="text-lg text-muted-foreground mb-8 max-w-xl mx-auto">
-            Verified positions across Europe &amp; GCC — Updated weekly
+            {tr("Verified positions across Europe & GCC — Updated weekly","Проверени позиции в Европа и GCC — обновявани всяка седмица")}
           </p>
           {!loading && (
             <motion.div
@@ -494,7 +500,7 @@ export default function JobBoard() {
               transition={{ delay: 0.3 }}
               className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-2xl font-bold text-accent bg-accent/10 border border-accent/20"
             >
-              {totalVacancies.toLocaleString()}+ open positions
+              {totalVacancies.toLocaleString()}+ {tr("open positions","свободни позиции")}
             </motion.div>
           )}
         </motion.div>
@@ -508,7 +514,7 @@ export default function JobBoard() {
               onClick={() => setCountryFilter("All")}
               className={`flex-shrink-0 px-4 py-2 rounded-full text-sm font-semibold transition-all whitespace-nowrap border ${countryFilter === "All" ? "bg-accent text-accent-foreground border-accent" : "bg-card text-muted-foreground border-border hover:bg-muted"}`}
             >
-              🌍 All Countries ({totalVacancies})
+              🌍 {tr("All Countries","Всички държави")} ({totalVacancies})
             </button>
             {countries.map(([country, count]) => {
               const cc = COUNTRY_CONFIG[country] || { flag: "🌍" };
@@ -537,38 +543,38 @@ export default function JobBoard() {
                 type="text"
                 value={search}
                 onChange={e => setSearch(e.target.value)}
-                placeholder="Search job title or nationality..."
+                placeholder={tr("Search job title or nationality...","Търсене по длъжност или националност...")}
                 className="w-full pl-10 pr-4 py-2.5 rounded-md text-sm bg-background text-foreground border border-input outline-none focus:ring-2 focus:ring-ring transition-all"
               />
             </div>
-            <select aria-label="Filter by category" value={categoryFilter} onChange={e => setCategoryFilter(e.target.value)} className="px-3 py-2.5 rounded-md text-sm bg-background text-foreground border border-input outline-none cursor-pointer">
-              <option value="All">All Categories</option>
+            <select aria-label={tr("Filter by category","Филтър по категория")} value={categoryFilter} onChange={e => setCategoryFilter(e.target.value)} className="px-3 py-2.5 rounded-md text-sm bg-background text-foreground border border-input outline-none cursor-pointer">
+              <option value="All">{tr("All Categories","Всички категории")}</option>
               {categories.map(c => <option key={c} value={c}>{c}</option>)}
             </select>
-            <select aria-label="Filter by gender" value={genderFilter} onChange={e => setGenderFilter(e.target.value)} className="px-3 py-2.5 rounded-md text-sm bg-background text-foreground border border-input outline-none cursor-pointer">
-              <option value="All">All Genders</option>
-              <option value="Any">Any</option>
-              <option value="Male">Male</option>
-              <option value="Female">Female</option>
-              <option value="Male/Female">Male/Female</option>
+            <select aria-label={tr("Filter by gender","Филтър по пол")} value={genderFilter} onChange={e => setGenderFilter(e.target.value)} className="px-3 py-2.5 rounded-md text-sm bg-background text-foreground border border-input outline-none cursor-pointer">
+              <option value="All">{tr("All Genders","Всички")}</option>
+              <option value="Any">{tr("Any","Без значение")}</option>
+              <option value="Male">{tr("Male","Мъже")}</option>
+              <option value="Female">{tr("Female","Жени")}</option>
+              <option value="Male/Female">{tr("Male/Female","Мъже/Жени")}</option>
             </select>
             <button
               onClick={() => setHighDemandOnly(!highDemandOnly)}
               className={`px-3 py-2.5 rounded-md text-sm font-semibold transition-all whitespace-nowrap border ${highDemandOnly ? "bg-orange-50 text-orange-700 border-orange-200" : "bg-background text-muted-foreground border-input hover:bg-muted"}`}
             >
-              🔥 High Demand
+              🔥 {tr("High Demand","Голямо търсене")}
             </button>
             {hasFilters && (
               <button onClick={clearAll} className="px-3 py-2.5 rounded-md text-sm font-medium text-destructive hover:bg-destructive/10 transition-all">
-                ✕ Clear All
+                ✕ {tr("Clear All","Изчисти всичко")}
               </button>
             )}
-            <button onClick={refetch} className="p-2.5 rounded-md text-muted-foreground hover:bg-muted transition-all" title="Refresh data">
+            <button onClick={refetch} className="p-2.5 rounded-md text-muted-foreground hover:bg-muted transition-all" title={tr("Refresh data","Обнови данните")}>
               <RefreshCw className="w-4 h-4" />
             </button>
           </div>
           <p className="text-xs mt-2 font-medium text-muted-foreground">
-            Showing {filtered.length} of {jobs.length} jobs
+            {tr("Showing","Показани")} {filtered.length} {tr("of","от")} {jobs.length} {tr("jobs","обяви")}
           </p>
         </div>
       </section>
@@ -581,13 +587,13 @@ export default function JobBoard() {
           ) : error ? (
             <div className="text-center py-20">
               <p className="text-lg text-destructive mb-4">❌ {error}</p>
-              <Button onClick={refetch}>Try Again</Button>
+              <Button onClick={refetch}>{tr("Try Again","Опитайте отново")}</Button>
             </div>
           ) : filtered.length === 0 ? (
             <div className="text-center py-20">
-              <p className="text-lg text-foreground mb-2">No jobs match your filters.</p>
-              <p className="text-sm text-muted-foreground mb-6">Try clearing your search or adjusting filters.</p>
-              <Button onClick={clearAll}>Clear All Filters</Button>
+              <p className="text-lg text-foreground mb-2">{tr("No jobs match your filters.","Няма обяви, които отговарят на филтрите.")}</p>
+              <p className="text-sm text-muted-foreground mb-6">{tr("Try clearing your search or adjusting filters.","Опитайте да изчистите търсенето или да промените филтрите.")}</p>
+              <Button onClick={clearAll}>{tr("Clear All Filters","Изчисти филтрите")}</Button>
             </div>
           ) : (
             <div className="overflow-x-auto rounded-lg border border-border bg-card shadow-sm">
@@ -596,7 +602,7 @@ export default function JobBoard() {
                   <tr className="border-b border-border bg-muted/50">
                     {["Country", "Job Title", "Vacancies", "Gender", "Salary", "Nationality", "Status", "Apply"].map(h => (
                       <th key={h} className={`px-3 py-3 text-left text-xs font-bold uppercase tracking-wider text-muted-foreground ${h === "Gender" || h === "Vacancies" || h === "Status" ? "hidden sm:table-cell" : h === "Salary" ? "hidden md:table-cell" : h === "Nationality" ? "hidden lg:table-cell" : ""} ${h === "Vacancies" ? "text-center" : ""}`}>
-                        {h}
+                        {headerLabel(h, tr)}
                       </th>
                     ))}
                   </tr>
