@@ -29,6 +29,12 @@ const setMeta = (html, attr, key, value) => {
   return html.replace(re, `$1${esc(value)}$2`);
 };
 
+const bgHeads = JSON.parse(readFileSync(join(ROOT, "scripts/bg-heads.json"), "utf8")); // built by scripts/build-bg-routes.mjs
+const alternates = (path) => {
+  const en = `${SITE}${path === "/" ? "" : path}`, bg = `${SITE}/bg${path === "/" ? "" : path}`;
+  return `<link rel="alternate" hreflang="en" href="${en}"><link rel="alternate" hreflang="bg" href="${bg}"><link rel="alternate" hreflang="x-default" href="${en}">`;
+};
+
 let count = 0;
 for (const [path, m] of Object.entries(routes)) {
   const url = `${SITE}${path}`;
@@ -44,9 +50,32 @@ for (const [path, m] of Object.entries(routes)) {
   html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
   const siblings = Object.entries(routes).filter(([p]) => p !== path).map(([p, r]) => `<li><a href="${p}">${esc(r.title)}</a></li>`).join("");
   html = html.replace('<div id="root"></div>', `<div id="root"></div><noscript><h1>${esc(m.title)}</h1><p>${esc(m.description)}</p><ul>${siblings}</ul></noscript>`);
+  if (bgHeads[path]) html = html.replace("</head>", `${alternates(path)}</head>`);
   const dir = join(DIST, path);
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.html"), html);
   count++;
 }
+
+// Bulgarian versions live at /bg/<path>: own title, description and canonical, plus hreflang pairs.
+let bgCount = 0;
+for (const [path, m] of Object.entries(bgHeads)) {
+  const url = `${SITE}/bg${path}`;
+  let html = shell.replace(/<html lang="[^"]*"/, '<html lang="bg"');
+  const ft = fitTitle(m.title), fd = fitDescription(m.description);
+  html = html.replace(/<title>[^<]*<\/title>/, `<title>${esc(ft)}</title>`);
+  html = setMeta(html, "name", "description", fd);
+  html = setMeta(html, "property", "og:title", ft);
+  html = setMeta(html, "property", "og:description", fd);
+  html = setMeta(html, "property", "og:url", url);
+  html = setMeta(html, "name", "twitter:title", ft);
+  html = setMeta(html, "name", "twitter:description", fd);
+  html = html.replace(/(<link rel="canonical" href=")[^"]*(")/, `$1${url}$2`);
+  html = html.replace("</head>", `${alternates(path)}</head>`);
+  const dir = join(DIST, "bg", path);
+  mkdirSync(dir, { recursive: true });
+  writeFileSync(join(dir, "index.html"), html);
+  bgCount++;
+}
+console.log(`prerender: wrote ${bgCount} Bulgarian route heads under /bg`);
 console.log(`prerender: wrote ${count} route heads`);
