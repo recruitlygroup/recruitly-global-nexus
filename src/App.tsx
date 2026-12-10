@@ -8,6 +8,7 @@
 // Public marketing pages keep the Layout (header + footer).
 // Dashboard pages render fullscreen with their own headers.
 
+import ScrollToTop from "@/components/layout/ScrollToTop";
 import { lazy, Suspense, useEffect } from "react";
 import { Toaster }           from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
@@ -108,6 +109,7 @@ const App = () => (
       <Toaster />
       <Sonner />
       <BrowserRouter>
+        <ScrollToTop />
         <Suspense fallback={<PageLoader />}>
           <Routes>
 
