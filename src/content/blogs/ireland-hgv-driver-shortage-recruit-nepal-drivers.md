@@ -51,7 +51,7 @@ Waiting for the domestic pipeline to recover means lost capacity. Planned intern
 
 ### The permit route
 
-According to Irish recruitment and immigration commentary, HGV drivers are hired through the **General Employment Permit (GEP)**. HGV driving is not a Critical Skills occupation, and it is not on the Ineligible Occupations List, so drivers are eligible for a GEP. Irish policy has also exempted non-EU HGV drivers from the GEP quota since 2021, as reported by immigration advisers.
+According to Irish recruitment and immigration commentary, HGV drivers are hired through the **General Employment Permit (GEP)**. HGV driving is not a Critical Skills occupation. Large goods vehicle drivers are on DETE's Ineligible List **except** drivers holding a category CE or C1E licence (or an equivalent) that qualifies under the regulations, so the licence is the deciding factor. Ireland recognises only a short list of non-EU licences, and we could not confirm that a Nepali licence qualifies; confirm with DETE and the RSA before planning. See our updated guide: [Hiring Drivers and Logistics Workers for Ireland](/blog/hiring-drivers-and-logistics-workers-for-ireland-licences-and-eu-pool).
 
 Commonly cited GEP requirements for HGV roles include:
 
@@ -100,8 +100,8 @@ Candidates are presented for defined, long-term roles, supporting retention and 
 
 - **HGV Category C drivers** (rigid trucks)
 - **HGV Category CE drivers** (articulated vehicles)
-- **Distribution and warehouse drivers**
-- **Logistics operatives** and related roles
+- **Distribution drivers (HGV only, where the licence qualifies; van drivers are ineligible)**
+- **Fleet and vehicle trades** such as HGV/bus mechanics (warehouse operatives are ineligible)
 
 ---
 
@@ -178,7 +178,7 @@ Send us your vehicle categories, headcount and start dates, and we will outline 
 
 ### Can non-EEA HGV drivers get an employment permit in Ireland?
 
-HGV drivers are generally hired through the General Employment Permit and are not on the Ineligible Occupations List. Salary thresholds, the Labour Market Needs Test and the 50/50 rule apply, so employers should confirm current requirements with DETE.
+HGV drivers can be hired through the General Employment Permit only where they hold a qualifying CE/C1E licence; other large goods vehicle drivers are on the Ineligible List. Salary thresholds, the Labour Market Needs Test and the 50/50 rule apply, so employers should confirm current requirements with DETE.
 
 ### Can a Nepali driver drive an HGV in Ireland on a Nepali licence?
 
