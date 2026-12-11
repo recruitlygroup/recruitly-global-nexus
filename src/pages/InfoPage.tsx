@@ -3,9 +3,10 @@ import ContentPage from "@/components/blocks/ContentPage";
 import { SEEKER_PAGES } from "@/data/pages/seekers";
 import { EMPLOYER_PAGES } from "@/data/pages/employers";
 import { COMPANY_PAGES } from "@/data/pages/company";
+import { LEARN_PAGES } from "@/data/pages/learn";
 import NotFound from "./NotFound";
 
-const PAGES = { ...SEEKER_PAGES, ...EMPLOYER_PAGES, ...COMPANY_PAGES };
+const PAGES = { ...SEEKER_PAGES, ...EMPLOYER_PAGES, ...COMPANY_PAGES, ...LEARN_PAGES };
 
 const InfoPage = ({ slug }: { slug: string }) => {
   const spec = PAGES[slug];
