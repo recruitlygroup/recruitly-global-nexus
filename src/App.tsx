@@ -62,6 +62,7 @@ const ProfileSettings        = lazy(() => import("./pages/ProfileSettings"));
 const AdminDashboard         = lazy(() => import("./pages/AdminDashboard"));
 const NotFound               = lazy(() => import("./pages/NotFound"));
 const RolePage               = lazy(() => import("./pages/RolePage"));
+const TradeRolePage          = lazy(() => import("./pages/TradeRolePage"));
 const SectionHub             = lazy(() => import("./pages/SectionHub"));
 const IndustryPage           = lazy(() => import("./pages/IndustryPage"));
 const JobLanding             = lazy(() => import("./pages/JobLanding"));
@@ -159,6 +160,10 @@ const App = () => (
               <Route path="/specializations/:slug"   element={<NicheProgram />} />
 
               {/* Role pages — target of the "Roles we consistently fill" cards */}
+              {/* Trade roles (data/tradeRoles.ts) — static paths outrank :slug below */}
+              {["welders", "construction-workers", "masons-and-carpenters", "electricians-and-technicians", "warehouse-and-factory-workers"].map((r) => (
+                <Route key={r} path={`/roles/${r}`} element={<TradeRolePage />} />
+              ))}
               <Route path="/roles/:slug"            element={<RolePage />} />
 
               {/* ── Section overview pages (header dropdown "overview" links) ── */}
