@@ -28,6 +28,8 @@ export interface PageSpec {
   timeline?: { title: string; lead?: string; steps: Step[] };
   checklists?: { title: string; lead?: string; groups: { title: string; items: string[] }[] };
   comparison?: { title: string; lead?: string; columns: string[]; highlight?: number; rows: { label: string; cells: (string | boolean)[] }[] };
+  /** Class enquiry form (saved to intent_leads, with a WhatsApp hand-off). */
+  enquiry?: { title: string; lead?: string; course: string; options: string[]; levelLabel?: string; levels?: string[] };
   apply?: boolean;
   employerCta?: boolean;
   /** Shows the shared hiring-request form (saved to the admin Hiring tab). */
