@@ -85,6 +85,10 @@ for (const [p, m] of Object.entries(marketRoutes)) add(p, m.priority, "monthly")
 // 1a-bg) Bulgarian versions (/bg/<path>) of the pages that are really translated (scripts/build-bg-routes.mjs)
 for (const p of JSON.parse(readFileSync(join(ROOT, "src/config/bg-routes.json"), "utf8"))) add(`/bg${p}`, "0.6", "monthly");
 
+// 1a-bg-blog) Bulgarian blog posts (src/content/blogs-bg/<slug>.md -> /bg/blog/<slug>)
+const bgBlogDir = join(ROOT, "src/content/blogs-bg");
+if (existsSync(bgBlogDir)) for (const f of readdirSync(bgBlogDir).filter((f) => f.endsWith(".md"))) add(`/bg/blog/${f.replace(/\.md$/, "")}`, "0.6", "monthly");
+
 // 1b) Student country hubs (src/data/studyCountries.ts — one `slug:` per country)
 const countries = readFileSync(join(ROOT, "src/data/studyCountries.ts"), "utf8");
 for (const m of countries.matchAll(/^\s*slug:\s*"([a-z0-9-]+)"/gm)) { add(`/student-recruitment/${m[1]}`, "0.8", "monthly"); if (m[1] !== "italy") add(`/study-in-${m[1]}`, "0.8", "monthly"); }

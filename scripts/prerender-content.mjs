@@ -63,6 +63,11 @@ try {
   const { normalizePost } = await vite.ssrLoadModule("/src/lib/blog-frontmatter.ts");
   const dir = join(ROOT, "src/content/blogs");
   let blogs = 0;
+  // Bulgarian versions (src/content/blogs-bg/<slug>.md): the English page gets hreflang pairs, and /bg/blog/<slug> gets the Bulgarian body.
+  const bgDir = join(ROOT, "src/content/blogs-bg");
+  const bgFiles = existsSync(bgDir) ? readdirSync(bgDir).filter((x) => x.endsWith(".md")) : [];
+  const bgSlugs = new Set(bgFiles.map((x) => x.replace(/\.md$/, "")));
+  const blogAlternates = (slug) => bgSlugs.has(slug) ? [["en", `${SITE}/blog/${slug}`], ["bg", `${SITE}/bg/blog/${slug}`], ["x-default", `${SITE}/blog/${slug}`]] : [];
   for (const f of readdirSync(dir).filter((x) => x.endsWith(".md"))) {
     const p = normalizePost(f.replace(/\.md$/, ""), readFileSync(join(dir, f), "utf8"));
     if (p.status !== "published") continue;
@@ -71,13 +76,31 @@ try {
     const description = (p.excerpt || p.title).slice(0, 160);
     const bodyHtml = clean(marked.parse(p.body, { async: false }));
     write(`blog/${slug}`, page({
-      title: `${p.title} | Recruitly Group`, description, url, ogType: "article",
+      title: `${p.title} | Recruitly Group`, description, url, ogType: "article", alternates: blogAlternates(slug),
       body: `<main><article><h1>${esc(p.title)}</h1>${p.date ? `<p><time datetime="${esc(p.date)}">${esc(p.date.slice(0, 10))}</time></p>` : ""}${bodyHtml}</article>${nav}</main>`,
       jsonLd: [{ "@context": "https://schema.org", "@type": "BlogPosting", headline: p.title, description, datePublished: capDate(p.date) || undefined, mainEntityOfPage: url,
         author: { "@type": "Organization", name: "Recruitly Group" }, publisher: { "@type": "Organization", name: "Recruitly Group", url: SITE } }],
     }));
     blogs++;
   }
+  let bgBlogs = 0;
+  for (const f of bgFiles) {
+    const slug = f.replace(/\.md$/, "");
+    const p = normalizePost(slug, readFileSync(join(bgDir, f), "utf8"));
+    if (p.status !== "published") continue;
+    const url = `${SITE}/bg/blog/${slug}`;
+    const description = (p.excerpt || p.title).slice(0, 160);
+    // Links to other posts that also exist in Bulgarian point to their /bg version.
+    const bodyHtml = clean(marked.parse(p.body, { async: false })).replace(/href="\/blog\/([a-z0-9-]+)\/?"/g, (m, s2) => bgSlugs.has(s2) ? `href="/bg/blog/${s2}"` : m);
+    write(`bg/blog/${slug}`, page({
+      title: `${p.title} | Recruitly Group`, description, url, ogType: "article", alternates: blogAlternates(slug), htmlLang: "bg",
+      body: `<main><article><h1>${esc(p.title)}</h1>${p.date ? `<p><time datetime="${esc(p.date)}">${esc(p.date.slice(0, 10))}</time></p>` : ""}${bodyHtml}</article></main>`,
+      jsonLd: [{ "@context": "https://schema.org", "@type": "BlogPosting", inLanguage: "bg", headline: p.title, description, datePublished: capDate(p.date) || undefined, mainEntityOfPage: url,
+        author: { "@type": "Organization", name: "Recruitly Group" }, publisher: { "@type": "Organization", name: "Recruitly Group", url: SITE } }],
+    }));
+    bgBlogs++;
+  }
+  console.log(`prerender-content: wrote ${bgBlogs} Bulgarian blog posts under /bg/blog`);
 
 
   // ---- Hand-written posts (src/data/staticBlogPosts.ts: raw HTML bodies) ----
