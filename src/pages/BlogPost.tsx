@@ -1,4 +1,4 @@
-import { useRef, useMemo } from "react";
+import { useRef, useMemo, useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowLeft, Calendar, Clock, User } from "lucide-react";
@@ -6,6 +6,8 @@ import DOMPurify from "dompurify";
 import { format } from "date-fns";
 import { useHashnodePost } from "@/hooks/useHashnodeBlog";
 import { useSEO } from "@/hooks/useSEO";
+import { useTr } from "@/i18n/useTr";
+import { BG_BLOG_SLUGS, loadBgPost } from "@/lib/blog-bg";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Button } from "@/components/ui/button";
 import TableOfContents from "@/components/blog/TableOfContents";
@@ -37,7 +39,23 @@ const BlogPostSkeleton = () => (
 const BlogPost = () => {
   const { slug } = useParams<{ slug: string }>();
   const navigate = useNavigate();
-  const { post, loading, error } = useHashnodePost(slug || "");
+  const { post: basePost, loading: baseLoading, error } = useHashnodePost(slug || "");
+  const { tr, lang } = useTr();
+  // Bulgarian version of this post (src/content/blogs-bg), when it exists and Bulgarian is selected.
+  const wantBg = lang === "bg" && !!slug && BG_BLOG_SLUGS.has(slug);
+  const [bg, setBg] = useState<{ slug: string; title: string; description: string; html: string } | null>(null);
+  useEffect(() => {
+    if (!wantBg || !slug) return;
+    let cancelled = false;
+    (async () => {
+      const [p, { marked }] = await Promise.all([loadBgPost(slug), import("marked")]);
+      if (!cancelled && p) setBg({ slug, title: p.title, description: p.description, html: marked.parse(p.body, { async: false }) as string });
+    })();
+    return () => { cancelled = true; };
+  }, [wantBg, slug]);
+  const bgReady = wantBg && bg?.slug === slug;
+  const loading = baseLoading || (wantBg && !bgReady);
+  const post = basePost && bgReady && bg ? { ...basePost, title: bg.title, brief: bg.description, content: { html: bg.html } } : basePost;
   const seoUrl = `https://www.recruitlygroup.com/blog/${slug ?? ""}`;
   useSEO({
     title: post ? `${post.title} | Recruitly Group` : "Blog | Recruitly Group",
@@ -112,7 +130,7 @@ const BlogPost = () => {
             className="text-muted-foreground hover:text-foreground"
           >
             <ArrowLeft className="mr-2 w-4 h-4" />
-            Back to Blog
+            {tr("Back to Blog", "Към блога")}
           </Button>
         </div>
 
@@ -133,11 +151,11 @@ const BlogPost = () => {
               </span>
               <span className="flex items-center gap-2">
                 <Calendar className="w-4 h-4" />
-                {format(new Date(post.publishedAt), "MMMM d, yyyy")}
+                {lang === "bg" ? new Date(post.publishedAt).toLocaleDateString("bg-BG", { year: "numeric", month: "long", day: "numeric" }) : format(new Date(post.publishedAt), "MMMM d, yyyy")}
               </span>
               <span className="flex items-center gap-2">
                 <Clock className="w-4 h-4" />
-                {post.readTimeInMinutes} min read
+                {post.readTimeInMinutes} {tr("min read", "мин. четене")}
               </span>
             </div>
           </motion.div>
