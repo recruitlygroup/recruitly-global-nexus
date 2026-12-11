@@ -543,5 +543,30 @@
     "title": "WiseScore – Free Study Abroad Admission Chance Calculator | Recruitly Group",
     "description": "Find out your admission chances in 2 minutes. Pick your destination, answer a few questions and get your Top 5 matching universities with acceptance chances.",
     "priority": "0.7"
+  },
+  "/roles/welders": {
+    "title": "Welder Recruitment: MIG, MAG and TIG Welders | Recruitly Group",
+    "description": "Open welder positions in Europe, with live vacancies, countries and salaries. Employers can request vetted MIG, MAG and TIG welders from Nepal.",
+    "priority": "0.7"
+  },
+  "/roles/construction-workers": {
+    "title": "Construction Worker Recruitment: Live Openings | Recruitly Group",
+    "description": "Live construction worker, scaffolder and road-works vacancies in Europe. Employers can request vetted construction crews from Nepal through Recruitly Group.",
+    "priority": "0.7"
+  },
+  "/roles/masons-and-carpenters": {
+    "title": "Mason, Carpenter and Finishing Trades Recruitment | Recruitly Group",
+    "description": "Live mason, carpenter, plasterer, tiler and steel fixer vacancies in Europe. Employers can request skilled building trades from Nepal.",
+    "priority": "0.7"
+  },
+  "/roles/electricians-and-technicians": {
+    "title": "Electrician, HVAC and Mechanic Recruitment | Recruitly Group",
+    "description": "Live electrician, HVAC, AC technician and auto mechanic vacancies in Europe. Employers can request qualified technical staff from Nepal.",
+    "priority": "0.7"
+  },
+  "/roles/warehouse-and-factory-workers": {
+    "title": "Warehouse and Factory Worker Recruitment | Recruitly Group",
+    "description": "Live warehouse, factory and production worker vacancies in Europe. Employers can request vetted production staff from Nepal.",
+    "priority": "0.7"
   }
 }
