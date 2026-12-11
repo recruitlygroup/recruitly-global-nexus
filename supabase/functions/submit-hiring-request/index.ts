@@ -24,6 +24,34 @@ const limited = (ip: string) => {
 // Trim, then keep max+1 chars so over-length input is caught by the checks below instead of being cut silently.
 const str = (v: unknown, max: number) => (typeof v === "string" ? v.trim().slice(0, max + 1) : "");
 
+const escHtml = (v: string) => v.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+// Best-effort confirmation to the employer (needs the RESEND_API_KEY secret; silently skipped if it is not set or fails).
+// Promises nothing about timing: it only confirms receipt and says what happens next.
+const sendAutoReply = async (row: { email: string; contact_name: string | null; role: string; quantity: number | null; target_country: string | null; source: string }) => {
+  const key = Deno.env.get("RESEND_API_KEY");
+  if (!key) return;
+  const name = row.contact_name ? escHtml(row.contact_name.split(" ")[0]) : "there";
+  const what = `${row.quantity ? row.quantity + " × " : ""}${escHtml(row.role)}${row.target_country ? " in " + escHtml(row.target_country) : ""}`;
+  const next = row.source === "website"
+    ? "A member of our team will review your brief and reply with a sourcing plan. Our process runs brief, sourcing, screening, shortlist with video demonstrations, interviews, documentation, then arrival and onboarding."
+    : "A member of our team will review your request and get back to you.";
+  try {
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
+      body: JSON.stringify({
+        from: "Recruitly Group <noreply@recruitlygroup.com>",
+        reply_to: Deno.env.get("ADMIN_EMAIL") ?? "admin@recruitlygroup.com",
+        to: [row.email],
+        subject: "We received your request | Recruitly Group",
+        html: `<p>Hello ${name},</p><p>Thank you for contacting Recruitly Group. We have received your request for <strong>${what}</strong>.</p><p>${next}</p><p>If anything is urgent, you can reply to this email or message us on WhatsApp.</p><p>Recruitly Group</p>`,
+      }),
+    });
+    if (!r.ok) console.error("auto-reply failed:", r.status);
+  } catch (e) { console.error("auto-reply error:", e); }
+};
+
 serve(async (req) => {
   if (req.method === "OPTIONS") return new Response(null, { headers: cors });
   if (req.method !== "POST") return json({ error: "Method not allowed" }, 405);
@@ -66,6 +94,7 @@ serve(async (req) => {
     const supabase = createClient(Deno.env.get("SUPABASE_URL")!, Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!);
     const { error } = await supabase.from("employer_hiring_requests").insert(row);
     if (error) { console.error("hiring request insert failed:", error.message); return json({ error: "Could not save your request. Please WhatsApp us instead." }, 500); }
+    await sendAutoReply(row);
     return json({ success: true });
   } catch (e) {
     console.error("submit-hiring-request error:", e);
