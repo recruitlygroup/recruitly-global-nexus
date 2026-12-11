@@ -334,10 +334,10 @@ export default function AdminCandidatesTab({ isAdmin = true }: { isAdmin?: boole
                     {/* Interview Type */}
                     <TableCell>
                       {isAdmin ? (
-                        <Select value={c.interview_type ?? ""} onValueChange={v => update(c, "interview_type", v)}>
+                        <Select value={c.interview_type || "__none"} onValueChange={v => update(c, "interview_type", v === "__none" ? "" : v)}>
                           <SelectTrigger className="bg-white/5 border-white/10 text-white text-xs w-36 h-7"><SelectValue placeholder="Type…" /></SelectTrigger>
                           <SelectContent>
-                            <SelectItem value="">—</SelectItem>
+                            <SelectItem value="__none">—</SelectItem>
                             {["Online","Physical","Zoom","Client Direct","Embassy"].map(o => (
                               <SelectItem key={o} value={o} className="text-xs">{o}</SelectItem>
                             ))}
