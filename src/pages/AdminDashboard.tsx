@@ -57,6 +57,7 @@ export default function AdminDashboard() {
   const [stats,        setStats]        = useState<DashboardStats>(ZERO);
   const [statsError,   setStatsError]   = useState(false);
   const [statsLoading, setStatsLoading] = useState(false);
+  const [loadFailed,   setLoadFailed]   = useState(false);
 
   const fetchStats = useCallback(async () => {
     setStatsError(false);
@@ -104,6 +105,8 @@ export default function AdminDashboard() {
 
   useEffect(() => {
     mountedRef.current = true;
+    // If verification hangs on a weak connection, stop the spinner and say so instead of leaving a blank screen.
+    const stall = setTimeout(() => { if (mountedRef.current) { setIsLoading(false); setLoadFailed(true); } }, 20000);
     const init = async () => {
       const { data: { session } } = await supabase.auth.getSession();
       if (!mountedRef.current) return;
@@ -114,11 +117,14 @@ export default function AdminDashboard() {
      if (error) {
   console.error("is_admin RPC error:", error);
   // Show error instead of white screen — don't navigate away on RPC failure
+  setLoadFailed(true);
   setIsLoading(false);
   return;
 }
 if (!isAdmin) { navigate("/not-found", { replace: true }); return; }
 
+      clearTimeout(stall);
+      setLoadFailed(false);
       setIsAuthorized(true);
       setUserId(session.user.id);
       setIsLoading(false);
@@ -126,7 +132,7 @@ if (!isAdmin) { navigate("/not-found", { replace: true }); return; }
     };
     init().catch(err => {
   console.error("AdminDashboard init error:", err);
-  if (mountedRef.current) setIsLoading(false);
+  if (mountedRef.current) { setLoadFailed(true); setIsLoading(false); }
 });
 
     const { data: { subscription } } = supabase.auth.onAuthStateChange((_event, session) => {
@@ -134,7 +140,7 @@ if (!isAdmin) { navigate("/not-found", { replace: true }); return; }
       if (!session) navigate("/auth", { replace: true });
     });
 
-    return () => { mountedRef.current = false; subscription.unsubscribe(); };
+    return () => { mountedRef.current = false; clearTimeout(stall); subscription.unsubscribe(); };
   }, [navigate, fetchStats]);
 
   const handleLogout = async () => { await supabase.auth.signOut(); navigate("/auth", { replace: true }); };
@@ -152,7 +158,21 @@ if (!isAdmin) { navigate("/not-found", { replace: true }); return; }
       </div>
     );
   }
-  if (!isAuthorized) return null;
+  if (!isAuthorized) {
+    if (!loadFailed) return null;
+    return (
+      <div role="alert" className="min-h-screen bg-[#0a192f] flex items-center justify-center px-6 text-center text-white">
+        <div className="max-w-sm">
+          <h1 className="text-lg font-bold">We could not verify your access</h1>
+          <p className="mt-2 text-sm text-white/70">This is usually a slow connection. Reload to try again, or sign in again.</p>
+          <div className="mt-5 flex justify-center gap-3">
+            <button type="button" onClick={() => window.location.reload()} className="rounded-md bg-[#fbbf24] px-4 py-2 font-semibold text-[#0a192f]">Reload</button>
+            <button type="button" onClick={handleLogout} className="rounded-md border border-white/25 px-4 py-2">Sign in again</button>
+          </div>
+        </div>
+      </div>
+    );
+  }
 
   type Tab = { value: string; label: string; icon: any; stat?: keyof DashboardStats };
   const groups: { title: string; tabs: Tab[] }[] = [

@@ -62,6 +62,9 @@ const ProtectedRoute = ({
   const [userRole, setUserRole] = useState<string | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
+    // Never spin forever: if the session or role check fails or hangs (weak mobile network), fall back to the sign-in page.
+    const giveUp = setTimeout(() => { if (!cancelled) setStatus((s) => (s === "loading" ? "unauthed" : s)); }, 15000);
     const check = async () => {
       const { data: { session } } = await supabase.auth.getSession();
       if (!session) { setStatus("unauthed"); return; }
@@ -90,7 +93,8 @@ const ProtectedRoute = ({
       setStatus("authed");
     };
 
-    check();
+    check().catch((err) => { console.error("ProtectedRoute check failed:", err); if (!cancelled) setStatus("unauthed"); });
+    return () => { cancelled = true; clearTimeout(giveUp); };
   }, [requireAdmin, requireRole]);
 
   if (status === "loading") {
