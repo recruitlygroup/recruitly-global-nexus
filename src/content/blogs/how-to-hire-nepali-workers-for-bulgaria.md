@@ -159,3 +159,6 @@ Yes. Contact us with your sectors and a live client brief, and we will confirm h
 - [EU Single Permit Directive: an employer compliance guide](/blog/eu-single-permit-directive-employer-guide)
 - [How to Hire Nepali Workers for Romania: The Complete Employer Guide](/blog/how-to-hire-nepali-workers-for-romania)
 - [Hiring Bulgarian Workers in Slovenia: Direct Hire vs. Posted Workers](/blog/hire-bulgarian-workers-slovenia)
+- [Nepali Drivers and Machine Operators for Bulgaria](/blog/nepali-drivers-and-machine-operators-for-bulgaria)
+- [Nepali Construction and Skilled Trade Workers for Bulgaria](/blog/nepali-construction-and-skilled-trade-workers-for-bulgaria)
+- [Nepali Hospitality and Seasonal Workers for Bulgaria](/blog/nepali-hospitality-and-seasonal-workers-for-bulgaria)

@@ -195,3 +195,6 @@ Tell us your roles, numbers, location and start date. We will tell you whether N
 - [Documents Checklist for Hiring Nepali Workers in Bulgaria](/blog/documents-checklist-hiring-nepali-workers-bulgaria)
 - [Mistakes Employers Make Hiring Foreign Workers in Bulgaria](/blog/mistakes-employers-make-hiring-foreign-workers-bulgaria)
 - [Why Romanian Employers Hire Nepali Workers](/blog/why-romanian-employers-hire-nepali-workers)
+- [Nepali Drivers and Machine Operators for Bulgaria](/blog/nepali-drivers-and-machine-operators-for-bulgaria)
+- [Nepali Construction and Skilled Trade Workers for Bulgaria](/blog/nepali-construction-and-skilled-trade-workers-for-bulgaria)
+- [Nepali Hospitality and Seasonal Workers for Bulgaria](/blog/nepali-hospitality-and-seasonal-workers-for-bulgaria)
