@@ -150,6 +150,12 @@ Yes. Contact us with your sectors and a live client brief, and we will confirm h
 
 ### Related Reading
 
+- [Cost of Hiring Nepali Workers in Bulgaria](/blog/cost-of-hiring-nepali-workers-in-bulgaria)
+- [Documents Checklist for Hiring Nepali Workers in Bulgaria](/blog/documents-checklist-hiring-nepali-workers-bulgaria)
+- [Nepal to Bulgaria: The Recruitment Timeline](/blog/nepal-to-bulgaria-recruitment-timeline)
+- [Mistakes Employers Make Hiring Foreign Workers in Bulgaria](/blog/mistakes-employers-make-hiring-foreign-workers-bulgaria)
+- [Why Bulgarian Employers Hire Nepali Workers](/blog/why-bulgarian-employers-hire-nepali-workers)
+- [Recruitment Agency vs Direct Hiring: Nepal to Bulgaria](/blog/recruitment-agency-vs-direct-hiring-nepal-bulgaria)
 - [EU Single Permit Directive: an employer compliance guide](/blog/eu-single-permit-directive-employer-guide)
 - [How to Hire Nepali Workers for Romania: The Complete Employer Guide](/blog/how-to-hire-nepali-workers-for-romania)
 - [Hiring Bulgarian Workers in Slovenia: Direct Hire vs. Posted Workers](/blog/hire-bulgarian-workers-slovenia)
