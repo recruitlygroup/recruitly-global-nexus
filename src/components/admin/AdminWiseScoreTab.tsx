@@ -95,7 +95,7 @@ function DemographicsPanel({ demos, reload }: { demos: Demographic[]; reload: ()
       <div className="flex flex-wrap items-start justify-between gap-3">
         <p className="max-w-2xl text-sm text-white/60">
           A demographic is a group of nationalities that share the same rules. A student is matched by nationality; anyone not listed falls into the
-          <b className="text-white"> default</b> group. <b className="text-white">No-English penalty</b> removes points from the WiseScore (and shows the visa-risk warning) when a student has no English test.
+          <b className="text-white"> default</b> group. <b className="text-white">No-English penalty</b> removes points from the admission WiseScore (and shows the English-test warning) when a student has no English test.
           <b className="text-white"> Acceptance adjust</b> adds/subtracts percentage points to every university's baseline for that group.
         </p>
         <Button size="sm" className={amber} onClick={() => edit()}><Plus className="mr-1 h-4 w-4" /> Add demographic</Button>

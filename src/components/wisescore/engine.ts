@@ -64,13 +64,15 @@ export const pickDemographic = (list: Demographic[], nationality: string): Demog
 // ── Score (same weights as the previous WiseScoreFormV2; only the visa-risk penalty is now data-driven) ──
 export interface ScoreResult { score: number; tier: string; advice: string; hasVisaRisk: boolean; demographic: Demographic; riskNote: string | null }
 
+const MOI_RECENT = ["none", "0-1", "1-2"];
+
 export function computeScore(f: FormState, demographic: Demographic): ScoreResult {
   let score = 0;
   const g = parseFloat(f.gradeValue) || 0;
   const wGrade = (demographic.grade_weight ?? 100) / 100, wEng = (demographic.english_weight ?? 100) / 100, wBg = (demographic.background_weight ?? 100) / 100;
   if (f.gradingScheme === "division") score += { distinction: 35, first: 20, second: 10 }[f.gradeValue as "distinction"] ?? 5;
-  else if (f.gradingScheme === "gpa") score += g >= 3.7 ? 35 : g >= 3.3 ? 25 : g >= 3.0 ? 20 : 10;
-  else if (f.gradingScheme === "percentage") score += g >= 85 ? 35 : g >= 70 ? 25 : g >= 60 ? 15 : 10;
+  else if (f.gradingScheme === "gpa") score += g >= 3.7 ? 35 : g >= 3.3 ? 25 : g >= 3.0 ? 20 : g >= 2.8 ? 15 : g >= 2.4 ? 10 : 5;
+  else if (f.gradingScheme === "percentage") score += g >= 80 ? 35 : g >= 70 ? 25 : g >= 60 ? 18 : g >= 50 ? 10 : 5;
   else if (f.gradingScheme === "cgpa") score += g >= 9 ? 35 : g >= 8 ? 25 : g >= 7 ? 20 : 10;
 
   score *= wGrade; // everything added so far is the grade component
@@ -83,6 +85,7 @@ export function computeScore(f: FormState, demographic: Demographic): ScoreResul
     else if (t === "pte") score += s >= 65 ? 30 : s >= 55 ? 20 : 15;
     else score += 15;
   }
+  else if (f.englishTest === "moi" && MOI_RECENT.includes(f.educationGap)) score += 8; // many (not all) universities accept an MOI letter from recent graduates
   score = afterGrade + (score - afterGrade) * wEng; // english component
   const afterEng = score;
   score += ({ master: 15, "4yr-bachelor": 12, "3yr-bachelor": 10, "a-level": 8 } as Record<string, number>)[f.highestEducation] ?? 5;
@@ -100,7 +103,7 @@ export function computeScore(f: FormState, demographic: Demographic): ScoreResul
   else if (score >= 65) { tier = "Strong Candidate"; advice = "Good profile. Strengthening your English score may widen your options."; }
   else if (score >= 50) { tier = "Developing Candidate"; advice = "You have potential. An English test (IELTS/PTE) can strengthen your profile."; }
   else { tier = "High Risk - Needs Improvement"; advice = "Some requirements may not be met yet. An English test and stronger grades can help; ask us about pathway options."; }
-  if (hasVisaRisk) advice = "⚠️ VISA RISK: " + advice + " Taking an English test is critical for your visa application.";
+  if (hasVisaRisk) advice = "⚠️ ENGLISH TEST NEEDED: " + advice + " Several universities do not accept an MOI letter or Grade 12 English as proof, so an IELTS/PTE/TOEFL score keeps more options open.";
   return { score, tier, advice, hasVisaRisk, demographic, riskNote: demographic.risk_note?.trim() || null };
 }
 
@@ -227,4 +230,17 @@ export async function lookupUniversityPhoto(name: string): Promise<string | null
   } catch { /* offline / blocked → placeholder */ }
   try { sessionStorage.setItem(key, url ?? ""); } catch { /* ignore */ }
   return url;
+}
+
+
+/** Admission-pathway notices for the result screen (rules from university / DAAD-style requirements, not numbers). */
+export function admissionNotices(f: FormState): string[] {
+  const out: string[] = [];
+  if (f.destination === "Germany" && f.nationality === "Nepalese" && f.degree === "bachelor" && f.highestEducation === "grade-12")
+    out.push("Germany: Nepal's Grade 12 (12 years of school) is normally not enough for direct bachelor entry. Most Nepali applicants join a one-year foundation course (Studienkolleg) first, so plan for that pathway and German language.");
+  if (f.englishTest === "moi" && !MOI_RECENT.includes(f.educationGap))
+    out.push("An MOI letter is usually accepted only for recent graduates (some universities say within 2 years of finishing). With your gap you will probably need an English test.");
+  if (f.englishTest === "moi")
+    out.push("Some UK universities, for example Manchester and Aston, do not accept an MOI letter or Nepal's Grade 12 English as English proof. Others, such as UEL and St Mary's, do under conditions.");
+  return out;
 }
