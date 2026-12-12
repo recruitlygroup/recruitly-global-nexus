@@ -144,7 +144,7 @@ const CeePredictor = ({ lang = "en" }: { lang?: "en" | "ne" }) => {
     try {
       if (f.rollNo) {
         found = await lookupByRoll(Number(f.rollNo));
-        if (!found) e.rollNo = "Roll number not found in the MECEE-BL 2027 MBBS, BDS or BSc Nursing result lists. Check it, or enter your rank/score instead.";
+        if (!found) e.rollNo = "Roll number not found in the MECEE-BL 2027 MBBS, BDS or BSc Nursing result lists. Check the number, or enter your rank/score instead. If you did sit the exam, your OMR sheet may have been cancelled (wrongly filled roll number or question-paper set) or your result withheld: MEC lists these in its result notice, and we can help you follow up.";
         else program = found.program;
       } else if (f.rank) {
         found = await lookupByRank(program, Number(f.rank));
@@ -306,6 +306,7 @@ const CeePredictor = ({ lang = "en" }: { lang?: "en" | "ne" }) => {
                 <p className="mt-2 text-slate-800">Your score is below the {lead.program} qualifying cut-off{notQualified ? ` (${notQualified.cutoff})` : ""}, so a Nepal seat through MECEE-BL is not possible this cycle. See your India and abroad options below.</p>
               )}
               {standing && !f.rollNo && !f.rank && f.score && <p className="text-xs text-amber-800 mt-2">{T("Many candidates share the same score and MEC breaks ties itself, so a score alone can only show the best rank at that score. Enter your roll number for your exact rank.")}</p>}
+              <p className="text-xs text-slate-600 mt-2">{T("Ranks are from MEC's published lists. MEC has said a separate retotaling notice will follow, so scores and ranks can change after retotaling. Check the MEC website.")}</p>
               {standing && !standing.exact && <p className="text-xs text-slate-600 mt-2">No candidate has exactly this {f.rank ? "rank" : "score"}; the nearest listed record is shown.</p>}
             </div>
 
