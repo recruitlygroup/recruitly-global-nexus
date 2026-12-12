@@ -7,6 +7,7 @@ import { Button } from "@/components/ui/button";
 import { supabase } from "@/integrations/supabase/client";
 import { Mascot } from "./Mascot";
 import { UniversityCard } from "./UniversityCard";
+import { CommunityJoin } from "./CommunityJoin";
 import { DESTINATIONS } from "./options";
 import { whatsappLink } from "./config";
 import { admissionNotices, countryNotes, loadCountryRule, degreeLabel, fetchRecommendations, levelNotice, streamLabel, type FormState, type Recommendation, type ScoreResult } from "./engine";
@@ -115,6 +116,8 @@ export const ResultsView = ({ form, result, onReset }: Props) => {
           </div>
         )}
       </section>
+
+      <CommunityJoin destination={form.destination} destLabel={destLabel} />
 
       <div className="mt-10 flex flex-col items-center justify-center gap-3 sm:flex-row">
         <Button variant="outline" asChild className="gap-2"><Link to={`/universities`}>Browse all universities <ArrowRight className="h-4 w-4" /></Link></Button>
