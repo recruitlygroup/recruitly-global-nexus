@@ -52,6 +52,7 @@ const PAGES = [
   ["/learn", "0.8", "monthly"],
   ["/learn/german", "0.8", "monthly"],
   ["/learn/imat", "0.8", "monthly"],
+  ["/intern-in-nepal", "0.8", "monthly"],
   ["/jobs", "0.9", "daily"],
   ["/universities", "0.8", "monthly"],
   ["/programs", "0.7", "weekly"],

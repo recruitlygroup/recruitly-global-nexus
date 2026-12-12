@@ -6,6 +6,7 @@ import { SITE } from "@/config/site";
 import EmployerDashboardCTA from "@/components/EmployerDashboardCTA";
 import { ApplyOptions, Checklists, Comparison, CtaBar, Faqs, FeatureGrid, FlowChart, Hero, Intro, Notice, Partners, Related, Section, StatBand, Timeline } from "./index";
 import { useMemo } from "react";
+import NepalInternForm from "./NepalInternForm";
 import ClassEnquiry from "./ClassEnquiry";
 import { useI18n } from "@/i18n/I18nProvider";
 import { translateDeep } from "@/i18n/translateDeep";
@@ -40,6 +41,7 @@ const ContentPage = ({ spec: source, noIndex = false }: { spec: PageSpec; noInde
       {spec.checklists && <Checklists c={spec.checklists} />}
       {spec.comparison && <Comparison c={spec.comparison} />}
       {spec.enquiry && <Section id="enquiry" title={spec.enquiry.title} lead={spec.enquiry.lead}><ClassEnquiry {...spec.enquiry} /></Section>}
+      {spec.internForm && <Section id="apply-internship" title={spec.internForm.title} lead={spec.internForm.lead}><NepalInternForm /></Section>}
       {spec.apply && <ApplyOptions />}
       {spec.hiringForm && (
         <Section title={spec.hiringForm.title} lead={spec.hiringForm.lead}>
