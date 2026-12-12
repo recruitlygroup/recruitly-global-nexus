@@ -5,9 +5,10 @@ import { EMPLOYER_PAGES } from "@/data/pages/employers";
 import { COMPANY_PAGES } from "@/data/pages/company";
 import { LEARN_PAGES } from "@/data/pages/learn";
 import { INTERN_NEPAL_PAGES } from "@/data/pages/internNepal";
+import { APPLICATION_SUPPORT_PAGES } from "@/data/pages/applicationSupport";
 import NotFound from "./NotFound";
 
-const PAGES = { ...SEEKER_PAGES, ...EMPLOYER_PAGES, ...COMPANY_PAGES, ...LEARN_PAGES, ...INTERN_NEPAL_PAGES };
+const PAGES = { ...SEEKER_PAGES, ...EMPLOYER_PAGES, ...COMPANY_PAGES, ...LEARN_PAGES, ...INTERN_NEPAL_PAGES, ...APPLICATION_SUPPORT_PAGES };
 
 const InfoPage = ({ slug }: { slug: string }) => {
   const spec = PAGES[slug];

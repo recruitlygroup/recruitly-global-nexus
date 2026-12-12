@@ -22,7 +22,7 @@ const STATUS: Record<string, { label: string; cls: string }> = {
 };
 interface Lead { id: string; full_name: string | null; email: string | null; phone: string | null; intent_query: string | null; status: string; created_at: string; metadata: Record<string, any> }
 
-function Panel({ source, kind }: { source: string; kind: "student" | "host" }) {
+function Panel({ source, kind }: { source: string; kind: "student" | "host" | "support" }) {
   const { toast } = useToast();
   const [rows, setRows] = useState<Lead[]>([]);
   const [loading, setLoading] = useState(true);
@@ -45,14 +45,18 @@ function Panel({ source, kind }: { source: string; kind: "student" | "host" }) {
 
   const shown = useMemo(() => rows.filter(r => filter === "ALL" || r.status === filter), [rows, filter]);
   const m = (r: Lead, k: string) => r.metadata?.[k] ?? "";
-  const cols = kind === "student"
+  const cols = kind === "support"
+    ? ["Student", "Service", "Country / stage", "WiseScore", "Contact", "Status", "Date"]
+    : kind === "student"
     ? ["Student", "University / programme", "Level", "Length / start", "Host type", "Agreement", "Contact", "Status", "Date"]
     : ["Organisation", "Type / city", "Interns", "Tasks", "Offer", "Contact", "Status", "Date"];
 
   const exportCSV = () => {
     const q = (v: unknown) => `"${String(v ?? "").replace(/"/g, '""')}"`;
     const lines = [cols.concat(["Email", "Phone", "Note"]).map(q).join(",")];
-    shown.forEach(r => lines.push((kind === "student"
+    shown.forEach(r => lines.push((kind === "support"
+      ? [r.full_name, m(r, "service"), `${m(r, "country")} / ${m(r, "stage")}`, m(r, "score"), r.email, STATUS[r.status]?.label, new Date(r.created_at).toLocaleDateString(), r.email, r.phone, m(r, "note")]
+      : kind === "student"
       ? [r.full_name, `${m(r, "university")} / ${m(r, "field")}`, m(r, "level"), `${m(r, "duration")} / ${m(r, "start")}`, m(r, "sector"), m(r, "agreement"), r.email, STATUS[r.status]?.label, new Date(r.created_at).toLocaleDateString(), r.email, r.phone, m(r, "note")]
       : [m(r, "org"), `${m(r, "orgType")} / ${m(r, "city")}`, `${m(r, "count")} (${m(r, "duration")})`, m(r, "role"), m(r, "support"), m(r, "contact"), STATUS[r.status]?.label, new Date(r.created_at).toLocaleDateString(), r.email, r.phone, m(r, "note")]).map(q).join(",")));
     const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob([lines.join("\n")], { type: "text/csv" }));
@@ -62,7 +66,7 @@ function Panel({ source, kind }: { source: string; kind: "student" | "host" }) {
   return (
     <div className="space-y-3">
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-white/50">{shown.length} {kind === "student" ? "student applications" : "host organisations"}{rows.filter(r => r.status === "new").length ? ` · ${rows.filter(r => r.status === "new").length} new` : ""}</p>
+        <p className="text-sm text-white/50">{shown.length} {kind === "student" ? "student applications" : kind === "support" ? "support requests" : "host organisations"}{rows.filter(r => r.status === "new").length ? ` · ${rows.filter(r => r.status === "new").length} new` : ""}</p>
         <div className="flex gap-2">
           <Select value={filter} onValueChange={setFilter}><SelectTrigger className="h-9 w-40 border-white/10 bg-white/5 text-white"><SelectValue /></SelectTrigger>
             <SelectContent><SelectItem value="ALL">All statuses</SelectItem>{Object.entries(STATUS).map(([k, v]) => <SelectItem key={k} value={k}>{v.label}</SelectItem>)}</SelectContent></Select>
@@ -77,7 +81,12 @@ function Panel({ source, kind }: { source: string; kind: "student" | "host" }) {
             <TableBody>
               {shown.map(r => (
                 <TableRow key={r.id} className="border-white/10 align-top hover:bg-white/5">
-                  {kind === "student" ? (<>
+                  {kind === "support" ? (<>
+                    <TableCell className="text-sm font-medium text-white">{r.full_name}{m(r, "note") && <details className="text-xs font-normal text-white/50"><summary className="cursor-pointer">Note</summary>{m(r, "note")}</details>}</TableCell>
+                    <TableCell className="text-sm text-white/70">{m(r, "service")}</TableCell>
+                    <TableCell className="text-sm text-white/70">{m(r, "country")}<div className="text-xs text-white/50">{m(r, "stage")}</div></TableCell>
+                    <TableCell className="text-sm text-white/70">{m(r, "score")}</TableCell>
+                  </>) : kind === "student" ? (<>
                     <TableCell className="text-sm font-medium text-white">{r.full_name}<div className="text-xs font-normal text-white/50">{m(r, "country")}</div></TableCell>
                     <TableCell className="max-w-[240px] text-sm text-white/70">{m(r, "university")}<div className="text-xs text-white/50">{m(r, "field")}</div>{m(r, "note") && <details className="text-xs text-white/50"><summary className="cursor-pointer">Note</summary>{m(r, "note")}</details>}</TableCell>
                     <TableCell className="text-sm text-white/70">{m(r, "level")}</TableCell>
@@ -119,9 +128,11 @@ export default function AdminNepalInternshipsTab() {
     <Tabs defaultValue="students" className="space-y-4">
       <TabsList className="border border-white/10 bg-white/5">
         <TabsTrigger value="students" className="data-[state=active]:bg-[#fbbf24] data-[state=active]:text-[#0a192f]">Students</TabsTrigger>
+        <TabsTrigger value="support" className="data-[state=active]:bg-[#fbbf24] data-[state=active]:text-[#0a192f]">Application support</TabsTrigger>
         <TabsTrigger value="hosts" className="data-[state=active]:bg-[#fbbf24] data-[state=active]:text-[#0a192f]">Host organisations</TabsTrigger>
       </TabsList>
       <TabsContent value="students"><Panel source="intern-in-nepal" kind="student" /></TabsContent>
+      <TabsContent value="support"><Panel source="application-support" kind="support" /></TabsContent>
       <TabsContent value="hosts"><Panel source="intern-host-nepal" kind="host" /></TabsContent>
     </Tabs>
   );
