@@ -78,6 +78,9 @@ export const ResultsView = ({ form, result, onReset }: Props) => {
             </div>
           </div>
         </div>
+        {result.riskNote && (
+          <div className="mt-6 flex items-start gap-3 rounded-2xl border border-white/25 bg-white/10 p-4 text-sm"><AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[hsl(var(--amber))]" /><p>{result.riskNote}</p></div>
+        )}
         {result.hasVisaRisk && (
           <div className="mt-6 flex items-start gap-3 rounded-2xl border border-orange-300/40 bg-orange-500/20 p-4 text-sm">
             <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-orange-300" /><p><b>Visa risk detected.</b> Without an English proficiency test your visa application may face significant challenges.</p>
