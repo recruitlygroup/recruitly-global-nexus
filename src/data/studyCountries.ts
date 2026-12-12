@@ -266,6 +266,7 @@ export const STUDY_COUNTRIES: StudyCountry[] = [
         links: [{ label: "Cost of living in Georgia", url: "/blog/cost-of-living-budget-georgia-international-students", internal: true }],
       },
     ],
+    community: { label: "Journey to Georgia Study Visa", url: "https://chat.whatsapp.com/IjBqCV7bKNU7qscn357Bb6" },
     blog: {
       matchTags: ["Study in Georgia"],
       titleKeywords: ["georgia"],
