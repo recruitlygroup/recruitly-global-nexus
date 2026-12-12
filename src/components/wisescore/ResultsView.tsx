@@ -9,7 +9,7 @@ import { Mascot } from "./Mascot";
 import { UniversityCard } from "./UniversityCard";
 import { DESTINATIONS } from "./options";
 import { whatsappLink } from "./config";
-import { admissionNotices, degreeLabel, fetchRecommendations, levelNotice, streamLabel, type FormState, type Recommendation, type ScoreResult } from "./engine";
+import { admissionNotices, countryNotes, loadCountryRule, degreeLabel, fetchRecommendations, levelNotice, streamLabel, type FormState, type Recommendation, type ScoreResult } from "./engine";
 
 const ring = (s: number) => (s >= 80 ? "#16a34a" : s >= 65 ? "#2563eb" : s >= 50 ? "#d97706" : "#dc2626");
 
@@ -18,6 +18,8 @@ interface Props { form: FormState; result: ScoreResult; onReset: () => void }
 export const ResultsView = ({ form, result, onReset }: Props) => {
   const [recs, setRecs] = useState<Recommendation[] | null>(null);
   const [error, setError] = useState(false);
+  const [ruleNotes, setRuleNotes] = useState<string[]>([]);
+  useEffect(() => { loadCountryRule(form.destination).then((r) => setRuleNotes(countryNotes(r, form))); }, [form]);
   const saved = useRef(false);
   const dest = DESTINATIONS.find((d) => d.value === form.destination);
   const destLabel = dest?.label ?? form.destination;
@@ -78,7 +80,7 @@ export const ResultsView = ({ form, result, onReset }: Props) => {
             </div>
           </div>
         </div>
-        {admissionNotices(form).map((n) => (
+        {[...admissionNotices(form), ...ruleNotes].map((n) => (
           <p key={n} role="note" className="mt-3 rounded-xl bg-white/15 p-3 text-sm text-white">{n}</p>
         ))}
         {result.riskNote && (

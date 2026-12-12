@@ -368,6 +368,49 @@ function AcceptancePanel({ demos }: { demos: Demographic[] }) {
   );
 }
 
+
+/* ─────────────────────────── Country rules ─────────────────────────── */
+const AGE_KEYS = ["17-20", "21-24", "25-28", "29-32"], GAP_KEYS = ["none", "0-1", "1-2", "2-3", "3+"];
+interface Rule { country: string; age_adjust: Record<string, number>; gap_adjust: Record<string, number>; note: string | null }
+function CountryRulesPanel() {
+  const { toast } = useToast();
+  const [rules, setRules] = useState<Record<string, Rule>>({});
+  const [country, setCountry] = useState("Italy");
+  const [saving, setSaving] = useState(false);
+  const load = useCallback(async () => {
+    const { data } = await db.from("wisescore_country_rules").select("*");
+    const m: Record<string, Rule> = {}; (data ?? []).forEach((r: any) => { m[r.country] = r; }); setRules(m);
+  }, []);
+  useEffect(() => { load(); }, [load]);
+  const cur: Rule = rules[country] ?? { country, age_adjust: {}, gap_adjust: {}, note: "" };
+  const upd = (p: Partial<Rule>) => setRules(r => ({ ...r, [country]: { ...cur, ...p } }));
+  const setNum = (kind: "age_adjust" | "gap_adjust", k: string, v: string) => {
+    const next = { ...cur[kind] }; const n = parseInt(v, 10); if (isNaN(n) || n === 0) delete next[k]; else next[k] = Math.max(-60, Math.min(30, n)); upd({ [kind]: next } as any);
+  };
+  const save = async () => {
+    setSaving(true);
+    const { error } = await db.from("wisescore_country_rules").upsert({ country, age_adjust: cur.age_adjust, gap_adjust: cur.gap_adjust, note: (cur.note ?? "").trim() || null, updated_at: new Date().toISOString() });
+    if (error) toast({ title: "Error", description: error.message, variant: "destructive" }); else toast({ title: "Saved", description: country });
+    setSaving(false);
+  };
+  const box = (kind: "age_adjust" | "gap_adjust", k: string, label: string) => (
+    <div key={k}><span className="text-[11px] text-white/50">{label}</span>
+      <Input type="number" className={field} value={cur[kind][k] ?? 0} onChange={e => setNum(kind, k, e.target.value)} /></div>);
+  return (
+    <div className="space-y-4">
+      <p className="max-w-3xl text-sm text-white/60">Country-specific admission rules. Values are <b className="text-white">percentage points added to the acceptance chance</b> (negative lowers it) for students whose age range or study gap matches. Use them for things like Italy preferring younger applicants or France rejecting long gaps. 0 = no effect.</p>
+      <Select value={country} onValueChange={setCountry}><SelectTrigger className={`${field} w-56`}><SelectValue /></SelectTrigger>
+        <SelectContent>{DESTINATIONS.map(d => <SelectItem key={d.value} value={d.value}>{d.label}{rules[d.value] ? " ●" : ""}</SelectItem>)}</SelectContent></Select>
+      <div className="space-y-3 rounded-lg border border-white/10 p-4">
+        <div><Label className="text-xs text-white/70">Age range → chance (pp)</Label><div className="mt-1 grid grid-cols-4 gap-2">{AGE_KEYS.map(k => box("age_adjust", k, k + " yrs"))}</div></div>
+        <div><Label className="text-xs text-white/70">Study gap → chance (pp)</Label><div className="mt-1 grid grid-cols-5 gap-2">{GAP_KEYS.map(k => box("gap_adjust", k, k === "none" ? "No gap" : k + " yrs"))}</div></div>
+        <div><Label className="text-xs text-white/70">Note shown to students for {country} (optional)</Label><Textarea className={field} rows={3} value={cur.note ?? ""} onChange={e => upd({ note: e.target.value })} /></div>
+        <Button className={amber} disabled={saving} onClick={save}>{saving ? <Loader2 className="h-4 w-4 animate-spin" /> : "Save rules"}</Button>
+      </div>
+    </div>
+  );
+}
+
 /* ─────────────────────────────── Shell ─────────────────────────────── */
 export default function AdminWiseScoreTab() {
   const { toast } = useToast();
@@ -386,7 +429,9 @@ export default function AdminWiseScoreTab() {
       <TabsList className="border border-white/10 bg-white/5">
         <TabsTrigger value="acceptance" className="data-[state=active]:bg-[#fbbf24] data-[state=active]:text-[#0a192f]"><SlidersHorizontal className="mr-2 h-4 w-4" /> Acceptance by university</TabsTrigger>
         <TabsTrigger value="demographics" className="data-[state=active]:bg-[#fbbf24] data-[state=active]:text-[#0a192f]"><Users className="mr-2 h-4 w-4" /> Demographics</TabsTrigger>
+        <TabsTrigger value="rules" className="data-[state=active]:bg-[#fbbf24] data-[state=active]:text-[#0a192f]"><SlidersHorizontal className="mr-2 h-4 w-4" /> Country rules</TabsTrigger>
       </TabsList>
+      <TabsContent value="rules"><CountryRulesPanel /></TabsContent>
       <TabsContent value="acceptance"><AcceptancePanel demos={demos} /></TabsContent>
       <TabsContent value="demographics"><DemographicsPanel demos={demos} reload={load} /></TabsContent>
     </Tabs>
