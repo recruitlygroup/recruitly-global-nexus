@@ -30,3 +30,8 @@ SELECT v.label, v.nats, v.ord FROM (VALUES
   ('Sub-Saharan Africa', ARRAY['Angolan','Beninese','Burkinabe','Burundian','Cameroonian','Cape Verdean','Central African','Chadian','Comoran','Congolese','Djiboutian','Equatorial Guinean','Eritrean','Ethiopian','Gabonese','Gambian','Ghanaian','Guinean','Ivorian','Kenyan','Liberian','Malagasy','Malawian','Malian','Mauritanian','Mauritian','Mozambican','Namibian','Nigerian','Rwandan','Senegalese','Somali','South African','Sudanese','Tanzanian','Togolese','Ugandan','Zambian','Zimbabwean'], 5)
 ) AS v(label, nats, ord)
 WHERE NOT EXISTS (SELECT 1 FROM public.wisescore_demographics d WHERE d.label = v.label);
+
+-- Nepal gets its own group (listed before South Asian) so it can be tuned separately.
+INSERT INTO public.wisescore_demographics (label, nationalities, no_english_penalty, acceptance_adjust, is_default, sort_order)
+SELECT 'Nepal', ARRAY['Nepalese'], 15, 0, false, 0
+WHERE NOT EXISTS (SELECT 1 FROM public.wisescore_demographics WHERE label = 'Nepal');

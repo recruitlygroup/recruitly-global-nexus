@@ -9,7 +9,7 @@ import { Mascot } from "./Mascot";
 import { UniversityCard } from "./UniversityCard";
 import { DESTINATIONS } from "./options";
 import { whatsappLink } from "./config";
-import { degreeLabel, fetchRecommendations, levelNotice, streamLabel, type FormState, type Recommendation, type ScoreResult } from "./engine";
+import { admissionNotices, degreeLabel, fetchRecommendations, levelNotice, streamLabel, type FormState, type Recommendation, type ScoreResult } from "./engine";
 
 const ring = (s: number) => (s >= 80 ? "#16a34a" : s >= 65 ? "#2563eb" : s >= 50 ? "#d97706" : "#dc2626");
 
@@ -78,12 +78,15 @@ export const ResultsView = ({ form, result, onReset }: Props) => {
             </div>
           </div>
         </div>
+        {admissionNotices(form).map((n) => (
+          <p key={n} role="note" className="mt-3 rounded-xl bg-white/15 p-3 text-sm text-white">{n}</p>
+        ))}
         {result.riskNote && (
           <div className="mt-6 flex items-start gap-3 rounded-2xl border border-white/25 bg-white/10 p-4 text-sm"><AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-[hsl(var(--amber))]" /><p>{result.riskNote}</p></div>
         )}
         {result.hasVisaRisk && (
           <div className="mt-6 flex items-start gap-3 rounded-2xl border border-orange-300/40 bg-orange-500/20 p-4 text-sm">
-            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-orange-300" /><p><b>Visa risk detected.</b> Without an English proficiency test your visa application may face significant challenges.</p>
+            <AlertTriangle className="mt-0.5 h-5 w-5 shrink-0 text-orange-300" /><p><b>English test recommended.</b> Without an IELTS/PTE/TOEFL score, some universities will not be able to admit you directly, which lowers your admission options.</p>
           </div>
         )}
       </motion.div>
