@@ -45,8 +45,38 @@ export const INTERN_NEPAL_PAGES: Record<string, PageSpec> = {
       { q: "Can I work in a specific field?", a: "Tell us your field and skills on the form. We propose hosts that fit, but we cannot promise a specific organisation before matching." },
     ] },
     related: { title: "Also from Recruitly Group", items: [
+      { label: "Host an intern in Nepal", body: "For NGOs, hotels and companies", to: "/intern-in-nepal/host" },
       { label: "Internships for Nepali students abroad", body: "Hospitality and other placements in other countries", to: "/intern-recruitment" },
       { label: "Contact us", body: "Questions before you apply", to: "/contact" },
     ] },
+  },
+
+  "intern-host-nepal": {
+    seo: { title: "Host a European Intern in Nepal | NGOs, Hotels & Companies | Recruitly Group", description: "NGOs, INGOs, hotels and private companies in Nepal: host a master's or final-year student from Europe for a 2 to 6 month internship. Recruitly Group matches, prepares the agreement and supports both sides." },
+    hero: {
+      eyebrow: "For organisations in Nepal", title: "Host an international intern",
+      lead: "European master's and bachelor's students need a supervised internship in South Asia. If your NGO, INGO, hotel or company has real work for a motivated student, tell us what you need and we will propose suitable candidates.",
+      primary: { label: "Tell us about your organisation", to: "/intern-in-nepal/host#host-an-intern" }, secondary: { label: "For students", to: "/intern-in-nepal" },
+    },
+    notice: { tone: "info", title: "Non-government hosts only", body: "Many European programmes require a non-governmental host. We work with NGOs, INGOs, hotels and tourism businesses, and private companies, not government offices. Interns are students on a study placement, not replacement staff, and every host agrees the tasks, supervisor and dates in writing before the internship starts." },
+    features: { title: "Why host an intern", cols: 2, items: [
+      { icon: "users", title: "Motivated students", body: "Students are usually at master's or final-year bachelor's level and need the internship for their degree. Language level and skills are checked at matching." },
+      { icon: "handshake", title: "You choose", body: "We propose candidates by field and skills. You can interview them online and decide who to accept." },
+      { icon: "file", title: "Paperwork handled", body: "We help with the internship agreement the student's university requires and the supporting letters." },
+      { icon: "support", title: "Support for both sides", body: "A local contact for you and the intern, and regular check-ins during the internship." },
+    ] },
+    checklists: { title: "What we ask of a host", groups: [
+      { title: "Before the internship", items: ["Describe the tasks the intern will do", "Name a supervisor who will guide and evaluate the student", "Confirm dates and working days", "Sign the university's internship agreement"] },
+      { title: "During the internship", items: ["Give a workspace and an induction", "Give regular feedback", "Tell us early if there is a problem", "Complete the evaluation your student's university asks for"] },
+    ] },
+    hostForm: { title: "Tell us about your organisation", lead: "We will contact you to talk about tasks, dates and the kind of student you need. There is no commitment." },
+    faqs: { title: "Hosting questions", items: [
+      { q: "Do we have to pay the intern?", a: "Many programmes treat the internship as an unpaid study placement, and requirements differ by university and country. We discuss this with you before any match so there are no surprises." },
+      { q: "Is there a cost to host?", a: "Terms are explained when we speak, before you agree to anything." },
+      { q: "How long are the internships?", a: "Commonly 2 to 6 months, depending on the student's programme." },
+      { q: "Can we host government or ministry work?", a: "No. We place students only with non-governmental organisations, hotels and private companies." },
+      { q: "What if the intern is not a good fit?", a: "Tell us early. We speak with both sides and try to resolve it, and we can discuss ending the placement if needed." },
+    ] },
+    related: { title: "Also see", items: [{ label: "Internship in Nepal for students", body: "The student side of this programme", to: "/intern-in-nepal" }, { label: "Contact us", to: "/contact" }] },
   },
 };

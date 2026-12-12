@@ -83,6 +83,27 @@ serve(async (req) => {
       return json({ success: true });
     }
 
+    if (source === "nepal_intern_host") {
+      // Organisations in Nepal offering internship placements to foreign students.
+      const org = str(b.org, 120), orgType = str(b.orgType, 60), city = str(b.city, 80), contact = str(b.contact, 120), role = str(b.role, 200);
+      const count = str(b.count, 10), duration = str(b.duration, 60), language = str(b.language, 60), support = str(b.support, 60), note = str(b.note, 400);
+      if (org.length < 2) return bad("Please enter your organisation name.");
+      if (contact.length < 2) return bad("Please enter a contact person.");
+      if (!EMAIL_RE.test(email)) return bad("Please enter a valid email address.");
+      if (phone && !PHONE_RE.test(phone)) return bad("That phone number does not look right.");
+      if (!role) return bad("Please tell us what interns would do.");
+      if (b.consent !== true) return bad("Consent is required.");
+      const { error } = await db.from("intent_leads").insert({
+        full_name: contact, email, phone: phone || null,
+        intent_query: `Nepal internship host: ${org} (${orgType}) in ${city} | ${count} intern(s) | ${duration} | ${role}${note ? " | " + note : ""}`.slice(0, 500),
+        route: "B2B_Employer", confidence_score: 1, detected_keywords: ["internship", "nepal", "host"],
+        metadata: { source: "intern-host-nepal", org, orgType, city, contact, role, count, duration, language, support, note, consent_to_contact: true, consent_at: new Date().toISOString() },
+      });
+      if (error) { console.error("nepal intern host insert failed:", error.message); return json({ error: "We could not save your details. Please email us instead." }, 500); }
+      await alert("New internship host in Nepal", `${org} (${orgType}, ${city}): ${count} intern(s) | ${role}`);
+      return json({ success: true });
+    }
+
     return bad("Unsupported form");
   } catch (e) {
     console.error("submit-intent-lead error:", e);
