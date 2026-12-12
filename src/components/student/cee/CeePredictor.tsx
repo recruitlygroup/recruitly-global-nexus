@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, MessageCircle, Printer, ShieldCheck } from "lucide-react";
 import { INDIA_COLLEGES, totalFee, type IndiaCollege } from "@/data/indiaColleges";
 import { GEORGIA_COLLEGES } from "@/data/georgiaColleges";
-import { ASSUMPTIONS, predict, type Category, type CollegeResult, type Prediction, type Program, type Tier } from "@/lib/ceePredictor";
+import { ASSUMPTIONS, GROUPS, NO_CATEGORY, categoryLabel, predict, type Category, type CollegeResult, type Group, type Prediction, type Program, type Tier } from "@/lib/ceePredictor";
 import { lookupByRank, lookupByRoll, lookupByScore, programStats, type Standing } from "@/lib/ceeResults";
 import { track } from "@/lib/track";
 import WhatsAppChannelCta from "@/components/student/WhatsAppChannelCta";
@@ -14,7 +14,6 @@ import { EMAIL_RE, NEPAL_MOBILE, submitCeeLead, whatsappUrl, type CeeLead } from
 import { subscribeEmail, MARKETING_CONSENT_TEXT, type SubscribeList } from "@/lib/emailSubscribe";
 
 const PROGRAMS: Program[] = ["MBBS", "BDS", "BSc Nursing"];
-const CATEGORIES: Category[] = ["Open", "Female", "Janajati", "Madhesi", "Dalit", "Tharu", "Muslim", "Backward Area", "Foreign"];
 const BUDGETS = ["Scholarship Only", "Up to 45 Lakhs NPR", "45–60 Lakhs NPR", "Flexible / India & Abroad Options"] as const;
 
 const field = "w-full h-11 rounded-md border border-border bg-white px-3 text-sm text-foreground focus:outline-none focus:ring-2 focus:ring-primary";
@@ -30,7 +29,7 @@ const pctLabel = (r: CollegeResult, T: Tr) => `${TIER_UI[r.tier].dot} ${r.probab
 const inr = (n: number) => `₹${(n / 100000).toFixed(2).replace(/\.?0+$/, "")} lakh`;
 
 interface FormState { consent: boolean; marketing: boolean; website: string; fullName: string; phone: string; email: string; rollNo: string; rank: string; score: string; program: Program; category: Category; budget: (typeof BUDGETS)[number]; district: string; guardianPhone: string }
-const INITIAL: FormState = { consent: false, marketing: false, website: "", fullName: "", phone: "", email: "", rollNo: "", rank: "", score: "", program: "MBBS", category: "Open", budget: "Flexible / India & Abroad Options", district: "", guardianPhone: "" };
+const INITIAL: FormState = { consent: false, marketing: false, website: "", fullName: "", phone: "", email: "", rollNo: "", rank: "", score: "", program: "MBBS", category: NO_CATEGORY, budget: "Flexible / India & Abroad Options", district: "", guardianPhone: "" };
 
 type PoolTab = "scholarship" | "paying";
 const VISIBLE = 12;
@@ -148,7 +147,7 @@ const CeePredictor = ({ lang = "en" }: { lang?: "en" | "ne" }) => {
     const l: CeeLead = {
       fullName: f.fullName.trim(), phone: f.phone.trim(), email: f.email.trim(), rollNo: f.rollNo || undefined,
       rank: found?.rank, score: found?.score ?? (f.score ? Number(f.score) : undefined),
-      program, category: f.category, budget: f.budget, district: f.district.trim() || undefined,
+      program, category: categoryLabel(f.category).slice(0, 40), budget: f.budget, district: f.district.trim() || undefined,
       guardianPhone: f.guardianPhone.trim() || undefined, overallTier: p.overall, consent: f.consent,
     };
     track("cee_lookup", { program, lookup_by: f.rollNo ? "roll" : f.rank ? "rank" : "score", qualified, nepal_tier: p.overall });
@@ -156,11 +155,11 @@ const CeePredictor = ({ lang = "en" }: { lang?: "en" | "ne" }) => {
     else {
       try {
         setLeadId(await submitCeeLead(l)); setSaveState("saved");
-        track("generate_lead", { market: "nepal_cee", program, nepal_tier: p.overall, budget: f.budget, category: f.category });
+        track("generate_lead", { market: "nepal_cee", program, nepal_tier: p.overall, budget: f.budget, category: categoryLabel(f.category) });
       } catch { setSaveState("failed"); track("cee_lead_save_failed", { program }); } // never block the report itself
       if (f.marketing) void subscribeEmail({
         email: l.email, fullName: l.fullName, source: "cee-predictor", list: `CEE - ${program}` as SubscribeList,
-        attributes: { program, rank: l.rank, score: l.score, category: f.category, budget: f.budget, tier: p.overall, district: l.district },
+        attributes: { program, rank: l.rank, score: l.score, category: categoryLabel(f.category), budget: f.budget, tier: p.overall, district: l.district },
       });
     }
     setStanding(found); setLead(l); setPred(p); setTab("scholarship"); setShowAll(false); setSubmitting(false);
@@ -211,8 +210,25 @@ const CeePredictor = ({ lang = "en" }: { lang?: "en" | "ne" }) => {
           <div><label className={label} htmlFor="cee-program">{T("Result list / program *")}</label>
             <select id="cee-program" className={field} value={f.program} onChange={(e) => set("program", e.target.value as Program)}>{PROGRAMS.map((p) => <option key={p}>{p}</option>)}</select>
             <p className="text-xs text-slate-600 mt-1">{T("Roll number auto-detects this. Needed only for rank/score.")}</p></div>
-          <div><label className={label} htmlFor="cee-cat">{T("Reservation / quota *")}</label>
-            <select id="cee-cat" className={field} value={f.category} onChange={(e) => set("category", e.target.value as Category)}>{CATEGORIES.map((c) => <option key={c}>{c}</option>)}</select></div>
+          <fieldset className="md:col-span-2 lg:col-span-3 border border-border rounded-md bg-white p-3">
+            <legend className="px-1 text-sm font-semibold text-primary">{T("Reservation / quota *")}</legend>
+            <p className="text-xs text-slate-600 mb-2">{T("Tick every group you belong to. You can tick more than one: we use the quota that gives you the best chance. Tick only what you can prove with a certificate. Leave all unticked for Open merit only.")}</p>
+            <div className="flex flex-wrap gap-x-5 gap-y-2">
+              <label className="inline-flex items-center gap-2 text-sm cursor-pointer">
+                <input type="checkbox" className="h-4 w-4" checked={f.category.female} disabled={!!f.category.foreign} onChange={(e) => set("category", { ...f.category, female: e.target.checked })} />{T("Female")}
+              </label>
+              {GROUPS.map((g: Group) => (
+                <label key={g} className="inline-flex items-center gap-2 text-sm cursor-pointer">
+                  <input type="checkbox" className="h-4 w-4" checked={f.category.groups.includes(g)} disabled={!!f.category.foreign}
+                    onChange={(e) => set("category", { ...f.category, groups: e.target.checked ? [...f.category.groups, g] : f.category.groups.filter((x) => x !== g) })} />{T(g)}
+                </label>
+              ))}
+              <label className="inline-flex items-center gap-2 text-sm cursor-pointer border-l border-border pl-5">
+                <input type="checkbox" className="h-4 w-4" checked={!!f.category.foreign} onChange={(e) => set("category", e.target.checked ? { female: false, groups: [], foreign: true } : NO_CATEGORY)} />{T("Foreign national (no Nepal quota)")}
+              </label>
+            </div>
+            <p className="text-xs text-slate-700 mt-2"><strong>{T("Selected:")}</strong> {categoryLabel(f.category)}</p>
+          </fieldset>
           <div><label className={label} htmlFor="cee-budget">{T("Budget range *")}</label>
             <select id="cee-budget" className={field} value={f.budget} onChange={(e) => set("budget", e.target.value as FormState["budget"])}>{BUDGETS.map((b) => <option key={b}>{b}</option>)}</select></div>
           <div><label className={label} htmlFor="cee-district">{T("Home district / city (optional)")}</label>
@@ -266,6 +282,7 @@ const CeePredictor = ({ lang = "en" }: { lang?: "en" | "ne" }) => {
               ) : (
                 <p className="mt-2 text-slate-800">Your score is below the {lead.program} qualifying cut-off{notQualified ? ` (${notQualified.cutoff})` : ""}, so a Nepal seat through MECEE-BL is not possible this cycle. See your India and abroad options below.</p>
               )}
+              {standing && !f.rollNo && !f.rank && f.score && <p className="text-xs text-amber-800 mt-2">{T("Many candidates share the same score and MEC breaks ties itself, so a score alone can only show the best rank at that score. Enter your roll number for your exact rank.")}</p>}
               {standing && !standing.exact && <p className="text-xs text-slate-600 mt-2">No candidate has exactly this {f.rank ? "rank" : "score"}; the nearest listed record is shown.</p>}
             </div>
 
