@@ -26,6 +26,7 @@ const load = {
   partners:      () => import("@/components/admin/AdminPartnersTab"),
   wiseengine:    () => import("@/components/admin/AdminWiseScoreTab"),
   system:        () => import("@/components/admin/AdminSystemTab"),
+  prospects:     () => import("@/components/admin/AdminProspectsTab"),
   nepalinterns:  () => import("@/components/admin/AdminNepalInternshipsTab"),
   "employer-requests": () => import("@/components/admin/AdminEmployerRequestsTab"),
 };
@@ -34,7 +35,7 @@ const AdminCeeLeadsTab = lazy(load.ceeleads), AdminEmailListTab = lazy(load.emai
   AdminDataTab = lazy(load.wisescore), AdminHiringRequestsTab = lazy(load.hiring), AdminJobApplicationsTab = lazy(load.applications),
   AdminCandidatesTab = lazy(load.candidates), AdminJobsTab = lazy(load.jobs), AdminUniversitiesTab = lazy(load.universities),
   AdminBlogTab = lazy(load.blog), AdminBroadcastTab = lazy(load.broadcast), AdminPartnersTab = lazy(load.partners),
-  AdminWiseScoreTab = lazy(load.wiseengine), AdminSystemTab = lazy(load.system), AdminNepalInternshipsTab = lazy(load.nepalinterns), AdminEmployerRequestsTab = lazy(load["employer-requests"]);
+  AdminWiseScoreTab = lazy(load.wiseengine), AdminSystemTab = lazy(load.system), AdminNepalInternshipsTab = lazy(load.nepalinterns), AdminProspectsTab = lazy(load.prospects), AdminEmployerRequestsTab = lazy(load["employer-requests"]);
 
 interface DashboardStats {
   partners: number; wisescoreLeads: number; visaPredictions: number;
@@ -192,6 +193,7 @@ if (!isAdmin) { navigate("/not-found", { replace: true }); return; }
       { value:"employer-requests", label:"Employer Requests", icon:Building2, stat:"employerPending" },
       { value:"hiring", label:"Hiring Requests", icon:Building2, stat:"hiringRequests" },
       { value:"nepalinterns", label:"Nepal Internships", icon:Users },
+      { value:"prospects", label:"Employer Outreach", icon:Send },
     ]},
     { title: "Education", tabs: [
       { value:"universities", label:"Universities", icon:BookOpen, stat:"universities" },
@@ -227,6 +229,7 @@ if (!isAdmin) { navigate("/not-found", { replace: true }); return; }
       case "partners": return <AdminPartnersTab />;
       case "wiseengine": return <AdminWiseScoreTab />;
       case "nepalinterns": return <AdminNepalInternshipsTab />;
+      case "prospects": return <AdminProspectsTab />;
       case "wisescore": return <AdminDataTab title="WiseScore Leads" action="get_wisescore_leads" dataKey="leads"
         columns={["full_name","email","phone","nationality","destination_country","wise_score","score_tier","created_at"]}
         columnLabels={{ full_name:"Name",email:"Email",phone:"Phone",nationality:"Nationality",destination_country:"Country",wise_score:"Score",score_tier:"Tier",created_at:"Date" }}
