@@ -112,10 +112,30 @@ export function computeScore(f: FormState, demographic: Demographic): ScoreResul
 //            otherwise  program.base ?? university.base  + demographic.acceptance_adjust
 //   chance = start + (WiseScore − 60) × 0.4, clamped to 5…97
 const clamp = (n: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, n));
-export function computeChance(o: { score: number; base: number; demographicAdjust: number; override?: number | null }): number {
+export function computeChance(o: { score: number; base: number; demographicAdjust: number; override?: number | null; extra?: number }): number {
   const start = o.override ?? clamp(o.base + o.demographicAdjust, 1, 99);
-  return clamp(Math.round(start + (o.score - 60) * 0.4), 5, 97);
+  return clamp(Math.round(start + (o.score - 60) * 0.4 + (o.extra ?? 0)), 5, 97);
 }
+// ── Country rules: age preference + study-gap tolerance (admin-editable, table wisescore_country_rules) ──
+export interface CountryRule { country: string; age_adjust: Record<string, number>; gap_adjust: Record<string, number>; note: string | null }
+export async function loadCountryRule(country: string): Promise<CountryRule | null> {
+  try {
+    const { data } = await db.from("wisescore_country_rules").select("country,age_adjust,gap_adjust,note").eq("country", country).maybeSingle();
+    return (data as CountryRule) ?? null;
+  } catch { return null; }
+}
+export const countryAdjustPP = (rule: CountryRule | null, f: FormState): number =>
+  rule ? (rule.age_adjust?.[f.ageRange] ?? 0) + (rule.gap_adjust?.[f.educationGap] ?? 0) : 0;
+export function countryNotes(rule: CountryRule | null, f: FormState): string[] {
+  if (!rule) return [];
+  const out: string[] = [];
+  const gap = rule.gap_adjust?.[f.educationGap] ?? 0, age = rule.age_adjust?.[f.ageRange] ?? 0;
+  if (gap < 0) out.push(`Your study gap lowers your admission chances in ${f.destination}. A clear, documented explanation (work, courses, language study) helps.`);
+  if (age < 0) out.push(`In ${f.destination}, places are often awarded to younger applicants when scores are equal, so a higher age slightly lowers your chance.`);
+  if (rule.note) out.push(rule.note);
+  return out;
+}
+
 export const matchLabel = (chance: number) => chance >= 70 ? "Strong match" : chance >= 45 ? "Good match" : "Ambitious reach";
 
 // ── Recommendations ─────────────────────────────────────────────────────────
@@ -174,6 +194,7 @@ export async function fetchRecommendations(f: FormState, result: ScoreResult): P
 
   const ids = top.map((u) => u.id), names = top.map((u) => u.university_name);
   const demo = result.demographic;
+  const extra = countryAdjustPP(await loadCountryRule(f.destination), f);
   const hasRealDemo = !demo.id.startsWith("fallback");
 
   const [progRes, ovRes] = await Promise.all([
@@ -196,6 +217,7 @@ export async function fetchRecommendations(f: FormState, result: ScoreResult): P
       base: prog?.base_acceptance ?? u.base_acceptance ?? 60,
       demographicAdjust: demoAdjustFor(demo, f.destination),
       override: ovProg ?? ovUni ?? null,
+      extra,
     });
     return {
       id: u.id, slug: u.slug, name: u.university_name, country: u.country, type: u.type,
