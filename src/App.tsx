@@ -135,6 +135,7 @@ const App = () => (
               <Route path="/learn/german"            element={<InfoPage slug="learn-german" />} />
               <Route path="/learn/imat"              element={<InfoPage slug="learn-imat" />} />
               <Route path="/intern-in-nepal"         element={<InfoPage slug="intern-in-nepal" />} />
+              <Route path="/intern-in-nepal/host"    element={<InfoPage slug="intern-host-nepal" />} />
 
               {/* Niche programmes */}
               {/* ── Australia B2B market (employers + licensed agencies). Static routes outrank :slug below. ── */}
