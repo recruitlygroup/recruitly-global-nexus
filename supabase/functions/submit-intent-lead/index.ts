@@ -104,6 +104,25 @@ serve(async (req) => {
       return json({ success: true });
     }
 
+    if (source === "application_support") {
+      // Optional paid help for students who apply on their own. No payment is taken here.
+      const service = str(b.service, 60), country = str(b.country, 60), stage = str(b.stage, 60), score = str(b.score, 3), note = str(b.note, 300);
+      if (name.length < 2 || name.length > 120) return bad("Please enter your name.");
+      if (!PHONE_RE.test(phone)) return bad("Please enter a valid mobile number.");
+      if (email && !EMAIL_RE.test(email)) return bad("That email address does not look right.");
+      if (!service) return bad("Please choose the help you want.");
+      if (b.consent !== true) return bad("Consent is required.");
+      const { error } = await db.from("intent_leads").insert({
+        full_name: name, email: email || null, phone,
+        intent_query: `Application support: ${service} | ${country || "country not given"} | ${stage}${score ? " | WiseScore " + score : ""}${note ? " | " + note : ""}`.slice(0, 500),
+        route: "B2C_Student", confidence_score: 1, detected_keywords: ["application support", "self-applicant"],
+        metadata: { source: "application-support", service, country, stage, score, note, consent_to_contact: true, consent_at: new Date().toISOString() },
+      });
+      if (error) { console.error("application support insert failed:", error.message); return json({ error: "We could not save your request. Please use WhatsApp." }, 500); }
+      await alert("New application support request", `${name} (${phone}): ${service} | ${country || "?"} | ${stage}`);
+      return json({ success: true });
+    }
+
     return bad("Unsupported form");
   } catch (e) {
     console.error("submit-intent-lead error:", e);

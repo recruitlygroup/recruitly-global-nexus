@@ -1,5 +1,6 @@
 // Shown under the WiseScore result: join the free country WhatsApp community (when one exists) and the Recruitly updates channel.
 import { MessageCircle, Users, Megaphone } from "lucide-react";
+import { Link } from "react-router-dom";
 import { STUDY_COUNTRIES } from "@/data/studyCountries";
 import { track } from "@/lib/track";
 
@@ -35,6 +36,7 @@ export const CommunityJoin = ({ destination, destLabel }: { destination: string;
           </a>
         </div>
       </div>
+      <p className="mt-4 text-sm text-green-950/80">Want a counsellor to check your profile, documents or statement of purpose? <Link to="/application-support" className="font-semibold underline" onClick={() => track("wisescore_support_click", { country: destLabel })}>See optional application support</Link>. You still apply yourself.</p>
     </section>
   );
 };

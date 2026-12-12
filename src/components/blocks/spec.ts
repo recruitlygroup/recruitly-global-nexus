@@ -34,6 +34,8 @@ export interface PageSpec {
   internForm?: { title: string; lead?: string };
   /** Host-organisation form for internship placements in Nepal. */
   hostForm?: { title: string; lead?: string };
+  /** Paid application-support request form. */
+  supportForm?: { title: string; lead?: string };
   apply?: boolean;
   employerCta?: boolean;
   /** Shows the shared hiring-request form (saved to the admin Hiring tab). */
