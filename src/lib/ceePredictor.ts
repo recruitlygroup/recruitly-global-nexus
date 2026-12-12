@@ -1,8 +1,8 @@
-// CEE admission engine: exact standing (from real MEC lists) → named Nepal colleges (scholarship + paying) → pivot decision.
-// Closing ranks per college are ESTIMATES derived from published seat counts and real quota closing ranks (see `ASSUMPTIONS`);
-// MEC publishes no college-wise cutoffs before counselling.
-import { MBBS_QUOTAS, MBBS_SCHOLARSHIP_SEATS_2082, type MbbsQuota } from "@/data/ceeCutoffs";
-import { DEMAND_ORDER, FEE_CEILING_NPR, NEPAL_COLLEGES, type NepalCollege } from "@/data/nepalColleges";
+// CEE admission engine: exact standing (from real MEC 2083 result lists) compared with REAL last-admitted ranks from MEC
+// matching lists for BS 2082, 2081 and 2080 (src/data/ceeAdmissionHistory.ts, ceeCutoffs.ts). No estimated closing ranks.
+import { MBBS_QUOTAS } from "@/data/ceeCutoffs";
+import { FEE_CEILING_NPR, NEPAL_COLLEGES, type NepalCollege } from "@/data/nepalColleges";
+import { HISTORY_YEARS, NURSING_OPEN_BY_COLLEGE, PAYING_HISTORY, QUALIFIED_BY_YEAR, QUOTA_HISTORY } from "@/data/ceeAdmissionHistory";
 import type { ResultProgram } from "@/lib/ceeResults";
 
 export type Program = ResultProgram;
@@ -51,11 +51,17 @@ export function quotaIds(c: Category): string[] {
   return ids;
 }
 
-const WEIGHTS = [0.5, 0.3, 0.2] as const; // BS 2082, 2081, 2080
-const RANK_SHOULDER = 0.15; // spec: borderline = within 15% beyond closing rank
+const WEIGHTS = [0.5, 0.3, 0.2] as const; // BS 2082, 2081, 2080 (most recent counts most)
+const RANK_SHOULDER = 0.15; // within 15% beyond a closing rank = borderline, tapering to 0
 const clampPct = (p: number) => Math.round(Math.min(0.97, Math.max(0.02, p)) * 100);
-
 const chance = (rank: number, closing: number) => (rank <= closing ? 1 : Math.max(0, 1 - (rank - closing) / (RANK_SHOULDER * closing)));
+
+/** Weighted chance across the years that have data (weights re-normalised when a year is missing). */
+export function weightedChance(rank: number, closings: readonly (number | null)[]): number {
+  let w = 0, sum = 0;
+  closings.forEach((c, i) => { if (c != null) { w += WEIGHTS[i]; sum += WEIGHTS[i] * chance(rank, c); } });
+  return w ? sum / w : 0;
+}
 
 export function toTier(pct: number): Tier {
   if (pct >= 75) return "high";
@@ -63,36 +69,40 @@ export function toTier(pct: number): Tier {
   return "low";
 }
 
-const eligibleQuotas = (category: Category): MbbsQuota[] => {
+// ---- Scholarship quotas (national, real last-admitted ranks) ---------------------------------------
+export interface QuotaRow { id: string; name: string; seats: number; lowest: readonly [number | null, number | null, number | null] }
+const QUOTA_NAMES: Record<string, string> = Object.fromEntries(MBBS_QUOTAS.map((q) => [q.id, q.name]));
+
+export function quotaRows(program: Program): QuotaRow[] {
+  if (program === "MBBS") return MBBS_QUOTAS.map((q) => ({ id: q.id, name: q.name, seats: q.seats2082, lowest: [q.y2082[1], q.y2081[1], q.y2080[1]] as const }));
+  return (QUOTA_HISTORY[program] ?? []).map((q) => ({ id: q.id, name: QUOTA_NAMES[q.id] ?? q.id, seats: q.seats, lowest: q.lowest }));
+}
+
+export interface QuotaResult { id: string; name: string; seats: number; lowest: readonly [number | null, number | null, number | null]; probability: number; tier: Tier }
+
+export function scholarshipQuotas(program: Program, rank: number, category: Category): QuotaResult[] {
   const ids = new Set(quotaIds(category));
-  return MBBS_QUOTAS.filter((q) => ids.has(q.id));
-};
+  return quotaRows(program).filter((q) => ids.has(q.id)).map((q) => {
+    const probability = clampPct(weightedChance(rank, q.lowest));
+    return { ...q, probability, tier: toTier(probability) };
+  }).sort((a, b) => b.probability - a.probability);
+}
 
-// ---- Calibration derived from real data -------------------------------------------------------------
-const OPEN = MBBS_QUOTAS.find((q) => q.id === "open")!;
-/** Open-merit closing rank ÷ total scholarship seats (MBBS 2082: 453 / 691). Applied to BDS/Nursing where no quota history exists. */
-const OPEN_CLOSE_PER_SCHOLARSHIP_SEAT = OPEN.y2082[1] / MBBS_SCHOLARSHIP_SEATS_2082;
-/** Best (largest) closing-rank uplift a reserved quota gives vs Open merit, from real MBBS quota history. */
-const quotaUplift = (category: Category) =>
-  Math.max(1, ...eligibleQuotas(category).map((q) => q.y2082[1] / OPEN.y2082[1]));
-
-// ---- College ordering ------------------------------------------------------------------------------
-const demandIdx = (id: string) => {
-  const i = DEMAND_ORDER.indexOf(id);
-  return i === -1 ? 1000 : i;
-};
-const inProgram = (p: Program) =>
-  NEPAL_COLLEGES.filter((c) => c.seats[p] > 0).sort((a, b) => demandIdx(a.id) - demandIdx(b.id) || b.seats[p] - a.seats[p] || a.name.localeCompare(b.name));
-
+// ---- Colleges -------------------------------------------------------------------------------------
 export interface CollegeResult {
   college: NepalCollege;
   seats: number;
   probability: number; // 0-100
   tier: Tier;
-  estClosingRank: number;
+  /** Last rank admitted in BS 2082 / 2081 / 2080 (null = no data that year). */
+  closing: readonly [number | null, number | null, number | null];
   feeText?: string;
   withinBudget?: boolean;
+  note?: string;
 }
+
+const collegeById = (id: string): NepalCollege =>
+  NEPAL_COLLEGES.find((c) => c.id === id) ?? { id, name: id, type: "private", seats: { MBBS: 0, BDS: 0, "BSc Nursing": 0 }, valley: false };
 
 const lakh = (n: number) => (n / 100000).toFixed(2).replace(/\.00$/, "");
 
@@ -108,68 +118,63 @@ export function feeFor(program: Program, c: NepalCollege): { text: string; max: 
 export const budgetCap = (budget: string): number =>
   budget.startsWith("Up to 45") ? 4500000 : budget.startsWith("45") ? 6000000 : Infinity;
 
-/** Government / scholarship colleges. MBBS uses real quota history scaled by each college's share of public seats. */
-export function scholarshipColleges(program: Program, rank: number, category: Category): CollegeResult[] {
-  const pub = inProgram(program).filter((c) => c.type === "public");
-  const privateSeats = inProgram(program).filter((c) => c.type === "private").reduce((s, c) => s + c.seats[program], 0);
-  const publicSeats = pub.reduce((s, c) => s + c.seats[program], 0);
-  let cum = 0;
-  return pub.map((college) => {
-    cum += college.seats[program];
-    const share = cum / publicSeats;
-    let pct: number, closing: number;
-    if (program === "MBBS") {
-      const qs = eligibleQuotas(category).map((q) => {
-        const ys = [q.y2082[1], q.y2081[1], q.y2080[1]].map((l) => l * share);
-        return { pct: ys.reduce((s, l, i) => s + chance(rank, l) * WEIGHTS[i], 0), closing: Math.round(ys[0]) };
-      }).sort((a, b) => b.pct - a.pct);
-      pct = clampPct(qs[0].pct); closing = qs[0].closing;
-    } else {
-      const scholarshipSeats = 0.75 * publicSeats + 0.1 * privateSeats; // MEC: 75% public, ~10% private scholarship seats
-      closing = Math.round(OPEN_CLOSE_PER_SCHOLARSHIP_SEAT * scholarshipSeats * quotaUplift(category) * share);
-      pct = clampPct(chance(rank, closing));
-    }
-    return { college, seats: college.seats[program], probability: pct, tier: toTier(pct), estClosingRank: closing };
-  });
+/** BSc Nursing only: the last open-merit scholarship rank allotted at each college in BS 2082 (the only year published per college). */
+export function openScholarshipColleges(program: Program, rank: number, qualified: boolean): CollegeResult[] {
+  if (program !== "BSc Nursing") return [];
+  return NURSING_OPEN_BY_COLLEGE.map((o) => {
+    const p = qualified ? clampPct(chance(rank, o.rank)) : 2;
+    return {
+      college: collegeById(o.id), seats: o.seats, probability: p, tier: toTier(p), closing: [o.rank, null, null] as const,
+      note: o.last ? "No open seat went here in later rounds; rank shown is from the last round that did." : undefined,
+    };
+  }).sort((a, b) => b.probability - a.probability || (b.closing[0] ?? 0) - (a.closing[0] ?? 0));
 }
 
-/** Private / paying colleges: seats are filled by candidates who choose to pay, in merit order, until national capacity is used.
- *  Estimated closing rank = total MEC seats for the program (every college shares the same capacity ceiling). */
+/** Paying seats: chance from the last rank each college actually admitted in 2082 / 2081 / 2080. */
 export function payingColleges(program: Program, rank: number, qualified: boolean, budget: string): CollegeResult[] {
-  const all = inProgram(program);
-  const capacity = all.reduce((s, c) => s + c.seats[program], 0);
   const cap = budgetCap(budget);
-  const pct = qualified ? clampPct(chance(rank, capacity)) : 2;
-  return all.filter((c) => c.type === "private").map((c) => {
-    const fee = feeFor(program, c);
-    return { college: c, seats: c.seats[program], probability: pct, tier: toTier(pct), estClosingRank: capacity, feeText: fee.text, withinBudget: fee.max <= cap };
-  });
+  return PAYING_HISTORY[program].map((h) => {
+    const college = collegeById(h.id);
+    const closing = [h.y[0]?.[1] ?? null, h.y[1]?.[1] ?? null, h.y[2]?.[1] ?? null] as const;
+    const pct = qualified ? clampPct(weightedChance(rank, closing)) : 2;
+    const fee = feeFor(program, college);
+    return { college, seats: h.seats, probability: pct, tier: toTier(pct), closing, feeText: fee.text, withinBudget: fee.max <= cap };
+  }).sort((a, b) => b.probability - a.probability || (b.closing[0] ?? 0) - (a.closing[0] ?? 0));
 }
 
 export interface Prediction {
   program: Program;
   rank: number;
+  quotas: QuotaResult[];
+  /** BSc Nursing only: open-merit scholarship reach per college (2082). */
   scholarship: CollegeResult[];
   paying: CollegeResult[];
   overall: Tier;
 }
 
 const ORDER: Tier[] = ["low", "borderline", "high"];
-const best = (rs: CollegeResult[]): Tier => rs.reduce<Tier>((a, r) => (ORDER.indexOf(r.tier) > ORDER.indexOf(a) ? r.tier : a), "low");
+const bestTier = (tiers: Tier[]): Tier => tiers.reduce<Tier>((a, t) => (ORDER.indexOf(t) > ORDER.indexOf(a) ? t : a), "low");
 
 export function predict(program: Program, rank: number, qualified: boolean, category: Category, budget: string): Prediction {
-  const scholarship = qualified ? scholarshipColleges(program, rank, category) : scholarshipColleges(program, 1e9, category);
-  const paying = payingColleges(program, rank, qualified, budget);
-  const payingWithinBudget = paying.filter((p) => p.withinBudget);
-  const overall = budget === "Scholarship Only" ? best(scholarship) : best([...scholarship, ...payingWithinBudget]);
-  return { program, rank, scholarship, paying, overall };
+  const r = qualified ? rank : 1e9;
+  const quotas = scholarshipQuotas(program, r, category);
+  const scholarship = openScholarshipColleges(program, r, qualified);
+  const paying = payingColleges(program, r, qualified, budget);
+  const payingOk = paying.filter((p) => p.withinBudget);
+  const overall = budget === "Scholarship Only" ? bestTier(quotas.map((q) => q.tier)) : bestTier([...quotas.map((q) => q.tier), ...payingOk.map((p) => p.tier)]);
+  return { program, rank, quotas, scholarship, paying, overall };
 }
 
+/** How much bigger this year's qualifying pool is than last year's, e.g. 0.43 = +43%. Closing ranks may move accordingly. */
+export const poolGrowth = (program: Program) => QUALIFIED_BY_YEAR[program].y2083 / QUALIFIED_BY_YEAR[program].y2082 - 1;
+
 export const ASSUMPTIONS = [
-  "Your rank, score and percentile come straight from the complete MEC MECEE-BL 2027 result lists (MBBS 10,321 · BDS 6,256 · BSc Nursing 10,805 qualified candidates).",
-  "MEC publishes no college-wise cutoffs before counselling, so each college's closing rank is estimated from its seat count (MEC 2083/84 allocation) and its assumed popularity order; treat chances as guidance, not a guarantee.",
+  "Your rank, score and percentile come straight from the complete MEC MECEE-BL 2027 (BS 2083) result lists (MBBS 10,321 · BDS 6,256 · BSc Nursing 10,805 qualified candidates).",
+  "Chances compare your 2083 rank with the REAL last-admitted rank of earlier cycles (BS 2082, 2081, 2080) taken from MEC matching lists: per scholarship quota and, for paying seats, per college. Nothing is estimated from seat counts. Weights are 50% / 30% / 20% for 2082 / 2081 / 2080; a rank up to 15% beyond a cut-off tapers from borderline to unlikely.",
   "You can tick every reservation group you hold. We take the most favourable quota you are eligible for, as MEC does when it allots seats (a candidate competes in Open merit and in each quota they belong to). Combined quotas apply only when both conditions are true: Dalit female needs Dalit and female, Madhesi Dalit needs Madhesi and Dalit, Muslim female needs Muslim and female. Tick a group only if you hold the certificate MEC asks for.",
-  "MBBS scholarship chances use real quota closing ranks (BS 2082 50%, 2081 30%, 2080 20%) scaled to each government college's share of public seats. Ranks up to 15% beyond the closing rank taper to 0%.",
-  "BDS and BSc Nursing scholarship estimates reuse the MBBS Open-merit and quota ratios (no quota history is published for them); paying-college estimates compare your rank with total national seat capacity for the program (seats are filled in merit order by candidates who choose to pay).",
+  "The 2083 matching lists are not out yet. More candidates qualified this year than last year, so cut-off ranks can move; chances are guidance based on history, not a guarantee. Quotas with one or two seats (for example Muslim, Martyr, Madhesi Dalit in BDS) swing a lot from year to year.",
+  "Paying-seat cut-offs are the last rank allotted on that college's paying seats after all matching and re-matching rounds. Which government college a scholarship seat lands in depends on your preference list; MEC publishes college-wise scholarship ranks only per round, so we show them for BSc Nursing open merit (2082).",
   "Fees shown are MEC ceilings for Nepali paying seats; an individual college's instalment plan and extra charges may differ.",
 ];
+
+export { HISTORY_YEARS };

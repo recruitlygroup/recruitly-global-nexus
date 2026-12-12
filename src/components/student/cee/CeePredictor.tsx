@@ -5,7 +5,7 @@ import { Link } from "react-router-dom";
 import { ArrowRight, MessageCircle, Printer, ShieldCheck } from "lucide-react";
 import { INDIA_COLLEGES, totalFee, type IndiaCollege } from "@/data/indiaColleges";
 import { GEORGIA_COLLEGES } from "@/data/georgiaColleges";
-import { ASSUMPTIONS, GROUPS, NO_CATEGORY, categoryLabel, predict, type Category, type CollegeResult, type Group, type Prediction, type Program, type Tier } from "@/lib/ceePredictor";
+import { ASSUMPTIONS, GROUPS, NO_CATEGORY, categoryLabel, poolGrowth, predict, type Category, type CollegeResult, type Group, type Prediction, type Program, type QuotaResult, type Tier } from "@/lib/ceePredictor";
 import { lookupByRank, lookupByRoll, lookupByScore, programStats, type Standing } from "@/lib/ceeResults";
 import { track } from "@/lib/track";
 import WhatsAppChannelCta from "@/components/student/WhatsAppChannelCta";
@@ -34,6 +34,29 @@ const INITIAL: FormState = { consent: false, marketing: false, website: "", full
 type PoolTab = "scholarship" | "paying";
 const VISIBLE = 12;
 
+const QuotaTable = ({ rows, T }: { rows: QuotaResult[]; T: Tr }) => (
+  <div className="overflow-x-auto border border-border rounded-md bg-white">
+    <table className="w-full text-sm min-w-[640px]">
+      <thead className="bg-muted text-left text-primary">
+        <tr>
+          <th className="p-3">{T("Scholarship quota")}</th><th className="p-3">{T("Seats (2082)")}</th>
+          <th className="p-3">{T("Last rank admitted 2082 · 2081 · 2080")}</th><th className="p-3">{T("Your chance")}</th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((q) => (
+          <tr key={q.id} className="border-t border-border align-top">
+            <td className="p-3 font-semibold">{q.name}</td>
+            <td className="p-3">{q.seats}{q.seats <= 2 && <span className="block text-xs text-slate-600">{T("very few seats: swings a lot")}</span>}</td>
+            <td className="p-3 whitespace-nowrap">{q.lowest.map((c) => (c == null ? "–" : c.toLocaleString())).join(" · ")}</td>
+            <td className="p-3 font-bold whitespace-nowrap">{`${TIER_UI[q.tier].dot} ${q.probability < 5 ? "<5%" : `${q.probability}%`} · ${T(TIER_UI[q.tier].word)}`}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  </div>
+);
+
 const CollegeTable = ({ rows, pool, showAll, T }: { rows: CollegeResult[]; pool: PoolTab; showAll: boolean; T: Tr }) => {
   const sorted = [...rows].sort((a, b) => b.probability - a.probability || b.seats - a.seats);
   const shown = showAll ? sorted : sorted.slice(0, VISIBLE);
@@ -42,7 +65,7 @@ const CollegeTable = ({ rows, pool, showAll, T }: { rows: CollegeResult[]; pool:
       <table className="w-full text-sm min-w-[640px]">
         <thead className="bg-muted text-left text-primary">
           <tr>
-            <th className="p-3">{T("College")}</th><th className="p-3">{T("Seats")}</th><th className="p-3">{T("Est. closing rank")}</th>
+            <th className="p-3">{T("College")}</th><th className="p-3">{T("Seats")}</th><th className="p-3">{T(pool === "paying" ? "Last rank admitted 2082 · 2081 · 2080" : "Open-merit scholarship reached rank (2082)")}</th>
             {pool === "paying" && <th className="p-3">{T("Tuition (MEC ceiling)")}</th>}
             <th className="p-3">{T("Admission likelihood")}</th>
           </tr>
@@ -52,8 +75,8 @@ const CollegeTable = ({ rows, pool, showAll, T }: { rows: CollegeResult[]; pool:
             <tr key={r.college.id} className="border-t border-border align-top">
               <td className="p-3"><span className="font-semibold">{r.college.name}</span>
                 <span className="block text-xs text-slate-600">{[r.college.city, r.college.affiliation && `${r.college.affiliation} affiliation`].filter(Boolean).join(" · ")}</span></td>
-              <td className="p-3">{r.seats}</td>
-              <td className="p-3">≈ {r.estClosingRank.toLocaleString()}</td>
+              <td className="p-3">{r.seats > 0 ? r.seats : "–"}</td>
+              <td className="p-3 whitespace-nowrap">{r.closing.map((c) => (c == null ? "–" : c.toLocaleString())).slice(0, pool === "paying" ? 3 : 1).join(" · ")}{r.note && <span className="block text-xs text-slate-600 whitespace-normal max-w-[18rem]">{T(r.note)}</span>}</td>
               {pool === "paying" && <td className="p-3">{r.feeText}{r.withinBudget === false && <span className="block text-xs text-red-700">{T("Above your budget")}</span>}</td>}
               <td className="p-3 font-bold whitespace-nowrap">{pctLabel(r, T)}</td>
             </tr>
@@ -301,19 +324,42 @@ const CeePredictor = ({ lang = "en" }: { lang?: "en" | "ne" }) => {
               </div>
               {(["scholarship", "paying"] as const).map((pool) => (
                 <div key={pool} className={tab === pool ? "" : "hidden print:block print:mt-6"}>
-                  <h3 className="font-bold text-primary mb-1">{pool === "scholarship" ? `🎓 ${lead.program} — Government / scholarship colleges` : `🏥 ${lead.program} — Private / paying colleges`}</h3>
+                  <h3 className="font-bold text-primary mb-1">{pool === "scholarship" ? `🎓 ${lead.program} — ${T("Scholarship (free) seats")}` : `🏥 ${lead.program} — ${T("Paying seats, college by college")}`}</h3>
                   <p className="text-xs text-slate-600 mb-2">
                     {pool === "scholarship"
-                      ? "Government colleges give about 75% of seats as scholarships. Private colleges also hold roughly 10% scholarship seats, allotted by quota merit at counselling."
-                      : "Tuition shown is the MEC ceiling for Nepali paying seats."}
+                      ? T("Compares your rank with the last rank MEC admitted in each scholarship quota you are eligible for, in the last three cycles. Which government college you get depends on your preference list and counselling round.")
+                      : T("Compares your rank with the last rank each college admitted on paying seats in the last three cycles. Tuition shown is the MEC ceiling for Nepali paying seats.")}
                   </p>
-                  <CollegeTable rows={pool === "scholarship" ? pred.scholarship : pred.paying} pool={pool} showAll={showAll} T={T} />
-                  {!showAll && (pool === "scholarship" ? pred.scholarship : pred.paying).length > VISIBLE && (
-                    <button type="button" onClick={() => setShowAll(true)} className="mt-2 text-sm font-bold text-primary underline print:hidden">Show all {(pool === "scholarship" ? pred.scholarship : pred.paying).length} colleges</button>
+                  {pool === "scholarship" ? (
+                    <>
+                      <QuotaTable rows={pred.quotas} T={T} />
+                      {pred.scholarship.length > 0 && (
+                        <div className="mt-5">
+                          <h4 className="font-bold text-primary mb-1">{T("Colleges where open-merit scholarships reached your rank in 2082")}</h4>
+                          <p className="text-xs text-slate-600 mb-2">{T("Open-merit scholarship seats only. Reservation-quota seats go to candidates ranked lower, so if you hold a quota your reach is wider than shown.")}</p>
+                          <CollegeTable rows={pred.scholarship} pool="scholarship" showAll={showAll} T={T} />
+                          {!showAll && pred.scholarship.length > VISIBLE && (
+                            <button type="button" onClick={() => setShowAll(true)} className="mt-2 text-sm font-bold text-primary underline print:hidden">Show all {pred.scholarship.length} colleges</button>
+                          )}
+                        </div>
+                      )}
+                    </>
+                  ) : (
+                    <>
+                      <CollegeTable rows={pred.paying} pool="paying" showAll={showAll} T={T} />
+                      {!showAll && pred.paying.length > VISIBLE && (
+                        <button type="button" onClick={() => setShowAll(true)} className="mt-2 text-sm font-bold text-primary underline print:hidden">Show all {pred.paying.length} colleges</button>
+                      )}
+                    </>
                   )}
                 </div>
               ))}
             </div>
+            {poolGrowth(lead.program as Program) > 0.1 && (
+              <p className="text-xs text-amber-900 bg-amber-50 border border-amber-300 rounded-md p-3">
+                {T("Heads-up: about")} {Math.round(poolGrowth(lead.program as Program) * 100)}% {T("more candidates qualified this year than last year, so cut-off ranks can move. The 2083 matching lists are not out yet.")}
+              </p>
+            )}
 
             <details className="text-xs text-slate-600">
               <summary className="cursor-pointer font-semibold">{T("How these numbers are calculated")}</summary>
