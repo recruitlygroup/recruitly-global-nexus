@@ -206,6 +206,15 @@ const App = () => (
               <Route path="/career-center"                   element={<InfoPage slug="career-center" />} />
               <Route path="/employers/candidate-search"      element={<InfoPage slug="candidate-search" />} />
               <Route path="/employers/request-talent"        element={<InfoPage slug="request-talent" />} />
+              <Route path="/employers/hire-in" element={<InfoPage slug="hire-in" />} />
+              <Route path="/employers/hire-in/germany" element={<InfoPage slug="hire-in-germany" />} />
+              <Route path="/employers/hire-in/ireland" element={<InfoPage slug="hire-in-ireland" />} />
+              <Route path="/employers/hire-in/bulgaria" element={<InfoPage slug="hire-in-bulgaria" />} />
+              <Route path="/employers/hire-in/romania" element={<InfoPage slug="hire-in-romania" />} />
+              <Route path="/employers/hire-in/slovenia" element={<InfoPage slug="hire-in-slovenia" />} />
+              <Route path="/employers/hire-in/cyprus" element={<InfoPage slug="hire-in-cyprus" />} />
+              <Route path="/employers/hire-in/maldives" element={<InfoPage slug="hire-in-maldives" />} />
+              <Route path="/employers/hire-in/mauritius" element={<InfoPage slug="hire-in-mauritius" />} />
               <Route path="/employers/hire-from-nepal"       element={<InfoPage slug="hire-from-nepal" />} />
               <Route path="/employers/hire-from-the-eu"      element={<InfoPage slug="hire-from-the-eu" />} />
               <Route path="/employers/hire-from-the-gcc"     element={<InfoPage slug="hire-from-the-gcc" />} />

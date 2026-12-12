@@ -240,6 +240,7 @@ export const EMPLOYER_PAGES: Record<string, PageSpec> = {
       { label: "How to hire Nepali workers for Bulgaria", body: "Employer guide.", to: "/blog/how-to-hire-nepali-workers-for-bulgaria" },
       { label: "How to hire Nepali workers for Romania", body: "Employer guide.", to: "/blog/how-to-hire-nepali-workers-for-romania" },
       { label: "Hire from the EU", body: "Workers already inside the EU.", to: "/employers/hire-from-the-eu" },
+      { label: "Hire workers by country", body: "Germany, Ireland, Bulgaria and more.", to: "/employers/hire-in" },
       { label: "Hire from the GCC", body: "Experienced workers already in the Gulf.", to: "/employers/hire-from-the-gcc" },
     ] },
     hiringForm: { title: "Tell us what you need from Nepal", lead: "Share the role, numbers and country. We reply with a plan." },
