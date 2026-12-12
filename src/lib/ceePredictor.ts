@@ -28,6 +28,13 @@ export function categoryLabel(c: Category): string {
   return parts.length ? parts.join(" + ") : "Open";
 }
 
+/** Inverse of categoryLabel, also reads the single labels saved by the old dropdown ("Open", "Female", "Dalit"...). */
+export function parseCategoryLabel(label: string): Category {
+  const parts = label.split("+").map((x) => x.trim()).filter(Boolean);
+  if (parts.includes("Foreign")) return { female: false, groups: [], foreign: true };
+  return { female: parts.includes("Female"), groups: GROUPS.filter((g) => parts.includes(g)) };
+}
+
 /** Quotas a candidate may compete in, from the MBBS quota table (ids in ceeCutoffs.ts).
  *  Combined quotas apply only when BOTH conditions hold (Dalit female needs Dalit AND female, Madhesi Dalit needs Madhesi AND Dalit,
  *  Muslim female needs Muslim AND female). Everyone also competes in Open merit. */

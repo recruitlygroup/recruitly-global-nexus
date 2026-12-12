@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { categoryLabel, NO_CATEGORY, predict, quotaIds, type Category } from "@/lib/ceePredictor";
+import { categoryLabel, NO_CATEGORY, parseCategoryLabel, predict, quotaIds, type Category } from "@/lib/ceePredictor";
 
 const cat = (c: Partial<Category>): Category => ({ ...NO_CATEGORY, ...c });
 
@@ -60,5 +60,14 @@ describe("real admission history", () => {
     expect(iom.closing).toEqual([516, 485, 554]);
     const janaki = p.paying.find((c) => c.college.id === "janaki")!;
     expect(janaki.tier).toBe("high");
+  });
+});
+
+describe("parseCategoryLabel", () => {
+  it("reads old single labels and new combined labels", () => {
+    expect(parseCategoryLabel("Open")).toEqual({ female: false, groups: [] });
+    expect(parseCategoryLabel("Female")).toEqual({ female: true, groups: [] });
+    expect(parseCategoryLabel("Female + Janajati + Backward Area")).toEqual({ female: true, groups: ["Janajati", "Backward Area"] });
+    expect(parseCategoryLabel("Foreign").foreign).toBe(true);
   });
 });

@@ -7,6 +7,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
+import { parseCategoryLabel, predict, type Program, type Tier } from "@/lib/ceePredictor";
 
 interface LeadRow {
   id: string; created_at: string; full_name: string | null; email: string | null; phone: string | null; status: string | null;
@@ -17,9 +18,23 @@ interface Lead {
 }
 
 const STATUSES = ["new", "contacted", "converted", "archived"] as const;
-type Filter = "all" | "new" | "hot" | "converted";
+type Filter = "all" | "new" | "hot" | "converted" | "upgraded";
 const TIER_DOT: Record<string, string> = { high: "🟢", borderline: "🟡", low: "🔴" };
 const m = (r: LeadRow, k: string) => (r.metadata ? r.metadata[k] : undefined);
+const TIER_ORDER: Tier[] = ["low", "borderline", "high"];
+
+/** Re-score a stored lead against the real MEC admission history (older leads were scored with estimates). */
+function rescore(r: LeadRow): { tier: Tier; best: string } | null {
+  const program = String(m(r, "program") ?? ""); const rank = Number(m(r, "cee_rank"));
+  if (!["MBBS", "BDS", "BSc Nursing"].includes(program) || !Number.isFinite(rank) || rank <= 0) return null;
+  const p = predict(program as Program, rank, true, parseCategoryLabel(String(m(r, "category") ?? "Open")), String(m(r, "budget") ?? "Scholarship Only"));
+  const q = p.quotas[0];
+  return { tier: p.overall, best: q ? `${q.name}: ${q.probability}%` : "" };
+}
+const isUpgraded = (r: LeadRow) => {
+  const old = String(m(r, "nepal_probability_tier") ?? "") as Tier; const now = rescore(r);
+  return !!now && TIER_ORDER.indexOf(now.tier) > TIER_ORDER.indexOf(old);
+};
 
 /** Merge legacy duplicate rows (direct-insert fallback created a second row for seat booking, linked by lead_id). */
 function mergeLeads(rows: LeadRow[]): Lead[] {
@@ -64,8 +79,8 @@ const AdminCeeLeadsTab = () => {
 
   const leads = useMemo(() => mergeLeads(rows), [rows]);
   const shown = leads.filter((l) =>
-    filter === "all" ? true : filter === "hot" ? l.hot : filter === "new" ? (l.row.status ?? "new") === "new" : l.row.status === "converted");
-  const counts = { all: leads.length, new: leads.filter((l) => (l.row.status ?? "new") === "new").length, hot: leads.filter((l) => l.hot).length, converted: leads.filter((l) => l.row.status === "converted").length };
+    filter === "all" ? true : filter === "upgraded" ? isUpgraded(l.row) : filter === "hot" ? l.hot : filter === "new" ? (l.row.status ?? "new") === "new" : l.row.status === "converted");
+  const counts = { all: leads.length, new: leads.filter((l) => (l.row.status ?? "new") === "new").length, hot: leads.filter((l) => l.hot).length, converted: leads.filter((l) => l.row.status === "converted").length, upgraded: leads.filter((l) => isUpgraded(l.row)).length };
 
   const update = async (id: string, patch: { status?: string; note?: string }) => {
     try {
@@ -98,9 +113,9 @@ const AdminCeeLeadsTab = () => {
   };
 
   const exportCSV = () => {
-    const head = ["created_at", "name", "phone", "email", "program", "rank", "score", "tier", "category", "budget", "district", "guardian", "seat_booking", "status"];
+    const head = ["created_at", "name", "phone", "email", "program", "rank", "score", "tier", "rescored_tier", "category", "budget", "district", "guardian", "seat_booking", "status"];
     const lines = shown.map((l) => [l.row.created_at, l.row.full_name, l.row.phone, l.row.email, m(l.row, "program"), m(l.row, "cee_rank"), m(l.row, "cee_score"),
-      m(l.row, "nepal_probability_tier"), m(l.row, "category"), m(l.row, "budget"), m(l.row, "district"), m(l.row, "guardian_whatsapp"), l.hot, l.row.status ?? "new"]
+      m(l.row, "nepal_probability_tier"), rescore(l.row)?.tier ?? "", m(l.row, "category"), m(l.row, "budget"), m(l.row, "district"), m(l.row, "guardian_whatsapp"), l.hot, l.row.status ?? "new"]
       .map((v) => `"${String(v ?? "").replace(/"/g, '""')}"`).join(","));
     const url = URL.createObjectURL(new Blob([[head.join(","), ...lines].join("\n")], { type: "text/csv" }));
     const a = document.createElement("a"); a.href = url; a.download = `cee_leads_${format(new Date(), "yyyy-MM-dd")}.csv`; a.click(); URL.revokeObjectURL(url);
@@ -119,7 +134,7 @@ const AdminCeeLeadsTab = () => {
       </CardHeader>
       <CardContent className="space-y-4">
         <div className="flex flex-wrap gap-2">
-          {([["all", "All"], ["new", "New"], ["hot", "🔥 Seat booking"], ["converted", "Converted"]] as const).map(([k, label]) => (
+          {([["all", "All"], ["new", "New"], ["hot", "🔥 Seat booking"], ["converted", "Converted"], ["upgraded", "⬆ Wrongly low (re-scored)"]] as const).map(([k, label]) => (
             <button key={k} onClick={() => setFilter(k)} className={`px-3 py-1.5 rounded-lg text-xs font-semibold border ${filter === k ? "bg-[#fbbf24] text-[#0a192f] border-[#fbbf24]" : "text-white/70 border-white/20 hover:bg-white/10"}`}>
               {label} ({counts[k]})
             </button>
@@ -150,6 +165,10 @@ const AdminCeeLeadsTab = () => {
                     {String(m(r, "program") ?? "")} · rank {String(m(r, "cee_rank") ?? "n/a")} · score {String(m(r, "cee_score") ?? "n/a")} {TIER_DOT[tier] ?? ""} · {String(m(r, "category") ?? "")} · {String(m(r, "budget") ?? "")}
                     {m(r, "district") ? ` · ${String(m(r, "district"))}` : ""}{m(r, "guardian_whatsapp") ? ` · Guardian ${String(m(r, "guardian_whatsapp"))}` : ""}
                   </p>
+                  {(() => { const now = rescore(r); if (!now) return null; const up = isUpgraded(r);
+                    return <p className={`mt-1 text-xs ${up ? "text-emerald-300 font-semibold" : "text-white/50"}`}>
+                      Re-scored with real MEC history: {TIER_DOT[now.tier]} {now.tier}{now.best ? ` · best: ${now.best}` : ""}{up ? ` · was ${tier || "n/a"}, call first` : ""}
+                    </p>; })()}
                   {l.notes.length > 0 && <ul className="mt-2 space-y-1 text-xs text-white/70">{l.notes.map((n) => <li key={n.at}>{format(new Date(n.at), "MMM d HH:mm")} · {n.by}: {n.text}</li>)}</ul>}
                   <div className="mt-2 flex gap-2">
                     <input value={noteDraft[r.id] ?? ""} onChange={(e) => setNoteDraft((d) => ({ ...d, [r.id]: e.target.value }))} placeholder="Add a note (e.g. called, parents want Bangalore)"
