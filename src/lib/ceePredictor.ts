@@ -7,14 +7,49 @@ import type { ResultProgram } from "@/lib/ceeResults";
 
 export type Program = ResultProgram;
 export type Tier = "high" | "borderline" | "low";
-export type Category =
-  | "Open" | "Female" | "Janajati" | "Madhesi" | "Dalit" | "Tharu" | "Muslim" | "Backward Area" | "Foreign";
+/** Reservation groups a candidate can tick. A candidate may hold several at once (e.g. Female + Janajati + Backward area). */
+export type Group =
+  | "Janajati" | "Madhesi" | "Dalit" | "Tharu" | "Muslim" | "Khas Arya" | "Backward Area" | "Disability" | "Martyr Family";
+export const GROUPS: Group[] = ["Janajati", "Madhesi", "Dalit", "Tharu", "Muslim", "Khas Arya", "Backward Area", "Disability", "Martyr Family"];
 
-const CATEGORY_QUOTAS: Record<Category, string[]> = {
-  Open: [], Female: ["female"], Janajati: ["janajati"], Madhesi: ["madhesi", "madhesi_dalit"],
-  Dalit: ["dalit", "dalit_female", "madhesi_dalit"], Tharu: ["tharu"], Muslim: ["muslim", "muslim_female"],
-  "Backward Area": ["backward_area"], Foreign: [],
-};
+export interface Category {
+  female: boolean;
+  groups: Group[];
+  /** Foreign national: no Nepal reservation quota applies, Open merit only. */
+  foreign?: boolean;
+}
+
+export const NO_CATEGORY: Category = { female: false, groups: [] };
+
+/** Short label saved on the lead and shown in the report, e.g. "Female + Janajati". "Open" when no quota is ticked. */
+export function categoryLabel(c: Category): string {
+  if (c.foreign) return "Foreign";
+  const parts = [...(c.female ? ["Female"] : []), ...c.groups];
+  return parts.length ? parts.join(" + ") : "Open";
+}
+
+/** Quotas a candidate may compete in, from the MBBS quota table (ids in ceeCutoffs.ts).
+ *  Combined quotas apply only when BOTH conditions hold (Dalit female needs Dalit AND female, Madhesi Dalit needs Madhesi AND Dalit,
+ *  Muslim female needs Muslim AND female). Everyone also competes in Open merit. */
+export function quotaIds(c: Category): string[] {
+  const ids = ["open"];
+  if (c.foreign) return ids;
+  const g = new Set(c.groups);
+  if (c.female) ids.push("female");
+  if (g.has("Janajati")) ids.push("janajati");
+  if (g.has("Madhesi")) ids.push("madhesi");
+  if (g.has("Dalit")) ids.push("dalit");
+  if (g.has("Madhesi") && g.has("Dalit")) ids.push("madhesi_dalit");
+  if (g.has("Dalit") && c.female) ids.push("dalit_female");
+  if (g.has("Tharu")) ids.push("tharu");
+  if (g.has("Muslim")) ids.push("muslim");
+  if (g.has("Muslim") && c.female) ids.push("muslim_female");
+  if (g.has("Khas Arya")) ids.push("khas_arya");
+  if (g.has("Backward Area")) ids.push("backward_area");
+  if (g.has("Disability")) ids.push("disability");
+  if (g.has("Martyr Family")) ids.push("martyr");
+  return ids;
+}
 
 const WEIGHTS = [0.5, 0.3, 0.2] as const; // BS 2082, 2081, 2080
 const RANK_SHOULDER = 0.15; // spec: borderline = within 15% beyond closing rank
@@ -29,7 +64,7 @@ export function toTier(pct: number): Tier {
 }
 
 const eligibleQuotas = (category: Category): MbbsQuota[] => {
-  const ids = new Set(["open", ...CATEGORY_QUOTAS[category]]);
+  const ids = new Set(quotaIds(category));
   return MBBS_QUOTAS.filter((q) => ids.has(q.id));
 };
 
@@ -133,6 +168,7 @@ export function predict(program: Program, rank: number, qualified: boolean, cate
 export const ASSUMPTIONS = [
   "Your rank, score and percentile come straight from the complete MEC MECEE-BL 2027 result lists (MBBS 10,321 · BDS 6,256 · BSc Nursing 10,805 qualified candidates).",
   "MEC publishes no college-wise cutoffs before counselling, so each college's closing rank is estimated from its seat count (MEC 2083/84 allocation) and its assumed popularity order; treat chances as guidance, not a guarantee.",
+  "You can tick every reservation group you hold. We take the most favourable quota you are eligible for, as MEC does when it allots seats (a candidate competes in Open merit and in each quota they belong to). Combined quotas apply only when both conditions are true: Dalit female needs Dalit and female, Madhesi Dalit needs Madhesi and Dalit, Muslim female needs Muslim and female. Tick a group only if you hold the certificate MEC asks for.",
   "MBBS scholarship chances use real quota closing ranks (BS 2082 50%, 2081 30%, 2080 20%) scaled to each government college's share of public seats. Ranks up to 15% beyond the closing rank taper to 0%.",
   "BDS and BSc Nursing scholarship estimates reuse the MBBS Open-merit and quota ratios (no quota history is published for them); paying-college estimates compare your rank with total national seat capacity for the program (seats are filled in merit order by candidates who choose to pay).",
   "Fees shown are MEC ceilings for Nepali paying seats; an individual college's instalment plan and extra charges may differ.",
