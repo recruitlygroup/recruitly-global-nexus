@@ -27,8 +27,9 @@ const field = "bg-white/5 border-white/10 text-white";
 const amber = "bg-[#fbbf24] text-[#0a192f] hover:bg-[#f59e0b]";
 const outline = "bg-transparent border-white/20 text-white hover:bg-white/10 hover:text-white";
 
-interface Demographic { id: string; label: string; nationalities: string[]; no_english_penalty: number; acceptance_adjust: number; is_default: boolean; is_active: boolean; sort_order: number }
-const EMPTY_DEMO: Omit<Demographic, "id"> = { label: "", nationalities: [], no_english_penalty: 0, acceptance_adjust: 0, is_default: false, is_active: true, sort_order: 10 };
+interface Demographic { id: string; label: string; nationalities: string[]; no_english_penalty: number; acceptance_adjust: number; is_default: boolean; is_active: boolean; sort_order: number; risk_note?: string | null; grade_weight?: number; english_weight?: number; background_weight?: number }
+const EMPTY_DEMO: Omit<Demographic, "id"> = { label: "", nationalities: [], no_english_penalty: 0, acceptance_adjust: 0, is_default: false, is_active: true, sort_order: 10, risk_note: "", grade_weight: 100, english_weight: 100, background_weight: 100 };
+interface CountryAdj { country: string; adjust: number }
 
 const clampPct = (n: number) => Math.min(99, Math.max(1, n));
 const numOrNull = (v: string) => { const n = parseInt(v, 10); return isNaN(n) ? null : clampPct(n); };
@@ -41,11 +42,18 @@ function DemographicsPanel({ demos, reload }: { demos: Demographic[]; reload: ()
   const [natText, setNatText] = useState("");
   const [saving, setSaving] = useState(false);
   const [delId, setDelId] = useState<string | null>(null);
+  const [adjs, setAdjs] = useState<CountryAdj[]>([]);
+  const [allAdjs, setAllAdjs] = useState<Record<string, number>>({}); // demographic id → number of country rules (for the table)
+  useEffect(() => { db.from("wisescore_demographic_country_adjust").select("demographic_id").then(({ data }: any) => {
+    const m: Record<string, number> = {}; (data ?? []).forEach((r: any) => { m[r.demographic_id] = (m[r.demographic_id] ?? 0) + 1; }); setAllAdjs(m); }); }, [demos]);
 
   const parsed = useMemo(() => natText.split(/[,\n]/).map(s => s.trim()).filter(Boolean), [natText]);
   const unknown = parsed.filter(n => !NATIONALITIES.includes(n));
 
-  const edit = (d?: Demographic) => { const f = d ? { ...d } : { ...EMPTY_DEMO }; setForm(f); setNatText(f.nationalities.join(", ")); setOpen(true); };
+  const edit = async (d?: Demographic) => {
+    const f = d ? { ...EMPTY_DEMO, ...d } : { ...EMPTY_DEMO }; setForm(f); setNatText(f.nationalities.join(", ")); setAdjs([]); setOpen(true);
+    if (d) { const { data } = await db.from("wisescore_demographic_country_adjust").select("country,acceptance_adjust").eq("demographic_id", d.id); setAdjs(((data ?? []) as any[]).map(r => ({ country: r.country, adjust: r.acceptance_adjust }))); }
+  };
 
   const save = async () => {
     if (!form.label.trim()) { toast({ title: "Label required", variant: "destructive" }); return; }
@@ -55,12 +63,21 @@ function DemographicsPanel({ demos, reload }: { demos: Demographic[]; reload: ()
       no_english_penalty: Math.max(0, Math.min(50, Number(form.no_english_penalty) || 0)),
       acceptance_adjust: Math.max(-50, Math.min(50, Number(form.acceptance_adjust) || 0)),
       is_default: form.is_default, updated_at: new Date().toISOString(),
+      risk_note: (form.risk_note ?? "").trim() || null,
+      grade_weight: Math.max(0, Math.min(200, Number(form.grade_weight ?? 100))),
+      english_weight: Math.max(0, Math.min(200, Number(form.english_weight ?? 100))),
+      background_weight: Math.max(0, Math.min(200, Number(form.background_weight ?? 100))),
     };
     try {
       // only one default group is allowed (unique index) → clear the others first
       if (payload.is_default) await db.from("wisescore_demographics").update({ is_default: false }).neq("id", form.id ?? "00000000-0000-0000-0000-000000000000");
-      const { error } = form.id ? await db.from("wisescore_demographics").update(payload).eq("id", form.id) : await db.from("wisescore_demographics").insert(payload);
-      if (error) throw error;
+      const res = form.id ? await db.from("wisescore_demographics").update(payload).eq("id", form.id).select("id").single() : await db.from("wisescore_demographics").insert(payload).select("id").single();
+      if (res.error) throw res.error;
+      const demoId = (res.data as any).id as string;
+      // country rules: replace the set (blank / duplicate countries dropped)
+      const seen = new Map<string, number>(); adjs.forEach(a => { if (a.country) seen.set(a.country, Math.max(-50, Math.min(50, Math.round(a.adjust) || 0))); });
+      const del = await db.from("wisescore_demographic_country_adjust").delete().eq("demographic_id", demoId); if (del.error) throw del.error;
+      if (seen.size) { const ins = await db.from("wisescore_demographic_country_adjust").insert([...seen].map(([country, acceptance_adjust]) => ({ demographic_id: demoId, country, acceptance_adjust }))); if (ins.error) throw ins.error; }
       toast({ title: "Saved", description: payload.label }); setOpen(false); reload();
     } catch (e: any) { toast({ title: "Error", description: e.message, variant: "destructive" }); }
     setSaving(false);
@@ -86,7 +103,7 @@ function DemographicsPanel({ demos, reload }: { demos: Demographic[]; reload: ()
       <div className="overflow-x-auto rounded-lg border border-white/10">
         <Table>
           <TableHeader><TableRow className="border-white/10 hover:bg-white/0">
-            {["Group", "Nationalities", "No-English penalty", "Acceptance adjust", "Status", ""].map(h => <TableHead key={h} className="text-xs text-white/60">{h}</TableHead>)}
+            {["Group", "Nationalities", "No-English penalty", "Acceptance adjust", "Weights (grade / English / background)", "Status", ""].map(h => <TableHead key={h} className="text-xs text-white/60">{h}</TableHead>)}
           </TableRow></TableHeader>
           <TableBody>
             {demos.map(d => (
@@ -95,6 +112,7 @@ function DemographicsPanel({ demos, reload }: { demos: Demographic[]; reload: ()
                 <TableCell className="max-w-[320px] truncate text-sm text-white/60">{d.is_default && !d.nationalities.length ? "Everyone not listed in another group" : d.nationalities.join(", ") || "—"}</TableCell>
                 <TableCell className="text-sm text-white/70">−{d.no_english_penalty} pts</TableCell>
                 <TableCell className="text-sm text-white/70">{d.acceptance_adjust > 0 ? "+" : ""}{d.acceptance_adjust} pp</TableCell>
+                <TableCell className="text-sm text-white/70">{d.grade_weight ?? 100}% / {d.english_weight ?? 100}% / {d.background_weight ?? 100}%{allAdjs[d.id] ? <span className="ml-2 text-xs text-[#fbbf24]">+{allAdjs[d.id]} country rule{allAdjs[d.id] > 1 ? "s" : ""}</span> : null}{d.risk_note ? <span className="ml-2 text-xs text-blue-300">note</span> : null}</TableCell>
                 <TableCell><Badge className={d.is_active ? "border-green-500/30 bg-green-500/20 text-green-400" : "border-red-500/30 bg-red-500/20 text-red-400"}>{d.is_active ? "Active" : "Off"}</Badge></TableCell>
                 <TableCell><div className="flex gap-2">
                   <button onClick={() => edit(d)} className="text-blue-400 hover:text-blue-300" aria-label="Edit"><Pencil className="h-4 w-4" /></button>
@@ -102,7 +120,7 @@ function DemographicsPanel({ demos, reload }: { demos: Demographic[]; reload: ()
                 </div></TableCell>
               </TableRow>
             ))}
-            {!demos.length && <TableRow><TableCell colSpan={6} className="py-8 text-center text-white/40">No demographics yet — run the WiseScore migration, or add one.</TableCell></TableRow>}
+            {!demos.length && <TableRow><TableCell colSpan={7} className="py-8 text-center text-white/40">No demographics yet — run the WiseScore migration, or add one.</TableCell></TableRow>}
           </TableBody>
         </Table>
       </div>
@@ -127,6 +145,32 @@ function DemographicsPanel({ demos, reload }: { demos: Demographic[]; reload: ()
             <div className="space-y-1"><Label className="text-xs text-white/70">Status</Label>
               <Select value={form.is_active ? "on" : "off"} onValueChange={v => setForm(f => ({ ...f, is_active: v === "on" }))}><SelectTrigger className={field}><SelectValue /></SelectTrigger>
                 <SelectContent><SelectItem value="on">Active</SelectItem><SelectItem value="off">Off</SelectItem></SelectContent></Select></div>
+            <div className="col-span-2 space-y-1">
+              <Label className="text-xs text-white/70">Score weights (% — 100 = unchanged, 0–200). Scales how much each part counts for this group</Label>
+              <div className="grid grid-cols-3 gap-2">
+                {([["grade_weight", "Grades"], ["english_weight", "English test"], ["background_weight", "Education / gap / passport"]] as const).map(([k, lbl]) => (
+                  <div key={k}><span className="text-[11px] text-white/50">{lbl}</span>
+                    <Input type="number" min={0} max={200} className={field} value={form[k] ?? 100} onChange={e => setForm(f => ({ ...f, [k]: parseInt(e.target.value, 10) || 0 }))} /></div>))}
+              </div>
+            </div>
+            <div className="col-span-2 space-y-1">
+              <Label className="text-xs text-white/70">Note shown on this group's result (e.g. financial-proof or visa-risk guidance — leave blank for none)</Label>
+              <Textarea className={field} rows={2} value={form.risk_note ?? ""} onChange={e => setForm(f => ({ ...f, risk_note: e.target.value }))} placeholder="Write only what you have verified." />
+            </div>
+            <div className="col-span-2 space-y-2">
+              <div className="flex items-center justify-between"><Label className="text-xs text-white/70">Per-country acceptance adjust (added on top of the group adjust when the student picks that destination)</Label>
+                <Button type="button" size="sm" variant="outline" className={outline} onClick={() => setAdjs(a => [...a, { country: "", adjust: 0 }])}><Plus className="mr-1 h-3 w-3" /> Add country</Button></div>
+              {adjs.map((a, i) => (
+                <div key={i} className="flex items-center gap-2">
+                  <Select value={a.country || undefined} onValueChange={v => setAdjs(l => l.map((x, j) => j === i ? { ...x, country: v } : x))}>
+                    <SelectTrigger className={`${field} flex-1`}><SelectValue placeholder="Country" /></SelectTrigger>
+                    <SelectContent>{DESTINATIONS.map(d => <SelectItem key={d.value} value={d.value}>{d.label}</SelectItem>)}</SelectContent></Select>
+                  <Input type="number" min={-50} max={50} className={`${field} w-24`} value={a.adjust} onChange={e => setAdjs(l => l.map((x, j) => j === i ? { ...x, adjust: parseInt(e.target.value, 10) || 0 } : x))} />
+                  <span className="text-xs text-white/50">pp</span>
+                  <button type="button" onClick={() => setAdjs(l => l.filter((_, j) => j !== i))} className="text-red-400 hover:text-red-300" aria-label="Remove"><Trash2 className="h-4 w-4" /></button>
+                </div>))}
+              {!adjs.length && <p className="text-xs text-white/40">None. Only add rules you can back with real admissions data.</p>}
+            </div>
           </div>
           <DialogFooter>
             <Button variant="outline" className={outline} onClick={() => setOpen(false)}>Cancel</Button>

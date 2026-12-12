@@ -25,7 +25,14 @@ export const EMPTY_FORM: FormState = {
 export interface Demographic {
   id: string; label: string; nationalities: string[];
   no_english_penalty: number; acceptance_adjust: number; is_default: boolean;
+  risk_note?: string | null;
+  /** Score-component weights in percent (100 = neutral). */
+  grade_weight?: number; english_weight?: number; background_weight?: number;
+  /** Extra acceptance adjustment (pp) when the student's destination is this country. */
+  country_adjust?: Record<string, number>;
 }
+export const demoAdjustFor = (d: Demographic, destination: string): number =>
+  (d.acceptance_adjust || 0) + (d.country_adjust?.[destination] ?? 0);
 
 // Used only if the table cannot be read (offline / migration not yet applied) — mirrors the original hard-coded rule.
 export const FALLBACK_DEMOGRAPHICS: Demographic[] = [
@@ -36,9 +43,18 @@ export const FALLBACK_DEMOGRAPHICS: Demographic[] = [
 
 export async function loadDemographics(): Promise<Demographic[]> {
   try {
-    const { data, error } = await db.from("wisescore_demographics").select("id,label,nationalities,no_english_penalty,acceptance_adjust,is_default").eq("is_active", true).order("sort_order");
+    const { data, error } = await db.from("wisescore_demographics").select("*").eq("is_active", true).order("sort_order");
     if (error || !data?.length) return FALLBACK_DEMOGRAPHICS;
-    return data as Demographic[];
+    const list = data as Demographic[];
+    // Per-country adjustments are optional — if the table is missing/unreadable the groups still work.
+    try {
+      const { data: ca } = await db.from("wisescore_demographic_country_adjust").select("demographic_id,country,acceptance_adjust");
+      for (const r of (ca ?? []) as any[]) {
+        const d = list.find((x) => x.id === r.demographic_id);
+        if (d) (d.country_adjust ??= {})[r.country] = r.acceptance_adjust;
+      }
+    } catch { /* ignore */ }
+    return list;
   } catch { return FALLBACK_DEMOGRAPHICS; }
 }
 
@@ -46,16 +62,19 @@ export const pickDemographic = (list: Demographic[], nationality: string): Demog
   list.find((d) => d.nationalities.includes(nationality)) ?? list.find((d) => d.is_default) ?? list[list.length - 1];
 
 // ── Score (same weights as the previous WiseScoreFormV2; only the visa-risk penalty is now data-driven) ──
-export interface ScoreResult { score: number; tier: string; advice: string; hasVisaRisk: boolean; demographic: Demographic }
+export interface ScoreResult { score: number; tier: string; advice: string; hasVisaRisk: boolean; demographic: Demographic; riskNote: string | null }
 
 export function computeScore(f: FormState, demographic: Demographic): ScoreResult {
   let score = 0;
   const g = parseFloat(f.gradeValue) || 0;
+  const wGrade = (demographic.grade_weight ?? 100) / 100, wEng = (demographic.english_weight ?? 100) / 100, wBg = (demographic.background_weight ?? 100) / 100;
   if (f.gradingScheme === "division") score += { distinction: 35, first: 20, second: 10 }[f.gradeValue as "distinction"] ?? 5;
   else if (f.gradingScheme === "gpa") score += g >= 3.7 ? 35 : g >= 3.3 ? 25 : g >= 3.0 ? 20 : 10;
   else if (f.gradingScheme === "percentage") score += g >= 85 ? 35 : g >= 70 ? 25 : g >= 60 ? 15 : 10;
   else if (f.gradingScheme === "cgpa") score += g >= 9 ? 35 : g >= 8 ? 25 : g >= 7 ? 20 : 10;
 
+  score *= wGrade; // everything added so far is the grade component
+  const afterGrade = score;
   if (f.englishTest !== "moi" && f.englishScore) {
     const s = parseFloat(f.englishScore) || 0;
     const t = f.englishTest;
@@ -64,14 +83,17 @@ export function computeScore(f: FormState, demographic: Demographic): ScoreResul
     else if (t === "pte") score += s >= 65 ? 30 : s >= 55 ? 20 : 15;
     else score += 15;
   }
+  score = afterGrade + (score - afterGrade) * wEng; // english component
+  const afterEng = score;
   score += ({ master: 15, "4yr-bachelor": 12, "3yr-bachelor": 10, "a-level": 8 } as Record<string, number>)[f.highestEducation] ?? 5;
   score += ({ none: 10, "0-1": 8, "1-2": 5 } as Record<string, number>)[f.educationGap] ?? 0;
   if (f.hasPassport === "yes") score += 5;
+  score = afterEng + (score - afterEng) * wBg; // education / gap / passport component
 
   const penalty = demographic.no_english_penalty || 0;
   const hasVisaRisk = f.englishTest === "moi" && penalty > 0;
   if (hasVisaRisk) score -= penalty;
-  score = Math.max(0, Math.min(100, score));
+  score = Math.max(0, Math.min(100, Math.round(score)));
 
   let tier: string, advice: string;
   if (score >= 80) { tier = "Top Candidate"; advice = "Your grades and English score are strong. Compare them with each university's stated requirements and apply early."; }
@@ -79,7 +101,7 @@ export function computeScore(f: FormState, demographic: Demographic): ScoreResul
   else if (score >= 50) { tier = "Developing Candidate"; advice = "You have potential. An English test (IELTS/PTE) can strengthen your profile."; }
   else { tier = "High Risk - Needs Improvement"; advice = "Some requirements may not be met yet. An English test and stronger grades can help; ask us about pathway options."; }
   if (hasVisaRisk) advice = "⚠️ VISA RISK: " + advice + " Taking an English test is critical for your visa application.";
-  return { score, tier, advice, hasVisaRisk, demographic };
+  return { score, tier, advice, hasVisaRisk, demographic, riskNote: demographic.risk_note?.trim() || null };
 }
 
 // ── Acceptance chance ───────────────────────────────────────────────────────
@@ -169,7 +191,7 @@ export async function fetchRecommendations(f: FormState, result: ScoreResult): P
     const chance = computeChance({
       score: result.score,
       base: prog?.base_acceptance ?? u.base_acceptance ?? 60,
-      demographicAdjust: demo.acceptance_adjust,
+      demographicAdjust: demoAdjustFor(demo, f.destination),
       override: ovProg ?? ovUni ?? null,
     });
     return {
