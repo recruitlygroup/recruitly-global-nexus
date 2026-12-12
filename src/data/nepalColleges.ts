@@ -87,7 +87,7 @@ export const NEPAL_COLLEGES: NepalCollege[] = [
 ];
 
 /** ASSUMPTION (needs MEC counselling-history review): relative popularity of colleges among candidates, most in-demand first.
- *  Used to estimate each college's closing rank as the cumulative seat count in this order. Colleges not listed follow in seat-count order. */
+ *  Legacy ordering; the predictor no longer estimates closing ranks from it (it uses real history in ceeAdmissionHistory.ts). */
 export const DEMAND_ORDER: string[] = [
   "iom", "bpkihs", "pahs", "nams", "iom_nursing", "pahs_nursing", "kusms", "kmc", "nmc", "manipal", "cms", "cmc",
   "peoples_dental", "biratnagar_nursing", "birgunj_nursing", "pokhara_nursing", "nepalgunj_nursing", "poahs", "naihs", "ucms",
