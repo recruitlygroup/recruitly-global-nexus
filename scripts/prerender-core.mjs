@@ -59,7 +59,8 @@ try {
   ]);
   const t = { ...layoutEn, ...homeEn };
   const { LEARN_PAGES } = await vite.ssrLoadModule("/src/data/pages/learn.ts");
-  const INFO = { ...SEEKER_PAGES, ...EMPLOYER_PAGES, ...COMPANY_PAGES, ...LEARN_PAGES };
+  const { INTERN_NEPAL_PAGES } = await vite.ssrLoadModule("/src/data/pages/internNepal.ts");
+  const INFO = { ...SEEKER_PAGES, ...EMPLOYER_PAGES, ...COMPANY_PAGES, ...LEARN_PAGES, ...INTERN_NEPAL_PAGES };
 
   // Literal SEO from the page components (kept in step by hand; each line cites its source file).
   const LITERAL = {
