@@ -48,7 +48,7 @@ const ContentPage = ({ spec: source, noIndex = false }: { spec: PageSpec; noInde
       {spec.supportForm && <Section id="support-request" title={spec.supportForm.title} lead={spec.supportForm.lead}><ApplicationSupportForm /></Section>}
       {spec.apply && <ApplyOptions />}
       {spec.hiringForm && (
-        <Section title={spec.hiringForm.title} lead={spec.hiringForm.lead}>
+        <Section id="hiring-brief" title={spec.hiringForm.title} lead={spec.hiringForm.lead}>
           <div className="max-w-xl rounded-md border border-border bg-card p-6"><EmployerHiringForm /></div>
         </Section>
       )}
