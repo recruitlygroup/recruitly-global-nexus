@@ -53,6 +53,7 @@ export const homeEn: Record<string, string> = {
   "menu.wiseScore": "WiseScore",
   "menu.internOverview": "Overview",
   "menu.openRoles": "Open roles",
+  "menu.internInNepal": "Internship in Nepal",
   "menu.howToApply": "How to Apply",
 
   // ── Section hub pages ───────────────────────────────────────────────────
@@ -174,6 +175,7 @@ export const homeBg: Record<string, string> = {
   "menu.wiseScore": "WiseScore",
   "menu.internOverview": "Общ преглед",
   "menu.openRoles": "Свободни позиции",
+  "menu.internInNepal": "Стаж в Непал",
   "menu.howToApply": "Как да кандидатствате",
 
   "hub.explore": "Разгледайте",
