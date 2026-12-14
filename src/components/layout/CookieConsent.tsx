@@ -56,12 +56,12 @@ const CookieConsent = () => {
       <div className="flex items-start gap-3">
         <Cookie className="mt-0.5 hidden h-5 w-5 flex-shrink-0 text-accent sm:block" aria-hidden />
         <div>
-          <h2 className="text-sm font-bold sm:text-base">{t("cookie.title")}</h2>
-          <p className="mt-1 text-xs leading-relaxed sm:text-sm text-muted-foreground">
+          <h2 className="hidden text-sm font-bold sm:block sm:text-base">{t("cookie.title")}</h2>
+          <p className="text-xs leading-snug line-clamp-3 sm:mt-1 sm:line-clamp-none sm:text-sm sm:leading-relaxed text-muted-foreground">
             {t("cookie.body")}{" "}
             <Link to="/cookies" className="font-medium text-primary underline underline-offset-2">{t("cookie.policy")}</Link>
           </p>
-          <div className="mt-3 grid grid-cols-2 gap-2 sm:mt-4 sm:flex sm:flex-wrap">
+          <div className="mt-2.5 grid grid-cols-2 gap-2 sm:mt-4 sm:flex sm:flex-wrap">
             <Button size="sm" onClick={() => choose("all")}>{t("cookie.accept")}</Button>
             <Button size="sm" variant="secondary" onClick={() => choose("essential")}>{t("cookie.reject")}</Button>
           </div>

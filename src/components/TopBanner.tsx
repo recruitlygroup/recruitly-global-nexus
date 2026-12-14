@@ -30,11 +30,11 @@ const TopBanner = () => {
 
   return (
     <div role="region" aria-label={t("banner.region")} className="bg-primary-dark text-white">
-      <div className="page-container flex items-start sm:items-center gap-3 py-2">
-        <ShieldAlert className="w-4 h-4 mt-0.5 sm:mt-0 flex-shrink-0 text-amber" aria-hidden />
+      <div className="page-container flex items-center gap-3 py-1.5 sm:py-2">
+        <ShieldAlert className="w-4 h-4 flex-shrink-0 text-amber" aria-hidden />
         <p className="flex-1 text-[13px] leading-snug">
           <strong className="font-semibold">{t("banner.lead")}</strong>{" "}
-          <span className="text-white/90">{t("banner.body")} <span className="font-semibold text-white">@{SITE.domain}</span>.</span>{" "}
+          <span className="hidden sm:inline text-white/90">{t("banner.body")} <span className="font-semibold text-white">@{SITE.domain}</span>.</span>{" "}
           <Link to="/security-and-scams" className="font-semibold text-amber underline underline-offset-2 hover:text-white whitespace-nowrap">
             {t("banner.link")} →
           </Link>
