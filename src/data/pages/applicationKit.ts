@@ -13,9 +13,14 @@ export const APPLICATION_KIT_PAGES: Record<string, PageSpec> = {
       title: "Ausbildung application kit: CV, cover letter, photo and interview",
       lead: "A German employer decides in a few minutes whether to read on. This kit shows you what a complete application contains, how to write each part in your own words, and how to prepare for the interview. It is free, whether or not you take our classes.",
       primary: { label: "Book a free level check", to: "/learn/german#enquiry" },
-      secondary: { label: "See the steps", to: "#steps" },
+      secondary: { label: "Chat with us on WhatsApp", href: "https://wa.me/9779743208282?text=" + encodeURIComponent("I read the Ausbildung application kit and want help to apply for Ausbildung in Germany.") },
       journey: { title: "Your application", steps: ["Read the posting", "CV", "Cover letter", "Folder as one PDF", "Video", "Interview"] },
     },
+    stats: [
+      { value: "Free", label: "Placement for workers, always" },
+      { value: "A1 to B2", label: "German classes with an Ausbildung track" },
+      { value: "B1 or B2", label: "German level employers usually ask for in Ausbildung" },
+    ],
     notice: {
       tone: "info",
       title: "Use your own facts",
@@ -97,6 +102,7 @@ export const APPLICATION_KIT_PAGES: Record<string, PageSpec> = {
         { label: "Files", cells: ["Photos of certificates taken in poor light", "Flat, clear scans in one PDF"] },
       ],
     },
+    apply: true,
     enquiry: {
       title: "Get ready with us",
       lead: "Book a free level check. We will tell you which exam level to aim for and how to prepare. Classes are a separate paid service and placement stays free for workers.",
@@ -119,6 +125,7 @@ export const APPLICATION_KIT_PAGES: Record<string, PageSpec> = {
     related: {
       title: "Explore more",
       items: [
+        { label: "Mock interview kit", body: "Role-play cards and a scoring sheet to practise with a friend", to: "/learn/ausbildung-mock-interview-kit" },
         { label: "Ausbildung in Germany 2027", body: "Professions, requirements and the visa route", to: "/blog/ausbildung-germany-2027-guide" },
         { label: "Ausbildung pathway page", body: "How placement works with Recruitly Group", to: "/germany-ausbildung" },
         { label: "German language classes", body: "A1 to B2 with an Ausbildung preparation track", to: "/learn/german" },
@@ -127,7 +134,122 @@ export const APPLICATION_KIT_PAGES: Record<string, PageSpec> = {
     },
     closing: {
       title: "Ready to apply with confidence?",
-      body: "Start with a free level check, then use this kit for your first application. We prepare you and, where you fit an employer's need, introduce you for free.",
+      body: "Book a free level check today. We will tell you your level, what to study next, and how to get your file ready. Where you fit an employer's need, we introduce you for free.",
+      primary: { label: "Book a free level check", to: "/learn/german#enquiry" },
+    },
+  },
+
+  "ausbildung-mock-interview-kit": {
+    seo: {
+      title: "Ausbildung Mock Interview Kit: Role-Play Cards, Questions and Scoring Sheet",
+      description: "Free mock interview kit for Ausbildung applicants in Germany: how to run a practice interview in German, role-play scenarios for hotel, restaurant and care, situation questions and a scoring sheet.",
+    },
+    hero: {
+      eyebrow: "Free guide · Ausbildung in Germany",
+      title: "Mock interview kit: practise your Ausbildung interview in German",
+      lead: "Most candidates read about interviews but never say the answers aloud. This kit gives you a 20-minute practice format, role-play scenarios for hotel, restaurant and care, situation questions, and a scoring sheet. Use it with a friend, a teacher or a family member.",
+      primary: { label: "Book a free level check", to: "/learn/german#enquiry" },
+      secondary: { label: "Chat with us on WhatsApp", href: "https://wa.me/9779743208282?text=" + encodeURIComponent("I used the Ausbildung mock interview kit and want help to prepare and apply for Ausbildung in Germany.") },
+      journey: { title: "A 20-minute practice", steps: ["Set up", "Small talk", "About you", "The job", "Situations", "Your questions"] },
+    },
+    stats: [
+      { value: "20 min", label: "One full practice interview" },
+      { value: "3 rounds", label: "Do it three times, change one thing each time" },
+      { value: "Free", label: "Placement for workers, always" },
+    ],
+    notice: {
+      tone: "info",
+      title: "Practice, not a script",
+      body: "The scenarios use made-up people. Answer with your own true facts. Never memorise paragraphs: employers ask follow-up questions, and reading from memory shows. This kit does not guarantee an interview, a training place or a visa. For the written application, use our application kit first.",
+    },
+    intro: {
+      title: "How to run the practice",
+      paragraphs: [
+        "You need two people. One plays the employer and holds the interviewer card. The other is the candidate. If you have a third person, they watch and fill in the scoring sheet. Sit across a table or, better, do it on a video call so you also practise the technology.",
+        "Speak German the whole time, even when you make mistakes. If you get stuck, say \"Das habe ich nicht verstanden, könnten Sie das bitte wiederholen?\" and carry on. Asking politely is better than guessing.",
+        "After each round, the observer gives two things that went well and one thing to change. Then swap roles. Playing the employer teaches you what employers listen for.",
+      ],
+      aside: { title: "Before you start", items: ["Phone on silent, camera at eye level", "Written application printed for the interviewer", "Water and a pen for notes", "Timer set to 20 minutes"] },
+    },
+    timeline: {
+      title: "The 20-minute format",
+      lead: "Real interviews follow a similar order. Practise each stage.",
+      steps: [
+        { title: "1. Greeting and small talk (2 min)", body: "Stand up, greet, thank them for the invitation, take a seat when invited.", icon: "handshake", bullets: ["\"Guten Tag, Frau/Herr [Nachname]. Vielen Dank für die Einladung.\"", "Interviewer: \"Wie war Ihre Anreise?\" Candidate: a short, true, friendly answer."] },
+        { title: "2. About you (5 min)", body: "Present yourself in about a minute, then answer follow-up questions about your CV and German.", icon: "users", bullets: ["\"Erzählen Sie etwas über sich.\"", "\"Wie lange lernen Sie schon Deutsch, und wie üben Sie?\"", "\"Was haben Sie bisher gearbeitet oder gemacht?\""] },
+        { title: "3. The company and the profession (4 min)", body: "Show that you did your homework and know what the training involves.", icon: "building", bullets: ["\"Warum haben Sie sich bei uns beworben?\"", "\"Was stellen Sie sich unter dem Beruf vor?\"", "\"Was glauben Sie, ist in diesem Beruf schwierig?\""] },
+        { title: "4. Situation questions (5 min)", body: "The interviewer gives a work situation. The candidate says what they would do, step by step. Use the situation cards below.", icon: "clipboard" },
+        { title: "5. Your questions (2 min)", body: "Always have two or three questions ready. It shows interest.", icon: "chat", bullets: ["\"Wie sieht ein normaler Arbeitstag in der Ausbildung aus?\"", "\"Wer ist in den ersten Wochen mein Ansprechpartner?\"", "\"Gibt es Unterstützung bei der Wohnungssuche?\""] },
+        { title: "6. Closing (2 min)", body: "Thank them, ask about the next step, and say goodbye politely.", icon: "badge", bullets: ["\"Wann kann ich mit einer Rückmeldung rechnen?\"", "\"Vielen Dank für das Gespräch. Ich würde mich freuen, bei Ihnen zu lernen.\""] },
+      ],
+    },
+    features: {
+      title: "Situation cards (the interviewer reads one)",
+      lead: "There is no single right answer. The employer wants to see calm thinking, honesty and respect for guests, residents and colleagues.",
+      cols: 2,
+      items: [
+        { icon: "building", title: "Hotel: a guest complains", body: "\"Ein Gast sagt, sein Zimmer ist laut und nicht sauber. Was tun Sie?\" Listen, apologise, offer a solution, tell your supervisor, check back." },
+        { icon: "utensils", title: "Restaurant: a busy evening", body: "\"Es ist viel los und zwei Tische warten lange auf das Essen. Was tun Sie?\" Stay calm, tell the guests honestly, ask the team who can help." },
+        { icon: "heart", title: "Care: a resident refuses to eat", body: "\"Eine Bewohnerin möchte nichts essen. Was tun Sie?\" Ask politely, find out why, respect the person, inform the nurse. Do not force her." },
+        { icon: "alert", title: "You made a mistake", body: "\"Sie haben einen Fehler gemacht. Was tun Sie?\" Say it quickly, tell the person in charge, help fix it, learn from it. Hiding it is the worst answer." },
+        { icon: "languages", title: "You do not understand an instruction", body: "\"Ihr Chef erklärt etwas schnell auf Deutsch, und Sie verstehen es nicht.\" Ask politely to repeat, repeat it back in your words, write it down." },
+        { icon: "users", title: "A colleague is rude to you", body: "\"Ein Kollege spricht unfreundlich mit Ihnen. Was tun Sie?\" Stay calm, speak to the colleague privately, and talk to your trainer if it continues." },
+      ],
+    },
+    comparison: {
+      title: "Role-play scenarios (made-up people)",
+      lead: "Give each candidate a card. They answer in character but with true facts about their own German and background.",
+      columns: ["Scenario A: Hotel", "Scenario B: Care home", "Scenario C: Restaurant"],
+      highlight: 0,
+      rows: [
+        { label: "Employer", cells: ["Hotel Seeblick, 80 rooms, near a lake", "Pflegeheim Sonnenhof, 60 residents", "Restaurant Zur Linde, family business"] },
+        { label: "Training offered", cells: ["Hotelfachmann/-frau, 3 years", "Pflegefachmann/-frau, 3 years", "Restaurantfachmann/-frau, 3 years"] },
+        { label: "Interviewer asks about", cells: ["Guests, teamwork, evenings and weekends", "Patience, respect, shift work, physical effort", "Speed, customer contact, working under pressure"] },
+        { label: "Candidate prepares", cells: ["Why hotels, one customer-service example", "Why care, one example of helping a family member", "Why restaurants, one example of busy work"] },
+        { label: "Watch for", cells: ["Friendly, clear speech", "Calm tone, respect, honesty about limits", "Clear speech, willingness to learn"] },
+      ],
+    },
+    checklists: {
+      title: "Scoring sheet for the observer",
+      lead: "Score each line 1 (needs work), 2 (good) or 3 (strong). Write one sentence of feedback under each stage.",
+      groups: [
+        { title: "Understandable German", items: ["Spoke clearly and not too fast", "Used complete sentences", "Asked politely when something was unclear", "Used the right greeting and polite forms (Sie)"] },
+        { title: "Honest and specific answers", items: ["Gave true facts, no invented claims", "Gave one concrete example, not only words like \"hard-working\"", "Admitted a limit and said how they are improving"] },
+        { title: "Preparation", items: ["Knew something real about the company", "Explained why this profession", "Had questions of their own", "Explained the visa and start-date plan honestly"] },
+        { title: "Manner", items: ["Eye contact, smile and calm posture", "Did not interrupt", "Thanked the interviewer at the start and end"] },
+      ],
+    },
+    apply: true,
+    enquiry: {
+      title: "Want a teacher to run your mock interview?",
+      lead: "Book a free level check and tell us you want to practise interviews. Classes and interview practice are separate paid services, and placement stays free for workers.",
+      course: "German",
+      options: ["Ausbildung preparation", "German B1", "German B2", "Not sure, test me"],
+      levelLabel: "My current German level",
+      levels: ["Beginner (none)", "A1", "A2", "B1", "B2 or higher", "Not sure"],
+    },
+    faqs: {
+      title: "Mock interview FAQ",
+      items: [
+        { q: "Do I need to be at B2 to practise?", a: "No. Start at your level. Even at A2 you can practise the greeting, your introduction and polite requests to repeat." },
+        { q: "Should I memorise my answers?", a: "No. Learn key phrases and facts, then say them in your own words. Memorised paragraphs fall apart when the interviewer asks a follow-up." },
+        { q: "How many times should I practise?", a: "At least three full rounds before a real interview, each on a different day, changing one thing each time." },
+        { q: "What if the interview is on video?", a: "Practise on video from the start. Test the camera, microphone and internet, and keep your background plain." },
+        { q: "Does practising guarantee an interview or a training place?", a: "No. Employers decide who they invite and who they hire, and authorities decide on visas. Good practice improves your chances." },
+      ],
+    },
+    related: {
+      title: "Explore more",
+      items: [
+        { label: "Application kit", body: "CV, cover letter, photo and interview answers", to: "/learn/ausbildung-application-kit" },
+        { label: "Ausbildung pathway page", body: "How placement works with Recruitly Group", to: "/germany-ausbildung" },
+        { label: "German language classes", body: "A1 to B2 with an Ausbildung preparation track", to: "/learn/german" },
+        { label: "For employers: hiring Ausbildung trainees", body: "How hiring from Nepal works", to: "/blog/hiring-ausbildung-trainees-for-germany-employer-guide" },
+      ],
+    },
+    closing: {
+      title: "Practise now, apply with confidence",
+      body: "Book a free level check today and we will tell you your level, what to study next, and when you are ready to be introduced to employers. Placement is free for workers.",
       primary: { label: "Book a free level check", to: "/learn/german#enquiry" },
     },
   },

@@ -134,6 +134,7 @@ const App = () => (
               <Route path="/learn"                   element={<InfoPage slug="learn" />} />
               <Route path="/learn/german"            element={<InfoPage slug="learn-german" />} />
               <Route path="/learn/ausbildung-application-kit" element={<InfoPage slug="ausbildung-application-kit" />} />
+              <Route path="/learn/ausbildung-mock-interview-kit" element={<InfoPage slug="ausbildung-mock-interview-kit" />} />
               <Route path="/learn/imat"              element={<InfoPage slug="learn-imat" />} />
               <Route path="/application-support"     element={<InfoPage slug="application-support" />} />
               <Route path="/doctors/australia-pathway" element={<InfoPage slug="mbbs-australia-pathway" />} />
