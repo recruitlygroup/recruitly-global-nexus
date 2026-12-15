@@ -53,6 +53,7 @@ const PAGES = [
   ["/learn/german", "0.8", "monthly"],
   ["/learn/imat", "0.8", "monthly"],
   ["/learn/ausbildung-application-kit", "0.8", "monthly"],
+  ["/learn/ausbildung-mock-interview-kit", "0.8", "monthly"],
   ["/application-support", "0.7", "monthly"],
   ["/doctors/australia-pathway", "0.7", "monthly"],
   ["/intern-in-nepal", "0.8", "monthly"],
