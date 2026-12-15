@@ -22,6 +22,7 @@ export const MEET_CANDIDATES_PAGES: Record<string, PageSpec> = {
       { value: "B1 or B2", label: "German level, shown with each candidate's certificate" },
       { value: "Video", label: "Each profile includes a short introduction in German" },
       { value: "€0", label: "Charged to candidates for placement" },
+      { value: "€1,200", label: "Placement fee per trainee, invoiced only after the visa is issued" },
     ],
     notice: {
       tone: "info",
@@ -48,7 +49,7 @@ export const MEET_CANDIDATES_PAGES: Record<string, PageSpec> = {
       lead: "A realistic plan has months in it, mostly for the visa. We tell you the real status at every step.",
       steps: [
         { title: "You send a short request", body: "Profession, number of trainees, start month, region and housing. Two minutes with the form below.", icon: "clipboard" },
-        { title: "We confirm terms in writing", body: "Before we send any profile, we agree the placement terms with you in writing. Terms are confirmed at enquiry.", icon: "scale" },
+        { title: "We confirm terms in writing", body: "Before we send any profile, we agree the terms with you in writing: a placement fee of €1,200 per trainee, invoiced only after the visa is issued, with no advance payment.", icon: "scale" },
         { title: "You receive matched profiles", body: "One or a few candidates per request, with video, CV and document status.", icon: "users" },
         { title: "Video interview", body: "We arrange it and prepare the candidate. You decide whether to offer a training contract.", icon: "video" },
         { title: "Training contract (Ausbildungsvertrag)", body: "You issue the contract. The candidate uses it for the visa application.", icon: "file" },
@@ -76,7 +77,7 @@ export const MEET_CANDIDATES_PAGES: Record<string, PageSpec> = {
         { label: "Training contract", cells: ["Issues the Ausbildungsvertrag", "Reviews and signs", "Checks the terms are clear for both sides"] },
         { label: "Visa", cells: ["Supplies company details the embassy needs", "Applies at the embassy", "Prepares the document set and follows progress"] },
         { label: "Arrival", cells: ["Welcomes and trains the trainee", "Registers and starts work", "Supports the first weeks"] },
-        { label: "Costs", cells: ["Pays the fee agreed in writing", "Pays nothing for placement", "Invoices the employer on the agreed milestone"] },
+        { label: "Costs", cells: ["Pays €1,200 per trainee after the visa is issued, plus the normal training pay", "Pays nothing for placement", "Invoices the employer only after the visa is issued"] },
       ],
     },
     hiringForm: { title: "Request candidate profiles", lead: "Tell us the profession, number of trainees and start month. We reply with the next steps and the terms in writing." },
@@ -84,7 +85,7 @@ export const MEET_CANDIDATES_PAGES: Record<string, PageSpec> = {
     faqs: {
       title: "Employer questions",
       items: [
-        { q: "What does it cost?", a: "Candidates pay nothing for placement. The employer fee is agreed in writing before we send any profile, and the terms are confirmed at enquiry." },
+        { q: "What does it cost?", a: "Candidates pay nothing for placement. Our placement fee is €1,200 per trainee, invoiced only after the visa is issued, with no advance payment. You also pay the trainee the normal training pay, and we confirm everything in writing before we send any profile." },
         { q: "Which German level do the candidates have?", a: "B1 or B2. Each profile states the certificate and the date. If a candidate is still preparing for an exam, we say so." },
         { q: "Can I interview before I decide?", a: "Yes. You watch the video, then we arrange a video interview. You offer a training contract only if you are convinced." },
         { q: "How long does it take?", a: "The visa is the longest step and depends on the embassy and the candidate's documents. We give you an honest estimate for each case and never promise a start date we cannot control." },
