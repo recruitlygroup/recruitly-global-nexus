@@ -10,6 +10,7 @@ import NepalInternForm from "./NepalInternForm";
 import NepalHostForm from "./NepalHostForm";
 import ApplicationSupportForm from "./ApplicationSupportForm";
 import ClassEnquiry from "./ClassEnquiry";
+import CandidateVideos from "./CandidateVideos";
 import { useI18n } from "@/i18n/I18nProvider";
 import { translateDeep } from "@/i18n/translateDeep";
 import { PAGE_BG } from "@/i18n/pageStrings.bg";
@@ -37,6 +38,7 @@ const ContentPage = ({ spec: source, noIndex = false }: { spec: PageSpec; noInde
       {spec.stats && <StatBand items={spec.stats} />}
       {spec.intro && <Intro intro={spec.intro} />}
       {spec.features && <FeatureGrid f={spec.features} />}
+      {spec.videos && <CandidateVideos v={spec.videos} />}
       {spec.flow && <FlowChart f={spec.flow} />}
       {spec.partners && <Partners p={spec.partners} />}
       {spec.timeline && <Timeline t={spec.timeline} />}

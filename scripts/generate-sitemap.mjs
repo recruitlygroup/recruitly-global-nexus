@@ -77,6 +77,7 @@ const PAGES = [
   ["/employers/how-we-work", "0.7", "monthly"],
   ["/partners", "0.8", "monthly"],
   ["/employers/hire-from-nepal", "0.8", "monthly"],
+  ["/employers/meet-our-candidates", "0.8", "monthly"],
   ["/employers/hire-in", "0.8", "monthly"],
   ["/employers/hire-in/germany", "0.8", "monthly"],
   ["/employers/hire-in/ireland", "0.8", "monthly"],
