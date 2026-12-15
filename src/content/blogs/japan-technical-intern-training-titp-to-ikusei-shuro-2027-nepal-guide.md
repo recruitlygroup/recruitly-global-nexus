@@ -34,7 +34,8 @@ Key features:
 - **Approved sending organisations.** Under the Japan–Nepal Memorandum of Cooperation, Japan accepts trainees from Nepal only if they are sent by a sending organisation approved by Nepal's labour ministry.
 - **Memorandum of Cooperation signed on 1 January 2024.** It sets out each side's commitments, including how sending organisations are approved and monitored.
 - **Contract, employer and supervising body.** You work for a Japanese implementing company, supported by a licensed supervising organisation in Japan.
-- **Stay.** TITP is organised in stages and can run up to five years in total.
+- **Stay.** TITP runs in stages. Technical Intern Training No. 1 covers the first year, No. 2 the second and third years, and No. 3 the fourth and fifth, so up to five years in total.
+- **No university needed.** TITP and Ikusei Shuro are work routes. You do not have to be enrolled at a university, unlike the student internship. Age, education and experience limits depend on the field and the sending organisation.
 - **No free job change.** Moving to another employer was not allowed in principle, which is one reason the system was criticised and is being replaced.
 
 The Nepali side used to be handled under older JITCO rules, and Nepal's past guideline allowed sending agencies to collect Rs 50,000 as a promotional fee. Do not rely on old figures like that. The new worker-movement procedures between Nepal and Japan put travel, lodging and equipment costs fully on the employer.
@@ -46,7 +47,7 @@ Japan's Immigration Services Agency has published the outline of the new Employm
 | | TITP (until 2027) | Ikusei Shuro (from April 2027) |
 |---|---|---|
 | Stated purpose | Skills transfer | Developing and securing workers |
-| Stay | Up to 5 years | About 3 years |
+| Stay | Up to 5 years in stages | Up to 3 years |
 | Language | Varies by field | A1 or higher (for example JLPT N5) before starting work, or an equivalent course |
 | Job change | Not allowed in principle | Allowed in the same field after conditions |
 | Next step | Limited | Route to SSW (i) |
@@ -141,6 +142,8 @@ Questions about which route fits you? [Contact us](/contact), or see the page fo
 
 - [Japan MHLW: Memorandum of Cooperation on the Technical Intern Training Program with Nepal](https://www.mhlw.go.jp/content/11800000/001423239.pdf)
 - [Japan Immigration Services Agency: Employment for Skill Development outline](https://www.moj.go.jp/isa/content/001437138.pdf)
+- [Japan Immigration Services Agency: Technical Intern Training Program overview](https://www.moj.go.jp/content/001223972.pdf)
+- [Intercultural Manpower Management: flow and outline of TITP](https://imm.or.jp/en/program/flow.html)
 - [Japan Immigration Services Agency: outline of language and skill conditions](https://www.moj.go.jp/isa/content/001424354.pdf)
 - [Japan Foundation: JFT-Basic will also assess A1 and A2.1 from August 2026](https://www.jpf.go.jp/jft-basic/e/notice/)
 - [Nepal Japan worker-movement procedures (NJ-FERI) workflow](https://jp-mirai.org/wp-content/uploads/NJ-FERI_WorkFlow_en.pdf)
