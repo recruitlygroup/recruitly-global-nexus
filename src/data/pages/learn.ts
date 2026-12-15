@@ -63,7 +63,7 @@ export const LEARN_PAGES: Record<string, PageSpec> = {
       { q: "Do you offer online German classes?", a: "Planned. Choose \"Online\" on the form and we will contact you when batches open." },
     ] },
     related: { title: "Related", items: [
-      { label: "Ausbildung in Germany", to: "/germany-ausbildung" }, { label: "Germany care assistants guide", to: "/blog/germany-care-assistants-elderly-care-recruit-nepal" },
+      { label: "Ausbildung in Germany", to: "/germany-ausbildung" }, { label: "Free Ausbildung application kit", to: "/learn/ausbildung-application-kit" }, { label: "Germany care assistants guide", to: "/blog/germany-care-assistants-elderly-care-recruit-nepal" },
       { label: "All Learn courses", to: "/learn" }, { label: "IMAT preparation", to: "/learn/imat" },
     ] },
   },
