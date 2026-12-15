@@ -156,3 +156,4 @@ Questions about which route fits you? [Contact us](/contact), or see the page fo
 - [Japan SSW for Nepalis](/blog/japan-ssw-specified-skilled-worker-from-nepal-tests-labour-permit-costs-scams)
 - [How to Check a Nepal Manpower Agency Before You Pay](/blog/how-to-check-a-nepal-manpower-agency-before-you-pay-licence-fees-complaints)
 - [Ausbildung in Germany: 2027 Guide](/blog/ausbildung-germany-2027-guide)
+- [Recruitment agency versus direct hiring (Nepal to Slovenia)](/blog/recruitment-agency-vs-direct-hiring-nepal-slovenia)
