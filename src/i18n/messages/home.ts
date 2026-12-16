@@ -54,6 +54,8 @@ export const homeEn: Record<string, string> = {
   "menu.internOverview": "Overview",
   "menu.openRoles": "Open roles",
   "menu.internInNepal": "Internship in Nepal",
+  "menu.germanyAusbildung": "Germany Ausbildung",
+  "menu.ausbildungKit": "Free Ausbildung kit",
   "menu.howToApply": "How to Apply",
 
   // ── Section hub pages ───────────────────────────────────────────────────
@@ -176,6 +178,8 @@ export const homeBg: Record<string, string> = {
   "menu.internOverview": "Общ преглед",
   "menu.openRoles": "Свободни позиции",
   "menu.internInNepal": "Стаж в Непал",
+  "menu.germanyAusbildung": "Ausbildung в Германия",
+  "menu.ausbildungKit": "Безплатен комплект за Ausbildung",
   "menu.howToApply": "Как да кандидатствате",
 
   "hub.explore": "Разгледайте",

@@ -249,6 +249,8 @@ export const MENUS: Record<AudienceId, MenuDef> = {
       { type: "link", item: { labelKey: "menu.openRoles",      path: "/jobs" } },
       { type: "link", item: { labelKey: "menu.howToApply",     path: "/job-seekers/how-to-apply" } },
       { type: "link", item: { labelKey: "menu.internInNepal",  path: "/intern-in-nepal" } },
+      { type: "link", item: { labelKey: "menu.germanyAusbildung", path: "/germany-ausbildung" } },
+      { type: "link", item: { labelKey: "menu.ausbildungKit", path: "/germany-ausbildung#candidates" } },
       { type: "link", item: { labelKey: "nav.blog",            path: "/blog" } },
     ],
     faq: { labelKey: "menu.faq", path: "/job-seekers/faq" },

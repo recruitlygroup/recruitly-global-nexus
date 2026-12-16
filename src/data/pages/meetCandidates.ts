@@ -98,8 +98,8 @@ export const MEET_CANDIDATES_PAGES: Record<string, PageSpec> = {
       items: [
         { label: "Hiring Ausbildung trainees for Germany", body: "Employer guide: steps, documents and timeline", to: "/blog/hiring-ausbildung-trainees-for-germany-employer-guide" },
         { label: "Hire from Nepal", body: "How we work with employers", to: "/employers/hire-from-nepal" },
-        { label: "Application kit", body: "How we prepare candidates to apply", to: "/learn/ausbildung-application-kit" },
-        { label: "Mock interview kit", body: "How candidates practise German interviews", to: "/learn/ausbildung-mock-interview-kit" },
+        { label: "Application kit", body: "How we prepare candidates to apply", to: "/germany-ausbildung#application-kit" },
+        { label: "Mock interview kit", body: "How candidates practise German interviews", to: "/germany-ausbildung#mock-interview" },
       ],
     },
     closing: {

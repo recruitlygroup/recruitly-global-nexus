@@ -20,3 +20,5 @@
 /for-employers                      https://dashboard.recruitlygroup.com 301
 /apostille-services                 https://apostillesewa.com            301
 /services/verifydocs/*              https://apostillesewa.com            301
+/learn/ausbildung-application-kit      /germany-ausbildung   301
+/learn/ausbildung-mock-interview-kit /germany-ausbildung   301

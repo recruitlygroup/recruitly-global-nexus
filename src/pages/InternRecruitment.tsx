@@ -264,12 +264,16 @@ const InternRecruitment = () => {
           </ul>
           <aside aria-labelledby="ger-h" className="mt-6 bg-white border border-dashed border-primary rounded-md p-6 md:p-7 flex flex-col md:flex-row md:items-center justify-between gap-5">
             <div>
-              <span className="inline-block bg-primary text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-sm mb-3">Beyond internships · Coming soon</span>
+              <span className="inline-block bg-primary text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-sm mb-3">Beyond internships · Free candidate resources</span>
               <h3 id="ger-h" className="text-xl md:text-2xl font-extrabold text-primary mb-1">🇩🇪 Germany Ausbildung</h3>
               <p className="text-slate-700">Paid, multi-year vocational training with a German employer. This is a training contract, not an internship, so it has its own programme and page.</p>
+              <p className="text-slate-700 mt-2">Candidates: get the documents checklist, CV and cover letter guide, video template and mock interview kit, free.</p>
               <p className="text-sm text-slate-600 mt-2"><strong>Tracks:</strong> Nursing (Pflege), Hotel &amp; Hospitality, Culinary, Elderly Care, Automotive Mechatronics, Logistics</p>
             </div>
-            <Link to="/germany-ausbildung" className="shrink-0 inline-flex items-center justify-center gap-2 border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold px-6 py-3 rounded-md">Register interest <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
+            <div className="shrink-0 flex flex-col gap-3">
+              <Link to="/germany-ausbildung#candidates" className="inline-flex items-center justify-center gap-2 bg-accent text-white hover:bg-accent/90 font-bold px-6 py-3 rounded-md">Free candidate kit <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
+              <Link to="/germany-ausbildung" className="inline-flex items-center justify-center gap-2 border-2 border-primary text-primary hover:bg-primary hover:text-white font-bold px-6 py-3 rounded-md">Ausbildung page <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
+            </div>
           </aside>
         </section>
 
