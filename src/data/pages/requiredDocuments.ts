@@ -49,11 +49,10 @@ export const REQUIRED_DOCUMENTS_PAGES: Record<string, PageSpec> = {
           "A13. Signed candidate data consent form",
           "A14. Introduction video",
         ] },
-        { title: "B. Internship programmes (additional)", items: [
-          "B1. IELTS or PTE certificate",
-          "B2. Medium of instruction certificate from your school or college",
-          "B3. Two letters of recommendation, signed and on letterhead",
-          "B4. Proof of current enrolment and current transcript, if you are a student",
+        { title: "B. Internship programmes (additional). No IELTS or PTE needed", items: [
+          "B1. Medium of instruction certificate from your school or college",
+          "B2. Two letters of recommendation, signed and on letterhead",
+          "B3. Proof of current enrolment and current transcript, if you are a student",
         ] },
         { title: "C. Ausbildung in Germany (additional)", items: [
           "C1. German language certificate, B1 or B2",
@@ -68,7 +67,7 @@ export const REQUIRED_DOCUMENTS_PAGES: Record<string, PageSpec> = {
           "D5. Employment contract and visa forms, when you have an offer",
         ] },
         { title: "E. Study abroad, student visa (additional)", items: [
-          "E1. IELTS, PTE or the test your university accepts",
+          "E1. IELTS, PTE or the test your university accepts (study abroad only)",
           "E2. Certificates and transcripts for every level after high school",
           "E3. Statement of purpose and recommendation letters, only if the university asks",
           "E4. Offer letter from the university, when you receive it",

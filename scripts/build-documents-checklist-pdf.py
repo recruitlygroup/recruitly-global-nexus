@@ -94,8 +94,7 @@ general = [
 ]
 story += [section("A. General documents (all candidates)", "Everyone needs these, whatever the programme.", general, "A"), Spacer(1, 8)]
 
-story += [KeepTogether([section("B. Internship programmes (additional)", "Some programmes ask for more. We confirm the list for your programme and host.", [
- ("IELTS or PTE certificate", "The score report you took (IELTS or PTE). Colour scan of the full report."),
+story += [KeepTogether([section("B. Internship programmes (additional)", "Internships such as Greece do not need an IELTS or PTE certificate. We confirm any extra item for your programme and host.", [
  ("Medium of instruction certificate", "Letter from your school or college stating that teaching was in English."),
  ("Two letters of recommendation", "From a teacher, supervisor or employer. Signed, dated and on the institution's letterhead."),
  ("Proof of current enrolment (if you are a student)", "College letter or student ID, and your current transcript."),
