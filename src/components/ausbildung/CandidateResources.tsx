@@ -63,6 +63,7 @@ const CandidateResources = () => {
       {docs.notice && <Notice {...docs.notice} />}
       {docs.checklists && <Checklists c={docs.checklists} />}
       <ConsentDownload id="consent-form" />
+      <section className="bg-background"><div className="page-container pb-8"><p className="text-slate-700">Applying for more than Ausbildung? See the <Link to="/required-documents" className="font-semibold text-primary underline underline-offset-4">one-page checklist for every programme</Link>, with sections for internship, work and study, and a PDF to download.</p></div></section>
 
       <Divider id="application-kit" label="Step 2" title="CV, cover letter, photo and folder" lead="What a complete German application contains, and how to write each part in your own words." />
       {kit.notice && <Notice {...kit.notice} />}

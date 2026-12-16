@@ -243,6 +243,7 @@ const InternCountry = () => {
           <section aria-labelledby="docs-h">
             <h2 id="docs-h" className={`${h2} mb-4`}>{c.documents ? c.documents.heading : "Documents we collect before placement"}</h2>
             {c.documents && <ul className="list-disc pl-5 space-y-2 text-slate-700">{c.documents.items.map((x) => <li key={x}>{x}</li>)}</ul>}
+            <p className="mt-4 text-slate-700"><Link to="/required-documents" className="font-semibold text-primary underline underline-offset-4">Download our one-page document checklist</Link> (general documents for everyone, then extra for your programme), with a guide to your introduction video.</p>
             {(c.hostDossier || c.candidateDossier) && (
               <div className="grid md:grid-cols-2 gap-5">
                 {c.hostDossier && <div className="bg-white border border-border rounded-md p-6"><h3 className="font-bold text-primary mb-3">From the hotel</h3><ul className="list-disc pl-5 space-y-2 text-sm text-slate-700">{c.hostDossier.map((x) => <li key={x}>{x}</li>)}</ul></div>}
