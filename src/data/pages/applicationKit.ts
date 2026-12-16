@@ -125,7 +125,7 @@ export const APPLICATION_KIT_PAGES: Record<string, PageSpec> = {
     related: {
       title: "Explore more",
       items: [
-        { label: "Mock interview kit", body: "Role-play cards and a scoring sheet to practise with a friend", to: "/learn/ausbildung-mock-interview-kit" },
+        { label: "Mock interview kit", body: "Role-play cards and a scoring sheet to practise with a friend", to: "/germany-ausbildung#mock-interview" },
         { label: "Ausbildung in Germany 2027", body: "Professions, requirements and the visa route", to: "/blog/ausbildung-germany-2027-guide" },
         { label: "Ausbildung pathway page", body: "How placement works with Recruitly Group", to: "/germany-ausbildung" },
         { label: "German language classes", body: "A1 to B2 with an Ausbildung preparation track", to: "/learn/german" },
@@ -160,7 +160,7 @@ export const APPLICATION_KIT_PAGES: Record<string, PageSpec> = {
     notice: {
       tone: "info",
       title: "Practice, not a script",
-      body: "The scenarios use made-up people. Answer with your own true facts. Never memorise paragraphs: employers ask follow-up questions, and reading from memory shows. This kit does not guarantee an interview, a training place or a visa. For the written application, use our application kit first.",
+      body: "The scenarios use made-up people. Answer with your own true facts. Never memorise paragraphs: employers ask follow-up questions, and reading from memory shows. This kit does not guarantee an interview, a training place or a visa. For the written application, start with the application steps above this section.",
     },
     intro: {
       title: "How to run the practice",
@@ -241,7 +241,7 @@ export const APPLICATION_KIT_PAGES: Record<string, PageSpec> = {
     related: {
       title: "Explore more",
       items: [
-        { label: "Application kit", body: "CV, cover letter, photo and interview answers", to: "/learn/ausbildung-application-kit" },
+        { label: "Application kit", body: "CV, cover letter, photo and interview answers", to: "/germany-ausbildung#application-kit" },
         { label: "Ausbildung pathway page", body: "How placement works with Recruitly Group", to: "/germany-ausbildung" },
         { label: "German language classes", body: "A1 to B2 with an Ausbildung preparation track", to: "/learn/german" },
         { label: "For employers: hiring Ausbildung trainees", body: "How hiring from Nepal works", to: "/blog/hiring-ausbildung-trainees-for-germany-employer-guide" },

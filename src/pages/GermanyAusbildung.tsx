@@ -7,6 +7,7 @@ import { useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, ArrowLeft, CheckCircle2, Loader2, Send } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import CandidateResources from "@/components/ausbildung/CandidateResources";
 import { useSEO } from "@/hooks/useSEO";
 import { submitHiringRequest, emailHiringRequest } from "@/lib/hiringSubmit";
 
@@ -177,30 +178,30 @@ const InterestForm = () => {
 
 const GermanyAusbildung = () => {
   useSEO({
-    title: "Germany Ausbildung: Vocational Training for Hospitality, Care and Technical Careers | Recruitly Group",
-    description: "Register interest in Recruitly Group's Germany Ausbildung programme: paid vocational training in nursing, hospitality, culinary, elderly care, automotive mechatronics and logistics. Zero placement fee to candidates.",
+    title: "Germany Ausbildung: Free Application Kit, Interview Practice and Training Places | Recruitly Group",
+    description: "Germany Ausbildung with Recruitly Group: free documents checklist, CV and cover letter guide, introduction video template and mock interview kit for candidates, plus employer interest registration. Zero placement fee to candidates.",
     canonicalUrl: "https://www.recruitlygroup.com/germany-ausbildung",
   });
 
   return (
     <div className="bg-background">
       <PageHero
-        eyebrow="Coming soon · Register interest"
+        eyebrow="Germany Ausbildung · Free candidate resources"
         title="Germany Ausbildung: paid vocational training for care, hospitality and technical careers"
         subtitle="A structured route into German vocational training for motivated candidates from Nepal and India. Nursing (Pflege) leads the programme, alongside hotel and hospitality, culinary, elderly care, automotive mechatronics and logistics."
         photo="interns.jpg" photoAlt="Trainees in a hands-on vocational setting"
       >
         <Link to="/intern-recruitment" className="inline-flex items-center gap-1 text-sm text-white/90 hover:text-white mb-4"><ArrowLeft className="w-4 h-4" aria-hidden="true" /> All international programmes</Link>
         <div className="flex flex-col sm:flex-row gap-3 mb-4">
-          <a href="#interest" className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-white font-bold px-6 py-3 rounded-md">Register Employer Interest <ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
-          <a href="#institutions" className="inline-flex items-center justify-center border-2 border-white text-white hover:bg-white hover:text-primary font-bold px-6 py-3 rounded-md">Partner as an Institution</a>
+          <a href="#candidates" className="inline-flex items-center justify-center gap-2 bg-accent hover:bg-accent/90 text-white font-bold px-6 py-3 rounded-md">I am a candidate: free kit <ArrowRight className="w-4 h-4" aria-hidden="true" /></a>
+          <a href="#interest" className="inline-flex items-center justify-center border-2 border-white text-white hover:bg-white hover:text-primary font-bold px-6 py-3 rounded-md">Register Employer Interest</a>
         </div>
         <p className="text-sm text-white/80">Zero placement fee to candidates · Employer-pays model · Structured programmes</p>
       </PageHero>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-16">
         <div role="note" className="bg-amber-50 border border-amber rounded-md p-5 max-w-4xl">
-          <p><strong className="text-accent">Programme status:</strong> Germany Ausbildung is in development. We are registering employer and institution interest ahead of launch. <strong>We are not accepting candidate applications yet</strong>, and we never charge candidates to apply.</p>
+          <p><strong className="text-accent">Programme status:</strong> Germany Ausbildung is in development. Employers and institutions can register interest now. Candidates can prepare today with the free resources below and a free level check, and we introduce candidates to employers when they match. <strong>We never charge candidates for placement.</strong></p>
         </div>
 
         <section aria-labelledby="what-h" className="max-w-4xl space-y-3">
@@ -222,6 +223,11 @@ const GermanyAusbildung = () => {
           </div>
         </section>
 
+      </div>
+
+      <CandidateResources />
+
+      <div id="employers" className="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-16 scroll-mt-24">
         <section aria-labelledby="emp-h">
           <span className="inline-block bg-accent text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-sm mb-3">For German employers</span>
           <h2 id="emp-h" className="text-2xl md:text-3xl font-extrabold text-primary mb-3">Build your next trainee cohort with prepared candidates</h2>
