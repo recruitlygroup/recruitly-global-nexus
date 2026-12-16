@@ -18,7 +18,7 @@ export const AUSBILDUNG_DOCUMENTS: Pick<PageSpec, "notice" | "checklists"> = {
     lead: "Collect these before any employer asks. A file is ready only when every box is ticked.",
     groups: [
       { title: "Identity and education", items: ["Passport valid well beyond the training start date, with a colour scan of the data page", "School-leaving certificate and transcripts, original plus copy", "Any other certificates and work or internship references", "Check every name and date matches the passport exactly"] },
-      { title: "Language and application", items: ["German certificate (Goethe, telc, ÖSD or similar) at B1 or B2, the certificate itself and not only the result slip", "German CV in tabular form, one to two pages", "Short motivation letter in German, in your own words", "Short German video and the signed consent form"] },
+      { title: "Language and application", items: ["German certificate (Goethe, telc, ÖSD or similar) at B1 or B2, the certificate itself and not only the result slip", "German CV in tabular form, one to two pages", "Short motivation letter in German, in your own words", "Short German video and the signed data consent form (download it below)"] },
       { title: "Visa stage (after an employer offers a contract)", items: ["Training contract (Ausbildungsvertrag) signed by the employer", "Signed visa application form and the residence-law declaration, filled in online", "Biometric photo to the embassy's rules", "Proof of funds or a sponsor declaration, as the embassy accepts", "Health insurance plan for arrival", "Police clearance certificate only when the embassy asks for it, because it can expire"] },
     ],
   },
