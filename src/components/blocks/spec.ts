@@ -29,7 +29,7 @@ export interface PageSpec {
   checklists?: { title: string; lead?: string; groups: { title: string; items: string[] }[] };
   comparison?: { title: string; lead?: string; columns: string[]; highlight?: number; rows: { label: string; cells: (string | boolean)[] }[] };
   /** Candidate introduction videos (YouTube ids). Empty items shows the emptyNote instead. Only add a video with the candidate's written consent. */
-  videos?: { title: string; lead?: string; emptyNote: string; items: { id: string; title: string; caption?: string }[] };
+  videos?: { title: string; lead?: string; emptyNote: string; items: { id: string; title: string; caption?: string }[]; playlists?: { label: string; url: string }[] };
   /** Class enquiry form (saved to intent_leads, with a WhatsApp hand-off). */
   enquiry?: { title: string; lead?: string; course: string; options: string[]; levelLabel?: string; levels?: string[] };
   /** Nepal internship application form (inbound foreign students). */

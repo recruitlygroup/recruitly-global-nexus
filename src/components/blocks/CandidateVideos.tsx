@@ -36,6 +36,13 @@ const CandidateVideos = ({ v }: { v: NonNullable<PageSpec["videos"]> }) => (
         ))}
       </div>
     )}
+    {v.playlists && v.playlists.length > 0 && (
+      <ul className="mt-8 flex flex-wrap gap-3">
+        {v.playlists.map((p) => (
+          <li key={p.url}><a href={p.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 rounded-md border-2 border-primary px-5 py-3 font-bold text-primary hover:bg-primary hover:text-primary-foreground"><Play className="h-4 w-4" aria-hidden /> {p.label}</a></li>
+        ))}
+      </ul>
+    )}
   </Section>
 );
 export default CandidateVideos;
