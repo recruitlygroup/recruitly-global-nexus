@@ -15,7 +15,7 @@ export const MEET_CANDIDATES_PAGES: Record<string, PageSpec> = {
       title: "Meet our Ausbildung candidates: German B1/B2, video and documents ready",
       lead: "Hotels, restaurants and care providers in Germany can request profiles of motivated candidates from Nepal. Each profile comes with a short German video, a German CV and a document checklist. Candidates pay nothing for placement.",
       primary: { label: "Request candidate profiles", to: "#hiring-brief" },
-      secondary: { label: "Download one-page summary (PDF)", href: "/documents/Recruitly-Group-Employer-Introduction.pdf" },
+      secondary: { label: "Message us on WhatsApp", href: WA },
       journey: { title: "How an employer hires", steps: ["Send your request", "Receive profiles", "Interview by video", "Training contract", "Visa and arrival"] },
     },
     stats: [
