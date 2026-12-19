@@ -1,10 +1,11 @@
 // Country registry. To add a country: add countries/<code>.json and list it here (see README.md).
 import at from "./at.json";
 import it from "./it.json";
+import lt from "./lt.json";
 import shared from "./shared.json";
 import type { CountryConfig, SharedConfig } from "../types";
 
-export const COUNTRIES: CountryConfig[] = [it, at] as unknown as CountryConfig[];
+export const COUNTRIES: CountryConfig[] = [it, at, lt] as unknown as CountryConfig[];
 export const SHARED = shared as unknown as SharedConfig;
 export const DEFAULT_COUNTRY = "IT";
 

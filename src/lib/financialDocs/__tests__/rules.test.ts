@@ -60,3 +60,12 @@ t("Austria's user-facing flags and labels have Nepali text", () => {
   at.unverifiedItems.forEach((u) => assert.ok(u.text.ne, u.id)); at.acceptedFundSources.forEach((s) => assert.ok(s.label.ne, s.id));
   at.extraDocuments.forEach((d) => assert.ok(d.label.ne, d.id)); assert.ok(at.addressee.ne);
 });
+
+t("Lithuania: 0.5 x 2026 minimum wage (1,153) = 576.50 a month, 12 months, no age bands, unverified flags present", () => {
+  const lt = getCountry("lithuania")!; assert.equal(lt.verified, true);
+  assert.deepEqual(lt.monthlyAmountRules.bands.map((b) => b.monthlyAmount), [576.5]); assert.equal(576.5, 1153 / 2);
+  assert.equal(lt.extraCosts.length, 0); assert.equal(lt.monthsRequired.max, 12);
+  const ids = lt.unverifiedItems.map((u) => u.id);
+  for (const id of ["ward_letters_accepted", "ward_letters_legalisation", "application_location", "return_travel_amount", "mmw_2027"]) assert.ok(ids.includes(id), id);
+  lt.unverifiedItems.forEach((u) => assert.ok(u.text.ne, u.id)); assert.equal(lt.officialSources.length, 5);
+});

@@ -79,6 +79,7 @@ try {
   };
   LITERAL["/financial-documents"] = ["Financial Documents for Student Visa | Recruitly Group", "Free tool for Nepali students: ward office letters in Nepali and English as sign-ready PDFs and a proof-of-funds checklist for your destination country. Runs in your browser."]; // FinancialDocuments.tsx
   LITERAL["/austria-financial-documents"] = ["Austria Financial Documents for Nepali Students | Recruitly Group", "Free tool for Nepali students: proof of funds for the Austria student residence permit, ward office letters in Nepali and English as sign-ready PDFs, and a document checklist."]; // FinancialDocuments.tsx (country AT)
+  LITERAL["/lithuania-financial-documents"] = ["Lithuania Financial Documents for Nepali Students | Recruitly Group", "Free tool for Nepali students: proof of funds for the Lithuania student residence permit, ward office letters in Nepali and English as sign-ready PDFs, and a document checklist."]; // FinancialDocuments.tsx (country LT)
   const gm = readFileSync(join(ROOT, "src/pages/GermanyAusbildung.tsx"), "utf8").match(/useSEO\(\{\s*title:\s*"([^"]+)",\s*description:\s*"([^"]+)"/);
   if (gm) LITERAL["/germany-ausbildung"] = [gm[1], gm[2]]; // read from the component so it cannot drift
   for (const [p, [title, description]] of Object.entries(LITERAL)) emit(p, { title, description });
