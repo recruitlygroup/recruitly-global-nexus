@@ -56,6 +56,7 @@ const PAGES = [
   ["/financial-documents", "0.8", "monthly"],
   ["/austria-financial-documents", "0.8", "monthly"],
   ["/lithuania-financial-documents", "0.8", "monthly"],
+  ["/slovakia-financial-documents", "0.8", "monthly"],
   ["/application-support", "0.7", "monthly"],
   ["/doctors/australia-pathway", "0.7", "monthly"],
   ["/intern-in-nepal", "0.8", "monthly"],

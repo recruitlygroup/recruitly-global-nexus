@@ -69,3 +69,12 @@ t("Lithuania: 0.5 x 2026 minimum wage (1,153) = 576.50 a month, 12 months, no ag
   for (const id of ["ward_letters_accepted", "ward_letters_legalisation", "application_location", "return_travel_amount", "mmw_2027"]) assert.ok(ids.includes(id), id);
   lt.unverifiedItems.forEach((u) => assert.ok(u.text.ne, u.id)); assert.equal(lt.officialSources.length, 5);
 });
+
+t("Slovakia: subsistence minimum 295.22 (from 1 July 2026), 3-month statement, free application, unverified flags", () => {
+  const sk = getCountry("slovakia")!; assert.equal(sk.verified, true);
+  assert.deepEqual(sk.monthlyAmountRules.bands.map((b) => b.monthlyAmount), [295.22]); assert.equal(sk.bankStatementMonths.months, 3);
+  assert.equal(sk.fees.length, 0); assert.equal(sk.officialSources.length, 6);
+  const ids = sk.unverifiedItems.map((u) => u.id);
+  for (const id of ["ward_letters_accepted", "ward_letters_legalisation", "application_location", "amount_changes_each_july"]) assert.ok(ids.includes(id), id);
+  sk.unverifiedItems.forEach((u) => assert.ok(u.text.ne, u.id));
+});

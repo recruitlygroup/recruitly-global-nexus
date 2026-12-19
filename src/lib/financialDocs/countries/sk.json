@@ -1,0 +1,346 @@
+{
+  "schemaVersion": 1,
+  "code": "SK",
+  "slug": "slovakia",
+  "name": {
+    "en": "Slovakia",
+    "ne": "स्लोभाकिया"
+  },
+  "permit": {
+    "en": "Temporary residence for the purpose of study (prechodný pobyt na účel štúdia)",
+    "ne": "अध्ययनका लागि अस्थायी बसोबास (prechodný pobyt na účel štúdia)"
+  },
+  "verified": true,
+  "lastVerified": "2026-12-19",
+  "academicYear": "2026",
+  "unverifiedItems": [
+    {
+      "id": "ward_letters_accepted",
+      "text": {
+        "en": "Not verified: whether Nepal ward-office letters are accepted by the Slovak authorities.",
+        "ne": "प्रमाणित भएको छैन: नेपालको वडा कार्यालयका पत्रहरू स्लोभाक निकायले स्वीकार गर्छ कि गर्दैन।"
+      }
+    },
+    {
+      "id": "ward_letters_legalisation",
+      "text": {
+        "en": "Not verified: whether Nepali documents, including ward-office letters and a sponsor's affidavit, need authentication (legalisation), notarisation or a Slovak translation, and by whom. Slovak authorities ask for authenticated foreign documents in some cases.",
+        "ne": "प्रमाणित भएको छैन: वडा कार्यालयका पत्र र प्रायोजकको शपथपत्र लगायत नेपाली कागजातलाई प्रमाणीकरण (legalisation), नोटरी वा स्लोभाक अनुवाद चाहिन्छ कि चाहिँदैन, र को द्वारा। केही अवस्थामा स्लोभाक निकायले विदेशी कागजातको प्रमाणीकरण मागेको हुन्छ।"
+      }
+    },
+    {
+      "id": "application_location",
+      "text": {
+        "en": "Not verified: which Slovak embassy accepts study residence applications from Nepal. Applications are lodged in person at a Slovak embassy abroad.",
+        "ne": "प्रमाणित भएको छैन: नेपालबाट अध्ययन बसोबासको आवेदन कुन स्लोभाक दूतावासले स्वीकार गर्छ। आवेदन विदेशस्थित स्लोभाक दूतावासमा व्यक्तिगत रूपमा बुझाइन्छ।"
+      }
+    },
+    {
+      "id": "amount_changes_each_july",
+      "text": {
+        "en": "The subsistence minimum is adjusted every 1 July. EUR 295.22 applies from 1 July 2026 to 30 June 2027. For later dates the amount is not known: check the new figure.",
+        "ne": "जीवनयापन न्यूनतम (životné minimum) हरेक १ जुलाईमा समायोजन हुन्छ। EUR 295.22 १ जुलाई २०२६ देखि ३० जुन २०२७ सम्म लागू हुन्छ। त्यसपछिको रकम थाहा छैन: नयाँ रकम जाँच गर्नुहोस्।"
+      }
+    },
+    {
+      "id": "sponsor_affidavit_form",
+      "text": {
+        "en": "Not verified: the exact form of a sponsor's affidavit and whether the sponsor's bank statement must also be attached. The foreign police accept an affidavit from a person who will provide funds; university guidance adds the sponsor's bank statement.",
+        "ne": "प्रमाणित भएको छैन: प्रायोजकको शपथपत्रको ठ्याक्कै ढाँचा र प्रायोजकको बैंक स्टेटमेन्ट पनि संलग्न गर्नुपर्छ कि पर्दैन। विदेशी प्रहरीले रकम उपलब्ध गराउने व्यक्तिको शपथपत्र स्वीकार गर्छ; विश्वविद्यालयका निर्देशनले प्रायोजकको बैंक स्टेटमेन्ट पनि थप्छन्।"
+      }
+    },
+    {
+      "id": "fees",
+      "text": {
+        "en": "Not verified: the fee for the residence card and for the national visa. Applying for study residence is free of charge.",
+        "ne": "प्रमाणित भएको छैन: बसोबास कार्ड र राष्ट्रिय भिसाको शुल्क। अध्ययन बसोबासको आवेदन निःशुल्क छ।"
+      }
+    }
+  ],
+  "applicationLocation": {
+    "value": null,
+    "verified": false,
+    "note": {
+      "en": "Applications are lodged in person at a Slovak embassy abroad. Confirm which embassy serves applicants in Nepal.",
+      "ne": "आवेदन विदेशस्थित स्लोभाक दूतावासमा व्यक्तिगत रूपमा बुझाइन्छ। नेपालका आवेदकलाई कुन दूतावासले सेवा दिन्छ निश्चित गर्नुहोस्।"
+    }
+  },
+  "monthlyAmountRules": {
+    "amountsYear": 2026,
+    "currency": "EUR",
+    "ageReference": "intake_start",
+    "ageReferenceVerified": true,
+    "bands": [
+      {
+        "id": "student",
+        "label": {
+          "en": "One adult: the subsistence minimum (EUR 295.22 from 1 July 2026)",
+          "ne": "एक वयस्क: जीवनयापन न्यूनतम (१ जुलाई २०२६ देखि EUR 295.22)"
+        },
+        "minAge": 0,
+        "monthlyAmount": 295.22
+      }
+    ],
+    "verified": true,
+    "source": "Measure of the Ministry of Labour, Social Affairs and Family No 155/2026 Coll. (subsistence minimum from 1 July 2026); Slovak Interior Ministry foreign police FAQ (financial coverage at least the subsistence minimum for each month of remaining stay, at most one year)"
+  },
+  "annualIncomeRule": {
+    "valueEUR": null,
+    "verified": false,
+    "note": {
+      "en": "Austria uses a monthly proof-of-funds amount, not an annual family-income minimum.",
+      "ne": "अस्ट्रियामा वार्षिक पारिवारिक आम्दानीको न्यूनतम होइन, मासिक रकम प्रमाणित गर्नुपर्छ।"
+    }
+  },
+  "monthsRequired": {
+    "default": 12,
+    "max": 12,
+    "basis": {
+      "en": "Funds of at least the subsistence minimum for each month of stay; the police can check for the remaining stay, up to one year ahead. If the stay is longer than one year, 12 times the subsistence minimum.",
+      "ne": "बसाइको प्रत्येक महिनाका लागि कम्तीमा जीवनयापन न्यूनतम; प्रहरीले बाँकी बसाइ, बढीमा एक वर्ष अगाडिसम्म जाँच गर्न सक्छ। बसाइ एक वर्षभन्दा लामो भए जीवनयापन न्यूनतमको १२ गुणा।"
+    }
+  },
+  "extraCosts": [],
+  "acceptedFundSources": [
+    {
+      "id": "own_account",
+      "label": {
+        "en": "Bank account in the applicant's name",
+        "ne": "आवेदकको नाममा रहेको बैंक खाता"
+      },
+      "attach": [
+        {
+          "en": "Bank statement for the last 3 months, in the applicant's name (not older than 90 days)",
+          "ne": "आवेदकको नाममा पछिल्लो ३ महिनाको बैंक स्टेटमेन्ट (९० दिनभन्दा पुरानो नभएको)"
+        },
+        {
+          "en": "Proof of where the money came from",
+          "ne": "रकम कहाँबाट आएको प्रमाण"
+        }
+      ]
+    },
+    {
+      "id": "parents_sponsor",
+      "label": {
+        "en": "Parents or another person who provides the funds",
+        "ne": "आमाबुबा वा रकम उपलब्ध गराउने अर्को व्यक्ति"
+      },
+      "attach": [
+        {
+          "en": "Affidavit of the person that they will provide financial support during your stay",
+          "ne": "तपाईंको बसाइमा आर्थिक सहयोग दिने भनी व्यक्तिको शपथपत्र"
+        },
+        {
+          "en": "That person's bank statement (university guidance)",
+          "ne": "त्यस व्यक्तिको बैंक स्टेटमेन्ट (विश्वविद्यालयको निर्देशन)"
+        },
+        {
+          "en": "Proof of the origin of the funds",
+          "ne": "रकमको स्रोतको प्रमाण"
+        }
+      ],
+      "note": {
+        "en": "The foreign police accept an affidavit from a person who provides the funds. The form of the affidavit is not verified.",
+        "ne": "विदेशी प्रहरीले रकम उपलब्ध गराउने व्यक्तिको शपथपत्र स्वीकार गर्छ। शपथपत्रको ढाँचा प्रमाणित छैन।"
+      }
+    },
+    {
+      "id": "institution",
+      "label": {
+        "en": "Scholarship or confirmation by an organisation",
+        "ne": "छात्रवृत्ति वा संस्थाको पुष्टि"
+      },
+      "attach": [
+        {
+          "en": "Confirmation from the statutory body of the organisation that it will provide the funds during your stay",
+          "ne": "संस्थाको वैधानिक निकायबाट बसाइभर रकम उपलब्ध गराउने पुष्टि"
+        }
+      ]
+    }
+  ],
+  "mixedSourcesAllowed": null,
+  "bankStatementMonths": {
+    "months": 3,
+    "allTransactions": false,
+    "originOfFundsRequired": false
+  },
+  "extraDocuments": [
+    {
+      "id": "admission",
+      "label": {
+        "en": "Confirmation of admission to full-time study from the school or university",
+        "ne": "विद्यालय वा विश्वविद्यालयको पूर्णकालीन अध्ययनमा भर्ना पुष्टि"
+      }
+    },
+    {
+      "id": "purpose_of_stay",
+      "label": {
+        "en": "Document confirming the purpose of stay (not older than 90 days)",
+        "ne": "बसाइको उद्देश्य पुष्टि गर्ने कागजात (९० दिनभन्दा पुरानो नभएको)"
+      }
+    },
+    {
+      "id": "police_clearance",
+      "label": {
+        "en": "Criminal record certificate from your country of citizenship, covering the whole country, not older than 90 days",
+        "ne": "नागरिकताको देशबाट सम्पूर्ण देश समेट्ने अपराध अभिलेख प्रमाणपत्र, ९० दिनभन्दा पुरानो नभएको"
+      },
+      "note": {
+        "en": "Also from any country where you lived more than 90 days in six consecutive months in the last three years.",
+        "ne": "साथै पछिल्ला तीन वर्षमा लगातार छ महिनामा ९० दिनभन्दा बढी बसेका अन्य देशबाट पनि।"
+      }
+    },
+    {
+      "id": "accommodation",
+      "label": {
+        "en": "Proof of accommodation (not older than 90 days)",
+        "ne": "आवासको प्रमाण (९० दिनभन्दा पुरानो नभएको)"
+      },
+      "note": {
+        "en": "Listed by universities for the national visa; confirm what the embassy asks for.",
+        "ne": "विश्वविद्यालयहरूले राष्ट्रिय भिसाका लागि उल्लेख गर्छन्; दूतावासले के माग्छ निश्चित गर्नुहोस्।"
+      }
+    },
+    {
+      "id": "health_insurance",
+      "label": {
+        "en": "Health insurance for the whole period of the national visa",
+        "ne": "राष्ट्रिय भिसाको पूरै अवधिको स्वास्थ्य बीमा"
+      },
+      "note": {
+        "en": "After the residence is granted you must submit a medical certificate (infectious-disease specialist, not older than 30 days) within 30 days of receiving the residence document.",
+        "ne": "बसोबास स्वीकृत भएपछि बसोबास कागजात पाएको ३० दिनभित्र संक्रामक रोग विशेषज्ञको चिकित्सकीय प्रमाणपत्र (३० दिनभन्दा पुरानो नभएको) बुझाउनुपर्छ।"
+      }
+    }
+  ],
+  "fees": [],
+  "applyTiming": {
+    "minMonthsBefore": null,
+    "recommendedMonthsBefore": null,
+    "note": {
+      "en": "The foreign police decide within 30 days of a complete application. Documents must not be older than 90 days when submitted, so collect them close to the appointment.",
+      "ne": "पूर्ण आवेदन पाएको ३० दिनभित्र विदेशी प्रहरीले निर्णय गर्छ। कागजात बुझाउँदा ९० दिनभन्दा पुरानो हुनु हुँदैन, त्यसैले अपोइन्टमेन्टको नजिक जम्मा गर्नुहोस्।"
+    }
+  },
+  "legalisationNotes": [
+    {
+      "en": "Documents issued abroad must meet the Slovak authentication and translation rules. For Nepal the exact process is not verified: ask the embassy before you spend money on attestation.",
+      "ne": "विदेशमा जारी कागजातले स्लोभाक प्रमाणीकरण र अनुवाद नियम पूरा गर्नुपर्छ। नेपालका लागि सही प्रक्रिया प्रमाणित छैन: प्रमाणीकरणमा खर्च गर्नुअघि दूतावासलाई सोध्नुहोस्।"
+    },
+    {
+      "en": "Application for study residence is free of charge.",
+      "ne": "अध्ययन बसोबासको आवेदन निःशुल्क छ।"
+    }
+  ],
+  "officialSources": [
+    {
+      "title": "Foreign Police FAQ: documents for temporary residence for study (Slovak Interior Ministry)",
+      "url": "https://www.minv.sk/swift_data/source/policia/hranicna_a_cudzinecka_policia/ocp/faq/jul_2025/14_otazka.pdf"
+    },
+    {
+      "title": "Foreign Police FAQ: financial coverage of residence (Slovak Interior Ministry)",
+      "url": "https://minv.sk/swift_data/source/policia/hranicna_a_cudzinecka_policia/ocp/faq/oktober_2024/44_otazka.pdf"
+    },
+    {
+      "title": "Slovak Ministry of Foreign Affairs: list of documents for study residence",
+      "url": "https://www.mzv.sk/documents/10182/12996959/Documents%20STUDY.pdf/b86d5dc8-d446-35a1-ec33-75d7fc2db266"
+    },
+    {
+      "title": "Measure No 155/2026 Coll.: subsistence minimum from 1 July 2026",
+      "url": "https://static.slov-lex.sk/pdf/SK/ZZ/2026/155/ZZ_2026_155_20260701.pdf"
+    },
+    {
+      "title": "Slovak Embassy New Delhi: national visa",
+      "url": "https://www.mzv.sk/en/web/dilli-en/services/national-visa"
+    },
+    {
+      "title": "EU Immigration Portal: Student in Slovakia",
+      "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-slovakia_en"
+    }
+  ],
+  "addressee": {
+    "en": "The Slovak embassy / the Foreign Police Department of the Slovak Republic",
+    "ne": "स्लोभाक दूतावास / स्लोभाक गणतन्त्रको विदेशी प्रहरी विभाग"
+  },
+  "wardDocuments": [
+    {
+      "template": "relationship",
+      "audience": "student"
+    },
+    {
+      "template": "income-source",
+      "audience": "each_sponsor"
+    },
+    {
+      "template": "sponsor-declaration",
+      "audience": "each_sponsor"
+    },
+    {
+      "template": "free-disposal",
+      "audience": "each_sponsor",
+      "optional": true
+    }
+  ],
+  "wordTemplateSet": null,
+  "sponsorRelationships": {
+    "father": {
+      "status": "eligible",
+      "verification": "provisional",
+      "note": "Parents are the usual sponsors. Confirm any other relative with the embassy."
+    },
+    "mother": {
+      "status": "eligible",
+      "verification": "provisional",
+      "note": "Parents are the usual sponsors. Confirm any other relative with the embassy."
+    },
+    "legal_guardian": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "brother": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "sister": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "grandfather": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "grandmother": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "uncle": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "aunt": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "self": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "other": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    }
+  },
+  "scoringWeights": {
+    "incomeSufficiency": 35,
+    "sponsorEligibility": 20,
+    "documentCompleteness": 25,
+    "consistency": 20
+  },
+  "changeLog": [
+    {
+      "date": "2026-12-19",
+      "by": "Recruitly Group",
+      "change": "Created Slovakia rules from the Slovak Interior Ministry foreign police FAQ, the Ministry of Foreign Affairs document list and Measure No 155/2026 (subsistence minimum)."
+    }
+  ]
+}
