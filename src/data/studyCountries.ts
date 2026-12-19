@@ -47,7 +47,7 @@ export const ORIENTATION_NOTICE =
   "Join our weekly orientation program where we guide students through their complete study visa journey.";
 
 // ── Types ────────────────────────────────────────────────────────────────────
-export type RoadmapStepId = "score" | "documents" | "admission" | "preenrollment" | "legalization" | "visa" | "scholarships" | "costs";
+export type RoadmapStepId = "score" | "documents" | "admission" | "preenrollment" | "legalization" | "visa" | "scholarships" | "costs" | "finance";
 
 export interface RoadmapLink { label: string; url: string; internal?: boolean }
 
@@ -101,7 +101,7 @@ const scoreStep = (name: string): RoadmapStep => ({
 const apostilleLink: RoadmapLink = { label: "Document help: Apostille Sewa", url: STUDENT_RESOURCES.apostille };
 
 // ── Countries ────────────────────────────────────────────────────────────────
-export const STUDY_COUNTRIES: StudyCountry[] = [
+const RAW_STUDY_COUNTRIES: StudyCountry[] = [
   // ───────────────────────────── INDIA ─────────────────────────────
   {
     slug: "india",
@@ -664,6 +664,38 @@ export const STUDY_COUNTRIES: StudyCountry[] = [
     blog: { matchTags: ["Study in Slovenia", "Slovenia"] },
   },
 ];
+
+// ── Financial-documents tool: one page per country, added to that country's roadmap ──
+/** Country slug → page of the free financial-documents tool. Italy has no landing page of its own. */
+export const FINANCIAL_DOCS_PATH: Record<string, string> = {
+  italy: "/financial-documents?country=it",
+  austria: "/austria-financial-documents",
+  lithuania: "/lithuania-financial-documents",
+  slovakia: "/slovakia-financial-documents",
+  slovenia: "/slovenia-financial-documents",
+};
+
+const financeStep = (name: string, path: string): RoadmapStep => ({
+  id: "finance",
+  title: "Prepare your financial documents",
+  summary: `Work out the amount you need to show for ${name}, and prepare the ward office letters and the proof-of-funds checklist. Free, no sign-up, and it runs in your browser.`,
+  bullets: [
+    `See the ${name} required amount, with the formula, from your birth date and intake.`,
+    "Get ward office letters in Nepali and English as PDFs to take to your ward for signing and stamping.",
+    "Get a checklist of what to attach. Funds must be genuine and have a documented source.",
+  ],
+  links: [{ label: `Prepare ${name} financial documents`, url: path, internal: true }],
+});
+
+/** Inserts the finance step before legalization (the ward letters are legalized), or before the visa step. */
+export const STUDY_COUNTRIES: StudyCountry[] = RAW_STUDY_COUNTRIES.map((c) => {
+  const path = FINANCIAL_DOCS_PATH[c.slug];
+  if (!path || c.steps.some((x) => x.id === "finance")) return c;
+  let at = c.steps.findIndex((x) => x.id === "legalization");
+  if (at < 0) at = c.steps.findIndex((x) => x.id === "visa");
+  if (at < 0) at = c.steps.length;
+  return { ...c, steps: [...c.steps.slice(0, at), financeStep(c.name, path), ...c.steps.slice(at)] };
+});
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
 export const getStudyCountry = (slug?: string): StudyCountry | undefined =>
