@@ -1,0 +1,48 @@
+{
+  "id": "relationship",
+  "title": {
+    "en": "Relationship Certificate",
+    "ne": "नाता प्रमाणित"
+  },
+  "issuer": "ward",
+  "photoBoxes": true,
+  "signers": [
+    {
+      "label": {
+        "en": "Ward Chairperson / authorised officer (signature and office stamp)",
+        "ne": "वडा अध्यक्ष / अधिकार प्राप्त अधिकारी (हस्ताक्षर र कार्यालयको छाप)"
+      },
+      "nameVar": "ward.chairperson"
+    }
+  ],
+  "body": {
+    "en": [
+      {
+        "p": "This is to certify that, according to the records of this ward office and the documents shown to us, {{student.name}} ({{student.sonOrDaughter}}), holder of Citizenship Certificate No. {{student.citizenship}} and Passport No. {{student.passport}}, is a permanent resident of Ward No. {{ward.no}}, {{ward.municipality}} {{ward.type}}, {{ward.district}} District, {{ward.province}}, Nepal."
+      },
+      {
+        "p": "The family members named below live at this address and are related to the student as stated:"
+      },
+      {
+        "list": "family.lines"
+      },
+      {
+        "p": "This letter is issued at the request of the student, for submission in connection with the application for a student residence permit for {{country.name}}."
+      }
+    ],
+    "ne": [
+      {
+        "p": "यस वडा कार्यालयको अभिलेख तथा हामी समक्ष प्रस्तुत कागजातका आधारमा, नागरिकता प्रमाणपत्र नं. {{student.citizenship}} तथा राहदानी नं. {{student.passport}} धारण गर्ने {{student.honorific}} {{student.name}} ({{student.sonOrDaughter}}) {{ward.province}}, {{ward.district}} जिल्ला, {{ward.municipality}} {{ward.type}}, वडा नं. {{ward.no}} को स्थायी बासिन्दा हुनुहुन्छ भनी प्रमाणित गरिन्छ।"
+      },
+      {
+        "p": "तल उल्लेख गरिएका परिवारका सदस्यहरू यही ठेगानामा बसोबास गर्दछन् र निवेदकसँग उल्लिखित नाता सम्बन्ध रहेको छ:"
+      },
+      {
+        "list": "family.lines"
+      },
+      {
+        "p": "यो पत्र निवेदकको मागबमोजिम {{country.name}} को विद्यार्थी आवासीय अनुमति सम्बन्धी आवेदनसँग पेश गर्नका लागि जारी गरिएको हो।"
+      }
+    ]
+  }
+}

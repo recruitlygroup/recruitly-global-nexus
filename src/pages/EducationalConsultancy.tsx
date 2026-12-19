@@ -150,7 +150,7 @@ const EducationalConsultancy = () => {
             <h2 id="italy-tool-heading" className="text-xl md:text-2xl font-extrabold text-primary mb-1">Italy student visa: prepare your family financial documents</h2>
             <p className="text-slate-600 max-w-2xl">Enter your family income and get ward letter drafts, a proof-of-funds checklist and a readiness score in minutes.</p>
           </div>
-          <Link to="/italy-financial-documents" className="shrink-0 inline-flex items-center gap-2 bg-primary text-white font-bold px-6 py-3 rounded-md">Start now <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
+          <Link to="/financial-documents?country=it" className="shrink-0 inline-flex items-center gap-2 bg-primary text-white font-bold px-6 py-3 rounded-md">Start now <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
         </section>
 
         <section aria-labelledby="guide-heading" className="bg-white border border-accent/40 rounded-md p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">

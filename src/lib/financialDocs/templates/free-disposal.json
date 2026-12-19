@@ -1,0 +1,48 @@
+{
+  "id": "free-disposal",
+  "title": {
+    "en": "Declaration: Funds at the Applicant's Free Disposal",
+    "ne": "रकम आवेदकको स्वतन्त्र प्रयोगमा रहेको घोषणा"
+  },
+  "issuer": "sponsor",
+  "photoBoxes": false,
+  "signers": [
+    {
+      "label": {
+        "en": "Signature of the declarant",
+        "ne": "घोषणा गर्नेको हस्ताक्षर"
+      },
+      "nameVar": "member.name"
+    }
+  ],
+  "body": {
+    "en": [
+      {
+        "p": "I, {{member.name}}, {{member.relation}} of {{student.name}}, holder of Citizenship Certificate No. {{member.citizenship}}, a permanent resident of Ward No. {{ward.no}}, {{ward.municipality}} {{ward.type}}, {{ward.district}} District, {{ward.province}}, Nepal, declare the following."
+      },
+      {
+        "p": "The funds held in my account (Bank: ………………………………, Account no.: ………………………………) as shown in the attached bank statements are genuine, and their origin is documented."
+      },
+      {
+        "p": "These funds are at the free disposal of {{student.name}} for the whole period of {{student.hisHer}} studies and stay in {{country.name}}."
+      },
+      {
+        "p": "I understand that false information can lead to the refusal of the application."
+      }
+    ],
+    "ne": [
+      {
+        "p": "म, {{member.name}}, {{student.name}} को {{member.relation}}, नागरिकता प्रमाणपत्र नं. {{member.citizenship}}, {{ward.province}}, {{ward.district}} जिल्ला, {{ward.municipality}} {{ward.type}}, वडा नं. {{ward.no}} को स्थायी बासिन्दा, देहायका कुरा घोषणा गर्दछु।"
+      },
+      {
+        "p": "संलग्न बैंक स्टेटमेन्टमा देखाइएबमोजिम मेरो खातामा (बैंक: ………………………………, खाता नं.: ………………………………) रहेको रकम वास्तविक हो, र यसको स्रोत कागजातबाट प्रमाणित छ।"
+      },
+      {
+        "p": "यो रकम {{country.name}} मा {{student.name}} को अध्ययन तथा बसाइको पूरै अवधिभर उनको स्वतन्त्र प्रयोगका लागि उपलब्ध छ।"
+      },
+      {
+        "p": "गलत जानकारी दिएमा आवेदन अस्वीकृत हुन सक्छ भन्ने कुरा मैले बुझेको छु।"
+      }
+    ]
+  }
+}

@@ -1,0 +1,179 @@
+{
+  "schemaVersion": 1,
+  "code": "IT",
+  "slug": "italy",
+  "name": {
+    "en": "Italy",
+    "ne": "इटली"
+  },
+  "permit": {
+    "en": "Italian student visa (type D, study)",
+    "ne": "इटालियन विद्यार्थी भिसा"
+  },
+  "verified": false,
+  "lastVerified": null,
+  "academicYear": "2027/28",
+  "unverifiedItems": [
+    {
+      "id": "minimum_income",
+      "text": {
+        "en": "Not verified: the official minimum annual family income for this intake. The tool shows income but cannot say whether it is enough.",
+        "ne": "प्रमाणित भएको छैन: यस भर्नाका लागि आधिकारिक न्यूनतम वार्षिक पारिवारिक आम्दानी। टुलले आम्दानी देखाउँछ तर पर्याप्त छ कि छैन भन्न सक्दैन।"
+      }
+    },
+    {
+      "id": "sponsor_relationships",
+      "text": {
+        "en": "Not verified: which relatives can sponsor, other than parents (working assumption).",
+        "ne": "प्रमाणित भएको छैन: आमाबुबा बाहेक अरू कुन नातेदारले प्रायोजन गर्न सक्छन् (कार्यगत अनुमान)।"
+      }
+    }
+  ],
+  "applicationLocation": {
+    "value": "Italian Consulate General, Kolkata (via VFS)",
+    "verified": false,
+    "note": {
+      "en": "Working assumption carried over from earlier Recruitly files. Confirm for your intake."
+    }
+  },
+  "monthlyAmountRules": {
+    "amountsYear": null,
+    "currency": "EUR",
+    "ageReference": "intake_start",
+    "ageReferenceVerified": false,
+    "bands": [],
+    "verified": false
+  },
+  "annualIncomeRule": {
+    "valueEUR": null,
+    "verified": false,
+    "note": {
+      "en": "Official minimum annual family income for the 2027/28 intake has not been entered yet.",
+      "ne": "२०२७/२८ भर्नाका लागि आधिकारिक न्यूनतम वार्षिक पारिवारिक आम्दानी अहिलेसम्म राखिएको छैन।"
+    }
+  },
+  "monthsRequired": {
+    "default": 12,
+    "max": null
+  },
+  "extraCosts": [],
+  "acceptedFundSources": [],
+  "mixedSourcesAllowed": null,
+  "bankStatementMonths": {
+    "months": null,
+    "allTransactions": false,
+    "originOfFundsRequired": false
+  },
+  "extraDocuments": [],
+  "fees": [],
+  "applyTiming": {
+    "minMonthsBefore": null,
+    "recommendedMonthsBefore": null
+  },
+  "legalisationNotes": [
+    {
+      "en": "Working guidance carried over from the earlier Italy tool: ward letters are issued on the ward's own English letterhead, signed and stamped, then attested by the Department of Consular Services (notice dated 23 Kartik 2082). Confirm for your intake."
+    }
+  ],
+  "officialSources": [
+    {
+      "title": "Italian Ministry of Foreign Affairs visa portal (to be checked per intake)",
+      "url": "https://vistoperitalia.esteri.it"
+    },
+    {
+      "title": "Universitaly: student visa and pre-enrolment (to be checked per intake)",
+      "url": "https://www.universitaly.it"
+    }
+  ],
+  "addressee": {
+    "en": "The Italian Consulate General, Kolkata / competent Italian authority",
+    "ne": "इटालियन महावाणिज्य दूतावास, कोलकाता / सम्बन्धित इटालियन निकाय"
+  },
+  "wardDocuments": [
+    {
+      "template": "relationship",
+      "audience": "student"
+    },
+    {
+      "template": "income-source",
+      "audience": "each_sponsor"
+    },
+    {
+      "template": "sponsor-declaration",
+      "audience": "each_sponsor"
+    },
+    {
+      "template": "free-disposal",
+      "audience": "each_sponsor",
+      "optional": true
+    }
+  ],
+  "wordTemplateSet": "italy-income-v1",
+  "sponsorRelationships": {
+    "father": {
+      "status": "eligible",
+      "verification": "provisional",
+      "note": "Working assumption taken from files already prepared by Recruitly. Confirm for this intake."
+    },
+    "mother": {
+      "status": "eligible",
+      "verification": "provisional",
+      "note": "Working assumption taken from files already prepared by Recruitly. Confirm for this intake."
+    },
+    "legal_guardian": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "brother": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "sister": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "grandfather": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "grandmother": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "uncle": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "aunt": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "self": {
+      "status": "unverified",
+      "verification": "pending_verification",
+      "note": "Applicant's own income. Not treated as sponsor income until confirmed."
+    },
+    "other": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    }
+  },
+  "scoringWeights": {
+    "incomeSufficiency": 35,
+    "sponsorEligibility": 20,
+    "documentCompleteness": 25,
+    "consistency": 20
+  },
+  "changeLog": [
+    {
+      "date": "2026-12-02",
+      "by": "Recruitly (initial build)",
+      "change": "Created draft rule set. Minimum income and sponsor list pending official verification."
+    },
+    {
+      "date": "2026-12-19",
+      "by": "Recruitly Group",
+      "change": "Moved the rule set into countries/it.json."
+    }
+  ]
+}

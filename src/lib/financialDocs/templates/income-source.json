@@ -1,0 +1,62 @@
+{
+  "id": "income-source",
+  "title": {
+    "en": "Certificate of Occupation and Source of Income",
+    "ne": "पेशा तथा आम्दानीको स्रोत प्रमाणित"
+  },
+  "issuer": "ward",
+  "photoBoxes": false,
+  "signers": [
+    {
+      "label": {
+        "en": "Ward Chairperson / authorised officer (signature and office stamp)",
+        "ne": "वडा अध्यक्ष / अधिकार प्राप्त अधिकारी (हस्ताक्षर र कार्यालयको छाप)"
+      },
+      "nameVar": "ward.chairperson"
+    }
+  ],
+  "body": {
+    "en": [
+      {
+        "p": "This is to certify that {{member.name}}, {{member.relation}} of {{student.name}}, a permanent resident of Ward No. {{ward.no}}, {{ward.municipality}} {{ward.type}}, {{ward.district}} District, {{ward.province}}, is engaged in the occupation of {{member.occupation}}."
+      },
+      {
+        "p": "According to the documents and information shown to this office, the sources of income are:"
+      },
+      {
+        "list": "income.lines"
+      },
+      {
+        "p": "Total yearly income recorded: NPR {{income.totalNPR}}.",
+        "if": "income.totalNPR"
+      },
+      {
+        "p": "This letter is issued on the basis of the documents and information shown to this office. This office cannot verify foreign tax returns."
+      },
+      {
+        "p": "It is issued at the request of the student, for submission in connection with the application for a student residence permit for {{country.name}}."
+      }
+    ],
+    "ne": [
+      {
+        "p": "{{ward.province}}, {{ward.district}} जिल्ला, {{ward.municipality}} {{ward.type}}, वडा नं. {{ward.no}} का स्थायी बासिन्दा {{member.honorific}} {{member.name}} ({{student.name}} का {{member.relation}}) {{member.occupation}} पेशामा संलग्न हुनुहुन्छ भनी प्रमाणित गरिन्छ।"
+      },
+      {
+        "p": "यस कार्यालय समक्ष प्रस्तुत कागजात तथा जानकारीका आधारमा उहाँको आम्दानीका स्रोतहरू यस प्रकार छन्:"
+      },
+      {
+        "list": "income.lines"
+      },
+      {
+        "p": "अभिलेख गरिएको कुल वार्षिक आम्दानी: रु. {{income.totalNPR}}।",
+        "if": "income.totalNPR"
+      },
+      {
+        "p": "यो पत्र यस कार्यालय समक्ष प्रस्तुत कागजात तथा जानकारीका आधारमा जारी गरिएको हो। विदेशको कर विवरण यस कार्यालयले प्रमाणित गर्न सक्दैन।"
+      },
+      {
+        "p": "यो पत्र निवेदकको मागबमोजिम {{country.name}} को विद्यार्थी आवासीय अनुमति सम्बन्धी आवेदनसँग पेश गर्नका लागि जारी गरिएको हो।"
+      }
+    ]
+  }
+}

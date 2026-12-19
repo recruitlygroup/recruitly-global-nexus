@@ -1,0 +1,409 @@
+{
+  "schemaVersion": 1,
+  "code": "AT",
+  "slug": "austria",
+  "name": {
+    "en": "Austria",
+    "ne": "अस्ट्रिया"
+  },
+  "permit": {
+    "en": "Residence Permit Student (Aufenthaltsbewilligung – Student)",
+    "ne": "विद्यार्थी आवासीय अनुमति (Aufenthaltsbewilligung – Student)"
+  },
+  "verified": true,
+  "lastVerified": "2026-12-19",
+  "academicYear": "2026",
+  "unverifiedItems": [
+    {
+      "id": "ward_letters_accepted",
+      "text": {
+        "en": "Not verified: whether Nepal ward-office letters are accepted by the Austrian authority.",
+        "ne": "प्रमाणित भएको छैन: नेपालको वडा कार्यालयका पत्रहरू अस्ट्रियन निकायले स्वीकार गर्छ कि गर्दैन।"
+      }
+    },
+    {
+      "id": "ward_letters_legalisation",
+      "text": {
+        "en": "Not verified: whether ward-office letters must be legalised, and by whom.",
+        "ne": "प्रमाणित भएको छैन: वडा कार्यालयका पत्रहरू वैधानिकीकरण (legalisation) गर्नुपर्छ कि पर्दैन, र कसले गर्ने।"
+      }
+    },
+    {
+      "id": "application_location",
+      "text": {
+        "en": "Not verified: where applicants in Nepal lodge the application.",
+        "ne": "प्रमाणित भएको छैन: नेपालका आवेदकले आवेदन कहाँ बुझाउने।"
+      }
+    },
+    {
+      "id": "age_cutoff_wording",
+      "text": {
+        "en": "Age cut-off wording is unconfirmed. Confirm with the embassy on your exact birthday.",
+        "ne": "उमेरको सीमा (cut-off) को शब्दावली पुष्टि भएको छैन। आफ्नो जन्ममितिका आधारमा दूतावाससँग निश्चित गर्नुहोस्।"
+      }
+    },
+    {
+      "id": "accommodation_threshold_reading",
+      "text": {
+        "en": "Not verified: whether only the rent above the threshold, or the whole accommodation cost, must be proven additionally. This tool shows both figures.",
+        "ne": "प्रमाणित भएको छैन: सीमाभन्दा बढी भाडा मात्र थप प्रमाणित गर्नुपर्छ कि बास खर्च पूरै। यो टुलले दुवै रकम देखाउँछ।"
+      }
+    }
+  ],
+  "applicationLocation": {
+    "value": null,
+    "verified": false,
+    "note": {
+      "en": "Confirm where applicants in Nepal apply. The Austrian Embassy New Delhi page on studying in Austria is listed under official sources.",
+      "ne": "नेपालका आवेदकले कहाँ आवेदन दिने भन्ने निश्चित गर्नुहोस्। अस्ट्रियन दूतावास नयाँ दिल्लीको 'Studying in Austria' पृष्ठ आधिकारिक स्रोतमा दिइएको छ।"
+    }
+  },
+  "monthlyAmountRules": {
+    "amountsYear": 2026,
+    "currency": "EUR",
+    "ageReference": "intake_start",
+    "ageReferenceVerified": false,
+    "ageNote": {
+      "en": "Under 24 and 24 or older use different amounts. The official wording of the age cut-off is unconfirmed: confirm with the embassy on your exact birthday.",
+      "ne": "२४ वर्षमुनि र २४ वर्ष वा सोभन्दा माथिको रकम फरक छ। उमेर सीमाको आधिकारिक शब्दावली पुष्टि भएको छैन: आफ्नो जन्ममितिका आधारमा दूतावाससँग निश्चित गर्नुहोस्।"
+    },
+    "bands": [
+      {
+        "id": "under24",
+        "label": {
+          "en": "Under 24",
+          "ne": "२४ वर्षभन्दा कम"
+        },
+        "minAge": 0,
+        "maxAgeExclusive": 24,
+        "monthlyAmount": 722.58
+      },
+      {
+        "id": "age24plus",
+        "label": {
+          "en": "24 or older",
+          "ne": "२४ वर्ष वा सोभन्दा माथि"
+        },
+        "minAge": 24,
+        "monthlyAmount": 1308.39
+      }
+    ],
+    "verified": true,
+    "source": "OeAD, Residence permit student (as of 2026)"
+  },
+  "annualIncomeRule": {
+    "valueEUR": null,
+    "verified": false,
+    "note": {
+      "en": "Austria uses a monthly proof-of-funds amount, not an annual family-income minimum.",
+      "ne": "अस्ट्रियामा वार्षिक पारिवारिक आम्दानीको न्यूनतम होइन, मासिक रकम प्रमाणित गर्नुपर्छ।"
+    }
+  },
+  "monthsRequired": {
+    "default": 12,
+    "max": 12,
+    "basis": {
+      "en": "Funds are proven for the period of the permit, for a maximum of 12 months ahead.",
+      "ne": "अनुमतिको अवधिका लागि रकम प्रमाणित गर्नुपर्छ, बढीमा १२ महिना अगाडिसम्म।"
+    }
+  },
+  "extraCosts": [
+    {
+      "id": "accommodation",
+      "kind": "excess_over_threshold",
+      "label": {
+        "en": "Accommodation above the threshold",
+        "ne": "सीमाभन्दा बढीको बास खर्च"
+      },
+      "threshold": 386.43,
+      "interpretationVerified": false,
+      "verified": true,
+      "note": {
+        "en": "If accommodation costs more than EUR 386.43 per month (2026), the additional amount must be proven. The tool shows the rent above the threshold as the extra amount. If the authority counts the whole rent, add the threshold amount for each month.",
+        "ne": "बास खर्च महिनाको EUR ३८६.४३ (२०२६) भन्दा बढी भए थप रकम प्रमाणित गर्नुपर्छ। यो टुलले सीमाभन्दा बढीको भाडालाई थप रकमका रूपमा देखाउँछ। निकायले पूरै भाडा गणना गरे प्रत्येक महिना सीमाको रकम थप्नुहोस्।"
+      }
+    },
+    {
+      "id": "health_insurance",
+      "kind": "monthly_fixed",
+      "label": {
+        "en": "Health insurance (student self-insurance)",
+        "ne": "स्वास्थ्य बीमा (विद्यार्थी स्व-बीमा)"
+      },
+      "amount": 78.84,
+      "overridable": true,
+      "verified": true,
+      "note": {
+        "en": "Student self-insurance is EUR 78.84 per month (2026). Enter your own figure if your policy costs differently.",
+        "ne": "विद्यार्थी स्व-बीमा महिनाको EUR ७८.८४ (२०२६) हो। तपाईंको बीमाको रकम फरक भए आफ्नो रकम राख्नुहोस्।"
+      }
+    }
+  ],
+  "acceptedFundSources": [
+    {
+      "id": "own_account",
+      "label": {
+        "en": "Own account in the applicant's name, accessible from Austria",
+        "ne": "आवेदकको नाममा रहेको, अस्ट्रियाबाट पहुँचयोग्य आफ्नै खाता"
+      },
+      "attach": [
+        {
+          "en": "Bank statements for the last 6 months, showing all transactions",
+          "ne": "पछिल्लो ६ महिनाको सबै कारोबार देखिने बैंक स्टेटमेन्ट"
+        },
+        {
+          "en": "Proof of the origin of the funds",
+          "ne": "रकमको स्रोतको प्रमाण"
+        }
+      ]
+    },
+    {
+      "id": "parents_sponsor",
+      "label": {
+        "en": "Parents or another sponsor",
+        "ne": "आमाबुबा वा अर्को प्रायोजक"
+      },
+      "attach": [
+        {
+          "en": "Sponsor's bank statements for the last 6 months, showing all transactions",
+          "ne": "प्रायोजकको पछिल्लो ६ महिनाको सबै कारोबार देखिने बैंक स्टेटमेन्ट"
+        },
+        {
+          "en": "Declaration that the funds are at the applicant's free disposal",
+          "ne": "रकम आवेदकको स्वतन्त्र प्रयोगका लागि उपलब्ध छ भन्ने घोषणा"
+        },
+        {
+          "en": "Proof of the origin of the funds",
+          "ne": "रकमको स्रोतको प्रमाण"
+        }
+      ],
+      "note": {
+        "en": "The ward-office letters in this tool help document the relationship and the income source.",
+        "ne": "यो टुलमा बन्ने वडा कार्यालयका पत्रहरूले नाता र आम्दानीको स्रोत देखाउन सहयोग गर्छन्।"
+      }
+    },
+    {
+      "id": "scholarship",
+      "label": {
+        "en": "Scholarship",
+        "ne": "छात्रवृत्ति"
+      },
+      "attach": [
+        {
+          "en": "Confirmation from the scholarship provider",
+          "ne": "छात्रवृत्ति दिने संस्थाको पुष्टि पत्र"
+        }
+      ]
+    },
+    {
+      "id": "loan",
+      "label": {
+        "en": "Loan",
+        "ne": "ऋण"
+      },
+      "attach": [
+        {
+          "en": "Loan confirmation from the lender",
+          "ne": "ऋण दिने संस्थाको पुष्टि पत्र"
+        }
+      ]
+    },
+    {
+      "id": "travellers_cheques",
+      "label": {
+        "en": "Traveller's cheques",
+        "ne": "ट्राभलर्स चेक"
+      },
+      "attach": [
+        {
+          "en": "Proof of purchase of the traveller's cheques",
+          "ne": "ट्राभलर्स चेक खरिदको प्रमाण"
+        }
+      ]
+    },
+    {
+      "id": "haftungserklaerung",
+      "label": {
+        "en": "Haftungserklärung (declaration of liability) by a person living in the EU",
+        "ne": "EU मा बस्ने व्यक्तिको Haftungserklärung (जिम्मेवारी पत्र)"
+      },
+      "attach": [
+        {
+          "en": "The signed Haftungserklärung",
+          "ne": "हस्ताक्षर गरिएको Haftungserklärung"
+        }
+      ],
+      "note": {
+        "en": "Confirm the exact form and the guarantor's supporting documents with the Austrian authority.",
+        "ne": "फारम र जमानतकर्ताका सहायक कागजात अस्ट्रियन निकायसँग निश्चित गर्नुहोस्।"
+      }
+    }
+  ],
+  "mixedSourcesAllowed": true,
+  "bankStatementMonths": {
+    "months": 6,
+    "allTransactions": true,
+    "originOfFundsRequired": true
+  },
+  "extraDocuments": [
+    {
+      "id": "health_insurance_policy",
+      "label": {
+        "en": "All-risk health insurance in Austria",
+        "ne": "अस्ट्रियामा सबै जोखिम समेट्ने स्वास्थ्य बीमा"
+      },
+      "note": {
+        "en": "Travel insurance is not enough.",
+        "ne": "यात्रा बीमा पर्याप्त हुँदैन।"
+      }
+    },
+    {
+      "id": "accommodation",
+      "label": {
+        "en": "Proof of accommodation for at least 3 months",
+        "ne": "कम्तीमा ३ महिनाको बासको प्रमाण"
+      }
+    },
+    {
+      "id": "police_clearance",
+      "label": {
+        "en": "Police clearance certificate, not older than 3 months",
+        "ne": "३ महिनाभन्दा पुरानो नभएको प्रहरी प्रतिवेदन (police clearance)"
+      }
+    },
+    {
+      "id": "admission_letter",
+      "label": {
+        "en": "Admission letter from the university",
+        "ne": "विश्वविद्यालयको भर्ना पत्र (admission letter)"
+      }
+    }
+  ],
+  "fees": [
+    {
+      "id": "application_fee",
+      "label": {
+        "en": "Application fee",
+        "ne": "आवेदन शुल्क"
+      },
+      "amount": 218,
+      "currency": "EUR"
+    }
+  ],
+  "applyTiming": {
+    "minMonthsBefore": 3,
+    "recommendedMonthsBefore": 6,
+    "note": {
+      "en": "Apply at least 3 months before travel. OeAD recommends 6 months.",
+      "ne": "यात्राभन्दा कम्तीमा ३ महिना अगाडि आवेदन दिनुहोस्। OeAD ले ६ महिना सिफारिस गर्छ।"
+    }
+  },
+  "legalisationNotes": [
+    {
+      "en": "Documents must be legalised and translated into German.",
+      "ne": "कागजातहरू वैधानिकीकरण (legalisation) गरिएका र जर्मन भाषामा अनुवाद गरिएका हुनुपर्छ।"
+    },
+    {
+      "en": "Not verified: whether Nepal ward-office letters need legalisation and who legalises them. Ask the Austrian authority before you spend money on attestation.",
+      "ne": "प्रमाणित भएको छैन: वडा कार्यालयका पत्रहरूको वैधानिकीकरण चाहिन्छ कि चाहिँदैन, र कसले गर्ने। प्रमाणीकरणमा खर्च गर्नुअघि अस्ट्रियन निकायसँग सोध्नुहोस्।"
+    }
+  ],
+  "officialSources": [
+    {
+      "title": "oesterreich.gv.at: Checklist for students, documents (third-country nationals)",
+      "url": "https://www.oesterreich.gv.at/de/themen/bildung_und_ausbildung/hochschulen/universitaet/1/1/Seite.160202"
+    },
+    {
+      "title": "OeAD: Residence permit student (no mobility programme)",
+      "url": "https://oead.at/en/to-austria/entry-and-residence/residence-permit-student-no-mobility-programme"
+    },
+    {
+      "title": "Austrian Embassy New Delhi: Studying in Austria (bmeia.gv.at)",
+      "url": "https://www.bmeia.gv.at/en/austrian-embassy-new-delhi/travels-to-austria/studying-in-austria/"
+    }
+  ],
+  "addressee": {
+    "en": "The competent Austrian authority (embassy / representative authority)",
+    "ne": "सम्बन्धित अस्ट्रियन निकाय (दूतावास / प्रतिनिधि निकाय)"
+  },
+  "wardDocuments": [
+    {
+      "template": "relationship",
+      "audience": "student"
+    },
+    {
+      "template": "income-source",
+      "audience": "each_sponsor"
+    },
+    {
+      "template": "sponsor-declaration",
+      "audience": "each_sponsor"
+    },
+    {
+      "template": "free-disposal",
+      "audience": "each_sponsor"
+    }
+  ],
+  "wordTemplateSet": null,
+  "sponsorRelationships": {
+    "father": {
+      "status": "eligible",
+      "verification": "provisional",
+      "note": "Parents are named as sponsors on the official checklist. Confirm any other relative with the authority."
+    },
+    "mother": {
+      "status": "eligible",
+      "verification": "provisional",
+      "note": "Parents are named as sponsors on the official checklist. Confirm any other relative with the authority."
+    },
+    "legal_guardian": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "brother": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "sister": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "grandfather": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "grandmother": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "uncle": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "aunt": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "self": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "other": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    }
+  },
+  "scoringWeights": {
+    "incomeSufficiency": 35,
+    "sponsorEligibility": 20,
+    "documentCompleteness": 25,
+    "consistency": 20
+  },
+  "changeLog": [
+    {
+      "date": "2026-12-19",
+      "by": "Recruitly Group",
+      "change": "Created Austria 2026 rules from OeAD and oesterreich.gv.at."
+    }
+  ]
+}
