@@ -69,7 +69,7 @@ const StudentCountryHub = () => {
       {country.slug === "india" && <CeePredictor />}
       {country.slug === "italy" && (
         <nav aria-label="Italy tools" className="max-w-7xl mx-auto px-4 sm:px-6 py-4 text-sm">
-          <Link to="/italy-financial-documents" className="underline text-primary font-semibold">Prepare your Italy financial documents (free, no sign-up)</Link>
+          <Link to="/financial-documents?country=it" className="underline text-primary font-semibold">Prepare your Italy financial documents (free, no sign-up)</Link>
         </nav>
       )}
       {country.slug === "india" && (

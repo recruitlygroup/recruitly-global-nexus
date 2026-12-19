@@ -82,7 +82,7 @@ const NewZealandPage        = lazy(() => import("./pages/newzealand/NewZealandPa
 const NewZealandHub         = lazy(() => import("./pages/newzealand/NewZealandHub"));
 const MarketGetStarted      = lazy(() => import("./pages/markets/MarketGetStarted"));
 const CollegePage           = lazy(() => import("./pages/CollegePage"));
-const ItalyFinancialPrep    = lazy(() => import("./pages/ItalyFinancialPrep"));
+const FinancialDocuments     = lazy(() => import("./pages/FinancialDocuments"));
 
 const PageLoader = () => (
   <div className="min-h-screen flex items-center justify-center bg-[#0a192f]">
@@ -316,8 +316,10 @@ const App = () => (
             </Route>
 
             <Route path="/blog/login/admin" element={<BlogAdminLogin />} />
-            <Route path="/italy-financial-documents" element={<ItalyFinancialPrep />} />
-            <Route path="/dashboard/italy-financial" element={<Navigate to="/italy-financial-documents" replace />} />
+            <Route path="/financial-documents" element={<FinancialDocuments />} />
+            <Route path="/austria-financial-documents" element={<FinancialDocuments country="AT" />} />
+            <Route path="/italy-financial-documents" element={<Navigate to="/financial-documents?country=it" replace />} />
+            <Route path="/dashboard/italy-financial" element={<Navigate to="/financial-documents?country=it" replace />} />
 
             {/* ── AUTH — no Layout (full-screen centered form) ── */}
             <Route path="/auth" element={<Auth />} />

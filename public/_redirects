@@ -12,7 +12,8 @@
 /employers/industry-sectors         /industries                          301
 /australia/skilled-trades           /specializations/skilled-trades-australia   301
 /new-zealand/skilled-trades         /specializations/skilled-trades-new-zealand 301
-/dashboard/italy-financial          /italy-financial-documents           301
+/dashboard/italy-financial          /financial-documents?country=it      301
+/italy-financial-documents          /financial-documents?country=it      301
 /universities/bismark-state-college                   /universities/bismarck-state-college                  301
 /universities/university-of-louisiana-at-lafeyette    /universities/university-of-louisiana-at-lafayette    301
 /universities/odz-university-of-technology            /universities/lodz-university-of-technology           301

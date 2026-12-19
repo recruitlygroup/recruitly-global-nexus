@@ -95,7 +95,7 @@ export const LEARN_PAGES: Record<string, PageSpec> = {
       { q: "Is there an online option?", a: "Planned. Select online on the form and we will contact you." },
     ] },
     related: { title: "Related", items: [
-      { label: "Study in Italy", to: "/study-abroad/italy" }, { label: "Italy financial documents", to: "/italy-financial-documents" },
+      { label: "Study in Italy", to: "/study-abroad/italy" }, { label: "Italy financial documents", to: "/financial-documents?country=it" },
       { label: "All Learn courses", to: "/learn" }, { label: "German classes", to: "/learn/german" },
     ] },
   },
