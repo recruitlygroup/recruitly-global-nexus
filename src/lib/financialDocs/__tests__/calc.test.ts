@@ -74,3 +74,11 @@ t("a country without verified amounts gives no figure", () => {
   const r = requiredFunds(IT, base); assert.equal(r.status, "not_configured"); assert.equal(r.total, undefined);
 });
 t("money formatting is locale independent", () => { assert.equal(money(1308.39), "1,308.39"); assert.equal(money(10979.88), "10,979.88"); assert.equal(money(0.1 + 0.2), "0.30"); });
+
+t("Lithuania: same amount at any age, 12 months = 6,918.00, 6-month permit = 3,459.00", () => {
+  const LT = getCountry("LT")!;
+  for (const birthDate of ["2010-01-01", "1990-01-01"]) { const r = requiredFunds(LT, { birthDate, intakeDate: "2026-10-01", today: "2026-06-01" }); assert.equal(r.total, 6918); assert.equal(r.monthlyTotal, 576.5); assert.equal(r.amountsYearMismatch, false); }
+  assert.equal(requiredFunds(LT, { birthDate: "2004-01-01", intakeDate: "2026-10-01", permitMonths: 6 }).total, 3459);
+  assert.equal(requiredFunds(LT, { birthDate: "2004-01-01", intakeDate: "2026-10-01", permitMonths: 24 }).total, 6918);
+  assert.equal(requiredFunds(LT, { birthDate: "2004-01-01", intakeDate: "2027-10-01" }).amountsYearMismatch, true);
+});

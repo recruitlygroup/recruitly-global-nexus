@@ -1,0 +1,360 @@
+{
+  "schemaVersion": 1,
+  "code": "LT",
+  "slug": "lithuania",
+  "name": {
+    "en": "Lithuania",
+    "ne": "लिथुआनिया"
+  },
+  "permit": {
+    "en": "Temporary residence permit for studies (student)",
+    "ne": "अध्ययनका लागि अस्थायी आवासीय अनुमति (विद्यार्थी)"
+  },
+  "verified": true,
+  "lastVerified": "2026-12-19",
+  "academicYear": "2026",
+  "unverifiedItems": [
+    {
+      "id": "ward_letters_accepted",
+      "text": {
+        "en": "Not verified: whether Nepal ward-office letters are accepted by the Lithuanian Migration Department.",
+        "ne": "प्रमाणित भएको छैन: नेपालको वडा कार्यालयका पत्रहरू लिथुआनियाको आप्रवासन विभागले स्वीकार गर्छ कि गर्दैन।"
+      }
+    },
+    {
+      "id": "ward_letters_legalisation",
+      "text": {
+        "en": "Not verified: whether foreign documents, including ward-office letters, need legalisation or translation into Lithuanian or English, and by whom.",
+        "ne": "प्रमाणित भएको छैन: वडा कार्यालयका पत्र लगायत विदेशी कागजातलाई वैधानिकीकरण वा लिथुआनियाली/अंग्रेजी अनुवाद चाहिन्छ कि चाहिँदैन, र को द्वारा।"
+      }
+    },
+    {
+      "id": "application_location",
+      "text": {
+        "en": "Not verified: where applicants in Nepal give fingerprints and submit documents. Applications start online in MIGRIS on migracija.lt.",
+        "ne": "प्रमाणित भएको छैन: नेपालका आवेदकले औँठाछाप र कागजात कहाँ बुझाउने। आवेदन migracija.lt को MIGRIS मा अनलाइन सुरु हुन्छ।"
+      }
+    },
+    {
+      "id": "return_travel_amount",
+      "text": {
+        "en": "Not verified: the amount for return travel. The Migration Department says the funds must cover studies and return travel, but the page does not give a figure. Several universities ask for one extra minimum monthly wage; confirm with your university. This tool does not add it to the total.",
+        "ne": "प्रमाणित भएको छैन: फिर्ती यात्राको रकम। आप्रवासन विभागले रकमले अध्ययन र फिर्ती यात्रा खर्च धान्नुपर्छ भन्छ, तर रकम दिएको छैन। केही विश्वविद्यालयले थप एक न्यूनतम मासिक ज्याला माग्छन्; आफ्नो विश्वविद्यालयसँग निश्चित गर्नुहोस्। यो टुलले जोडफलमा थप्दैन।"
+      }
+    },
+    {
+      "id": "months_interpretation",
+      "text": {
+        "en": "Not verified: how many months to prove when the permit is longer than one year. The official wording is the whole permit period or at least one year; this tool uses 12 months.",
+        "ne": "प्रमाणित भएको छैन: अनुमति एक वर्षभन्दा लामो भए कति महिनाको रकम देखाउने। आधिकारिक शब्दावली पूरै अवधि वा कम्तीमा एक वर्ष हो; यो टुलले १२ महिना प्रयोग गर्छ।"
+      }
+    },
+    {
+      "id": "health_insurance_amount",
+      "text": {
+        "en": "Not verified: the required health insurance coverage amount. Universities quote different amounts (for example EUR 10,000 and EUR 30,000). Ask your university.",
+        "ne": "प्रमाणित भएको छैन: स्वास्थ्य बीमाको न्यूनतम कभरेज रकम। विश्वविद्यालयहरूले फरक रकम (जस्तै EUR 10,000 र EUR 30,000) भन्छन्। आफ्नो विश्वविद्यालयलाई सोध्नुहोस्।"
+      }
+    },
+    {
+      "id": "bank_statement_period",
+      "text": {
+        "en": "Not verified: how many months of bank statements are required, and whether sponsor funds are accepted. University guidance varies; the Migration Department page asks for a document confirming sufficient funds.",
+        "ne": "प्रमाणित भएको छैन: बैंक स्टेटमेन्ट कति महिनाको चाहिने र प्रायोजकको रकम स्वीकार्य छ कि छैन। विश्वविद्यालयका निर्देशन फरक छन्; आप्रवासन विभागको पृष्ठले पर्याप्त रकम देखाउने कागजात माग्छ।"
+      }
+    },
+    {
+      "id": "fees",
+      "text": {
+        "en": "Not verified: the state fee for the permit. Check the Migration Department before you pay.",
+        "ne": "प्रमाणित भएको छैन: अनुमतिको सरकारी शुल्क। तिर्नुअघि आप्रवासन विभागमा जाँच गर्नुहोस्।"
+      }
+    },
+    {
+      "id": "mmw_2027",
+      "text": {
+        "en": "The government approved a 2027 minimum monthly wage of EUR 1,245 on 1 July 2026. If the Migration Department applies it, half of it is EUR 622.50 per month. Not confirmed: check before you apply for a 2027 intake.",
+        "ne": "सरकारले १ जुलाई २०२६ मा २०२७ का लागि न्यूनतम मासिक ज्याला EUR 1,245 स्वीकृत गरेको छ। आप्रवासन विभागले यो लागू गरेमा आधा EUR 622.50 प्रति महिना हुन्छ। पुष्टि भएको छैन: २०२७ को भर्नाका लागि आवेदन दिनुअघि जाँच गर्नुहोस्।"
+      }
+    }
+  ],
+  "applicationLocation": {
+    "value": null,
+    "verified": false,
+    "note": {
+      "en": "Applications start online in MIGRIS (migracija.lt). Confirm where applicants in Nepal give biometric data.",
+      "ne": "आवेदन MIGRIS (migracija.lt) मा अनलाइन सुरु हुन्छ। नेपालका आवेदकले बायोमेट्रिक कहाँ दिने निश्चित गर्नुहोस्।"
+    }
+  },
+  "monthlyAmountRules": {
+    "amountsYear": 2026,
+    "currency": "EUR",
+    "ageReference": "intake_start",
+    "ageReferenceVerified": true,
+    "bands": [
+      {
+        "id": "student",
+        "label": {
+          "en": "Student: half of the minimum monthly wage (EUR 1,153 in 2026)",
+          "ne": "विद्यार्थी: न्यूनतम मासिक ज्यालाको आधा (२०२६ मा EUR 1,153)"
+        },
+        "minAge": 0,
+        "monthlyAmount": 576.5
+      }
+    ],
+    "verified": true,
+    "source": "Migration Department of Lithuania (migracija.lt, 'I'm a student'); minimum monthly wage EUR 1,153 for 2026 (Government Resolution No 700 of 16 October 2025)"
+  },
+  "annualIncomeRule": {
+    "valueEUR": null,
+    "verified": false,
+    "note": {
+      "en": "Austria uses a monthly proof-of-funds amount, not an annual family-income minimum.",
+      "ne": "अस्ट्रियामा वार्षिक पारिवारिक आम्दानीको न्यूनतम होइन, मासिक रकम प्रमाणित गर्नुपर्छ।"
+    }
+  },
+  "monthsRequired": {
+    "default": 12,
+    "max": 12,
+    "basis": {
+      "en": "Funds must cover the whole permit period, or at least one year if the permit is longer than one year. This tool uses at most 12 months.",
+      "ne": "रकमले अनुमतिको पूरै अवधि धान्नुपर्छ, अनुमति एक वर्षभन्दा लामो भए कम्तीमा एक वर्ष। यो टुलले बढीमा १२ महिना प्रयोग गर्छ।"
+    }
+  },
+  "extraCosts": [],
+  "acceptedFundSources": [
+    {
+      "id": "own_account",
+      "label": {
+        "en": "Bank account statement in the applicant's name",
+        "ne": "आवेदकको नाममा रहेको बैंक खाताको स्टेटमेन्ट"
+      },
+      "attach": [
+        {
+          "en": "Bank statement showing the available balance (in Lithuanian or English)",
+          "ne": "उपलब्ध रकम देखिने बैंक स्टेटमेन्ट (लिथुआनियाली वा अंग्रेजीमा)"
+        },
+        {
+          "en": "Proof of where the money came from",
+          "ne": "रकम कहाँबाट आएको प्रमाण"
+        }
+      ]
+    },
+    {
+      "id": "parents_sponsor",
+      "label": {
+        "en": "Parents or another sponsor",
+        "ne": "आमाबुबा वा अर्को प्रायोजक"
+      },
+      "attach": [
+        {
+          "en": "Sponsor's bank statement",
+          "ne": "प्रायोजकको बैंक स्टेटमेन्ट"
+        },
+        {
+          "en": "Sponsor's written commitment to support you (university guidance: certified by a notary)",
+          "ne": "तपाईंलाई सहयोग गर्ने प्रायोजकको लिखित प्रतिबद्धता (विश्वविद्यालयको निर्देशन: नोटरीबाट प्रमाणित)"
+        },
+        {
+          "en": "Proof of the origin of the funds",
+          "ne": "रकमको स्रोतको प्रमाण"
+        }
+      ],
+      "note": {
+        "en": "Sponsor funds are accepted by several universities. This is not confirmed on the Migration Department page: ask your university.",
+        "ne": "धेरै विश्वविद्यालयले प्रायोजकको रकम स्वीकार गर्छन्। आप्रवासन विभागको पृष्ठमा यो पुष्टि भएको छैन: आफ्नो विश्वविद्यालयलाई सोध्नुहोस्।"
+      }
+    },
+    {
+      "id": "scholarship",
+      "label": {
+        "en": "Scholarship",
+        "ne": "छात्रवृत्ति"
+      },
+      "attach": [
+        {
+          "en": "Scholarship confirmation letter",
+          "ne": "छात्रवृत्ति स्वीकृति पत्र"
+        }
+      ]
+    }
+  ],
+  "mixedSourcesAllowed": null,
+  "bankStatementMonths": {
+    "months": null,
+    "allTransactions": false,
+    "originOfFundsRequired": false
+  },
+  "extraDocuments": [
+    {
+      "id": "mediation_letter",
+      "label": {
+        "en": "Mediation letter number from the university (the university registers you in the system)",
+        "ne": "विश्वविद्यालयबाट मध्यस्थता पत्र (mediation letter) नम्बर"
+      },
+      "note": {
+        "en": "The university submits it electronically after you accept the offer and pay the tuition fee, per university guidance.",
+        "ne": "विश्वविद्यालयको निर्देशनअनुसार प्रस्ताव स्वीकार गरी ट्युसन शुल्क तिरेपछि विश्वविद्यालयले इलेक्ट्रोनिक रूपमा पेश गर्छ।"
+      }
+    },
+    {
+      "id": "health_insurance_policy",
+      "label": {
+        "en": "Health insurance valid for the whole permit period, or at least one year",
+        "ne": "अनुमतिको पूरै अवधि वा कम्तीमा एक वर्षका लागि मान्य स्वास्थ्य बीमा"
+      },
+      "note": {
+        "en": "Coverage amount not verified: ask your university.",
+        "ne": "कभरेज रकम प्रमाणित छैन: विश्वविद्यालयलाई सोध्नुहोस्।"
+      }
+    },
+    {
+      "id": "accommodation",
+      "label": {
+        "en": "Document confirming the accommodation where you will declare your residence",
+        "ne": "बस्ने ठाउँ घोषणा गर्ने आवासको पुष्टि गर्ने कागजात"
+      }
+    },
+    {
+      "id": "police_clearance",
+      "label": {
+        "en": "Certificate of absence of a criminal record (university guidance: first application only)",
+        "ne": "अपराधको अभिलेख नभएको प्रमाणपत्र (विश्वविद्यालयको निर्देशन: पहिलो आवेदनमा मात्र)"
+      },
+      "note": {
+        "en": "Not on the Migration Department page that was checked; confirm with your university.",
+        "ne": "जाँच गरिएको आप्रवासन विभागको पृष्ठमा छैन; विश्वविद्यालयसँग निश्चित गर्नुहोस्।"
+      }
+    },
+    {
+      "id": "admission_letter",
+      "label": {
+        "en": "Admission / enrolment confirmation from the university",
+        "ne": "विश्वविद्यालयको भर्ना / इनरोलमेन्ट पुष्टि पत्र"
+      }
+    }
+  ],
+  "fees": [],
+  "applyTiming": {
+    "minMonthsBefore": null,
+    "recommendedMonthsBefore": null,
+    "note": {
+      "en": "Timing not verified. Start with your university's mediation letter; apply early.",
+      "ne": "समय प्रमाणित छैन। विश्वविद्यालयको mediation letter बाट सुरु गर्नुहोस्; चाँडो आवेदन दिनुहोस्।"
+    }
+  },
+  "legalisationNotes": [
+    {
+      "en": "Not verified: legalisation and translation rules for Nepali documents. Ask your university and the Migration Department before you spend money on attestation.",
+      "ne": "प्रमाणित भएको छैन: नेपाली कागजातको वैधानिकीकरण र अनुवाद नियम। प्रमाणीकरणमा खर्च गर्नुअघि विश्वविद्यालय र आप्रवासन विभागलाई सोध्नुहोस्।"
+    }
+  ],
+  "officialSources": [
+    {
+      "title": "Migration Department of Lithuania: I'm a student (temporary residence permit)",
+      "url": "https://www.migracija.lt/en/esu-studentas1"
+    },
+    {
+      "title": "Migration Department of Lithuania: FAQ on subsistence amounts",
+      "url": "https://migracija.lt/en/faq"
+    },
+    {
+      "title": "EU Immigration Portal: Student in Lithuania",
+      "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-lithuania_en"
+    },
+    {
+      "title": "Government Resolution No 700: 2026 minimum monthly wage (EUR 1,153)",
+      "url": "https://lrv.lt/media/viesa/saugykla/2025/10/EKYvBrfYSz0.pdf"
+    },
+    {
+      "title": "Ministry of Social Security and Labour: minimum monthly wage in 2027",
+      "url": "https://socmin.lrv.lt/en/news/minimum-monthly-wage-to-increase-in-2027-a3P"
+    }
+  ],
+  "addressee": {
+    "en": "The Migration Department of the Republic of Lithuania",
+    "ne": "लिथुआनिया गणतन्त्रको आप्रवासन विभाग (Migration Department)"
+  },
+  "wardDocuments": [
+    {
+      "template": "relationship",
+      "audience": "student"
+    },
+    {
+      "template": "income-source",
+      "audience": "each_sponsor"
+    },
+    {
+      "template": "sponsor-declaration",
+      "audience": "each_sponsor",
+      "optional": true
+    },
+    {
+      "template": "free-disposal",
+      "audience": "each_sponsor",
+      "optional": true
+    }
+  ],
+  "wordTemplateSet": null,
+  "sponsorRelationships": {
+    "father": {
+      "status": "eligible",
+      "verification": "provisional",
+      "note": "Parents are the usual sponsors. Confirm any other relative with your university and the Migration Department."
+    },
+    "mother": {
+      "status": "eligible",
+      "verification": "provisional",
+      "note": "Parents are the usual sponsors. Confirm any other relative with your university and the Migration Department."
+    },
+    "legal_guardian": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "brother": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "sister": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "grandfather": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "grandmother": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "uncle": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "aunt": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "self": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "other": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    }
+  },
+  "scoringWeights": {
+    "incomeSufficiency": 35,
+    "sponsorEligibility": 20,
+    "documentCompleteness": 25,
+    "consistency": 20
+  },
+  "changeLog": [
+    {
+      "date": "2026-12-19",
+      "by": "Recruitly Group",
+      "change": "Created Lithuania rules from migracija.lt, the EU Immigration Portal and Government Resolution No 700 (2026 minimum wage)."
+    }
+  ]
+}
