@@ -3,10 +3,11 @@ import at from "./at.json";
 import it from "./it.json";
 import lt from "./lt.json";
 import sk from "./sk.json";
+import si from "./si.json";
 import shared from "./shared.json";
 import type { CountryConfig, SharedConfig } from "../types";
 
-export const COUNTRIES: CountryConfig[] = [it, at, lt, sk] as unknown as CountryConfig[];
+export const COUNTRIES: CountryConfig[] = [it, at, lt, sk, si] as unknown as CountryConfig[];
 export const SHARED = shared as unknown as SharedConfig;
 export const DEFAULT_COUNTRY = "IT";
 
