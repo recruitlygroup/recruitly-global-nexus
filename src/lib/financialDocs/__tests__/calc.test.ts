@@ -82,3 +82,9 @@ t("Lithuania: same amount at any age, 12 months = 6,918.00, 6-month permit = 3,4
   assert.equal(requiredFunds(LT, { birthDate: "2004-01-01", intakeDate: "2026-10-01", permitMonths: 24 }).total, 6918);
   assert.equal(requiredFunds(LT, { birthDate: "2004-01-01", intakeDate: "2027-10-01" }).amountsYearMismatch, true);
 });
+
+t("Slovakia: 12 x 295.22 = 3,542.64; 6 months = 1,771.32; same at any age", () => {
+  const SK = getCountry("SK")!;
+  for (const birthDate of ["2008-01-01", "1990-01-01"]) { const r = requiredFunds(SK, { birthDate, intakeDate: "2026-10-01", today: "2026-06-01" }); assert.equal(r.total, 3542.64); assert.equal(r.monthlyTotal, 295.22); }
+  assert.equal(requiredFunds(SK, { birthDate: "2004-01-01", intakeDate: "2026-10-01", permitMonths: 6 }).total, 1771.32);
+});
