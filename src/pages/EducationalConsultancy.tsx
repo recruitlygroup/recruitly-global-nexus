@@ -9,7 +9,7 @@ import RecruitlyAIChatWidget from "@/components/RecruitlyAIChatWidget";
 import { useSEO } from "@/hooks/useSEO";
 import { useGeolocation } from "@/hooks/useGeolocation";
 import { useHashnodeBlog } from "@/hooks/useHashnodeBlog";
-import { STUDY_COUNTRIES, filterPostsByCountry } from "@/data/studyCountries";
+import { FINANCIAL_DOCS_PATH, STUDY_COUNTRIES, filterPostsByCountry } from "@/data/studyCountries";
 import {
   Accordion,
   AccordionContent,
@@ -143,14 +143,18 @@ const EducationalConsultancy = () => {
       </PageHero>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-16">
-        {/* Free tool — Italy financial documents (no sign-up) */}
-        <section aria-labelledby="italy-tool-heading" className="bg-white border border-accent/40 rounded-md p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        {/* Free tool — financial documents for each destination (no sign-up) */}
+        <section aria-labelledby="fin-tool-heading" className="bg-white border border-accent/40 rounded-md p-6 md:p-8 space-y-4">
           <div>
             <span className="inline-block bg-accent text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-sm mb-3">Free · No sign-up</span>
-            <h2 id="italy-tool-heading" className="text-xl md:text-2xl font-extrabold text-primary mb-1">Italy student visa: prepare your family financial documents</h2>
-            <p className="text-slate-600 max-w-2xl">Enter your family income and get ward letter drafts, a proof-of-funds checklist and a readiness score in minutes.</p>
+            <h2 id="fin-tool-heading" className="text-xl md:text-2xl font-extrabold text-primary mb-1">Student visa financial documents: Italy, Austria, Lithuania, Slovakia and Slovenia</h2>
+            <p className="text-slate-600 max-w-2xl">Pick your destination, enter your details and get the amount you need to show, ward office letters in Nepali and English, and a proof-of-funds checklist. Everything runs in your browser. Each country page also links to the tool in its step-by-step roadmap.</p>
           </div>
-          <Link to="/financial-documents?country=it" className="shrink-0 inline-flex items-center gap-2 bg-primary text-white font-bold px-6 py-3 rounded-md">Start now <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
+          <ul className="flex flex-wrap gap-3">
+            {Object.entries(FINANCIAL_DOCS_PATH).map(([slug, path]) => (
+              <li key={slug}><Link to={path} className="inline-flex items-center gap-2 bg-primary text-white font-bold px-5 py-2.5 rounded-md capitalize">{slug} <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link></li>
+            ))}
+          </ul>
         </section>
 
         <section aria-labelledby="guide-heading" className="bg-white border border-accent/40 rounded-md p-6 md:p-8 flex flex-col md:flex-row md:items-center justify-between gap-4">

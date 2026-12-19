@@ -9,7 +9,7 @@ import { useHashnodeBlog } from "@/hooks/useHashnodeBlog";
 import { SITE } from "@/config/site";
 import { INTEL_COUNTRIES, STUDY_COUNTRY_NAV } from "@/config/nav";
 import { COUNTRY_INTEL } from "@/data/countryIntel";
-import { STUDY_COUNTRIES, filterPostsByCountry, getStudyCountry } from "@/data/studyCountries";
+import { FINANCIAL_DOCS_PATH, STUDY_COUNTRIES, filterPostsByCountry, getStudyCountry } from "@/data/studyCountries";
 import NotFound from "./NotFound";
 
 const CountryStudyHub = ({ slug }: { slug: string }) => {
@@ -28,6 +28,7 @@ const CountryStudyHub = ({ slug }: { slug: string }) => {
   const intel = COUNTRY_INTEL[slug];
   const tools = [
     ...(INTEL_COUNTRIES.includes(slug) ? [{ to: `/study-in-${slug}/deadlines`, t: "Deadlines and intakes", b: "Intake windows and fees, checked against official university pages." }] : []),
+    ...(FINANCIAL_DOCS_PATH[slug] ? [{ to: FINANCIAL_DOCS_PATH[slug], t: `${country.name} financial documents`, b: "Required amount, ward office letters in Nepali and English, and a proof-of-funds checklist. Free." }] : []),
     { to: `/student-recruitment/${slug}`, t: "Step-by-step roadmap", b: `${country.steps.length} steps from your first WiseScore to the ${country.name} visa.` },
     { to: INTEL_COUNTRIES.includes(slug) ? `/study-in-${slug}/universities` : `/universities?country=${q}`, t: `Universities in ${country.name}`, b: "Official websites, admission requirements and programs." },
     { to: `/programs?country=${q}`, t: `Programs in ${country.name}`, b: "Bachelor's and master's programs with tuition where available." },

@@ -10,7 +10,7 @@ import CeePredictor from "@/components/student/cee/CeePredictor";
 import CeeGuidesStrip from "@/components/student/CeeGuidesStrip";
 import { useSEO } from "@/hooks/useSEO";
 import { useHashnodeBlog } from "@/hooks/useHashnodeBlog";
-import { STUDY_COUNTRIES, filterPostsByCountry, getStudyCountry } from "@/data/studyCountries";
+import { FINANCIAL_DOCS_PATH, STUDY_COUNTRIES, filterPostsByCountry, getStudyCountry } from "@/data/studyCountries";
 import NotFound from "./NotFound";
 
 const HUB_POST_LIMIT = 6;
@@ -67,9 +67,9 @@ const StudentCountryHub = () => {
       )}
       {country.slug === "india" && <CeeGuidesStrip />}
       {country.slug === "india" && <CeePredictor />}
-      {country.slug === "italy" && (
-        <nav aria-label="Italy tools" className="max-w-7xl mx-auto px-4 sm:px-6 py-4 text-sm">
-          <Link to="/financial-documents?country=it" className="underline text-primary font-semibold">Prepare your Italy financial documents (free, no sign-up)</Link>
+      {FINANCIAL_DOCS_PATH[country.slug] && (
+        <nav aria-label={`${country.name} financial documents`} className="max-w-7xl mx-auto px-4 sm:px-6 py-4 text-sm">
+          <Link to={FINANCIAL_DOCS_PATH[country.slug]} className="underline text-primary font-semibold">Prepare your {country.name} financial documents (free, no sign-up)</Link>
         </nav>
       )}
       {country.slug === "india" && (
