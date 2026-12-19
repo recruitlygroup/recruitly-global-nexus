@@ -27,6 +27,13 @@ export interface StudentInfo {
   province: string;
   wardChairperson: string; // may be left empty; ward fills in
   citizenshipNo?: string;
+  // Added for the multi-country tool (all optional so saved Italy backups still load).
+  gender?: "male" | "female";
+  birthDate?: string;       // ISO YYYY-MM-DD
+  intakeDate?: string;      // ISO YYYY-MM-DD, first day of the intake
+  monthlyRentEUR?: number;  // monthly rent at the destination, EUR
+  permitMonths?: number;    // months the first permit will run
+  insuranceMonthlyEUR?: number; // own health-insurance cost if different from the default
 }
 
 export interface FamilyMember {
@@ -68,6 +75,10 @@ export interface FinancialApplication {
   family: FamilyMember[];
   income: IncomeSource[];
   fx: FxInfo;
+  /** Destination country code, e.g. "AT". */
+  destination?: string;
+  /** Ids of the fund sources the student plans to use (from the country JSON). */
+  fundSources?: string[];
 }
 
 // ── Rules ────────────────────────────────────────────────────────────────────
@@ -79,8 +90,8 @@ export interface RuleSource { label: string; url?: string; verifiedOn?: string; 
 export interface RuleSet {
   id: string;
   version: string;
-  country: "Italy";
-  applicantNationality: "Nepal";
+  country: string;
+  applicantNationality: string;
   jurisdiction: string;
   academicYear: string;
   effectiveFrom: string | null;

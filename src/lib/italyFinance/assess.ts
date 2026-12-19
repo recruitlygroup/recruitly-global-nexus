@@ -1,8 +1,8 @@
 import type { Assessment, Finding, FinancialApplication, FinancialCalculation, RuleSet } from "./types";
 import { fmt } from "./money";
 
-export const DISCLAIMER =
-  "This is a financial document readiness check, not a visa prediction. The visa decision is made by the Italian authorities and depends on many things outside this tool. Rules shown here may change; always confirm with the official source.";
+export const disclaimerFor = (country: string) =>
+  `This is a financial document readiness check, not a visa prediction. The visa decision is made by the ${country} authorities and depends on many things outside this tool. Rules shown here may change; always confirm with the official source.`;
 
 export function assess(app: FinancialApplication, calc: FinancialCalculation, rules: RuleSet, now = new Date()): Assessment {
   const findings: Finding[] = [];
@@ -99,6 +99,6 @@ export function assess(app: FinancialApplication, calc: FinancialCalculation, ru
     factors: factors.map((f) => ({ key: f.key, label: f.label, weight: f.weight, points: Math.round(f.pts * f.weight * 10) / 10, outOf: f.weight, detail: f.detail, scored: f.scored })),
     incomeSufficiency: incomeDetail, sponsorEligibility: sponsorDetail, documentCompleteness: docDetail,
     missingDocuments: missing, findings, recommendations,
-    ruleVersion: rules.version, ruleVerification: rules.verification, generatedAt: now.toISOString(), disclaimer: DISCLAIMER,
+    ruleVersion: rules.version, ruleVerification: rules.verification, generatedAt: now.toISOString(), disclaimer: disclaimerFor(rules.country),
   };
 }

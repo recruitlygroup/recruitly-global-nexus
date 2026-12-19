@@ -1,0 +1,167 @@
+{
+  "incomeCategories": {
+    "government_job": {
+      "label": "Government job",
+      "countsTowardsAssessment": true
+    },
+    "private_job": {
+      "label": "Private job",
+      "countsTowardsAssessment": true
+    },
+    "business": {
+      "label": "Business",
+      "countsTowardsAssessment": true
+    },
+    "agriculture": {
+      "label": "Farming (crops)",
+      "countsTowardsAssessment": true
+    },
+    "dairy_livestock": {
+      "label": "Dairy / livestock",
+      "countsTowardsAssessment": true
+    },
+    "rental": {
+      "label": "Rental income",
+      "countsTowardsAssessment": true
+    },
+    "foreign_employment": {
+      "label": "Job abroad",
+      "countsTowardsAssessment": true,
+      "foreignEvidenceNeeded": true,
+      "note": "A Nepal ward office cannot verify foreign tax returns. Foreign evidence must come from the employer, tax office or bank."
+    },
+    "pension": {
+      "label": "Pension",
+      "countsTowardsAssessment": true
+    },
+    "other": {
+      "label": "Other income",
+      "countsTowardsAssessment": true
+    }
+  },
+  "evidenceByType": {
+    "government_job": [
+      {
+        "key": "salary_cert",
+        "label": "Salary certificate from employer",
+        "required": true
+      },
+      {
+        "key": "bank_stmt",
+        "label": "Bank statement (salary account)",
+        "required": true
+      }
+    ],
+    "private_job": [
+      {
+        "key": "salary_cert",
+        "label": "Salary certificate from employer",
+        "required": true
+      },
+      {
+        "key": "bank_stmt",
+        "label": "Bank statement (salary account)",
+        "required": true
+      },
+      {
+        "key": "tax_doc",
+        "label": "Tax payment proof",
+        "required": false
+      }
+    ],
+    "business": [
+      {
+        "key": "reg_cert",
+        "label": "Business registration certificate",
+        "required": true
+      },
+      {
+        "key": "tax_doc",
+        "label": "Tax clearance / tax return",
+        "required": true
+      },
+      {
+        "key": "bank_stmt",
+        "label": "Business bank statement",
+        "required": false
+      }
+    ],
+    "agriculture": [
+      {
+        "key": "land_record",
+        "label": "Land ownership record (Lalpurja)",
+        "required": true
+      },
+      {
+        "key": "ward_letter",
+        "label": "Ward letter on farm income",
+        "required": true
+      }
+    ],
+    "dairy_livestock": [
+      {
+        "key": "coop_record",
+        "label": "Dairy cooperative / buyer record",
+        "required": true
+      },
+      {
+        "key": "ward_letter",
+        "label": "Ward letter on income",
+        "required": true
+      }
+    ],
+    "rental": [
+      {
+        "key": "rent_agreement",
+        "label": "Rental agreement",
+        "required": true
+      },
+      {
+        "key": "tax_doc",
+        "label": "Rental tax payment proof",
+        "required": true
+      },
+      {
+        "key": "land_record",
+        "label": "Property ownership record",
+        "required": true
+      }
+    ],
+    "foreign_employment": [
+      {
+        "key": "foreign_tax",
+        "label": "Foreign tax return / tax statement",
+        "required": true
+      },
+      {
+        "key": "employer_letter",
+        "label": "Employer letter or pay slips",
+        "required": true
+      },
+      {
+        "key": "bank_stmt",
+        "label": "Bank statements",
+        "required": true
+      }
+    ],
+    "pension": [
+      {
+        "key": "pension_cert",
+        "label": "Pension certificate",
+        "required": true
+      },
+      {
+        "key": "bank_stmt",
+        "label": "Bank statement (pension account)",
+        "required": false
+      }
+    ],
+    "other": [
+      {
+        "key": "any_proof",
+        "label": "Any written proof of the income",
+        "required": true
+      }
+    ]
+  }
+}
