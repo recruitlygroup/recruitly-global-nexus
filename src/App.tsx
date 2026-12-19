@@ -320,6 +320,7 @@ const App = () => (
             <Route path="/austria-financial-documents" element={<FinancialDocuments country="AT" />} />
             <Route path="/lithuania-financial-documents" element={<FinancialDocuments country="LT" />} />
             <Route path="/slovakia-financial-documents" element={<FinancialDocuments country="SK" />} />
+            <Route path="/slovenia-financial-documents" element={<FinancialDocuments country="SI" />} />
             <Route path="/italy-financial-documents" element={<Navigate to="/financial-documents?country=it" replace />} />
             <Route path="/dashboard/italy-financial" element={<Navigate to="/financial-documents?country=it" replace />} />
 

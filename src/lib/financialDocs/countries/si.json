@@ -1,0 +1,345 @@
+{
+  "schemaVersion": 1,
+  "code": "SI",
+  "slug": "slovenia",
+  "name": {
+    "en": "Slovenia",
+    "ne": "स्लोभेनिया"
+  },
+  "permit": {
+    "en": "Temporary residence permit for study (dovoljenje za začasno prebivanje zaradi študija)",
+    "ne": "अध्ययनका लागि अस्थायी बसोबास अनुमति (dovoljenje za začasno prebivanje zaradi študija)"
+  },
+  "verified": true,
+  "lastVerified": "2026-12-19",
+  "academicYear": "2026/27",
+  "unverifiedItems": [
+    {
+      "id": "ward_letters_accepted",
+      "text": {
+        "en": "Not verified: whether Nepal ward-office letters are accepted by the Slovenian authorities.",
+        "ne": "प्रमाणित भएको छैन: नेपालको वडा कार्यालयका पत्रहरू स्लोभेनियाली निकायले स्वीकार गर्छ कि गर्दैन।"
+      }
+    },
+    {
+      "id": "ward_letters_legalisation",
+      "text": {
+        "en": "Not verified: whether Nepali documents need legalisation, and how a parent's statement is certified and translated into Slovene. Slovenia asks for a certified and translated parent statement; the exact certification route from Nepal is not confirmed.",
+        "ne": "प्रमाणित भएको छैन: नेपाली कागजातलाई वैधानिकीकरण चाहिन्छ कि चाहिँदैन, र अभिभावकको कथन स्लोभेनियाली भाषामा कसरी प्रमाणित र अनुवाद गर्ने। स्लोभेनियाले प्रमाणित र अनुवादित अभिभावक कथन माग्छ; नेपालबाट प्रमाणीकरणको सही बाटो पुष्टि भएको छैन।"
+      }
+    },
+    {
+      "id": "application_location",
+      "text": {
+        "en": "Not verified: which Slovenian embassy accepts study permit applications from Nepal. A first permit is applied for at a Slovenian embassy or consulate abroad.",
+        "ne": "प्रमाणित भएको छैन: नेपालबाट अध्ययन अनुमतिको आवेदन कुन स्लोभेनियाली दूतावासले स्वीकार गर्छ। पहिलो अनुमतिका लागि विदेशस्थित स्लोभेनियाली दूतावास वा कन्सुलेटमा आवेदन दिइन्छ।"
+      }
+    },
+    {
+      "id": "amount_changes_each_march",
+      "text": {
+        "en": "The basic minimum income is adjusted each year (EUR 507.43 from 1 March 2026). For later dates the amount is not known: check the new figure.",
+        "ne": "आधारभूत न्यूनतम आय हरेक वर्ष समायोजन हुन्छ (१ मार्च २०२६ देखि EUR 507.43)। त्यसपछिको रकम थाहा छैन: नयाँ रकम जाँच गर्नुहोस्।"
+      }
+    },
+    {
+      "id": "months_in_advance",
+      "text": {
+        "en": "Not verified: how many months of funds you must show in advance. The permit is valid for the study programme, at most one year. This tool uses 12 months. Some universities describe a one-year total.",
+        "ne": "प्रमाणित भएको छैन: अग्रिम रूपमा कति महिनाको रकम देखाउनुपर्छ। अनुमति अध्ययन कार्यक्रमको अवधि, बढीमा एक वर्षका लागि मान्य हुन्छ। यो टुलले १२ महिना प्रयोग गर्छ। केही विश्वविद्यालयले एक वर्षको जम्मा रकम भन्छन्।"
+      }
+    },
+    {
+      "id": "health_insurance_amount",
+      "text": {
+        "en": "Not verified: the required coverage amount for health insurance. The official pages ask for cover of at least emergency healthcare in Slovenia; one university quotes EUR 30,000 for the visa.",
+        "ne": "प्रमाणित भएको छैन: स्वास्थ्य बीमाको आवश्यक कभरेज रकम। आधिकारिक पृष्ठले स्लोभेनियामा कम्तीमा आपतकालीन स्वास्थ्य सेवा माग्छ; एउटा विश्वविद्यालयले भिसाका लागि EUR 30,000 उल्लेख गर्छ।"
+      }
+    },
+    {
+      "id": "police_certificate_rules",
+      "text": {
+        "en": "Not verified on the official page: the age limit, legalisation and Slovene translation of the criminal record certificate. University guidance says not older than three months, legalised and translated.",
+        "ne": "आधिकारिक पृष्ठमा प्रमाणित छैन: अपराध अभिलेख प्रमाणपत्रको मान्य अवधि, वैधानिकीकरण र स्लोभेनियाली अनुवाद। विश्वविद्यालयको निर्देशन: तीन महिनाभन्दा पुरानो नहुने, वैधानिकीकरण र अनुवाद गरिएको।"
+      }
+    },
+    {
+      "id": "fees",
+      "text": {
+        "en": "Not verified: the fee for applying at an embassy. A fee applies, but the official page gives no amount.",
+        "ne": "प्रमाणित भएको छैन: दूतावासमा आवेदन दिँदा लाग्ने शुल्क। शुल्क लाग्छ, तर आधिकारिक पृष्ठले रकम दिएको छैन।"
+      }
+    }
+  ],
+  "applicationLocation": {
+    "value": null,
+    "verified": false,
+    "note": {
+      "en": "A first permit is applied for at a Slovenian embassy or consulate abroad. Confirm which one serves applicants in Nepal.",
+      "ne": "पहिलो अनुमतिका लागि विदेशस्थित स्लोभेनियाली दूतावास वा कन्सुलेटमा आवेदन दिइन्छ। नेपालका आवेदकलाई कुन ले सेवा दिन्छ निश्चित गर्नुहोस्।"
+    }
+  },
+  "monthlyAmountRules": {
+    "amountsYear": 2026,
+    "currency": "EUR",
+    "ageReference": "intake_start",
+    "ageReferenceVerified": true,
+    "bands": [
+      {
+        "id": "student",
+        "label": {
+          "en": "Basic minimum income (EUR 507.43 from 1 March 2026)",
+          "ne": "आधारभूत न्यूनतम आय (१ मार्च २०२६ देखि EUR 507.43)"
+        },
+        "minAge": 0,
+        "monthlyAmount": 507.43
+      }
+    ],
+    "verified": true,
+    "source": "Slovenian Official Gazette / gov.si (basic minimum income EUR 507.43 from 1 March 2026); EU Immigration Portal: means each month at least equal to the basic minimum income"
+  },
+  "annualIncomeRule": {
+    "valueEUR": null,
+    "verified": false,
+    "note": {
+      "en": "Austria uses a monthly proof-of-funds amount, not an annual family-income minimum.",
+      "ne": "अस्ट्रियामा वार्षिक पारिवारिक आम्दानीको न्यूनतम होइन, मासिक रकम प्रमाणित गर्नुपर्छ।"
+    }
+  },
+  "monthsRequired": {
+    "default": 12,
+    "max": 12,
+    "basis": {
+      "en": "Means of subsistence each month at least equal to the basic minimum income. The study permit is valid for the programme, at most one year. This tool uses at most 12 months.",
+      "ne": "प्रत्येक महिना कम्तीमा आधारभूत न्यूनतम आय बराबर जीवनयापन रकम। अध्ययन अनुमति कार्यक्रमको अवधि, बढीमा एक वर्षका लागि मान्य हुन्छ। यो टुलले बढीमा १२ महिना प्रयोग गर्छ।"
+    }
+  },
+  "extraCosts": [],
+  "acceptedFundSources": [
+    {
+      "id": "parents_sponsor",
+      "label": {
+        "en": "Parents or legal guardians who are legally obliged to support you",
+        "ne": "तपाईंलाई सहयोग गर्न कानूनी रूपमा बाध्य आमाबुबा वा कानूनी संरक्षक"
+      },
+      "attach": [
+        {
+          "en": "A certified and translated statement from a parent that they will support you during your studies",
+          "ne": "अध्ययनकालमा सहयोग गर्ने भनी अभिभावकको प्रमाणित र अनुवादित कथन"
+        },
+        {
+          "en": "Proof of the parent's income, if the authority asks (for example an employment contract or salary documents)",
+          "ne": "अधिकारीले माग्यो भने अभिभावकको आम्दानीको प्रमाण (जस्तै रोजगार सम्झौता वा तलब कागजात)"
+        }
+      ],
+      "note": {
+        "en": "The authority checks only that the parent can provide the minimum monthly amount for you, not for the whole family (university guidance).",
+        "ne": "अधिकारीले परिवारभरिको होइन, तपाईंका लागि मासिक न्यूनतम रकम अभिभावकले दिन सक्छन् कि सक्दैनन् भन्ने मात्र हेर्छ (विश्वविद्यालयको निर्देशन)।"
+      }
+    },
+    {
+      "id": "own_account",
+      "label": {
+        "en": "Your own funds (bank account in your name)",
+        "ne": "तपाईंको आफ्नै रकम (तपाईंको नाममा बैंक खाता)"
+      },
+      "attach": [
+        {
+          "en": "Bank statement showing enough available funds",
+          "ne": "पर्याप्त उपलब्ध रकम देखिने बैंक स्टेटमेन्ट"
+        },
+        {
+          "en": "Proof of where the money came from",
+          "ne": "रकम कहाँबाट आएको प्रमाण"
+        }
+      ]
+    },
+    {
+      "id": "scholarship",
+      "label": {
+        "en": "Scholarship or other guarantee that funds will be provided",
+        "ne": "छात्रवृत्ति वा रकम उपलब्ध हुने अन्य ग्यारेन्टी"
+      },
+      "attach": [
+        {
+          "en": "Scholarship letter or written guarantee",
+          "ne": "छात्रवृत्ति पत्र वा लिखित ग्यारेन्टी"
+        }
+      ]
+    }
+  ],
+  "mixedSourcesAllowed": null,
+  "bankStatementMonths": {
+    "months": null,
+    "allTransactions": false,
+    "originOfFundsRequired": false
+  },
+  "extraDocuments": [
+    {
+      "id": "application_form",
+      "label": {
+        "en": "Filled-in application form for a temporary residence permit for study",
+        "ne": "अध्ययनका लागि अस्थायी बसोबास अनुमतिको भरिएको आवेदन फारम"
+      }
+    },
+    {
+      "id": "photo",
+      "label": {
+        "en": "Biometric passport-style photograph and fingerprints (given at the embassy)",
+        "ne": "बायोमेट्रिक पासपोर्ट साइजको फोटो र औँठाछाप (दूतावासमा दिइन्छ)"
+      }
+    },
+    {
+      "id": "enrolment",
+      "label": {
+        "en": "Certificate of enrolment in a Slovenian study programme",
+        "ne": "स्लोभेनियाको अध्ययन कार्यक्रममा भर्नाको प्रमाणपत्र"
+      }
+    },
+    {
+      "id": "health_insurance",
+      "label": {
+        "en": "Health insurance covering at least emergency healthcare in Slovenia",
+        "ne": "कम्तीमा स्लोभेनियामा आपतकालीन स्वास्थ्य सेवा समेट्ने स्वास्थ्य बीमा"
+      },
+      "note": {
+        "en": "If the policy is not in English, an official Slovene translation may be needed.",
+        "ne": "बीमा अंग्रेजीमा छैन भने आधिकारिक स्लोभेनियाली अनुवाद चाहिन सक्छ।"
+      }
+    },
+    {
+      "id": "police_clearance",
+      "label": {
+        "en": "Criminal record certificate from your country of origin",
+        "ne": "तपाईंको मूल देशको अपराध अभिलेख प्रमाणपत्र"
+      },
+      "note": {
+        "en": "University guidance: not older than three months, legalised and translated. Not confirmed on the official page.",
+        "ne": "विश्वविद्यालयको निर्देशन: तीन महिनाभन्दा पुरानो नहुने, वैधानिकीकरण र अनुवाद गरिएको। आधिकारिक पृष्ठमा पुष्टि भएको छैन।"
+      }
+    }
+  ],
+  "fees": [],
+  "applyTiming": {
+    "minMonthsBefore": null,
+    "recommendedMonthsBefore": null,
+    "note": {
+      "en": "Apply as soon as you are enrolled. A university guide advises 3 to 6 months before entry if you need a visa. The authority treats study permits as a priority but gives no time limit.",
+      "ne": "भर्ना भएलगत्तै आवेदन दिनुहोस्। भिसा चाहिने भए प्रवेशभन्दा ३ देखि ६ महिना अगाडि भनी विश्वविद्यालयको मार्गदर्शन छ। अधिकारीले अध्ययन अनुमतिलाई प्राथमिकता दिन्छ तर समयसीमा दिँदैन।"
+    }
+  },
+  "legalisationNotes": [
+    {
+      "en": "A parent's statement must be certified and translated. The route for documents from Nepal is not verified: ask the embassy before you spend money on attestation.",
+      "ne": "अभिभावकको कथन प्रमाणित र अनुवाद गरिएको हुनुपर्छ। नेपालका कागजातको बाटो प्रमाणित छैन: प्रमाणीकरणमा खर्च गर्नुअघि दूतावासलाई सोध्नुहोस्।"
+    }
+  ],
+  "officialSources": [
+    {
+      "title": "infotujci.si (Slovenian government): temporary residence permit for study",
+      "url": "https://infotujci.si/en/vsebina/non-eu-citizens/temporary-residence-permit/based-on-studies/dovoljenje-za-zacasno-prebivanje-zaradi-studija/"
+    },
+    {
+      "title": "EU Immigration Portal: Student in Slovenia",
+      "url": "https://home-affairs.ec.europa.eu/policies/migration-and-asylum/eu-immigration-portal/student-slovenia_en"
+    },
+    {
+      "title": "gov.si: basic minimum income EUR 507.43 from 1 March 2026",
+      "url": "https://www.gov.si/novice/2026-02-24-s-1-marcem-se-bodo-transferji-posameznikom-in-gospodinjstvom-uskladili-z-inflacijo/"
+    },
+    {
+      "title": "Official Gazette: decision on adjusted transfers (basic minimum income)",
+      "url": "https://www.uradni-list.si/glasilo-uradni-list-rs/vsebina/2026-01-0568/sklep-o-usklajenih-visinah-transferjev-ki-so-doloceni-v-nominalnih-zneskih-ter-o-odstotku-uskladitve-drugih-transferjev-posameznikom-in-gospodinjstvom-v-republiki-sloveniji"
+    },
+    {
+      "title": "gov.si: entry and residence",
+      "url": "https://gov.si/en/topics/entry-and-residence/"
+    }
+  ],
+  "addressee": {
+    "en": "The Slovenian embassy / the competent administrative unit of the Republic of Slovenia",
+    "ne": "स्लोभेनियाली दूतावास / स्लोभेनिया गणतन्त्रको सम्बन्धित प्रशासनिक इकाइ"
+  },
+  "wardDocuments": [
+    {
+      "template": "relationship",
+      "audience": "student"
+    },
+    {
+      "template": "sponsor-declaration",
+      "audience": "each_sponsor"
+    },
+    {
+      "template": "income-source",
+      "audience": "each_sponsor",
+      "optional": true
+    },
+    {
+      "template": "free-disposal",
+      "audience": "each_sponsor",
+      "optional": true
+    }
+  ],
+  "wordTemplateSet": null,
+  "sponsorRelationships": {
+    "father": {
+      "status": "eligible",
+      "verification": "provisional",
+      "note": "Parents are the usual sponsors. Confirm any other relative with the embassy."
+    },
+    "mother": {
+      "status": "eligible",
+      "verification": "provisional",
+      "note": "Parents are the usual sponsors. Confirm any other relative with the embassy."
+    },
+    "legal_guardian": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "brother": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "sister": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "grandfather": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "grandmother": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "uncle": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "aunt": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "self": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    },
+    "other": {
+      "status": "unverified",
+      "verification": "pending_verification"
+    }
+  },
+  "scoringWeights": {
+    "incomeSufficiency": 35,
+    "sponsorEligibility": 20,
+    "documentCompleteness": 25,
+    "consistency": 20
+  },
+  "changeLog": [
+    {
+      "date": "2026-12-19",
+      "by": "Recruitly Group",
+      "change": "Created Slovenia rules from infotujci.si, the EU Immigration Portal and the Official Gazette / gov.si (basic minimum income EUR 507.43 from 1 March 2026)."
+    }
+  ]
+}

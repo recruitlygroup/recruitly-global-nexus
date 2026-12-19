@@ -78,3 +78,11 @@ t("Slovakia: subsistence minimum 295.22 (from 1 July 2026), 3-month statement, f
   for (const id of ["ward_letters_accepted", "ward_letters_legalisation", "application_location", "amount_changes_each_july"]) assert.ok(ids.includes(id), id);
   sk.unverifiedItems.forEach((u) => assert.ok(u.text.ne, u.id));
 });
+
+t("Slovenia: basic minimum income 507.43 from 1 March 2026, parent statement first, unverified flags", () => {
+  const si = getCountry("slovenia")!; assert.equal(si.verified, true);
+  assert.deepEqual(si.monthlyAmountRules.bands.map((b) => b.monthlyAmount), [507.43]); assert.equal(si.acceptedFundSources[0].id, "parents_sponsor");
+  const ids = si.unverifiedItems.map((u) => u.id);
+  for (const id of ["ward_letters_accepted", "ward_letters_legalisation", "application_location", "amount_changes_each_march"]) assert.ok(ids.includes(id), id);
+  si.unverifiedItems.forEach((u) => assert.ok(u.text.ne, u.id));
+});
