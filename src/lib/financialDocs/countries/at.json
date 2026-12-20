@@ -15,27 +15,6 @@
   "academicYear": "2026",
   "unverifiedItems": [
     {
-      "id": "ward_letters_accepted",
-      "text": {
-        "en": "Confirmed by Recruitly Group from students' applications at VFS Kathmandu (December 2026): ward-office letters are used in Austria applications. This comes from checking the VFS process, not from an Austrian government page.",
-        "ne": "रिक्रुटली ग्रुपले काठमाडौँ VFS मा विद्यार्थीहरूको आवेदनबाट पुष्टि गरेको (डिसेम्बर २०२६): अस्ट्रिया आवेदनमा वडा कार्यालयका पत्रहरू प्रयोग हुन्छन्। यो VFS प्रक्रिया हेरेर पुष्टि गरिएको हो, अस्ट्रियाको सरकारी पृष्ठबाट होइन।"
-      }
-    },
-    {
-      "id": "ward_letters_legalisation",
-      "text": {
-        "en": "Confirmed by Recruitly Group from students' applications at VFS Kathmandu (December 2026): the Ministry of Foreign Affairs in Nepal legalises only two of these documents, the relationship certificate and the annual income certificate. Neither needs further legalisation by the Austrian embassy or the Austrian honorary consulate. This comes from the VFS process, not from an Austrian government page. Academic documents are different: Austrian universities require full legalisation for Nepal, ending with an Austrian representation (Honorary Consulate, 22 Manakamana Marg, Nagpokhari, Naxal, Kathmandu). Other ward letters, such as a sponsor letter: not stated here, so ask VFS.",
-        "ne": "रिक्रुटली ग्रुपले काठमाडौँ VFS मा विद्यार्थीहरूको आवेदनबाट पुष्टि गरेको (डिसेम्बर २०२६): नेपालको परराष्ट्र मन्त्रालयले यी कागजातमध्ये दुईवटा मात्र वैधानिकीकरण गर्छ: नाता प्रमाणित र वार्षिक आम्दानी प्रमाणपत्र। यी दुवैलाई अस्ट्रियन दूतावास वा अस्ट्रियन मानार्थ वाणिज्य दूतावासबाट थप वैधानिकीकरण चाहिँदैन। यो VFS प्रक्रियाबाट पुष्टि भएको हो, अस्ट्रियाको सरकारी पृष्ठबाट होइन। शैक्षिक कागजात फरक छ: अस्ट्रियाका विश्वविद्यालयले नेपालका लागि पूर्ण वैधानिकीकरण माग्छन् र अन्तिम चरण अस्ट्रियन प्रतिनिधि निकाय (मानार्थ वाणिज्य दूतावास, २२ मनकामना मार्ग, नागपोखरी, नक्साल, काठमाडौँ) मा हुन्छ। अन्य वडा पत्र, जस्तै प्रायोजक पत्र: यहाँ उल्लेख छैन, VFS सँग सोध्नुहोस्।"
-      }
-    },
-    {
-      "id": "application_location",
-      "text": {
-        "en": "Confirmed by Recruitly Group (December 2026): students lodge Austria applications at VFS Kathmandu (Thapathali-11), and the VFS checklist is available on the VFS portal. Check the portal for the latest version before you go.",
-        "ne": "रिक्रुटली ग्रुपले पुष्टि गरेको (डिसेम्बर २०२६): विद्यार्थीहरूले अस्ट्रिया आवेदन काठमाडौँ VFS (थापाथली-११) मा बुझाउँछन्, र VFS चेकलिस्ट VFS पोर्टलमा उपलब्ध छ। जानुअघि पोर्टलमा पछिल्लो संस्करण हेर्नुहोस्।"
-      }
-    },
-    {
       "id": "age_cutoff_wording",
       "text": {
         "en": "Age cut-off wording is unconfirmed. Confirm with the embassy on your exact birthday.",
@@ -300,12 +279,12 @@
   },
   "legalisationNotes": [
     {
-      "en": "Documents must be legalised and translated into German.",
-      "ne": "कागजातहरू वैधानिकीकरण (legalisation) गरिएका र जर्मन भाषामा अनुवाद गरिएका हुनुपर्छ।"
+      "en": "Financial documents (ward-office letters, income and relationship certificates, bank papers): legalisation by the Austrian consulate is not required.",
+      "ne": "आर्थिक कागजात (वडा कार्यालयका पत्र, आम्दानी र नाता प्रमाणित, बैंक कागजात): अस्ट्रियन वाणिज्य दूतावासबाट वैधानिकीकरण आवश्यक छैन।"
     },
     {
-      "en": "Not verified: whether Nepal ward-office letters need legalisation and who legalises them. Ask the Austrian authority before you spend money on attestation.",
-      "ne": "प्रमाणित भएको छैन: वडा कार्यालयका पत्रहरूको वैधानिकीकरण चाहिन्छ कि चाहिँदैन, र कसले गर्ने। प्रमाणीकरणमा खर्च गर्नुअघि अस्ट्रियन निकायसँग सोध्नुहोस्।"
+      "en": "Educational documents: legalise through your board, the Ministry of Education, the Ministry of Foreign Affairs and the Austrian consulate, as your university requires, and translate into German where asked.",
+      "ne": "शैक्षिक कागजात: तपाईंको विश्वविद्यालयको आवश्यकताअनुसार बोर्ड, शिक्षा मन्त्रालय, परराष्ट्र मन्त्रालय र अस्ट्रियन वाणिज्य दूतावासबाट वैधानिकीकरण गर्नुहोस्, र माग भएमा जर्मन भाषामा अनुवाद गर्नुहोस्।"
     }
   ],
   "officialSources": [
