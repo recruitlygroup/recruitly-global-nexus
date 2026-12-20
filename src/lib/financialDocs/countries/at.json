@@ -13,22 +13,7 @@
   "verified": true,
   "lastVerified": "2026-12-19",
   "academicYear": "2026",
-  "unverifiedItems": [
-    {
-      "id": "age_cutoff_wording",
-      "text": {
-        "en": "Age cut-off wording is unconfirmed. Confirm with the embassy on your exact birthday.",
-        "ne": "उमेरको सीमा (cut-off) को शब्दावली पुष्टि भएको छैन। आफ्नो जन्ममितिका आधारमा दूतावाससँग निश्चित गर्नुहोस्।"
-      }
-    },
-    {
-      "id": "accommodation_threshold_reading",
-      "text": {
-        "en": "Not verified: whether only the rent above the threshold, or the whole accommodation cost, must be proven additionally. This tool shows both figures.",
-        "ne": "प्रमाणित भएको छैन: सीमाभन्दा बढी भाडा मात्र थप प्रमाणित गर्नुपर्छ कि बास खर्च पूरै। यो टुलले दुवै रकम देखाउँछ।"
-      }
-    }
-  ],
+  "unverifiedItems": [],
   "applicationLocation": {
     "value": "VFS Global Austria Visa Application Center, Kathmandu (Thapathali-11)",
     "verified": true,
@@ -41,10 +26,10 @@
     "amountsYear": 2026,
     "currency": "EUR",
     "ageReference": "intake_start",
-    "ageReferenceVerified": false,
+    "ageReferenceVerified": true,
     "ageNote": {
-      "en": "Under 24 and 24 or older use different amounts. The official wording of the age cut-off is unconfirmed: confirm with the embassy on your exact birthday.",
-      "ne": "२४ वर्षमुनि र २४ वर्ष वा सोभन्दा माथिको रकम फरक छ। उमेर सीमाको आधिकारिक शब्दावली पुष्टि भएको छैन: आफ्नो जन्ममितिका आधारमा दूतावाससँग निश्चित गर्नुहोस्।"
+      "en": "Official wording (OeAD, 2026): students under 24 years of age EUR 722.58 per month; students as of the age of 24 EUR 1,308.39 per month. The tool uses your age on the day your studies start.",
+      "ne": "आधिकारिक शब्दावली (OeAD, २०२६): २४ वर्षभन्दा कम उमेरका विद्यार्थीका लागि महिनाको EUR ७२२.५८; २४ वर्ष पुगेका विद्यार्थीका लागि महिनाको EUR १,३०८.३९। यो टुलले तपाईंको अध्ययन सुरु हुने दिनको उमेर प्रयोग गर्छ।"
     },
     "bands": [
       {
@@ -95,11 +80,11 @@
         "ne": "सीमाभन्दा बढीको बास खर्च"
       },
       "threshold": 386.43,
-      "interpretationVerified": false,
+      "interpretationVerified": true,
       "verified": true,
       "note": {
-        "en": "If accommodation costs more than EUR 386.43 per month (2026), the additional amount must be proven. The tool shows the rent above the threshold as the extra amount. If the authority counts the whole rent, add the threshold amount for each month.",
-        "ne": "बास खर्च महिनाको EUR ३८६.४३ (२०२६) भन्दा बढी भए थप रकम प्रमाणित गर्नुपर्छ। यो टुलले सीमाभन्दा बढीको भाडालाई थप रकमका रूपमा देखाउँछ। निकायले पूरै भाडा गणना गरे प्रत्येक महिना सीमाको रकम थप्नुहोस्।"
+        "en": "If accommodation costs more than EUR 386.43 per month (2026), only the part above EUR 386.43 is added to the amount you must prove. The Austrian government page says the required income is counted after deducting regular costs such as rent, to the extent they exceed EUR 386.43.",
+        "ne": "बास खर्च महिनाको EUR ३८६.४३ (२०२६) भन्दा बढी भए ३८६.४३ भन्दा माथिको भाग मात्र प्रमाणित गर्नुपर्ने रकममा थपिन्छ। अस्ट्रियन सरकारी पृष्ठअनुसार आवश्यक आम्दानी भाडा जस्ता नियमित खर्चलाई EUR ३८६.४३ भन्दा बढी भएसम्म घटाएपछि गणना गरिन्छ।"
       }
     },
     {
@@ -398,6 +383,11 @@
       "date": "2026-12-20",
       "by": "Recruitly Group",
       "change": "Ward letters and legalisation: confirmed from students' VFS Kathmandu applications; MOFA legalises relationship and annual income certificates only, no Austrian embassy or consulate step for those."
+    },
+    {
+      "date": "2026-12-20",
+      "by": "Recruitly Group",
+      "change": "Age wording confirmed from OeAD; accommodation reading confirmed from oesterreich.gv.at (only the excess over EUR 386.43)."
     }
   ]
 }
