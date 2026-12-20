@@ -87,6 +87,16 @@ const CFG: Cfg[] = [
       { label: "Cost of hiring in the Maldives", slug: "cost-of-hiring-nepali-workers-in-maldives", body: "What to budget for" },
       { label: "Documents checklist for the Maldives", slug: "documents-checklist-hiring-nepali-workers-maldives", body: "Employer edition" },
     ] },
+  { slug: "turkey", name: "Turkey (Türkiye)", intro: "Turkish employers hire foreign workers under a work permit system run by the Ministry of Labour. We source and screen workers in Nepal, prepare the documents and plan the route with you, including a first check of your company against the Ministry's employment and financial tests.",
+    roles: [
+      { icon: "factory", title: "Manufacturing", body: "Production and warehouse operators." },
+      { icon: "utensils", title: "Hospitality and tourism", body: "Kitchen, service and housekeeping staff." },
+    ],
+    guides: [
+      { label: "How to hire Nepali workers for Turkey", slug: "how-to-hire-nepali-workers-for-turkey", body: "The employer guide" },
+      { label: "Cost of hiring in Turkey", slug: "cost-of-hiring-nepali-workers-in-turkey", body: "What to budget for" },
+      { label: "Documents checklist for Turkey", slug: "documents-checklist-hiring-nepali-workers-turkey", body: "Employer edition" },
+    ] },
   { slug: "mauritius", name: "Mauritius", intro: "Employers in Mauritius recruit workers from Nepal. We source and screen the workers, prepare the documents and coordinate arrival.",
     guides: [
       { label: "How to hire Nepali workers for Mauritius", slug: "how-to-hire-nepali-workers-for-mauritius", body: "The employer guide" },
@@ -134,7 +144,7 @@ export const COUNTRY_HIRING_SLUGS = CFG.map((c) => ({ slug: c.slug, name: c.name
 export const COUNTRY_HIRING_PAGES: Record<string, PageSpec> = {
   ...Object.fromEntries(CFG.map((c) => [`hire-in-${c.slug}`, build(c)])),
   "hire-in": {
-    seo: { title: "Hire Workers by Country | Employer Hiring Pages | Recruitly Group", description: "Choose the country where you hire: Germany, Ireland, Bulgaria, Romania, Slovenia, Cyprus, the Maldives or Mauritius. Screened workers from Nepal and the EU, free for workers." },
+    seo: { title: "Hire Workers by Country | Employer Hiring Pages | Recruitly Group", description: "Choose the country where you hire: Germany, Ireland, Bulgaria, Romania, Slovenia, Cyprus, Turkey, the Maldives or Mauritius. Screened workers from Nepal and the EU, free for workers." },
     hero: { eyebrow: "For employers", title: "Hire workers by country", lead: "Pick the country where your workers will be employed to see the roles, the route and the guides for it, then send your brief.", primary: { label: "Send your brief", to: "/employers/request-talent" }, secondary: BOOK },
     features: { title: "Choose your country", cols: 4, items: CFG.map((c) => ({ icon: "globe" as IconName, title: c.name, body: `Hire workers for ${c.name}. Open the page to see the guides and send a brief.` })) },
     related: { title: "Open a country page", items: CFG.map((c) => ({ label: `Hire workers for ${c.name}`, to: `/employers/hire-in/${c.slug}` })) },

@@ -32,7 +32,7 @@ const EMPTY = { company: "", country: "Germany", sector: "", contact_name: "", c
 
 const slugOf = (c: string | null) => (c ?? "").toLowerCase();
 export const firstMessage = (p: Pick<P, "company" | "country" | "sector" | "contact_name">) => {
-  const slug = ["germany", "ireland", "bulgaria", "romania", "slovenia", "cyprus", "maldives", "mauritius"].includes(slugOf(p.country)) ? slugOf(p.country) : "";
+  const slug = ["germany", "ireland", "bulgaria", "romania", "slovenia", "cyprus", "turkey", "maldives", "mauritius"].includes(slugOf(p.country)) ? slugOf(p.country) : "";
   const link = `https://www.recruitlygroup.com/employers/${slug ? `hire-in/${slug}` : "hire-in"}`;
   const hi = p.contact_name ? `Dear ${p.contact_name.split(" ")[0]},` : "Dear hiring team,";
   const role = p.sector ? ` in ${p.sector}` : "";
