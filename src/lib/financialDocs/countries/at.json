@@ -24,8 +24,8 @@
     {
       "id": "ward_letters_legalisation",
       "text": {
-        "en": "Not verified: whether ward-office letters must be legalised, and by whom.",
-        "ne": "प्रमाणित भएको छैन: वडा कार्यालयका पत्रहरू वैधानिकीकरण (legalisation) गर्नुपर्छ कि पर्दैन, र कसले गर्ने।"
+        "en": "Not verified for ward-office letters. What is known (university pages, 2024 to 2026): Austrian universities list Nepal under full legalisation for educational documents, not a simple apostille, meaning Ministry of Foreign Affairs attestation in Nepal and then the Austrian embassy. No official page we found says the same for ward letters or financial documents. Ask the embassy or VFS before paying for legalisation.",
+        "ne": "वडा कार्यालयका पत्रहरूका लागि प्रमाणित भएको छैन। थाहा भएको कुरा (विश्वविद्यालयका पृष्ठ, २०२४ देखि २०२६): अस्ट्रियाका विश्वविद्यालयहरूले शैक्षिक कागजातका लागि नेपाललाई पूर्ण वैधानिकीकरण (full legalisation) मा राखेका छन्, साधारण apostille होइन; अर्थात् नेपालमा परराष्ट्र मन्त्रालयको प्रमाणीकरण र त्यसपछि अस्ट्रियन दूतावास। वडा पत्र वा आर्थिक कागजातका लागि यस्तै हो भनेर भन्ने कुनै आधिकारिक पृष्ठ हामीले भेटेनौँ। वैधानिकीकरणमा पैसा खर्च गर्नुअघि दूतावास वा VFS सँग सोध्नुहोस्।"
       }
     },
     {
@@ -409,6 +409,11 @@
       "date": "2026-12-20",
       "by": "Recruitly Group",
       "change": "Application location set to VFS Kathmandu (Thapathali-11) from a student's appointment confirmation; VFS service charge NPR 8,569 noted."
+    },
+    {
+      "date": "2026-12-20",
+      "by": "Recruitly Group",
+      "change": "Added dated university evidence on Nepal full legalisation (educational documents) to the legalisation note; ward letters still unverified."
     }
   ]
 }
