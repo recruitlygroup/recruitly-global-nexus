@@ -13,7 +13,8 @@ t("registry accepts a code or a slug, in any case", () => { assert.equal(getCoun
 t("Austria is verified on 2026-12-19 and carries the unverified flags", () => {
   const at = getCountry("AT")!; assert.equal(at.verified, true); assert.equal(at.lastVerified, "2026-12-19");
   const ids = at.unverifiedItems.map((u) => u.id);
-  for (const id of ["ward_letters_accepted", "ward_letters_legalisation", "application_location", "age_cutoff_wording"]) assert.ok(ids.includes(id), id);
+  for (const id of ["age_cutoff_wording", "accommodation_threshold_reading"]) assert.ok(ids.includes(id), id);
+  for (const id of ["ward_letters_accepted", "ward_letters_legalisation", "application_location"]) assert.ok(!ids.includes(id), id + " is now settled");
   assert.equal(at.applicationLocation.verified, true); assert.equal(at.monthlyAmountRules.ageReferenceVerified, false);
 });
 t("Austria figures", () => {
