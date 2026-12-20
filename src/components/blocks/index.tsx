@@ -274,7 +274,9 @@ export const Checklists = ({ c }: { c: NonNullable<PageSpec["checklists"]> }) =>
       {c.groups.map((g) => (
         <div key={g.title} className="rounded-lg border border-border bg-card p-6">
           <h3 className="text-lg">{g.title}</h3>
-          <ul className="mt-4 space-y-2.5">{g.items.map((i) => <li key={i} className="flex gap-3 text-[15px]"><span className="mt-1 flex h-4 w-4 flex-none items-center justify-center rounded-sm border border-primary/40"><Check className="h-3 w-3 text-primary" aria-hidden /></span>{i}</li>)}</ul>
+          <ul className="mt-4 space-y-2.5">{g.items.map((i) => typeof i === "string"
+            ? <li key={i} className="flex gap-3 text-[15px]"><span className="mt-1 flex h-4 w-4 flex-none items-center justify-center rounded-sm border border-primary/40"><Check className="h-3 w-3 text-primary" aria-hidden /></span>{i}</li>
+            : <li key={i.to} className="text-[15px]"><Link to={i.to} className="group flex items-start gap-3 rounded-md py-1 hover:text-primary"><span className="mt-1 flex h-4 w-4 flex-none items-center justify-center rounded-sm border border-primary/40"><Check className="h-3 w-3 text-primary" aria-hidden /></span><span><span className="font-semibold underline-offset-4 group-hover:underline">{i.label}</span>{i.body && <span className="text-muted-foreground">{": "}{i.body}</span>}<ArrowRight className="ml-1.5 inline h-4 w-4 text-primary align-[-2px]" aria-hidden /></span></Link></li>)}</ul>
         </div>
       ))}
     </div>

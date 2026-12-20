@@ -26,7 +26,8 @@ export interface PageSpec {
   flow?: { title: string; lead?: string; nodes: FlowNode[] };
   partners?: { title: string; lead?: string; /** Show after the checklists and comparison instead of before the timeline (e.g. a sources list). */ last?: boolean; items: Partner[] };
   timeline?: { title: string; lead?: string; steps: Step[] };
-  checklists?: { title: string; lead?: string; groups: { title: string; items: string[] }[] };
+  /** Items are plain text, or { label, body?, to } for a clickable guide link. */
+  checklists?: { title: string; lead?: string; groups: { title: string; items: (string | { label: string; body?: string; to: string })[] }[] };
   comparison?: { title: string; lead?: string; /** Show straight after the intro instead of near the end. */ first?: boolean; columns: string[]; highlight?: number; rows: { label: string; cells: (string | boolean)[] }[] };
   /** Candidate introduction videos (YouTube ids). Empty items shows the emptyNote instead. Only add a video with the candidate's written consent. */
   videos?: { title: string; lead?: string; emptyNote: string; items: { id: string; title: string; caption?: string }[]; playlists?: { label: string; url: string }[] };

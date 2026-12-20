@@ -52,12 +52,14 @@ const CFG: Cfg[] = [
       { label: "Cost of hiring in Bulgaria", slug: "cost-of-hiring-nepali-workers-in-bulgaria", body: "A full employer budget" },
       { label: "Documents checklist for Bulgaria", slug: "documents-checklist-hiring-nepali-workers-bulgaria", body: "Employer and worker files" },
     ] },
-  { slug: "romania", name: "Romania", intro: "Romania and Nepal have signed a bilateral labour agreement. We recruit and screen workers in Nepal, prepare the documents and coordinate with your team on permits and arrival.",
+  { slug: "romania", name: "Romania", eu: true, intro: "Romanian employers can hire from inside the EU, including Bulgaria, or from Nepal. Romania and Nepal signed a labour cooperation MoU in 2023, and Romania replaced its work permit with the WorkinRomania process in 2026. We source and screen the workers, prepare the documents and plan the route with you.",
     guides: [
       { label: "How to hire Nepali workers for Romania", slug: "how-to-hire-nepali-workers-for-romania", body: "The employer guide" },
       { label: "Cost of hiring in Romania", slug: "cost-of-hiring-nepali-workers-in-romania", body: "What to budget for" },
       { label: "Documents checklist for Romania", slug: "documents-checklist-hiring-nepali-workers-romania", body: "Employer edition" },
+      { label: "Hire Bulgarian workers in Romania", slug: "hire-bulgarian-workers-romania", body: "The EU route" },
       { label: "Choosing a Nepal recruitment partner", slug: "how-to-choose-a-nepal-recruitment-partner-for-romania", body: "Questions to ask" },
+      { label: "Nepal to Romania recruitment timeline", slug: "nepal-to-romania-recruitment-timeline", body: "Stage by stage" },
     ] },
   { slug: "slovenia", name: "Slovenia", eu: true, kit: { to: "/employers/hire-in/slovenia/kit", label: "Slovenia employer kit", body: "Route, permit steps, documents and a PDF to share" }, intro: "Slovenian employers can hire from inside the EU, including Bulgaria, or from Nepal. We source and screen the workers, prepare the documents and plan the route with you.",
     guides: [
@@ -114,7 +116,7 @@ const build = (c: Cfg): PageSpec => ({
   notice: { tone: "info", title: "Rules differ by country and role", body: `Permit rules, occupation lists and costs change. We explain the current route for your role in ${c.name} before you commit, and you remain responsible for your own employment and immigration filings. Placement is free for workers.` },
   features: { title: c.roles ? `Roles employers ask us for in ${c.name}` : "Sectors we recruit for", cols: 3, items: c.roles ?? GENERIC_SECTORS },
   timeline: STEPS,
-  checklists: { title: "Read before you plan", lead: `Our guides for ${c.name} go into the detail.`, groups: [{ title: "Employer guides", items: c.guides.map((g) => `${g.label}: ${g.body}`) }] },
+  checklists: { title: "Read before you plan", lead: `Our guides for ${c.name} go into the detail.`, groups: [{ title: "Employer guides", items: c.guides.map((g) => ({ label: g.label, body: g.body, to: `/blog/${g.slug}` })) }] },
   hiringForm: { title: `Tell us what you need for ${c.name}`, lead: "Share the role, numbers and start date. We reply with a plan." },
   faqs: { title: `Hiring for ${c.name}: common questions`, items: [
     { q: "Do workers pay a placement fee?", a: "No. Placement is free for workers." },
