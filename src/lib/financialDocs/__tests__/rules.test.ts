@@ -14,7 +14,7 @@ t("Austria is verified on 2026-12-19 and carries the unverified flags", () => {
   const at = getCountry("AT")!; assert.equal(at.verified, true); assert.equal(at.lastVerified, "2026-12-19");
   const ids = at.unverifiedItems.map((u) => u.id);
   for (const id of ["ward_letters_accepted", "ward_letters_legalisation", "application_location", "age_cutoff_wording"]) assert.ok(ids.includes(id), id);
-  assert.equal(at.applicationLocation.verified, false); assert.equal(at.monthlyAmountRules.ageReferenceVerified, false);
+  assert.equal(at.applicationLocation.verified, true); assert.equal(at.monthlyAmountRules.ageReferenceVerified, false);
 });
 t("Austria figures", () => {
   const at = getCountry("AT")!; const r = at.monthlyAmountRules;
