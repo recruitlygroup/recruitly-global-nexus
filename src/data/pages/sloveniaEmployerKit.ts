@@ -132,6 +132,7 @@ export const SLOVENIA_EMPLOYER_KIT_PAGES: Record<string, PageSpec> = {
     related: {
       title: "Go deeper: every Slovenia employer guide",
       items: [
+        { label: "Free employer documents tool", body: "Contract draft, worker authorisation and card signature sheet", to: "/employers/hire-in/slovenia/documents" },
         { label: "How to hire Nepali workers for Slovenia", body: "The complete employer guide", to: "/blog/how-to-hire-nepali-workers-for-slovenia" },
         { label: "Why Slovenian employers hire Nepali workers", body: "The business case", to: "/blog/why-slovenian-employers-hire-nepali-workers" },
         { label: "Hire Bulgarian workers in Slovenia", body: "The EU route", to: "/blog/hire-bulgarian-workers-slovenia" },

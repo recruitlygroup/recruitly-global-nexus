@@ -83,6 +83,7 @@ const NewZealandHub         = lazy(() => import("./pages/newzealand/NewZealandHu
 const MarketGetStarted      = lazy(() => import("./pages/markets/MarketGetStarted"));
 const CollegePage           = lazy(() => import("./pages/CollegePage"));
 const FinancialDocuments     = lazy(() => import("./pages/FinancialDocuments"));
+const SloveniaEmployerDocuments = lazy(() => import("./pages/SloveniaEmployerDocuments"));
 
 const PageLoader = () => (
   <div className="min-h-screen flex items-center justify-center bg-[#0a192f]">
@@ -317,6 +318,7 @@ const App = () => (
             </Route>
 
             <Route path="/blog/login/admin" element={<BlogAdminLogin />} />
+            <Route path="/employers/hire-in/slovenia/documents" element={<SloveniaEmployerDocuments />} />
             <Route path="/financial-documents" element={<FinancialDocuments />} />
             <Route path="/austria-financial-documents" element={<FinancialDocuments country="AT" />} />
             <Route path="/lithuania-financial-documents" element={<FinancialDocuments country="LT" />} />
