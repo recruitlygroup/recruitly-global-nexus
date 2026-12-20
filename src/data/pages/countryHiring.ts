@@ -14,7 +14,7 @@ const GENERIC_SECTORS: { icon: IconName; title: string; body: string }[] = [
 ];
 
 interface Guide { label: string; slug: string; body: string }
-interface Cfg { slug: string; name: string; intro: string; roles?: { icon: IconName; title: string; body: string }[]; guides: Guide[]; eu?: boolean }
+interface Cfg { slug: string; name: string; kit?: { to: string; label: string; body: string }; intro: string; roles?: { icon: IconName; title: string; body: string }[]; guides: Guide[]; eu?: boolean }
 
 const CFG: Cfg[] = [
   { slug: "germany", name: "Germany", intro: "Germany has a shortage of health, care and trades staff and a defined route for recognised professionals and trainees. We run the Nepal side: sourcing, screening, documents and German-language preparation. You handle your employment contract and the authority steps.",
@@ -59,7 +59,7 @@ const CFG: Cfg[] = [
       { label: "Documents checklist for Romania", slug: "documents-checklist-hiring-nepali-workers-romania", body: "Employer edition" },
       { label: "Choosing a Nepal recruitment partner", slug: "how-to-choose-a-nepal-recruitment-partner-for-romania", body: "Questions to ask" },
     ] },
-  { slug: "slovenia", name: "Slovenia", eu: true, intro: "Slovenian employers can hire from inside the EU, including Bulgaria, or from Nepal. We source and screen the workers, prepare the documents and plan the route with you.",
+  { slug: "slovenia", name: "Slovenia", eu: true, kit: { to: "/employers/hire-in/slovenia/kit", label: "Slovenia employer kit", body: "Route, permit steps, documents and a PDF to share" }, intro: "Slovenian employers can hire from inside the EU, including Bulgaria, or from Nepal. We source and screen the workers, prepare the documents and plan the route with you.",
     guides: [
       { label: "How to hire Nepali workers for Slovenia", slug: "how-to-hire-nepali-workers-for-slovenia", body: "The employer guide" },
       { label: "Cost of hiring in Slovenia", slug: "cost-of-hiring-nepali-workers-in-slovenia", body: "What to budget for" },
@@ -122,7 +122,8 @@ const build = (c: Cfg): PageSpec => ({
     { q: "What do I receive in a shortlist?", a: "A complete candidate file and a short video demonstration of skills, so you see real ability before the interview." },
     { q: "Who handles permits and visas?", a: `We prepare documents and coordinate. The permit application itself follows the rules of ${c.name} and is filed by the parties the law requires.` },
   ] },
-  related: { title: `Guides for ${c.name}`, items: c.guides.map((g) => ({ label: g.label, body: g.body, to: `/blog/${g.slug}` })).concat([{ label: "All countries", body: "Hiring pages for every country", to: "/employers/hire-in" }]) },
+  ...(c.kit ? { closing: { title: `The ${c.name} employer kit`, body: "A long guide for employers: which route fits your role, the permit steps, the trades with a faster route, documents, mistakes to avoid and a PDF you can share inside your company.", primary: { label: "Open the employer kit", to: c.kit.to } } } : {}),
+  related: { title: `Guides for ${c.name}`, items: (c.kit ? [{ label: c.kit.label, body: c.kit.body, to: c.kit.to }] : []).concat(c.guides.map((g) => ({ label: g.label, body: g.body, to: `/blog/${g.slug}` })).concat([{ label: "All countries", body: "Hiring pages for every country", to: "/employers/hire-in" }])) },
   employerCta: true,
 });
 
