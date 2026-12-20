@@ -181,9 +181,9 @@ export const RESOURCES_SECTION: NavSection = {
   ],
 };
 
-/** One "Markets" dropdown for the two country B2B hubs (their other pages are linked from each hub). */
+/** One "Markets" dropdown: the Australia and New Zealand B2B hubs, then the employer hiring page for each destination country. */
 const MARKETS_SECTION: NavSection = {
-  id: "markets", labelKey: "menu.markets", basePaths: ["/australia", "/new-zealand", "/specializations/skilled-trades-australia", "/specializations/skilled-trades-new-zealand"],
+  id: "markets", labelKey: "menu.markets", basePaths: ["/australia", "/new-zealand", "/specializations/skilled-trades-australia", "/specializations/skilled-trades-new-zealand", "/employers/hire-in"],
   items: [
     { labelKey: "menu.auOverview",   path: "/australia" },
     { labelKey: "menu.mkAuEmployers", path: "/australia/for-employers" },
@@ -191,6 +191,16 @@ const MARKETS_SECTION: NavSection = {
     { labelKey: "menu.nzOverview",   path: "/new-zealand" },
     { labelKey: "menu.mkNzEmployers", path: "/new-zealand/for-employers" },
     { labelKey: "menu.mkNzVisa",     path: "/new-zealand/visa-pathways-overview" },
+    { labelKey: "menu.mkHireAll",    path: "/employers/hire-in" },
+    { labelKey: "menu.mkHireGermany", path: "/employers/hire-in/germany" },
+    { labelKey: "menu.mkHireIreland", path: "/employers/hire-in/ireland" },
+    { labelKey: "menu.mkHireBulgaria", path: "/employers/hire-in/bulgaria" },
+    { labelKey: "menu.mkHireRomania", path: "/employers/hire-in/romania" },
+    { labelKey: "menu.mkHireSlovenia", path: "/employers/hire-in/slovenia" },
+    { labelKey: "menu.mkHireCyprus", path: "/employers/hire-in/cyprus" },
+    { labelKey: "menu.mkHireMaldives", path: "/employers/hire-in/maldives" },
+    { labelKey: "menu.mkHireMauritius", path: "/employers/hire-in/mauritius" },
+    { labelKey: "menu.mkSloveniaKit", path: "/employers/hire-in/slovenia/kit" },
   ],
 };
 
