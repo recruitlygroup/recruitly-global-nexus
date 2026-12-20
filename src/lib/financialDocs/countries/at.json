@@ -31,8 +31,8 @@
     {
       "id": "application_location",
       "text": {
-        "en": "Reported, not fully verified: from 2026 applicants can lodge at the VFS Global centre in Kathmandu (Austrian embassy in New Delhi remains in charge; there is no Austrian embassy in Nepal). The VFS checklist we could read (updated August 2026) covers short-stay visas C and D, not the student residence permit, so confirm with VFS or the embassy that student residence permits are accepted in Kathmandu. It asks for bank statements for the last 6 months, stamped and signed by the bank.",
-        "ne": "रिपोर्ट गरिएको, पूर्ण रूपमा प्रमाणित छैन: २०२६ देखि आवेदकले काठमाडौँको VFS Global केन्द्रमा आवेदन बुझाउन सक्छन् (नयाँ दिल्लीस्थित अस्ट्रियन दूतावास नै जिम्मेवार रहन्छ; नेपालमा अस्ट्रियाको दूतावास छैन)। हामीले पढ्न सकेको VFS चेकलिस्ट (अगस्ट २०२६ मा अद्यावधिक) छोटो अवधिको भिसा C र D का लागि हो, विद्यार्थी आवासीय अनुमतिका लागि होइन, त्यसैले काठमाडौँमा विद्यार्थी आवासीय अनुमति स्वीकार हुन्छ कि हुँदैन भनी VFS वा दूतावाससँग पुष्टि गर्नुहोस्। त्यसमा बैंकले छाप र हस्ताक्षर गरेको पछिल्लो ६ महिनाको बैंक स्टेटमेन्ट माग गरिएको छ।"
+        "en": "Confirmed by a student's VFS appointment (Kathmandu, December 2026): where to lodge. Still check with VFS or the embassy that your exact permit type is handled there, and book the right category.",
+        "ne": "एक विद्यार्थीको VFS अपोइन्टमेन्ट (काठमाडौँ, डिसेम्बर २०२६) बाट पुष्टि भयो: कहाँ आवेदन बुझाउने। तपाईंको अनुमतिको प्रकार त्यहीँ हेरिन्छ कि छैन र सही श्रेणी बुक गर्ने कुरा VFS वा दूतावाससँग जाँच गर्नुहोस्।"
       }
     },
     {
@@ -51,11 +51,11 @@
     }
   ],
   "applicationLocation": {
-    "value": null,
-    "verified": false,
+    "value": "VFS Global Austria Visa Application Center, Kathmandu (Thapathali-11)",
+    "verified": true,
     "note": {
-      "en": "Confirm where applicants in Nepal apply. The Austrian Embassy New Delhi page on studying in Austria is listed under official sources.",
-      "ne": "नेपालका आवेदकले कहाँ आवेदन दिने भन्ने निश्चित गर्नुहोस्। अस्ट्रियन दूतावास नयाँ दिल्लीको 'Studying in Austria' पृष्ठ आधिकारिक स्रोतमा दिइएको छ।"
+      "en": "Applicants in Nepal lodge at the Austria Visa Application Center run by VFS Global, 4th Floor, LS Complex, Thapathali-11, Kathmandu (address effective 20 October 2025). Book an appointment on the VFS Global Nepal website and arrive 15 minutes early. The Austrian embassy in New Delhi still decides the case. A student's appointment confirmation seen by Recruitly in December 2026 lists a VFS service charge of NPR 8,569 (paid 21 November 2026); this is separate from the EUR 218 permit fee and may change.",
+      "ne": "नेपालका आवेदकले VFS Global ले सञ्चालन गरेको Austria Visa Application Center, ४ तला, LS Complex, थापाथली-११, काठमाडौँमा आवेदन बुझाउँछन् (ठेगाना २० अक्टोबर २०२५ देखि लागू)। VFS Global Nepal को वेबसाइटबाट अपोइन्टमेन्ट बुक गर्नुहोस् र १५ मिनेट अगावै पुग्नुहोस्। निर्णय भने नयाँ दिल्लीस्थित अस्ट्रियन दूतावासले नै गर्छ। डिसेम्बर २०२६ मा रिक्रुटली ग्रुपले हेरेको एक विद्यार्थीको अपोइन्टमेन्ट कन्फर्मेसनमा VFS सेवा शुल्क NPR ८,५६९ (२१ नोभेम्बर २०२६ मा तिरिएको) देखिएको छ; यो EUR २१८ को अनुमति शुल्कभन्दा फरक हो र परिवर्तन हुन सक्छ।"
     }
   },
   "monthlyAmountRules": {
@@ -404,6 +404,11 @@
       "date": "2026-12-19",
       "by": "Recruitly Group",
       "change": "Created Austria 2026 rules from OeAD and oesterreich.gv.at."
+    },
+    {
+      "date": "2026-12-20",
+      "by": "Recruitly Group",
+      "change": "Application location set to VFS Kathmandu (Thapathali-11) from a student's appointment confirmation; VFS service charge NPR 8,569 noted."
     }
   ]
 }
