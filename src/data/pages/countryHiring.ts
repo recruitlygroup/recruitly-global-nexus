@@ -123,7 +123,7 @@ const build = (c: Cfg): PageSpec => ({
     { q: "Who handles permits and visas?", a: `We prepare documents and coordinate. The permit application itself follows the rules of ${c.name} and is filed by the parties the law requires.` },
   ] },
   ...(c.kit ? { closing: { title: `The ${c.name} employer kit`, body: "A long guide for employers: which route fits your role, the permit steps, the trades with a faster route, documents, mistakes to avoid and a PDF you can share inside your company.", primary: { label: "Open the employer kit", to: c.kit.to } } } : {}),
-  related: { title: `Guides for ${c.name}`, items: (c.kit ? [{ label: c.kit.label, body: c.kit.body, to: c.kit.to }] : []).concat(c.guides.map((g) => ({ label: g.label, body: g.body, to: `/blog/${g.slug}` })).concat([{ label: "All countries", body: "Hiring pages for every country", to: "/employers/hire-in" }])) },
+  related: { title: `Guides for ${c.name}`, items: (c.kit ? [{ label: c.kit.label, body: c.kit.body, to: c.kit.to }, ...(c.slug === "slovenia" ? [{ label: "Free employer documents tool", body: "Contract draft, worker authorisation and card signature sheet", to: "/employers/hire-in/slovenia/documents" }] : [])] : []).concat(c.guides.map((g) => ({ label: g.label, body: g.body, to: `/blog/${g.slug}` })).concat([{ label: "All countries", body: "Hiring pages for every country", to: "/employers/hire-in" }])) },
   employerCta: true,
 });
 

@@ -15,7 +15,7 @@
     "italy:intel": "node scripts/build-italy-intel.mjs",
     "postbuild": "node scripts/prerender-routes.mjs && node scripts/prerender-content.mjs && node scripts/prerender-core.mjs",
     "check:au": "node scripts/check-au-todos.mjs",
-    "test:financial-docs": "for f in src/lib/financialDocs/__tests__/*.test.ts; do tsx \"$f\" || exit 1; done"
+    "test:financial-docs": "for f in src/lib/financialDocs/__tests__/*.test.ts; do tsx \"$f\" || exit 1; done; for f in src/lib/employerDocs/__tests__/*.test.ts; do tsx \"$f\" || exit 1; done"
   },
   "dependencies": {
     "@fontsource/noto-sans": "^5.3.1",
