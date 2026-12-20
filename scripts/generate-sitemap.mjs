@@ -88,6 +88,7 @@ const PAGES = [
   ["/employers/hire-in/bulgaria", "0.8", "monthly"],
   ["/employers/hire-in/romania", "0.8", "monthly"],
   ["/employers/hire-in/slovenia", "0.8", "monthly"],
+  ["/employers/hire-in/slovenia/kit", "0.8", "monthly"],
   ["/employers/hire-in/cyprus", "0.8", "monthly"],
   ["/employers/hire-in/maldives", "0.8", "monthly"],
   ["/employers/hire-in/mauritius", "0.8", "monthly"],

@@ -24,10 +24,10 @@ export interface PageSpec {
   intro?: { title: string; paragraphs: string[]; aside?: { title: string; items: string[] } };
   features?: { title: string; lead?: string; cols?: 2 | 3 | 4; items: { icon: IconName; title: string; body: string }[] };
   flow?: { title: string; lead?: string; nodes: FlowNode[] };
-  partners?: { title: string; lead?: string; items: Partner[] };
+  partners?: { title: string; lead?: string; /** Show after the checklists and comparison instead of before the timeline (e.g. a sources list). */ last?: boolean; items: Partner[] };
   timeline?: { title: string; lead?: string; steps: Step[] };
   checklists?: { title: string; lead?: string; groups: { title: string; items: string[] }[] };
-  comparison?: { title: string; lead?: string; columns: string[]; highlight?: number; rows: { label: string; cells: (string | boolean)[] }[] };
+  comparison?: { title: string; lead?: string; /** Show straight after the intro instead of near the end. */ first?: boolean; columns: string[]; highlight?: number; rows: { label: string; cells: (string | boolean)[] }[] };
   /** Candidate introduction videos (YouTube ids). Empty items shows the emptyNote instead. Only add a video with the candidate's written consent. */
   videos?: { title: string; lead?: string; emptyNote: string; items: { id: string; title: string; caption?: string }[]; playlists?: { label: string; url: string }[] };
   /** Class enquiry form (saved to intent_leads, with a WhatsApp hand-off). */

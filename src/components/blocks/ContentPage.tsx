@@ -37,13 +37,15 @@ const ContentPage = ({ spec: source, noIndex = false }: { spec: PageSpec; noInde
       {spec.notice && <Notice {...spec.notice} />}
       {spec.stats && <StatBand items={spec.stats} />}
       {spec.intro && <Intro intro={spec.intro} />}
+      {spec.comparison?.first && <Comparison c={spec.comparison} />}
       {spec.features && <FeatureGrid f={spec.features} />}
       {spec.videos && <CandidateVideos v={spec.videos} />}
       {spec.flow && <FlowChart f={spec.flow} />}
-      {spec.partners && <Partners p={spec.partners} />}
+      {spec.partners && !spec.partners.last && <Partners p={spec.partners} />}
       {spec.timeline && <Timeline t={spec.timeline} />}
       {spec.checklists && <Checklists c={spec.checklists} />}
-      {spec.comparison && <Comparison c={spec.comparison} />}
+      {spec.comparison && !spec.comparison.first && <Comparison c={spec.comparison} />}
+      {spec.partners?.last && <Partners p={spec.partners} />}
       {spec.enquiry && <Section id="enquiry" title={spec.enquiry.title} lead={spec.enquiry.lead}><ClassEnquiry {...spec.enquiry} /></Section>}
       {spec.internForm && <Section id="apply-internship" title={spec.internForm.title} lead={spec.internForm.lead}><NepalInternForm /></Section>}
       {spec.hostForm && <Section id="host-an-intern" title={spec.hostForm.title} lead={spec.hostForm.lead}><NepalHostForm /></Section>}

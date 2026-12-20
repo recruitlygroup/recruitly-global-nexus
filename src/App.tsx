@@ -217,6 +217,7 @@ const App = () => (
               <Route path="/employers/hire-in/bulgaria" element={<InfoPage slug="hire-in-bulgaria" />} />
               <Route path="/employers/hire-in/romania" element={<InfoPage slug="hire-in-romania" />} />
               <Route path="/employers/hire-in/slovenia" element={<InfoPage slug="hire-in-slovenia" />} />
+              <Route path="/employers/hire-in/slovenia/kit" element={<InfoPage slug="hire-in-slovenia-kit" />} />
               <Route path="/employers/hire-in/cyprus" element={<InfoPage slug="hire-in-cyprus" />} />
               <Route path="/employers/hire-in/maldives" element={<InfoPage slug="hire-in-maldives" />} />
               <Route path="/employers/hire-in/mauritius" element={<InfoPage slug="hire-in-mauritius" />} />
