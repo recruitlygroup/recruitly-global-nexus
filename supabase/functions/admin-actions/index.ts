@@ -331,15 +331,17 @@ serve(async (req) => {
   } catch (err) {
     console.error("admin-actions unhandled error:", err);
     return new Response(
-      JSON.stringify({ error: "Internal server error", detail: String(err) }),
+      JSON.stringify({ error: "Internal server error" }),
       { status: 500, headers: { "Access-Control-Allow-Origin": "*", "Content-Type": "application/json" } },
     );
   }
 });
 
 function errResponse(message: string, cors: Record<string, string>, status = 500) {
+  // Database error text can reveal table and column names, so it is logged here and the caller gets a generic message.
+  console.error("admin-actions error:", message);
   return new Response(
-    JSON.stringify({ error: message }),
+    JSON.stringify({ error: "The request could not be completed." }),
     { status, headers: { ...cors, "Content-Type": "application/json" } },
   );
 }

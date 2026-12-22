@@ -26,6 +26,7 @@ import {
   type AdminBlogListItem, type BlogPostInput,
 } from "@/lib/blog-admin-client";
 import { SLUG_REGEX } from "@/lib/blog-frontmatter";
+import DOMPurify from "dompurify";
 
 const EMPTY_FORM: BlogPostInput = {
   originalSlug: null,
@@ -192,7 +193,7 @@ export default function AdminBlogTab() {
     }
   };
 
-  const previewHtml = useMemo(() => (preview ? (marked.parse(form.body, { async: false }) as string) : ""), [preview, form.body]);
+  const previewHtml = useMemo(() => (preview ? DOMPurify.sanitize(marked.parse(form.body, { async: false }) as string) : ""), [preview, form.body]);
 
   return (
     <div className="space-y-4">

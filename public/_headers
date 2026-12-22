@@ -19,10 +19,21 @@
 /blog/login/admin*
   X-Robots-Tag: noindex, nofollow
 
+# Admin and account pages must never be stored by a browser cache or a shared proxy.
+/admin-recruitly-secure*
+  Cache-Control: no-store
+/blog/login/admin*
+  Cache-Control: no-store
+/auth
+  Cache-Control: no-store
+/auth/*
+  Cache-Control: no-store
+
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
   X-Frame-Options: SAMEORIGIN
-  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'
+  Content-Security-Policy: frame-ancestors 'self'; base-uri 'self'; object-src 'none'; form-action 'self'; upgrade-insecure-requests
+  X-Permitted-Cross-Domain-Policies: none
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   Permissions-Policy: camera=(), microphone=(), geolocation=()

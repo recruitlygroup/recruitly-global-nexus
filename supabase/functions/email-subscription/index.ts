@@ -38,6 +38,10 @@ serve(async (req) => {
 
   // ---- subscribe ----
   if (b.website) return json({ ok: true }); // honeypot
+  // Durable per-IP limit (survives cold starts). A sign-up emails the address it is given, so this stops the form being used to spam third parties.
+  const ip = (req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim();
+  const { data: over } = await db.rpc("rate_limit_hit", { p_key: `email-subscription:${ip}`, p_limit: 8, p_window_seconds: 3600 });
+  if (over === true) return json({ ok: true }); // same answer as success, so the limit cannot be probed
   const email = typeof b.email === "string" ? b.email.trim().toLowerCase().slice(0, 255) : "";
   const list = typeof b.list === "string" ? b.list : "";
   const source = typeof b.source === "string" ? b.source : "";
