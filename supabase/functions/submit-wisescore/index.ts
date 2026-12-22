@@ -76,6 +76,16 @@ const handler = async (req: Request): Promise<Response> => {
     const supabaseServiceKey = Deno.env.get("SUPABASE_SERVICE_ROLE_KEY")!;
     const supabase = createClient(supabaseUrl, supabaseServiceKey);
 
+    // Durable per-IP limit (survives cold starts): each submission writes a lead and sends emails.
+    const ip = (req.headers.get("cf-connecting-ip") ?? req.headers.get("x-forwarded-for") ?? "unknown").split(",")[0].trim();
+    const { data: over } = await supabase.rpc("rate_limit_hit", { p_key: `submit-wisescore:${ip}`, p_limit: 10, p_window_seconds: 3600 });
+    if (over === true) {
+      return new Response(
+        JSON.stringify({ error: "Too many requests. Please try again later." }),
+        { status: 429, headers: { "Content-Type": "application/json", "Retry-After": "3600", ...corsHeaders } }
+      );
+    }
+
     // Store in database
     const { data: leadData, error: dbError } = await supabase
       .from("wise_score_leads")
