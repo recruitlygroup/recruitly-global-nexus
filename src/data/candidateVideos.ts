@@ -132,6 +132,24 @@ export const TRADES: Trade[] = [
       { value: "terminal-operations", label: "Terminal operations" },
     ],
   },
+  {
+    slug: "waiters-fnb",
+    name: "Waiters and F&B staff",
+    singular: "Waiter",
+    live: true,
+    indexed: true,
+    seoTitle: "Waiters and F&B Staff for Europe: Watch Skills Videos | Recruitly Group",
+    seoDescription: "Watch short videos of experienced waiters and food and beverage staff, see their hotel and restaurant background, and request the candidates you like.",
+    h1: "Waiters and F&B Staff for Europe",
+    intro: "Watch each food and beverage professional introduce his or her experience before you decide. Filter by specialty, then request the candidates you want to meet.",
+    specialties: [
+      { value: "luxury-service", label: "Luxury service" },
+      { value: "vip-guests", label: "VIP guests" },
+      { value: "fine-dining", label: "Fine dining" },
+      { value: "in-room-dining", label: "In-room dining" },
+      { value: "haccp", label: "HACCP" },
+    ],
+  },
   { slug: "drivers", name: "Drivers", singular: "Driver", live: false, indexed: false, seoTitle: "", seoDescription: "", h1: "Drivers from Nepal", intro: "", specialties: [] },
 ];
 
