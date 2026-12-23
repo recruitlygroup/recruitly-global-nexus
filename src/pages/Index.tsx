@@ -8,6 +8,7 @@ import { useSEO } from "@/hooks/useSEO";
 
 // Everything below the first screen loads after the hero has painted. "Latest insights" in particular pulls in the
 // whole blog data file (~170 KB), which used to delay the hero text on slow phones (mobile LCP 6.5 s).
+const CandidatePipeline = lazy(() => import("@/components/home/CandidatePipeline"));
 const ProofBand = lazy(() => import("@/components/home/ProofBand"));
 const HowItWorks = lazy(() => import("@/components/home/HowItWorks"));
 const ClientTestimonials = lazy(() => import("@/components/ClientTestimonials"));
@@ -36,6 +37,7 @@ const Index = () => {
       <AudienceHero />
       <CredentialsStrip />
       <Suspense fallback={<div style={{ minHeight: 1200 }} aria-hidden="true" />}>
+        <CandidatePipeline />
         <ProofBand />
         <HowItWorks />
         <ClientTestimonials />
