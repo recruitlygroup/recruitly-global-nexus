@@ -906,4 +906,8 @@
   <url><loc>https://www.recruitlygroup.com/universities/university-of-texas-austin</loc><priority>0.5</priority></url>
   <url><loc>https://www.recruitlygroup.com/universities/vienna-university-of-technology-tu-wien</loc><priority>0.5</priority></url>
   <url><loc>https://www.recruitlygroup.com/universities/wroclaw-university-of-technology</loc><priority>0.5</priority></url>
+  <url><loc>https://www.recruitlygroup.com/employers/candidate-videos/welders</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.recruitlygroup.com/employers/candidate-videos/auto-mechanics</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.recruitlygroup.com/employers/candidate-videos/cnc-operators</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.recruitlygroup.com/employers/candidate-videos/heavy-equipment-operators</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>
 </urlset>
