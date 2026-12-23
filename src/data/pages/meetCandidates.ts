@@ -96,6 +96,7 @@ export const MEET_CANDIDATES_PAGES: Record<string, PageSpec> = {
     related: {
       title: "Explore more",
       items: [
+        { label: "Candidate videos by trade", body: "Watch skills videos of skilled workers from Nepal and request them", to: "/employers/candidate-videos" },
         { label: "Hiring Ausbildung trainees for Germany", body: "Employer guide: steps, documents and timeline", to: "/blog/hiring-ausbildung-trainees-for-germany-employer-guide" },
         { label: "Hire from Nepal", body: "How we work with employers", to: "/employers/hire-from-nepal" },
         { label: "Application kit", body: "How we prepare candidates to apply", to: "/germany-ausbildung#application-kit" },

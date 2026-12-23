@@ -84,6 +84,8 @@ const MarketGetStarted      = lazy(() => import("./pages/markets/MarketGetStarte
 const CollegePage           = lazy(() => import("./pages/CollegePage"));
 const FinancialDocuments     = lazy(() => import("./pages/FinancialDocuments"));
 const SloveniaEmployerDocuments = lazy(() => import("./pages/SloveniaEmployerDocuments"));
+const CandidateVideosHub = lazy(() => import("./pages/CandidateVideosHub"));
+const CandidateVideosTrade = lazy(() => import("./pages/CandidateVideosTrade"));
 
 const PageLoader = () => (
   <div className="min-h-screen flex items-center justify-center bg-[#0a192f]">
@@ -210,6 +212,8 @@ const App = () => (
               <Route path="/employers/mvp"                   element={<InfoPage slug="mvp" />} />
               <Route path="/career-center"                   element={<InfoPage slug="career-center" />} />
               <Route path="/employers/meet-our-candidates"   element={<InfoPage slug="meet-our-candidates" />} />
+              <Route path="/employers/candidate-videos"      element={<CandidateVideosHub />} />
+              <Route path="/employers/candidate-videos/:trade" element={<CandidateVideosTrade />} />
               <Route path="/employers/candidate-search"      element={<InfoPage slug="candidate-search" />} />
               <Route path="/employers/request-talent"        element={<InfoPage slug="request-talent" />} />
               <Route path="/employers/hire-in" element={<InfoPage slug="hire-in" />} />
