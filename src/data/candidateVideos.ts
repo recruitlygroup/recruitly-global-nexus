@@ -150,7 +150,24 @@ export const TRADES: Trade[] = [
       { value: "haccp", label: "HACCP" },
     ],
   },
-  { slug: "drivers", name: "Drivers", singular: "Driver", live: false, indexed: false, seoTitle: "", seoDescription: "", h1: "Drivers from Nepal", intro: "", specialties: [] },
+  {
+    slug: "drivers",
+    name: "Drivers",
+    singular: "Driver",
+    live: true,
+    indexed: true,
+    seoTitle: "Heavy Vehicle Drivers for Europe: Watch Skills Videos | Recruitly Group",
+    seoDescription: "Watch short videos of experienced truck and trailer drivers, see their licences and experience, and request the candidates you like.",
+    h1: "Heavy Vehicle Drivers for Europe",
+    intro: "Watch each driver introduce his or her experience before you decide. Filter by vehicle and skill, then request the candidates you want to meet.",
+    specialties: [
+      { value: "heavy-trailer", label: "Heavy trailer" },
+      { value: "truck", label: "Truck" },
+      { value: "cargo-securing", label: "Cargo securing" },
+      { value: "pre-trip-checks", label: "Pre-trip checks" },
+      { value: "road-safety", label: "Road safety" },
+    ],
+  },
 ];
 
 export const getTrade = (slug: string | undefined) => TRADES.find((t) => t.slug === slug);
