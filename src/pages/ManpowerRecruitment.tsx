@@ -38,6 +38,9 @@ const ManpowerRecruitment = () => {
         <Link to="/schedule-a-call" className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white font-bold px-6 py-3 rounded-md">
           Book a hiring consultation <ArrowRight className="w-4 h-4" />
         </Link>
+        <Link to="/employers/candidate-videos" className="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/40 text-white font-bold px-6 py-3 rounded-md mt-3 sm:mt-0 sm:ml-3">
+          Watch candidate videos <ArrowRight className="w-4 h-4" />
+        </Link>
       </PageHero>
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 py-14 space-y-16">

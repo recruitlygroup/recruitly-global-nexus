@@ -212,6 +212,7 @@ const App = () => (
               <Route path="/employers/mvp"                   element={<InfoPage slug="mvp" />} />
               <Route path="/career-center"                   element={<InfoPage slug="career-center" />} />
               <Route path="/employers/meet-our-candidates"   element={<InfoPage slug="meet-our-candidates" />} />
+              <Route path="/employers"                       element={<Navigate to="/manpower-recruitment" replace />} />
               <Route path="/employers/candidate-videos"      element={<CandidateVideosHub />} />
               <Route path="/employers/candidate-videos/:trade" element={<CandidateVideosTrade />} />
               <Route path="/employers/candidate-search"      element={<InfoPage slug="candidate-search" />} />
