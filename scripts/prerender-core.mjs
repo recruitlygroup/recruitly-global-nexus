@@ -84,6 +84,16 @@ try {
   LITERAL["/slovakia-financial-documents"] = ["Slovakia Financial Documents for Nepali Students | Recruitly Group", "Free tool for Nepali students: proof of funds for Slovakia study residence, ward office letters in Nepali and English as sign-ready PDFs, and a document checklist."]; // FinancialDocuments.tsx (country SK)
   LITERAL["/slovenia-financial-documents"] = ["Slovenia Financial Documents for Nepali Students | Recruitly Group", "Free tool for Nepali students: proof of funds for the Slovenia study residence permit, ward office letters in Nepali and English as sign-ready PDFs, and a document checklist."]; // FinancialDocuments.tsx (country SI)
   LITERAL["/employers/hire-in/slovenia/documents"] = ["Slovenia Employer Documents: Contract Draft, Authorisation, Card Signature | Recruitly Group", "Free tool for Slovenian employers hiring from Nepal: bilingual fixed-term employment contract draft, worker authorisation letter and residence-card signature sheet as PDFs. Runs in your browser."]; // SloveniaEmployerDocuments.tsx
+  // Candidate video showcase: titles come from the component and the trade data so they cannot drift. Only `indexed` trades are emitted.
+  const cvHub = readFileSync(join(ROOT, "src/pages/CandidateVideosHub.tsx"), "utf8").match(/title:\s*"([^"]+)",\s*description:\s*"([^"]+)"/);
+  if (cvHub) LITERAL["/employers/candidate-videos"] = [cvHub[1], cvHub[2]];
+  for (const block of readFileSync(join(ROOT, "src/data/candidateVideos.ts"), "utf8").split(/\n\s*(?:\{\s*)?slug: "/).slice(1)) {
+    const slug = block.match(/^([a-z0-9-]+)"/)?.[1];
+    if (slug && /indexed: true/.test(block)) {
+      const t = block.match(/seoTitle: "([^"]+)"/)?.[1], d = block.match(/seoDescription: "([^"]+)"/)?.[1];
+      if (t && d) LITERAL[`/employers/candidate-videos/${slug}`] = [t, d];
+    }
+  }
   const gm = readFileSync(join(ROOT, "src/pages/GermanyAusbildung.tsx"), "utf8").match(/useSEO\(\{\s*title:\s*"([^"]+)",\s*description:\s*"([^"]+)"/);
   if (gm) LITERAL["/germany-ausbildung"] = [gm[1], gm[2]]; // read from the component so it cannot drift
   for (const [p, [title, description]] of Object.entries(LITERAL)) emit(p, { title, description });

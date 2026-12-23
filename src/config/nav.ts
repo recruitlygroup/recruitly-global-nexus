@@ -3,7 +3,7 @@
 // Paths follow the sitemap: lowercase-hyphenated, audience first, no trailing slash.
 import {
   ClipboardList, Globe, Users, Building2, HelpCircle, Search, Handshake, Settings2, UserCheck, LayoutDashboard,
-  UserSearch, MessageSquare, Info, Briefcase, MapPin, Newspaper, Mail, ShieldAlert, Calculator, TrendingDown, BarChart3,
+  UserSearch, MessageSquare, Video, Info, Briefcase, MapPin, Newspaper, Mail, ShieldAlert, Calculator, TrendingDown, BarChart3,
   type LucideIcon,
 } from "lucide-react";
 
@@ -26,6 +26,7 @@ const EMPLOYER_ITEMS: NavItem[] = [
   { labelKey: "nav.howWeWork",       descKey: "nav.howWeWork.d",       path: "/employers/how-we-work",      icon: Settings2 },
   { labelKey: "nav.candidateSearch", descKey: "nav.candidateSearch.d", path: "/employers/candidate-search", icon: UserSearch },
   { labelKey: "nav.meetCandidates",  descKey: "nav.meetCandidates.d",  path: "/employers/meet-our-candidates", icon: Users },
+  { labelKey: "nav.candidateVideos", descKey: "nav.candidateVideos.d", path: "/employers/candidate-videos", icon: Video },
   { labelKey: "nav.hireNepal",       descKey: "nav.hireNepal.d",       path: "/employers/hire-from-nepal",  icon: Globe },
   { labelKey: "nav.hireEu",          descKey: "nav.hireEu.d",          path: "/employers/hire-from-the-eu", icon: Building2 },
   { labelKey: "nav.hireGcc",          descKey: "nav.hireGcc.d",         path: "/employers/hire-from-the-gcc", icon: Handshake },

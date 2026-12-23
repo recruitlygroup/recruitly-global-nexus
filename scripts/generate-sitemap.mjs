@@ -18,6 +18,12 @@ import { fetchAllRows } from "./lib/supabase-rest.mjs";
 import { fileURLToPath } from "node:url";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+
+// Candidate-video trade pages that are marked `indexed: true` in src/data/candidateVideos.ts (a trade with no videos yet is not listed).
+function liveCandidateVideoTrades() {
+  const src = readFileSync(join(ROOT, "src/data/candidateVideos.ts"), "utf8");
+  return src.split(/\n\s*(?:\{\s*)?slug: "/).slice(1).filter((b) => /indexed: true/.test(b)).map((b) => b.match(/^([a-z0-9-]+)"/)?.[1]).filter(Boolean);
+}
 const SITE = "https://www.recruitlygroup.com"; // must match the live canonical host exactly
 const OUT = join(ROOT, "public", "sitemap.xml");
 const TODAY = new Date().toISOString().slice(0, 10);
@@ -90,6 +96,8 @@ const PAGES = [
   ["/employers/hire-in/slovenia", "0.8", "monthly"],
   ["/employers/hire-in/slovenia/kit", "0.8", "monthly"],
   ["/employers/hire-in/slovenia/documents", "0.8", "monthly"],
+  ["/employers/candidate-videos", "0.8", "weekly"],
+  ...liveCandidateVideoTrades().map((slug) => [`/employers/candidate-videos/${slug}`, "0.8", "weekly"]),
   ["/employers/hire-in/cyprus", "0.8", "monthly"],
   ["/employers/hire-in/maldives", "0.8", "monthly"],
   ["/employers/hire-in/mauritius", "0.8", "monthly"],
