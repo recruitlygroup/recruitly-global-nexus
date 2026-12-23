@@ -26,7 +26,7 @@ export const TRADES: Trade[] = [
     name: "Nail technicians",
     singular: "Nail technician",
     live: true,
-    indexed: false,
+    indexed: true,
     seoTitle: "Nail Technicians from Nepal: Watch Skills Videos | Recruitly Group",
     seoDescription: "Watch short skills videos of nail technicians from Nepal, filter by experience and specialty, and request the candidates you like. Placement is free for workers.",
     h1: "Nail Technicians from Nepal",
