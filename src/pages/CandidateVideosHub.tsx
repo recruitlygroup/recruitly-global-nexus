@@ -12,7 +12,7 @@ import { SITE } from "@/config/site";
 export default function CandidateVideosHub() {
   useSEO({
     title: "Candidate Videos from Nepal: Watch Skilled Workers | Recruitly Group",
-    description: "Employers can watch short skills videos of candidates from Nepal, filter them and request the ones they like. Start with nail technicians. Placement is free for workers.",
+    description: "Employers can watch short skills videos of candidates from Nepal, filter them and request the ones they like. Nail technicians and caregivers. Placement is free for workers.",
     canonicalUrl: `${SITE.url}/employers/candidate-videos`,
   });
   const counts = useQuery({ queryKey: ["candidate-video-counts"], queryFn: fetchTradeCounts, staleTime: 5 * 60_000 });

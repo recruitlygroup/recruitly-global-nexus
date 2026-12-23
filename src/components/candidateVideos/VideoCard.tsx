@@ -22,7 +22,7 @@ const VideoCard = ({ v, specialties, onPlay, onRequest }: Props) => {
       <div className="flex flex-1 flex-col p-4">
         <p className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">ID {v.candidate_code}</p>
         <h3 className="mt-1 text-lg font-bold leading-tight">{v.first_name}</h3>
-        <p className="mt-1 text-sm text-muted-foreground">{yearsLabel(v.experience_years)}</p>
+        {v.experience_years != null && <p className="mt-1 text-sm text-muted-foreground">{yearsLabel(v.experience_years)}</p>}
         {v.specialties.length > 0 && (
           <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Skills">
             {v.specialties.map((s) => <li key={s} className="rounded-full bg-secondary px-2.5 py-0.5 text-xs font-medium text-secondary-foreground">{specialtyLabel(specialties, s)}</li>)}
