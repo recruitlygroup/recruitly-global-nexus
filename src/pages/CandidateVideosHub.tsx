@@ -11,15 +11,15 @@ import { SITE } from "@/config/site";
 
 export default function CandidateVideosHub() {
   useSEO({
-    title: "Candidate Videos from Nepal: Watch Skilled Workers | Recruitly Group",
-    description: "Employers can watch short skills videos of candidates from Nepal, filter them and request the ones they like. Nail technicians and caregivers. Placement is free for workers.",
+    title: "Candidate Videos: Watch Skilled Workers | Recruitly Group",
+    description: "Employers can watch short skills videos of skilled workers, filter them and request the ones they like. Welders, CNC operators, caregivers, nail technicians and more. Placement is free for workers.",
     canonicalUrl: `${SITE.url}/employers/candidate-videos`,
   });
   const counts = useQuery({ queryKey: ["candidate-video-counts"], queryFn: fetchTradeCounts, staleTime: 5 * 60_000 });
 
   return (
     <>
-      <Hero hero={{ eyebrow: "For employers", title: "Watch our candidates at work before you hire", lead: "Short skills videos of skilled workers from Nepal. Choose a trade, watch the videos, filter by experience and request the candidates you like.", primary: { label: "Choose a trade", href: "#trades" }, secondary: { label: "Message us on WhatsApp", href: SITE.whatsappUrl } }} />
+      <Hero hero={{ eyebrow: "For employers", title: "Watch our candidates at work before you hire", lead: "Short skills videos of skilled workers ready for Europe and the Gulf. Choose a trade, watch the videos, filter by experience and request the candidates you like.", primary: { label: "Choose a trade", href: "#trades" }, secondary: { label: "Message us on WhatsApp", href: SITE.whatsappUrl } }} />
       <TrustChips />
       <Section id="trades" title="Choose a trade" lead="We add new trades as new candidate videos are recorded.">
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
@@ -48,7 +48,7 @@ export default function CandidateVideosHub() {
       </Section>
       <HowItWorks />
       <Faqs f={{ items: FAQS }} />
-      <CtaBar title="Ready to hire skilled workers from Nepal?" body="Tell us the trade, how many people you need and your start date." primary={{ label: "Request talent", to: "/employers/request-talent" }} />
+      <CtaBar title="Ready to hire skilled workers?" body="Tell us the trade, how many people you need and your start date." primary={{ label: "Request talent", to: "/employers/request-talent" }} />
       <ConsentNote />
     </>
   );
