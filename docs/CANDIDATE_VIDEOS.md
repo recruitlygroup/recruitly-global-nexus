@@ -16,6 +16,7 @@ values
 - `youtube_id`: the 11 characters after `v=` (unlisted videos work).
 - `published = true` is refused by the database unless `consent_recorded_at` is set. Record written consent first.
 - When a candidate is placed, set `availability = 'placed'`. The card stays visible with a disabled button.
+- `is_vertical`: set `true` for vertical videos (YouTube Shorts) so the player is tall. Default `false` (wide).
 - `sort_order`: lower numbers show first (after available candidates). Default 0.
 
 ## Add a new trade
