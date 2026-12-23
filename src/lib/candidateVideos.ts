@@ -11,7 +11,8 @@ export interface CandidateVideo {
   first_name: string;
   trade: string;
   specialties: string[];
-  experience_years: number;
+  /** null when not stated. */
+  experience_years: number | null;
   availability: "available" | "placed";
   youtube_id: string;
   /** Vertical (9:16) video such as a YouTube Short: shown in a tall player. */
@@ -46,7 +47,7 @@ export async function fetchTradeCounts(): Promise<Record<string, { total: number
   return out;
 }
 
-export const yearsLabel = (y: number) => (y <= 0 ? "Less than 1 year" : y === 1 ? "1 year experience" : `${y} years experience`);
+export const yearsLabel = (y: number | null) => (y == null ? "" : y <= 0 ? "Less than 1 year" : y === 1 ? "1 year experience" : `${y} years experience`);
 
 export const requestWhatsApp = (v: Pick<CandidateVideo, "candidate_code" | "first_name">, tradeSingular: string, company = "") =>
   `https://wa.me/9779743208282?text=${encodeURIComponent(`Hello Recruitly Group, I would like to request candidate ${v.candidate_code} (${v.first_name}, ${tradeSingular.toLowerCase()}) from your video page.${company ? ` Company: ${company}.` : ""}`)}`;
