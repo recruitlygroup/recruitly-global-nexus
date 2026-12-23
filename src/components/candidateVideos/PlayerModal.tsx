@@ -7,14 +7,14 @@ interface Props { video: CandidateVideo | null; onClose: () => void; onRequest: 
 
 const PlayerModal = ({ video, onClose, onRequest }: Props) => (
   <Dialog open={!!video} onOpenChange={(o) => !o && onClose()}>
-    <DialogContent className="max-w-3xl p-4 sm:p-6">
+    <DialogContent className={`max-h-[96vh] overflow-y-auto p-4 sm:p-6 ${video?.is_vertical ? "max-w-md" : "max-w-3xl"}`}>
       {video && (
         <>
           <DialogHeader>
             <DialogTitle>{video.first_name} <span className="text-sm font-normal text-muted-foreground">ID {video.candidate_code}</span></DialogTitle>
             <DialogDescription className="sr-only">Skills video of candidate {video.candidate_code}</DialogDescription>
           </DialogHeader>
-          <div className="aspect-video w-full overflow-hidden rounded-md bg-black">
+          <div className={`mx-auto overflow-hidden rounded-md bg-black ${video.is_vertical ? "aspect-[9/16] h-[min(68vh,640px)]" : "aspect-video w-full"}`}>
             <iframe className="h-full w-full" src={`https://www.youtube-nocookie.com/embed/${video.youtube_id}?autoplay=1&rel=0&modestbranding=1`} title={`Skills video of ${video.first_name}`}
               allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowFullScreen referrerPolicy="strict-origin-when-cross-origin" />
           </div>

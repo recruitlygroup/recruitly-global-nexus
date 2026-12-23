@@ -14,11 +14,13 @@ export interface CandidateVideo {
   experience_years: number;
   availability: "available" | "placed";
   youtube_id: string;
+  /** Vertical (9:16) video such as a YouTube Short: shown in a tall player. */
+  is_vertical: boolean;
 }
 
 export interface VideoFilters { minYears: number; availableOnly: boolean; specialties: string[] }
 export const PAGE_SIZE = 12;
-const COLUMNS = "id,candidate_code,first_name,trade,specialties,experience_years,availability,youtube_id";
+const COLUMNS = "id,candidate_code,first_name,trade,specialties,experience_years,availability,youtube_id,is_vertical";
 
 export async function fetchVideos(trade: string, f: VideoFilters, page: number): Promise<{ rows: CandidateVideo[]; total: number }> {
   let q = db.from("candidate_videos").select(COLUMNS, { count: "exact" }).eq("trade", trade);
