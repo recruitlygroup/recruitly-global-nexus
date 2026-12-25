@@ -7,6 +7,7 @@ import PageHero from "@/components/PageHero";
 import { useSEO } from "@/hooks/useSEO";
 import { INTERN_COUNTRIES, type InternStatus } from "@/data/internCountries";
 import { submitHiringRequest, emailHiringRequest } from "@/lib/hiringSubmit";
+import { trackLead } from "@/lib/analytics";
 
 
 /* ───────── Data ───────── */
@@ -132,6 +133,7 @@ const HostForm = ({ location, setLocation }: { location: string; setLocation: (v
       emailHiringRequest(subject, from_name, fields),
     ]);
     if (saved.ok || mailed) {
+      trackLead("intern_host");
       setStatus("done");
       setTimeout(() => { thanksRef.current?.focus(); thanksRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }, 0);
     } else {

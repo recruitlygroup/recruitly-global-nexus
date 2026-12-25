@@ -10,6 +10,7 @@ import {
   Select, SelectContent, SelectItem, SelectTrigger, SelectValue,
 } from "@/components/ui/select";
 import { Loader2, CheckCircle2, Send } from "lucide-react";
+import { trackLead } from "@/lib/analytics";
 
 const ROLES = [
   "Truck Driver (C/CE)",
@@ -90,6 +91,7 @@ const EmployerHiringForm = ({ onSuccess }: Props) => {
     if (!ok) {
       setError(result.validation ? result.error : "Submission failed. Please try again or WhatsApp us.");
     } else {
+      trackLead("hiring_request");
       setDone(true);
       onSuccess?.();
     }

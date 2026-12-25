@@ -12,6 +12,7 @@ import WhatsAppChannelCta from "@/components/student/WhatsAppChannelCta";
 import { NE_PREDICTOR } from "@/data/ceeCopyNe";
 import { EMAIL_RE, NEPAL_MOBILE, submitCeeLead, whatsappUrl, type CeeLead } from "@/lib/ceeLead";
 import { subscribeEmail, MARKETING_CONSENT_TEXT, type SubscribeList } from "@/lib/emailSubscribe";
+import { trackLead } from "@/lib/analytics";
 
 const PROGRAMS: Program[] = ["MBBS", "BDS", "BSc Nursing"];
 const BUDGETS = ["Scholarship Only", "Up to 45 Lakhs NPR", "45–60 Lakhs NPR", "Flexible / India & Abroad Options"] as const;
@@ -178,6 +179,7 @@ const CeePredictor = ({ lang = "en" }: { lang?: "en" | "ne" }) => {
     else {
       try {
         setLeadId(await submitCeeLead(l)); setSaveState("saved");
+        trackLead("cee_predictor");
         track("generate_lead", { market: "nepal_cee", program, nepal_tier: p.overall, budget: f.budget, category: categoryLabel(f.category) });
       } catch { setSaveState("failed"); track("cee_lead_save_failed", { program }); } // never block the report itself
       if (f.marketing) void subscribeEmail({
@@ -197,6 +199,7 @@ const CeePredictor = ({ lang = "en" }: { lang?: "en" | "ne" }) => {
     setSaveState("retrying");
     try {
       setLeadId(await submitCeeLead(lead, false, leadId)); setSaveState("saved");
+      trackLead("cee_predictor");
       track("generate_lead", { market: "nepal_cee", program: lead.program, nepal_tier: lead.overallTier, budget: lead.budget, category: lead.category, retry: true });
     } catch { setSaveState("failed"); }
   };

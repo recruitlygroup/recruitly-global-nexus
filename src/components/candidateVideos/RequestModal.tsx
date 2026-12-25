@@ -11,6 +11,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { emailHiringRequest, submitHiringRequest } from "@/lib/hiringSubmit";
 import { requestMailto, requestWhatsApp, type CandidateVideo } from "@/lib/candidateVideos";
 import type { Trade } from "@/data/candidateVideos";
+import { trackLead } from "@/lib/analytics";
 
 interface Props { video: CandidateVideo | null; trade: Trade; onClose: () => void }
 const EMPTY = { company: "", contact: "", email: "", phone: "", country: "", count: "1", start: "", notes: "", honeypot: "" };
@@ -38,14 +39,14 @@ const RequestModal = ({ video, trade, onClose }: Props) => {
       role: `${trade.singular} (candidate ${video.candidate_code})`, quantity: count, targetCountry: f.country.trim(), message: f.notes.trim() || undefined, details, honeypot: f.honeypot,
     };
     const r = await submitHiringRequest(body);
-    if (r.ok) { setDone(true); setBusy(false); return; }
+    if (r.ok) { trackLead("candidate_request"); setDone(true); setBusy(false); return; }
     if (r.validation) { setErr(r.error); setBusy(false); return; }
     // Database unreachable: send the team an email copy so the request is not lost.
     const sent = await emailHiringRequest(`Candidate request ${video.candidate_code} (${trade.singular})`, f.contact.trim(), {
       email: f.email.trim(), company: f.company.trim(), country: f.country.trim(), needed: String(count), start_date: f.start, candidate_id: video.candidate_code, trade: trade.name, phone: f.phone.trim(), notes: f.notes.trim(),
     });
     setBusy(false);
-    if (sent) setDone(true); else { setErr("We could not send your request right now. Please use WhatsApp or email below."); toast.error("Request not sent"); }
+    if (sent) { trackLead("candidate_request"); setDone(true); } else { setErr("We could not send your request right now. Please use WhatsApp or email below."); toast.error("Request not sent"); }
   };
 
   return (
