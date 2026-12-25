@@ -10,6 +10,7 @@ import PageHero from "@/components/PageHero";
 import CandidateResources from "@/components/ausbildung/CandidateResources";
 import { useSEO } from "@/hooks/useSEO";
 import { submitHiringRequest, emailHiringRequest } from "@/lib/hiringSubmit";
+import { trackLead } from "@/lib/analytics";
 
 
 const TRACKS = [
@@ -115,6 +116,7 @@ const InterestForm = () => {
       emailHiringRequest(subject, from_name, fields),
     ]);
     if (saved.ok || mailed) {
+      trackLead("germany_ausbildung");
       setStatus("done");
       setTimeout(() => { thanksRef.current?.focus(); thanksRef.current?.scrollIntoView({ behavior: "smooth", block: "center" }); }, 0);
     } else {

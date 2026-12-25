@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Card, CardContent } from "@/components/ui/card";
 import { supabase } from "@/integrations/supabase/client";
 import { useNavigate } from "react-router-dom";
+import { trackWhatsApp } from "@/lib/analytics";
 
 // Counts 0 → score over ~1.3s, in step with the ring animation. Purely cosmetic, never the source of truth for the number.
 const AnimatedScore = ({ score, className }: { score: number; className?: string }) => {
@@ -140,6 +141,7 @@ const WiseScoreResultV2 = ({ result, formData, onLoginRequired, onReset }: WiseS
     const message = encodeURIComponent(
       `Hi! I just took the WiseScore assessment and scored ${result.score}/100. I'm interested in studying ${formData.degree} in ${formData.stream}. Can you help me with my application?`
     );
+    trackWhatsApp();
     window.open(`https://wa.me/9779743208282?text=${message}`, "_blank");
   };
 
