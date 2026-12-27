@@ -30,7 +30,7 @@ export function nextStepFor(post: { title: string; tags?: string[] }): NextStep 
 }
 
 // A shared destination is the strongest topic signal (a Romania guide should link to other Romania posts first).
-const PLACES = ["romania", "slovenia", "maldives", "mauritius", "ireland", "germany", "slovakia", "italy", "austria", "lithuania", "georgia", "philippines", "australia", "new zealand", "bulgaria", "poland", "india", "croatia", "cyprus", "greece"];
+const PLACES = ["romania", "slovenia", "maldives", "mauritius", "turkey", "ireland", "germany", "slovakia", "italy", "austria", "lithuania", "georgia", "philippines", "australia", "new zealand", "bulgaria", "poland", "india", "croatia", "cyprus", "greece"];
 const placesIn = (title: string) => PLACES.filter((p) => new RegExp(`\\b${p}\\b`, "i").test(title));
 
 interface Cand { id: string; title: string; tags?: string[] }
