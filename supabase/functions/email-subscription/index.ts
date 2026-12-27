@@ -10,8 +10,8 @@ const json = (b: unknown, s = 200) => new Response(JSON.stringify(b), { status: 
 
 const SITE = "https://www.recruitlygroup.com";
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-const LISTS = new Set(["CEE - MBBS", "CEE - BDS", "CEE - BSc Nursing", "Study abroad (WiseScore)"]);
-const SOURCES = new Set(["cee-predictor", "wisescore"]);
+const LISTS = new Set(["CEE - MBBS", "CEE - BDS", "CEE - BSc Nursing", "Study abroad (WiseScore)", "Blog newsletter"]);
+const SOURCES = new Set(["cee-predictor", "wisescore", "blog"]);
 const ATTR_KEYS = new Set(["program", "rank", "score", "category", "budget", "tier", "district", "country", "degree", "field", "intake", "level"]);
 const esc = (s: string) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const token = () => [...crypto.getRandomValues(new Uint8Array(24))].map((b) => b.toString(16).padStart(2, "0")).join("");
@@ -59,6 +59,10 @@ serve(async (req) => {
   const now = new Date().toISOString();
   let needsMail = false;
   let tok = "";
+  // The blog box only collects an email address: it must not replace the name, list or interests we already hold.
+  const fromBlog = source === "blog";
+  const interests = fromBlog ? {} : { list_name: list, attributes, full_name: fullName || null };
+  const topic = fromBlog ? "updates and insights" : "study-abroad updates";
 
   if (!existing) {
     tok = token();
@@ -67,13 +71,13 @@ serve(async (req) => {
     needsMail = true;
   } else if (existing.confirmed_at && !existing.unsubscribed_at) {
     // Already subscribed: just refresh what we know about their interest.
-    await db.from("email_contacts").update({ list_name: list, attributes, full_name: fullName || null, updated_at: now }).eq("id", existing.id);
+    await db.from("email_contacts").update({ ...interests, updated_at: now }).eq("id", existing.id);
   } else {
     // Pending, or unsubscribed and ticking the box again. Never re-send more than once per 10 minutes.
     const recent = Date.now() - new Date(existing.updated_at).getTime() < 10 * 60_000 && existing.confirm_token;
     if (!recent) {
       tok = token();
-      await db.from("email_contacts").update({ list_name: list, attributes, full_name: fullName || null, consent_text: consentText, consent_at: now,
+      await db.from("email_contacts").update({ ...interests, consent_text: consentText, consent_at: now,
         confirm_token: tok, confirmed_at: null, updated_at: now }).eq("id", existing.id);
       needsMail = true;
     }
@@ -84,13 +88,13 @@ serve(async (req) => {
     if (key) {
       const link = `${SITE}/confirm-email?t=${tok}`;
       const hello = fullName ? `Hi ${esc(fullName.split(" ")[0])},` : "Hello,";
-      const html = `<p>${hello}</p><p>Please confirm that you want to receive study-abroad updates from Recruitly Group.</p>` +
+      const html = `<p>${hello}</p><p>Please confirm that you want to receive ${topic} from Recruitly Group.</p>` +
         `<p><a href="${link}" style="background:#1D4ED8;color:#fff;padding:12px 20px;border-radius:6px;text-decoration:none;display:inline-block">Yes, send me updates</a></p>` +
         `<p>If you did not ask for this, ignore this email and nothing will be sent.</p><p>Recruitly Group</p>`;
       await fetch("https://api.resend.com/emails", {
         method: "POST", headers: { Authorization: `Bearer ${key}`, "Content-Type": "application/json" },
         body: JSON.stringify({ from: "Recruitly Group <noreply@recruitlygroup.com>", to: [email], subject: "Please confirm your email - Recruitly Group", html,
-          text: `${hello}\n\nPlease confirm that you want to receive study-abroad updates from Recruitly Group:\n${link}\n\nIf you did not ask for this, ignore this email.\n\nRecruitly Group` }),
+          text: `${hello}\n\nPlease confirm that you want to receive ${topic} from Recruitly Group:\n${link}\n\nIf you did not ask for this, ignore this email.\n\nRecruitly Group` }),
       }).then(async (r) => { if (!r.ok) console.error("confirm mail rejected:", r.status, (await r.text()).slice(0, 200)); }).catch((e) => console.error("confirm mail failed:", e));
     } else { console.error("RESEND_API_KEY not set; confirmation email not sent"); }
   }

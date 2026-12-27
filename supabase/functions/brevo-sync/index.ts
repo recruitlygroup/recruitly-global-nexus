@@ -11,7 +11,7 @@ const safeEq = (a: string, b: string) => a.length === b.length && [...a].reduce(
 
 const BREVO = "https://api.brevo.com/v3";
 const FOLDER = "Recruitly website";
-const LISTS = ["CEE - MBBS", "CEE - BDS", "CEE - BSc Nursing", "Study abroad (WiseScore)"];
+const LISTS = ["CEE - MBBS", "CEE - BDS", "CEE - BSc Nursing", "Study abroad (WiseScore)", "Blog newsletter"];
 // Custom contact fields used for personalising emails (Brevo needs them to exist before they can be filled).
 const ATTRS = ["PROGRAM", "RANK", "SCORE", "CATEGORY", "BUDGET", "TIER", "DISTRICT", "COUNTRY", "DEGREE", "FIELD", "INTAKE", "LEVEL"];
 

@@ -4,6 +4,8 @@ import { Mail, Send } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { toast } from "sonner";
+import { Link } from "react-router-dom";
+import { BLOG_CONSENT_TEXT, subscribeNewsletter } from "@/lib/emailSubscribe";
 
 interface NewsletterBoxProps {
   variant?: 'sidebar' | 'full';
@@ -12,6 +14,7 @@ interface NewsletterBoxProps {
 const NewsletterBox = ({ variant = 'sidebar' }: NewsletterBoxProps) => {
   const [email, setEmail] = useState('');
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [website, setWebsite] = useState(''); // honeypot: people never see it, bots fill it in
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -23,16 +26,23 @@ const NewsletterBox = ({ variant = 'sidebar' }: NewsletterBoxProps) => {
 
     setIsSubmitting(true);
     
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 800));
-    
-    toast.success('Thank you for subscribing!', {
-      description: 'You will receive our latest updates in your inbox.',
-    });
-    
-    setEmail('');
+    const ok = await subscribeNewsletter(email.trim(), website);
+    if (ok) {
+      toast.success('Check your inbox', { description: 'If you are new to our list, click the link we email you to confirm.' });
+      setEmail('');
+    } else {
+      toast.error('We could not sign you up right now. Please try again.');
+    }
     setIsSubmitting(false);
   };
+
+  const honeypot = (
+    <input type="text" name="website" value={website} onChange={(e) => setWebsite(e.target.value)}
+      tabIndex={-1} autoComplete="off" aria-hidden="true" className="hidden" />
+  );
+  const consent = (
+    <>{BLOG_CONSENT_TEXT} <Link to="/privacy" className="underline">Privacy notice</Link></>
+  );
 
   if (variant === 'full') {
     return (
@@ -56,6 +66,8 @@ const NewsletterBox = ({ variant = 'sidebar' }: NewsletterBoxProps) => {
             <Input
               type="email"
               placeholder="Enter your email"
+              aria-label="Email address"
+              required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               className="flex-1 bg-primary-foreground/10 border-primary-foreground/20 text-primary-foreground placeholder:text-primary-foreground/60"
@@ -68,7 +80,9 @@ const NewsletterBox = ({ variant = 'sidebar' }: NewsletterBoxProps) => {
               {isSubmitting ? 'Joining...' : 'Join Now'}
               <Send className="ml-2 w-4 h-4" />
             </Button>
+            {honeypot}
           </form>
+          <p className="mt-3 text-xs text-primary-foreground/70">{consent}</p>
         </div>
       </motion.div>
     );
@@ -89,6 +103,8 @@ const NewsletterBox = ({ variant = 'sidebar' }: NewsletterBoxProps) => {
         <Input
           type="email"
           placeholder="Your email"
+          aria-label="Email address"
+          required
           value={email}
           onChange={(e) => setEmail(e.target.value)}
           className="w-full"
@@ -100,6 +116,8 @@ const NewsletterBox = ({ variant = 'sidebar' }: NewsletterBoxProps) => {
         >
           {isSubmitting ? 'Joining...' : 'Join'}
         </Button>
+        {honeypot}
+        <p className="text-xs text-muted-foreground">{consent}</p>
       </form>
     </div>
   );

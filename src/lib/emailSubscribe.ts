@@ -17,3 +17,15 @@ export async function subscribeEmail(p: {
     });
   } catch (e) { console.warn("email subscribe failed:", e); }
 }
+
+export const BLOG_CONSENT_TEXT = "By joining, you agree to get email updates from Recruitly Group. You can unsubscribe at any time.";
+
+/** Blog newsletter box. Returns false when the sign-up was not accepted, so the box never claims a success it did not get. */
+export async function subscribeNewsletter(email: string, website: string): Promise<boolean> {
+  try {
+    const { data, error } = await supabase.functions.invoke("email-subscription", {
+      body: { email, source: "blog", list: "Blog newsletter", consentText: BLOG_CONSENT_TEXT, website },
+    });
+    return !error && data?.ok === true;
+  } catch { return false; }
+}

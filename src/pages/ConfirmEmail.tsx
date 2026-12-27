@@ -39,7 +39,7 @@ const ConfirmEmail = () => {
       ) : (
         <>
           <h1 className="mb-2 text-2xl font-bold">Confirm your email</h1>
-          <p className="mb-6 text-muted-foreground">Click the button to confirm that you want study-abroad updates from Recruitly Group.</p>
+          <p className="mb-6 text-muted-foreground">Click the button to confirm that you want email updates from Recruitly Group.</p>
           <button type="button" onClick={confirm} disabled={state === "busy"} className="inline-flex items-center gap-2 rounded-md bg-primary px-6 py-3 font-bold text-primary-foreground disabled:opacity-60">
             {state === "busy" && <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />} Yes, send me updates
           </button>
