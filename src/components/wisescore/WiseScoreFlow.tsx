@@ -17,6 +17,7 @@ import {
   GAP_OPTIONS, GRADING_OPTIONS, NATIONALITIES, PASSPORT_OPTIONS, PROGRAM_OPTIONS, STATUS_OPTIONS, STREAM_OPTIONS, flagUrl, type Opt,
 } from "./options";
 import { EMPTY_FORM, FALLBACK_DEMOGRAPHICS, computeScore, loadDemographics, pickDemographic, type Demographic, type FormState, type ScoreResult } from "./engine";
+import { trackLead } from "@/lib/analytics";
 
 type StepType = "text" | "buttons" | "nationality" | "destination" | "lead";
 interface Step { id: string; title: string; field: keyof FormState; type: StepType; options?: Opt[]; placeholder?: string; inputMode?: "decimal" }
@@ -170,6 +171,7 @@ export const WiseScoreFlow = ({ onComplete, onCancel }: Props) => {
       stream: clean.stream, program: clean.program, ageRange: clean.ageRange, educationStatus: clean.educationStatus,
       educationGap: clean.educationGap, hasPassport: clean.hasPassport,
     } });
+    void lead.then(({ error }) => { if (!error) trackLead("wisescore"); }).catch(() => {});
     if (marketing) void subscribeEmail({
       email: clean.email, fullName: clean.fullName, source: "wisescore", list: "Study abroad (WiseScore)",
       attributes: { country: clean.destination, degree: clean.degree, field: clean.program, score: result.score, tier: result.tier },

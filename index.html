@@ -115,6 +115,8 @@
     j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);};
     w.__loadGtm=load;var ok=false;try{ok=localStorage.getItem('recruitly.cookie-consent')==='all';}catch(e){}
+    // Admin, login and private token pages are never tracked (same list as src/lib/analytics.ts).
+    if(/^(\/bg)?\/(admin-recruitly-secure|blog\/login|auth|dashboard|candidate-dashboard|profile-settings|recruiter-dashboard|partner-dashboard|employer|review-opportunity|confirm-email)(\/|$)/i.test(w.location.pathname)){w['ga-disable-G-RH1Y6GB7BM']=true;ok=false;}
     if(ok){if('requestIdleCallback' in w){w.requestIdleCallback(load,{timeout:3000});}else{w.addEventListener('load',function(){setTimeout(load,1500);});}}
     })(window,document,'script','dataLayer','GTM-MW5QW8XS');</script>
     <!-- End GTM Head -->

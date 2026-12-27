@@ -32,6 +32,7 @@ import {
 import { supabase } from "@/integrations/supabase/client";
 import { useToast } from "@/hooks/use-toast";
 import VerifiedRecruiters from "@/components/VerifiedRecruiters";
+import { trackWhatsApp } from "@/lib/analytics";
 
 const COUNTRY_CONFIG: Record<string, { flag: string; color: string; bg: string; text: string }> = {
   Bulgaria:  { flag: "🇧🇬", color: "hsl(122, 39%, 49%)", bg: "hsl(122, 39%, 94%)", text: "hsl(122, 39%, 30%)" },
@@ -363,7 +364,7 @@ function JobRow({ job, index, isExpanded, onToggle, terms }: {
             <DropdownMenuContent align="end" className="w-52">
               <DropdownMenuItem
                 className="gap-2 cursor-pointer"
-                onClick={e => { e.stopPropagation(); window.open(buildWhatsAppURL(job.job_title, job.country), "_blank"); }}
+                onClick={e => { e.stopPropagation(); trackWhatsApp(); window.open(buildWhatsAppURL(job.job_title, job.country), "_blank"); }}
               >
                 <MessageCircle className="w-4 h-4 text-green-600" />
                 <div>

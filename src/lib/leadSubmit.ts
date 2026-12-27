@@ -2,6 +2,7 @@
 // If that function cannot be reached at all (not deployed, network/CORS), the enquiry is sent to the team by email through Web3Forms
 // instead of being lost, and the visitor still sees a success message. Validation errors (400/429) are shown as they are.
 import { supabase } from "@/integrations/supabase/client";
+import { trackLead } from "@/lib/analytics";
 
 // Same public Web3Forms key already used by the Germany and Intern pages; it is public by design (restrict it by domain in the dashboard).
 const W3F_KEY = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined) || "4fb30386-6a59-42c3-9477-add9efb13dad";
@@ -29,7 +30,7 @@ async function emailFallback(body: Record<string, unknown>): Promise<boolean> {
 
 export async function submitB2bLead(body: Record<string, unknown>): Promise<LeadResult> {
   const { data, error } = await supabase.functions.invoke("submit-b2b-lead", { body });
-  if (!error && !data?.error) return { ok: true, via: "database" };
+  if (!error && !data?.error) { trackLead("employer_enquiry"); return { ok: true, via: "database" }; }
 
   const ctx = (error as { context?: Response } | null)?.context;
   const status = ctx && typeof ctx.status === "number" ? ctx.status : 0;
@@ -45,6 +46,6 @@ export async function submitB2bLead(body: Record<string, unknown>): Promise<Lead
 
   // Function missing / down / unreachable: do not lose the lead.
   console.error("submit-b2b-lead unavailable", { status, error, data });
-  if (await emailFallback(body)) return { ok: true, via: "email" };
+  if (await emailFallback(body)) { trackLead("employer_enquiry"); return { ok: true, via: "email" }; }
   return { ok: false, error: "We could not send your enquiry right now. Please email us or message us on WhatsApp and we will reply the same day." };
 }

@@ -6,6 +6,7 @@ import { Link } from "react-router-dom";
 import { Cookie } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { useI18n } from "@/i18n/I18nProvider";
+import { setAnalyticsConsent } from "@/lib/analytics";
 
 const KEY = "recruitly.cookie-consent"; // "all" | "essential"
 const OPEN_EVENT = "recruitly:open-cookie-settings";
@@ -22,8 +23,8 @@ function gtag(..._args: unknown[]) {
 
 const applyConsent = (choice: "all" | "essential") => {
   gtag("consent", "update", { analytics_storage: choice === "all" ? "granted" : "denied" });
-  // Tag Manager is only loaded once the visitor accepts, so "Essential only" sends nothing to Google.
-  if (choice === "all") window.__loadGtm?.();
+  // Google Analytics and Tag Manager only load once the visitor accepts, so "Essential only" sends nothing to Google.
+  setAnalyticsConsent(choice === "all");
 };
 
 const CookieConsent = () => {

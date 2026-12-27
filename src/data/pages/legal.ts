@@ -2,7 +2,7 @@
 // analytics, WhatsApp and form applications). They MUST be reviewed by your lawyer before launch (see PHASES.md).
 // Flip SHOW_DRAFT_BADGE to false once approved.
 export const SHOW_DRAFT_BADGE = true;
-export const LEGAL_UPDATED = "2026-10-07";
+export const LEGAL_UPDATED = "2026-12-25";
 
 export interface LegalDoc { title: string; summary: string; sections: { heading: string; body: string[] }[] }
 
@@ -27,7 +27,7 @@ export const LEGAL: Record<string, LegalDoc> = {
     summary: "How we collect, use and protect personal data on recruitlygroup.com.",
     sections: [
       { heading: "Who is responsible", body: [`The data controller is ${CONTROLLER}.`] },
-      { heading: "What we collect", body: ["Contact details you give us (name, email, phone, WhatsApp), application details and CVs, enquiries from employers, and basic technical data such as device and browser type.", "With your consent we also collect analytics about how the site is used."] },
+      { heading: "What we collect", body: ["Contact details you give us (name, email, phone, WhatsApp), application details and CVs, enquiries from employers, and basic technical data such as device and browser type.", "With your consent we also collect analytics about how the site is used, through Google Analytics 4: pages visited, taps on WhatsApp and phone links, and that a form was sent. We do not send names, phone numbers, email addresses, messages or document details to Google Analytics."] },
       { heading: "Why we use it", body: ["To respond to enquiries, match candidates with employers, prepare documents and visas, run the Employer Dashboard, keep the site secure, and improve our services. Our legal bases are contract, legitimate interests, legal obligation and, for analytics, consent."] },
       { heading: "Who we share it with", body: ["Employers you are matched with, partners involved in your file (for example Apostille Sewa for document attestation), and service providers who host or support the site. We do not sell personal data."] },
       { heading: "International transfers", body: ["Our work spans Bulgaria, Nepal, the GCC and other countries, so data may be processed outside the EU/EEA. Where required, we use appropriate safeguards."] },
@@ -40,8 +40,8 @@ export const LEGAL: Record<string, LegalDoc> = {
     summary: "The cookies we use and how you control them.",
     sections: [
       { heading: "What cookies are", body: ["Cookies are small files stored on your device. They help a site work and, with consent, help us understand how it is used."] },
-      { heading: "Types we use", body: ["Essential: needed for security, sign-in and remembering your choices. Always on.", "Analytics: help us measure visits and improve pages. These stay off until you choose Accept all in the cookie banner."] },
-      { heading: "Your choices", body: ["Analytics storage is denied by default. Accept all in the banner to allow it. Clear your browser data to reset your choice, and adjust cookie settings in your browser at any time."] },
+      { heading: "Types we use", body: ["Essential: needed for security, sign-in and remembering your choices. Always on.", "Analytics: Google Analytics 4 cookies (names starting with _ga) help us measure visits and improve pages. These stay off until you choose Accept all in the cookie banner. Admin, sign-in and account pages are not tracked."] },
+      { heading: "Your choices", body: ["Analytics storage is denied by default. Accept all in the banner to allow it. You can change your choice at any time with Cookie settings at the bottom of the page. Google processes this data for us and may process it outside your country."] },
       { heading: "Contact", body: ["Questions about cookies: info@recruitlygroup.com."] },
     ],
   },

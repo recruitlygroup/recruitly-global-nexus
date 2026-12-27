@@ -1,6 +1,7 @@
 // One way to submit any hiring / host / training-place request. It is saved by the submit-hiring-request edge function
 // (validation, honeypot, rate limit) and shows up in the admin Hiring tab with a staff alert.
 import { supabase } from "@/integrations/supabase/client";
+import { trackLead } from "@/lib/analytics";
 
 const W3F_KEY = (import.meta.env.VITE_WEB3FORMS_ACCESS_KEY as string | undefined) || "4fb30386-6a59-42c3-9477-add9efb13dad";
 
@@ -46,7 +47,7 @@ export async function emailHiringRequest(subject: string, fromName: string, fiel
 /** Sign-ups and short messages that land in intent_leads (site message widget), via submit-intent-lead. */
 export async function submitIntentLead(body: Record<string, unknown>): Promise<{ ok: boolean; error: string }> {
   const { data, error } = await supabase.functions.invoke("submit-intent-lead", { body });
-  if (!error && !data?.error) return { ok: true, error: "" };
+  if (!error && !data?.error) { trackLead(String(body.source || "enquiry")); return { ok: true, error: "" }; }
   const ctx = (error as { context?: Response } | null)?.context;
   let message: string = data?.error ?? "";
   if (ctx && typeof ctx.clone === "function") { try { message = (await ctx.clone().json())?.error || message; } catch { /* no JSON body */ } }
@@ -56,7 +57,7 @@ export async function submitIntentLead(body: Record<string, unknown>): Promise<{
 /** Candidate job application (/jobs Apply form), saved by submit-job-application. Returns the tracking code. */
 export async function submitJobApplication(body: Record<string, unknown>): Promise<{ ok: boolean; error: string; trackingCode: string }> {
   const { data, error } = await supabase.functions.invoke("submit-job-application", { body });
-  if (!error && data?.success && data?.trackingCode) return { ok: true, error: "", trackingCode: String(data.trackingCode) };
+  if (!error && data?.success && data?.trackingCode) { trackLead("job_application"); return { ok: true, error: "", trackingCode: String(data.trackingCode) }; }
   const ctx = (error as { context?: Response } | null)?.context;
   let message: string = data?.error ?? "";
   if (ctx && typeof ctx.clone === "function") { try { message = (await ctx.clone().json())?.error || message; } catch { /* no JSON body */ } }

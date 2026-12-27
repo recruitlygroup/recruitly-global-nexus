@@ -21,6 +21,7 @@ import Layout                from "./components/Layout";
 import ProtectedRoute, { RECRUITER_DASHBOARD_URL } from "./components/ProtectedRoute";
 import { I18nProvider } from "./i18n/I18nProvider";
 import { EMPLOYER_DASHBOARD_URL, APOSTILLE_SEWA_URL } from "./config/nav";
+import AnalyticsTracker from "./components/layout/AnalyticsTracker";
 
 // ── Lazy imports ──────────────────────────────────────────────────────────────
 const CountryDeadlines         = lazy(() => import("./pages/country/CountryIntelPages").then((m) => ({ default: m.CountryDeadlines })));
@@ -116,6 +117,7 @@ const App = () => (
       <BrowserRouter>
         <ScrollToTop />
         <LangUrlSync />
+        <AnalyticsTracker />
         <Suspense fallback={<PageLoader />}>
           <LocalizedRoutes>
 
