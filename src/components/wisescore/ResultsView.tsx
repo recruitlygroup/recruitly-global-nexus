@@ -110,6 +110,11 @@ export const ResultsView = ({ form, result, onReset }: Props) => {
             <Button asChild className="mt-5 gap-2"><a href={whatsappLink(`Hi! I completed WiseScore (${result.score}/100) and want to study in ${destLabel}. Can you shortlist universities for me?`)} target="_blank" rel="noopener noreferrer"><MessageCircle className="h-4 w-4" /> Talk to a counsellor</a></Button>
           </div>
         )}
+        {recs && recs.length > 0 && recs.every((r) => !r.program) && (
+          <p role="status" className="mt-4 rounded-xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-900">
+            We don't have a course in your subject listed for {destLabel} yet. These universities are a starting point only: check with a counsellor that they teach it before you apply.
+          </p>
+        )}
         {recs && recs.length > 0 && (
           <div className="mt-6 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             {recs.map((r, i) => <UniversityCard key={r.id} rec={r} rank={i + 1} form={form} result={result} />)}

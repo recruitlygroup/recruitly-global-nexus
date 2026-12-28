@@ -159,57 +159,77 @@ export const levelNotice = (f: FormState): string | null => effectiveLevel(f.deg
 export const degreeLabel = (f: FormState) => { const v = effectiveLevel(f.degree, f.highestEducation).level; return DEGREE_OPTIONS.find((d) => d.value === v)?.label ?? v; };
 
 
-function pickProgram(allProgs: any[], f: FormState): any | null {
-  const label = programLabel(f).toLowerCase();
+const GENERIC_WORDS = ["science", "management", "engineering", "technology"];
+const searchTokens = (label: string) => label.split(/[^a-z]+/).filter((t) => t.length > 3 && !GENERIC_WORDS.includes(t));
+
+/** How well a programme matches the chosen subject (0 = not at all). Whole words only, so "human" does not match "humanities". */
+export function matchStrength(p: { course_name?: string | null; department?: string | null }, label: string): number {
+  const l = label.toLowerCase();
+  if (!l) return 0;
+  const hay = `${p.course_name ?? ""} ${p.department ?? ""}`.toLowerCase();
+  return (hay.includes(l) ? 3 : 0) + searchTokens(l).filter((t) => new RegExp(`\\b${t}\\b`).test(hay)).length;
+}
+
+function pickProgram(allProgs: any[], f: FormState): { program: any; strength: number } | null {
+  const label = programLabel(f);
   // Level is a hard filter, never a bonus: a +2 / A-Level student is never shown a master's programme (and vice versa).
   const target = effectiveLevel(f.degree, f.highestEducation).level;
-  const progs = allProgs.filter((p) => programFitsLevel(classifyProgramLevel(p), target));
-  if (!label || !progs.length) return null;
-  const tokens = label.split(/[^a-z]+/).filter((t) => t.length > 3 && !["science", "management", "engineering", "technology"].includes(t));
   let best: any = null, bestScore = 0;
-  for (const p of progs) {
-    const hay = `${p.course_name ?? ""} ${p.department ?? ""}`.toLowerCase();
-    let s = hay.includes(label) ? 3 : 0;
-    s += tokens.filter((t) => hay.includes(t)).length;
-    if (s === 0) continue;
-    if (s > bestScore) { best = p; bestScore = s; }
+  for (const p of allProgs) {
+    if (!programFitsLevel(classifyProgramLevel(p), target)) continue;
+    const s = matchStrength(p, label);
+    // On a tie, prefer a programme we have checked, then one with a link.
+    const better = s > bestScore || (s === bestScore && s > 0 && rankProgram(p) > rankProgram(best));
+    if (better) { best = p; bestScore = s; }
   }
-  return best;
+  return best ? { program: best, strength: bestScore } : null;
 }
+const rankProgram = (p: any) => (p?.data_status === "verified" ? 2 : 0) + (p?.external_link || p?.program_url || p?.link ? 1 : 0);
 
 export async function fetchRecommendations(f: FormState, result: ScoreResult): Promise<Recommendation[]> {
   const { data: unis, error } = await db.from("universities")
     .select("id,slug,university_name,country,type,website_url,link,image_url,apply_email,base_acceptance,wisescore_rank,data_status")
     .eq("country", f.destination).neq("status", "CLOSED").eq("wisescore_enabled", true)
     .order("wisescore_rank", { ascending: true, nullsFirst: false })
-    .order("university_name").limit(60);
+    .order("university_name").limit(500);
   if (error) throw error;
 
   const w = (s: string | null) => (s === "verified" ? 0 : s === "partial" ? 1 : 2);
-  const top = ((unis ?? []) as any[])
+  const real = ((unis ?? []) as any[])
     .filter((u) => isRealUniversityName(u.university_name))
-    .sort((a, b) => (a.wisescore_rank ?? 999) - (b.wisescore_rank ?? 999) || w(a.data_status) - w(b.data_status) || a.university_name.localeCompare(b.university_name))
-    .slice(0, 5);
-  if (!top.length) return [];
+    .sort((a, b) => (a.wisescore_rank ?? 999) - (b.wisescore_rank ?? 999) || w(a.data_status) - w(b.data_status) || a.university_name.localeCompare(b.university_name));
+  if (!real.length) return [];
 
-  const ids = top.map((u) => u.id), names = top.map((u) => u.university_name);
+  // Find the courses first, then the universities that teach them: a university without a matching course is only
+  // shown when no university in the country has one.
+  const label = programLabel(f).toLowerCase();
+  const words = [...new Set([...searchTokens(label), ...(searchTokens(label).length ? [] : label.split(/[^a-z]+/).filter((t) => t.length > 3))])];
+  let progs: any[] = [];
+  if (words.length) {
+    const { data, error: progError } = await db.from("university_programs")
+      .select("id,university_id,university_name,course_name,level,department,tuition_fee,base_acceptance,external_link,internal_link,link,program_url,data_status")
+      .eq("country", f.destination).neq("status", "CLOSED")
+      .or(words.flatMap((t) => [`course_name.ilike.%${t}%`, `department.ilike.%${t}%`]).join(",")).limit(1000);
+    if (progError) throw progError;
+    progs = (data ?? []) as any[];
+  }
+  const withMatch = real.map((u) => ({ u, match: pickProgram(progs.filter((p) => p.university_id === u.id || p.university_name === u.university_name), f) }));
+  const matched = withMatch.filter((x) => x.match).sort((a, b) => b.match!.strength - a.match!.strength); // stable: keeps the rank order within a strength
+  const chosen = (matched.length ? matched : withMatch).slice(0, 5);
+  const top = chosen.map((x) => x.u);
+
+  const ids = top.map((u) => u.id);
   const demo = result.demographic;
   const extra = countryAdjustPP(await loadCountryRule(f.destination), f);
   const hasRealDemo = !demo.id.startsWith("fallback");
 
-  const [progRes, ovRes] = await Promise.all([
-    db.from("university_programs").select("id,university_id,university_name,course_name,level,department,tuition_fee,base_acceptance,external_link,internal_link,link,program_url")
-      .eq("country", f.destination).in("university_name", names).neq("status", "CLOSED").limit(1500),
-    hasRealDemo
-      ? db.from("wisescore_acceptance_overrides").select("university_id,program_id,acceptance_pct").in("university_id", ids).eq("demographic_id", demo.id)
-      : Promise.resolve({ data: [] as any[] }),
-  ]);
-  const progs = ((progRes as any).data ?? []) as any[];
+  const ovRes = hasRealDemo
+    ? await db.from("wisescore_acceptance_overrides").select("university_id,program_id,acceptance_pct").in("university_id", ids).eq("demographic_id", demo.id)
+    : { data: [] as any[] };
   const overrides = ((ovRes as any).data ?? []) as any[];
 
   return top.map((u): Recommendation => {
-    const uProgs = progs.filter((p) => p.university_id === u.id || p.university_name === u.university_name);
-    const prog = pickProgram(uProgs, f);
+    const prog = chosen.find((x) => x.u.id === u.id)?.match?.program ?? null;
     const ovProg = prog ? overrides.find((o) => o.program_id === prog.id)?.acceptance_pct : undefined;
     const ovUni = overrides.find((o) => o.university_id === u.id && !o.program_id)?.acceptance_pct;
     const chance = computeChance({
