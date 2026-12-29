@@ -137,10 +137,10 @@ export const COUNTRY_HIRING_PAGES: Record<string, PageSpec> = {
   // The Maldives has its own page, written around the roles we place there.
   "hire-in-maldives": MALDIVES_HIRING,
   "hire-in": {
-    seo: { title: "Hire Workers by Country | Employer Hiring Pages | Recruitly Group", description: "Choose the country where you hire: Germany, Ireland, Bulgaria, Romania, Slovenia, Cyprus, the Maldives or Mauritius. Screened workers from Nepal and the EU, free for workers." },
+    seo: { title: "Hire Workers by Country | Employer Hiring Pages | Recruitly Group", description: "Choose the country where you hire: Germany, Ireland, Bulgaria, Romania, Slovenia, Cyprus, the UAE, the Maldives or Mauritius. Screened workers from Nepal and the EU, free for workers." },
     hero: { eyebrow: "For employers", title: "Hire workers by country", lead: "Pick the country where your workers will be employed to see the roles, the route and the guides for it, then send your brief.", primary: { label: "Send your brief", to: "/employers/request-talent" }, secondary: BOOK },
-    features: { title: "Choose your country", cols: 4, items: CFG.map((c) => ({ icon: "globe" as IconName, title: c.name, body: `Hire workers for ${c.name}. Open the page to see the guides and send a brief.` })) },
-    related: { title: "Open a country page", items: CFG.map((c) => ({ label: `Hire workers for ${c.name}`, to: `/employers/hire-in/${c.slug}` })) },
+    features: { title: "Choose your country", cols: 4, items: CFG.map((c) => ({ icon: "globe" as IconName, title: c.name, body: `Hire workers for ${c.name}. Open the page to see the guides and send a brief.` })).concat({ icon: "globe" as IconName, title: "United Arab Emirates", body: "Nail technicians, beauticians and hair stylists for UAE salons and spas." }) },
+    related: { title: "Open a country page", items: CFG.map((c) => ({ label: `Hire workers for ${c.name}`, to: `/employers/hire-in/${c.slug}` })).concat({ label: "Hire beauty staff for the UAE", to: "/employers/hire-in/uae" }) },
     employerCta: true,
   },
 };

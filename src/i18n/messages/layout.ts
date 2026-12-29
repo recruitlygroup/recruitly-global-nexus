@@ -156,6 +156,7 @@ export const layoutEn: Record<string, string> = {
   "menu.mkHireRomania": "Romania: hire workers",
   "menu.mkHireSlovenia": "Slovenia: hire workers",
   "menu.mkHireCyprus": "Cyprus: hire workers",
+  "menu.mkHireUae": "UAE: hire beauty staff",
   "menu.mkHireMaldives": "Maldives: hire workers",
   "menu.mkHireMauritius": "Mauritius: hire workers",
   "menu.mkSloveniaKit": "Slovenia employer kit",

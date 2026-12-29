@@ -100,6 +100,7 @@ const PAGES = [
   ...liveCandidateVideoTrades().map((slug) => [`/employers/candidate-videos/${slug}`, "0.8", "weekly"]),
   ["/employers/hire-in/cyprus", "0.8", "monthly"],
   ["/employers/hire-in/maldives", "0.8", "monthly"],
+  ["/employers/hire-in/uae", "0.9", "monthly"],
   ["/new-zealand/beauty-therapists", "0.9", "monthly"],
   ["/employers/hire-in/mauritius", "0.8", "monthly"],
   ["/employers/hire-from-the-eu", "0.8", "monthly"],
