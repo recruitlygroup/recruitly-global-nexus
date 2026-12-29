@@ -19,6 +19,8 @@ export const NZ_SECTORS = [
     roles: ["Welder / fabricator", "CNC machinist", "Fitter-turner", "Diesel / auto mechanic", "Maintenance technician", "Production operator"] },
   { id: "agri", name: "Agriculture, dairy & horticulture", icon: "wheat", note: "",
     roles: ["Dairy farm assistant", "Farm hand / stock", "Orchard and vineyard worker", "Packhouse operator"] },
+  { id: "beauty", name: "Beauty & nail services", icon: "sparkles", note: "Beauty therapists and nail technicians are skill level 4 roles for visa purposes.",
+    roles: ["Nail technician", "Beauty therapist", "Spa therapist"] },
   { id: "corporate", name: "IT & corporate support", icon: "usercheck", note: "",
     roles: ["IT support", "Software developer", "Accounts / bookkeeping", "Administration / customer support"] },
 ] as const;
@@ -51,7 +53,7 @@ export const NZ_FAQS = [
   { q: "How do your recruitment fees and replacement guarantees work?", a: "Fees depend on the engagement model and the role, and we confirm them in writing after your brief and before any commitment. Submitting a vacancy carries no obligation. Our replacement guarantee covers the first 90 days after placement, and the full conditions are set out in your service agreement." },
   { q: "What happens if a candidate does not work out during probation?", a: "Tell us as soon as there is a concern. Within the guarantee period and under the terms of your service agreement, we work with you to source a replacement. We also help where we can with early check-ins during settling in." },
   { q: "Do you handle the visa for us?", a: "No. We are not licensed immigration advisers. Employer accreditation, Job Checks and visa applications are handled by you and your licensed immigration adviser or New Zealand lawyer. We prepare candidates and their documents and coordinate with your adviser." },
-  { q: "Which roles and sectors do you cover?", a: "Construction and trades, logistics and commercial drivers, healthcare and aged care, hospitality, manufacturing and engineering, agriculture and horticulture, and IT and corporate support. Send us the role if yours is not listed." },
+  { q: "Which roles and sectors do you cover?", a: "Construction and trades, logistics and commercial drivers, healthcare and aged care, hospitality, beauty and nail services, manufacturing and engineering, agriculture and horticulture, and IT and corporate support. Send us the role if yours is not listed." },
 ] as const;
 
 /** Content of the unlocked guide. Verified general process points only; wage benchmarks are deliberately not included. */

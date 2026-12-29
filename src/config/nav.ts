@@ -151,6 +151,7 @@ export const NEW_ZEALAND_SECTION: NavSection = {
   id: "newzealand", labelKey: "menu.newzealand", basePaths: ["/new-zealand", "/specializations/skilled-trades-new-zealand"],
   items: [
     { labelKey: "menu.nzOverview",  path: "/new-zealand" },
+    { labelKey: "menu.nzBeauty",    path: "/new-zealand/beauty-therapists" },
     { labelKey: "menu.nzTrades",    path: "/specializations/skilled-trades-new-zealand" },
     { labelKey: "menu.nzEmployers", path: "/new-zealand/for-employers" },
     { labelKey: "menu.nzAgencies",  path: "/new-zealand/for-recruitment-agencies" },
@@ -190,6 +191,7 @@ const MARKETS_SECTION: NavSection = {
     { labelKey: "menu.mkAuEmployers", path: "/australia/for-employers" },
     { labelKey: "menu.mkAuVisa",     path: "/australia/visa-pathways-overview" },
     { labelKey: "menu.nzOverview",   path: "/new-zealand" },
+    { labelKey: "menu.nzBeauty",     path: "/new-zealand/beauty-therapists" },
     { labelKey: "menu.mkNzEmployers", path: "/new-zealand/for-employers" },
     { labelKey: "menu.mkNzVisa",     path: "/new-zealand/visa-pathways-overview" },
     { labelKey: "menu.mkHireAll",    path: "/employers/hire-in" },

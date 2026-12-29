@@ -161,6 +161,7 @@ const App = () => (
               <Route path="/australia/skilled-trades"                   element={<Navigate to="/specializations/skilled-trades-australia" replace />} />
               {/* ── New Zealand B2B market (employers + recruitment agencies) ── */}
               <Route path="/new-zealand"                                 element={<NewZealandHub />} />
+              <Route path="/new-zealand/beauty-therapists"                element={<InfoPage slug="new-zealand-beauty" />} />
               <Route path="/new-zealand/for-employers"                   element={<NewZealandPage page="employers" />} />
               <Route path="/new-zealand/for-recruitment-agencies"        element={<NewZealandPage page="agencies" />} />
               <Route path="/new-zealand/sourcing"                        element={<NewZealandPage page="sourcing" />} />
