@@ -36,7 +36,7 @@ const SOURCES = ["Nepal", "Bulgaria or inside the EU", "Gulf (GCC)", "More than 
 const COUNTRIES = [
   "Germany", "Poland", "Croatia", "Romania", "Bulgaria",
   "Austria", "Netherlands", "Belgium", "Czech Republic",
-  "Hungary", "France", "UAE", "Saudi Arabia", "Maldives", "Other",
+  "Hungary", "France", "UAE", "Saudi Arabia", "Maldives", "New Zealand", "Other",
 ];
 
 interface Props {

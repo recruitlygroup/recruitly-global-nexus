@@ -3,6 +3,7 @@ export const newzealandEn: Record<string, string> = {
   "menu.newzealand": "New Zealand",
   "menu.nzOverview": "New Zealand overview",
   "menu.nzTrades": "Skilled trades",
+  "menu.nzBeauty": "Beauty and nail technicians",
   "menu.nzEmployers": "For employers",
   "menu.nzAgencies": "For recruitment agencies",
   "menu.nzSourcing": "Nepal · Bulgaria · EU sourcing",
