@@ -42,7 +42,7 @@ export interface PageSpec {
   apply?: boolean;
   employerCta?: boolean;
   /** Shows the shared hiring-request form (saved to the admin Hiring tab). */
-  hiringForm?: { title: string; lead?: string };
+  hiringForm?: { title: string; lead?: string; /** Preselects the target country. */ country?: string };
   faqs?: { title?: string; items: { q: string; a: string }[] };
   related?: { title: string; items: { label: string; body?: string; to: string }[] };
   closing?: { title: string; body: string; primary?: Cta };

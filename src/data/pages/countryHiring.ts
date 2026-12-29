@@ -2,6 +2,7 @@
 // already say; each page links to those guides and ends with the shared hiring-request form. No fees, timelines or results are invented.
 import type { PageSpec } from "@/components/blocks/spec";
 import type { IconName } from "@/components/blocks/icons";
+import { MALDIVES_HIRING } from "./maldivesHiring";
 
 const BOOK = { label: "Book a consultation", to: "/schedule-a-call" };
 const GENERIC_SECTORS: { icon: IconName; title: string; body: string }[] = [
@@ -133,6 +134,8 @@ export const COUNTRY_HIRING_SLUGS = CFG.map((c) => ({ slug: c.slug, name: c.name
 
 export const COUNTRY_HIRING_PAGES: Record<string, PageSpec> = {
   ...Object.fromEntries(CFG.map((c) => [`hire-in-${c.slug}`, build(c)])),
+  // The Maldives has its own page, written around the roles we place there.
+  "hire-in-maldives": MALDIVES_HIRING,
   "hire-in": {
     seo: { title: "Hire Workers by Country | Employer Hiring Pages | Recruitly Group", description: "Choose the country where you hire: Germany, Ireland, Bulgaria, Romania, Slovenia, Cyprus, the Maldives or Mauritius. Screened workers from Nepal and the EU, free for workers." },
     hero: { eyebrow: "For employers", title: "Hire workers by country", lead: "Pick the country where your workers will be employed to see the roles, the route and the guides for it, then send your brief.", primary: { label: "Send your brief", to: "/employers/request-talent" }, secondary: BOOK },
