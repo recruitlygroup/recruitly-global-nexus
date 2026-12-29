@@ -24,6 +24,10 @@ const ROLES = [
   "Plumber / Pipefitter",
   "Warehouse / Factory Worker",
   "Hospitality Staff",
+  "Waiter / F&B Staff",
+  "Nail Technician",
+  "Hair Stylist",
+  "Beautician / Spa Therapist",
   "Other (describe in message)",
 ];
 
@@ -32,14 +36,15 @@ const SOURCES = ["Nepal", "Bulgaria or inside the EU", "Gulf (GCC)", "More than 
 const COUNTRIES = [
   "Germany", "Poland", "Croatia", "Romania", "Bulgaria",
   "Austria", "Netherlands", "Belgium", "Czech Republic",
-  "Hungary", "France", "UAE", "Saudi Arabia", "Other",
+  "Hungary", "France", "UAE", "Saudi Arabia", "Maldives", "Other",
 ];
 
 interface Props {
   onSuccess?: () => void;
+  defaultCountry?: string;
 }
 
-const EmployerHiringForm = ({ onSuccess }: Props) => {
+const EmployerHiringForm = ({ onSuccess, defaultCountry = "" }: Props) => {
   const [form, setForm] = useState({
     contact_name: "",
     company_name: "",
@@ -47,7 +52,7 @@ const EmployerHiringForm = ({ onSuccess }: Props) => {
     phone: "",
     role: "",
     quantity: "",
-    target_country: "",
+    target_country: defaultCountry,
     worker_source: "",
     message: "",
   });

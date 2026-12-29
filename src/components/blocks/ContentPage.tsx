@@ -53,7 +53,7 @@ const ContentPage = ({ spec: source, noIndex = false }: { spec: PageSpec; noInde
       {spec.apply && <ApplyOptions />}
       {spec.hiringForm && (
         <Section id="hiring-brief" title={spec.hiringForm.title} lead={spec.hiringForm.lead}>
-          <div className="max-w-xl rounded-md border border-border bg-card p-6"><EmployerHiringForm /></div>
+          <div className="max-w-xl rounded-md border border-border bg-card p-6"><EmployerHiringForm defaultCountry={spec.hiringForm.country} /></div>
         </Section>
       )}
       {spec.employerCta && <Section><EmployerDashboardCTA /></Section>}
