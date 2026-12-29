@@ -201,6 +201,7 @@ const MARKETS_SECTION: NavSection = {
     { labelKey: "menu.mkHireRomania", path: "/employers/hire-in/romania" },
     { labelKey: "menu.mkHireSlovenia", path: "/employers/hire-in/slovenia" },
     { labelKey: "menu.mkHireCyprus", path: "/employers/hire-in/cyprus" },
+    { labelKey: "menu.mkHireUae",     path: "/employers/hire-in/uae" },
     { labelKey: "menu.mkHireMaldives", path: "/employers/hire-in/maldives" },
     { labelKey: "menu.mkHireMauritius", path: "/employers/hire-in/mauritius" },
     { labelKey: "menu.mkSloveniaKit", path: "/employers/hire-in/slovenia/kit" },

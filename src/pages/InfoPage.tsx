@@ -12,9 +12,10 @@ import { APPLICATION_SUPPORT_PAGES } from "@/data/pages/applicationSupport";
 import { COUNTRY_HIRING_PAGES } from "@/data/pages/countryHiring";
 import { SLOVENIA_EMPLOYER_KIT_PAGES } from "@/data/pages/sloveniaEmployerKit";
 import { NZ_BEAUTY_PAGES } from "@/data/pages/nzBeauty";
+import { UAE_BEAUTY_PAGES } from "@/data/pages/uaeBeauty";
 import NotFound from "./NotFound";
 
-const PAGES = { ...SEEKER_PAGES, ...EMPLOYER_PAGES, ...COMPANY_PAGES, ...LEARN_PAGES, ...INTERN_NEPAL_PAGES, ...MBBS_AUSTRALIA_PAGES, ...MEET_CANDIDATES_PAGES, ...REQUIRED_DOCUMENTS_PAGES, ...APPLICATION_SUPPORT_PAGES, ...COUNTRY_HIRING_PAGES, ...SLOVENIA_EMPLOYER_KIT_PAGES, ...NZ_BEAUTY_PAGES };
+const PAGES = { ...SEEKER_PAGES, ...EMPLOYER_PAGES, ...COMPANY_PAGES, ...LEARN_PAGES, ...INTERN_NEPAL_PAGES, ...MBBS_AUSTRALIA_PAGES, ...MEET_CANDIDATES_PAGES, ...REQUIRED_DOCUMENTS_PAGES, ...APPLICATION_SUPPORT_PAGES, ...COUNTRY_HIRING_PAGES, ...SLOVENIA_EMPLOYER_KIT_PAGES, ...NZ_BEAUTY_PAGES, ...UAE_BEAUTY_PAGES };
 
 const InfoPage = ({ slug }: { slug: string }) => {
   const spec = PAGES[slug];
