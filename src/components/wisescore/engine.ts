@@ -197,7 +197,9 @@ export async function fetchRecommendations(f: FormState, result: ScoreResult): P
   const w = (s: string | null) => (s === "verified" ? 0 : s === "partial" ? 1 : 2);
   const real = ((unis ?? []) as any[])
     .filter((u) => isRealUniversityName(u.university_name))
-    .sort((a, b) => (a.wisescore_rank ?? 999) - (b.wisescore_rank ?? 999) || w(a.data_status) - w(b.data_status) || a.university_name.localeCompare(b.university_name));
+    .sort((a, b) => (a.wisescore_rank ?? 999) - (b.wisescore_rank ?? 999) || w(a.data_status) - w(b.data_status) || a.university_name.localeCompare(b.university_name))
+    // The imported list repeats some universities; keep the first row per name so a student never sees one twice.
+    .filter((u, i, all) => all.findIndex((x) => x.university_name.trim().toLowerCase() === u.university_name.trim().toLowerCase()) === i);
   if (!real.length) return [];
 
   // Find the courses first, then the universities that teach them: a university without a matching course is only
