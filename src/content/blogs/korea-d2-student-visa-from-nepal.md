@@ -11,7 +11,7 @@ status: "published"
 
 The D-2 is the visa for degree study in Korea. If you have been admitted to an associate, bachelor's, master's or doctoral programme, this is the status you will normally need. A stay is granted for up to two years at a time and can be extended while you remain an eligible student.
 
-If you are going only to learn Korean, you need a different visa. Read [D-4-1 language courses and the NOC](/blog/korea-d4-language-course-noc-nepal/).
+If you are going only to learn Korean, you need a different visa. Read [D-4-1 Korean language courses](/blog/korea-d4-language-course-noc-nepal/).
 
 ## Before you can apply
 
@@ -20,7 +20,7 @@ You need four things in place.
 1. **An admission decision.** The university issues a standard admission letter. Without it there is no visa application.
 2. **The university's business registration certificate**, which the university sends with the admission documents.
 3. **Proof that you can pay** for study and living.
-4. **A No Objection Certificate** from Nepal's Education Ministry. Confirm the current rule for your level before paying fees, because Korea-bound NOCs have been restricted and challenged in court since May 2025.
+4. **A No Objection Certificate** from Nepal's Education Ministry.
 
 ## Documents for the visa
 
@@ -56,7 +56,7 @@ The embassy may ask for more. Always read its page on the week you apply. The fu
 
 1. **Check eligibility.** Compare your marks, language score and funds with the university guide. The [free Korea check](/wisescore?check=korea) gives a first view.
 2. **Apply to the university** in its admission round. Some universities interview applicants online.
-3. **Pay what the university asks**, only to the university's own account, after you have confirmed the NOC position.
+3. **Pay what the university asks**, only to the university's own account.
 4. **Receive the admission letter** and business registration copy.
 5. **Apply for the NOC** online through the Ministry's portal.
 6. **Do the TB test** and finish translations and notarisation.

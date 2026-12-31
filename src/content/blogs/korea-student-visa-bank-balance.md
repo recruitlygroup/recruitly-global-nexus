@@ -80,7 +80,7 @@ Do not count on part-time wages. Language students cannot work for six months, a
 
 Pay tuition only into the university's official account, through a bank, with the permission documents Nepal's banking rules require. Keep every receipt. Never pay a university fee into a personal account.
 
-Before any payment, confirm the [NOC position](/blog/korea-d4-language-course-noc-nepal/) and read the refund rule.
+Before any payment, read the refund rule of your university or [language centre](/blog/korea-d4-language-course-noc-nepal/).
 
 ## An example of planning backwards
 

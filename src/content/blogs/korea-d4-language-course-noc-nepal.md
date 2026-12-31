@@ -1,23 +1,19 @@
 ---
-title: "Korean Language Course (D-4-1) and the NOC: What Nepali Students Must Know"
+title: "Korean Language Course (D-4-1) From Nepal: What to Know"
 date: 2026-12-31
-description: "The D-4-1 language route explained, including Nepal's 2025 NOC pause for Korean language study, the court's interim order and what to check before paying."
-tags: [Korea D-4 visa, Korean language course, NOC Korea Nepal, study in Korea]
+description: "The D-4-1 Korean language route for Nepali students: the NOC, what language centres ask for, budgeting, moving to a degree and questions to ask."
+tags: [Korea D-4 visa, Korean language course, study in Korea]
 category: "Study in South Korea"
 status: "published"
 ---
 
-# Korean Language Course (D-4-1) and the NOC: What Nepali Students Must Know
+# Korean Language Course (D-4-1) From Nepal: What to Know
 
-A language course is the doorway many students use to reach a Korean degree. You study Korean at a university language centre on a D-4-1 visa, reach the TOPIK level you need and then apply to a degree programme. For Nepali students there is an extra question that comes before all of this: will the government give you a No Objection Certificate?
+A language course is the doorway many students use to reach a Korean degree. You study Korean at a university language centre on a D-4-1 visa, reach the TOPIK level you need and then apply to a degree programme.
 
-## What happened with the NOC
+## The NOC
 
-- **May 2025.** The Ministry of Education announced that it was suspending NOCs connected to Korean study. An official then clarified in the media that the suspension applied to Korean **language** study, and that bachelor's applicants with IELTS or Korean language results, and postgraduate applicants, could still obtain one. Early reports described it differently, so the wording caused confusion.
-- **Why.** The Ministry pointed to students struggling in Korea: putting work ahead of study, failing to continue their courses, difficulty finding jobs, mental health problems and enrolment at institutions that Korea had restricted. A task force was to study the matter.
-- **27 May 2025.** The Supreme Court issued an interim order telling the government not to enforce the suspension immediately, until a final verdict.
-
-**What we do not know.** We found no official notice that shows how the case ended or confirms the present practice. Online pages disagree. So do not rely on a friend's experience, an agent's promise or an article, including this one. Ask the Ministry, or check the NOC portal, for your exact course and level, **before you pay a language centre**.
+You need a No Objection Certificate (NOC) from Nepal's Education Ministry to study abroad, including for a language course. Apply online through the Ministry's portal once you have the documents it asks for from the centre, and keep the certificate for your visa file and bank payments.
 
 ## Who the D-4-1 route suits
 
@@ -45,7 +41,7 @@ These are examples only, not a national rule. Use the figure in your centre's cu
 4. What is your refund rule if the visa or NOC is refused?
 5. Do you help with moving to a degree, and does the university require its own separate admission?
 
-Get the answer on refunds in writing. It matters more than usual while the NOC position is unsettled.
+Get the answer on refunds in writing before you pay.
 
 ## From D-4-1 to D-2
 
@@ -69,9 +65,6 @@ Count tuition terms, application charges, accommodation deposit and rent, food, 
 
 ## Frequently asked questions
 
-**Can I get an NOC for a language course today?**
-We cannot say. The pause was announced in May 2025 and then challenged in court. Ask the Ministry for your case.
-
 **Is IELTS needed for a language course?**
 Usually not. Centres teach Korean from beginner level, though each sets its own admission conditions.
 
@@ -90,10 +83,10 @@ If you already hold TOPIK 3 or higher, or an IELTS score the university accepts,
 
 ## Be careful
 
-Walk away from anyone who says they can get around the NOC rule, suggests a different visa purpose on paper, or asks you to move money through a private account. You carry the consequences, not the agent.
+Walk away from anyone who promises a guaranteed visa, suggests a different visa purpose on paper, or asks you to move money through a private account. You carry the consequences, not the agent.
 
 **Questions?** WhatsApp [+977 974 320 8282](https://wa.me/9779743208282)
 
 ---
 
-*Sources: [Onlinekhabar, 14 May 2025](https://english.onlinekhabar.com/noc-suspended-only-for-korean-language-studies-not-for-other-programs.html), [Himalayan Times, 27 May 2025](https://thehimalayantimes.com/kathmandu/sc-stays-decision-to-suspend-noc-for-korea), [Study in Korea](https://www.studyinkorea.go.kr/ko/plan/visaAndStay.do). Checked 31 December 2026. General information, not legal advice.*
+*Sources: [Study in Korea](https://www.studyinkorea.go.kr/ko/plan/visaAndStay.do). Checked 31 December 2026. General information, not legal advice.*
