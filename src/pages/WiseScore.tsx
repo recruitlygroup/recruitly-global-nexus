@@ -7,9 +7,11 @@ import { useSEO } from "@/hooks/useSEO";
 import { Mascot } from "@/components/wisescore/Mascot";
 import { WiseScoreFlow } from "@/components/wisescore/WiseScoreFlow";
 import { ResultsView } from "@/components/wisescore/ResultsView";
+import { KoreaChecker } from "@/components/wisescore/korea/KoreaChecker";
+import { CommunityJoin } from "@/components/wisescore/CommunityJoin";
 import type { FormState, ScoreResult } from "@/components/wisescore/engine";
 
-type Stage = "intro" | "flow" | "results";
+type Stage = "intro" | "flow" | "results" | "korea";
 
 const WiseScore = () => {
   useSEO({
@@ -19,7 +21,7 @@ const WiseScore = () => {
     canonicalUrl: "https://www.recruitlygroup.com/wisescore",
   });
 
-  const [stage, setStage] = useState<Stage>("intro");
+  const [stage, setStage] = useState<Stage>(() => (new URLSearchParams(window.location.search).get("check") === "korea" ? "korea" : "intro"));
   const [data, setData] = useState<{ form: FormState; result: ScoreResult } | null>(null);
   useEffect(() => { window.scrollTo({ top: 0 }); }, [stage]);
 
@@ -44,6 +46,9 @@ const WiseScore = () => {
                 <Button size="lg" onClick={() => setStage("flow")} className="group mt-8 h-14 gap-2 px-10 text-lg font-bold shadow-xl shadow-primary/25">
                   Start my WiseScore <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-1" />
                 </Button>
+                <Button size="lg" variant="outline" onClick={() => setStage("korea")} className="mt-3 h-auto min-h-14 whitespace-normal border-2 py-3 font-bold sm:ml-3 sm:mt-8">
+                  🇰🇷 Korea scholarship check
+                </Button>
                 <ul className="mt-8 grid gap-3 text-sm text-foreground/80 sm:grid-cols-3 md:max-w-xl">
                   <li className="flex items-center justify-center gap-2 md:justify-start"><Globe2 className="h-5 w-5 text-primary" /> 40+ destinations</li>
                   <li className="flex items-center justify-center gap-2 md:justify-start"><GraduationCap className="h-5 w-5 text-primary" /> Top 5 matches</li>
@@ -57,6 +62,14 @@ const WiseScore = () => {
                 <div className="absolute bottom-6 left-0 flex items-center gap-1.5 rounded-full bg-[hsl(var(--ink))] px-3 py-1.5 text-xs font-bold text-white shadow-lg"><Clock className="h-3.5 w-3.5 text-[hsl(var(--amber))]" /> ~2 min</div>
               </motion.div>
             </motion.section>
+          )}
+
+          {stage === "korea" && (
+            <motion.div key="korea" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="mx-auto max-w-4xl">
+              <KoreaChecker />
+              <CommunityJoin destination="South Korea" destLabel="South Korea" />
+              <div className="mt-6 text-center"><Button variant="ghost" onClick={() => setStage("intro")}>Back to WiseScore</Button></div>
+            </motion.div>
           )}
 
           {stage === "flow" && (
