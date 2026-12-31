@@ -739,6 +739,7 @@ const RAW_STUDY_COUNTRIES: StudyCountry[] = [
         links: [{ label: "Korean Embassy in Nepal: student visa", url: "https://npl.mofa.go.kr/np-en/wpge/m_1714/contents.do" }],
       },
     ],
+    community: { label: "Journey to South Korea Study Visa", url: "https://chat.whatsapp.com/IeGPdZVZqzbCQQRYRsVJfG" },
     blog: { matchTags: ["Study in South Korea", "study in Korea", "South Korea"] },
   },
 ];
