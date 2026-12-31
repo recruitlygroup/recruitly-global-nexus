@@ -9,10 +9,19 @@ import { Mascot } from "./Mascot";
 import { UniversityCard } from "./UniversityCard";
 import { CommunityJoin } from "./CommunityJoin";
 import { DESTINATIONS } from "./options";
+import { KoreaChecker, type KoreaPrefill } from "./korea/KoreaChecker";
 import { whatsappLink } from "./config";
 import { admissionNotices, countryNotes, loadCountryRule, degreeLabel, fetchRecommendations, levelNotice, streamLabel, type FormState, type Recommendation, type ScoreResult } from "./engine";
 
 const ring = (s: number) => (s >= 80 ? "#16a34a" : s >= 65 ? "#2563eb" : s >= 50 ? "#d97706" : "#dc2626");
+
+const koreaPrefill = (f: FormState): KoreaPrefill => ({
+  goal: f.degree === "master" || f.degree === "phd" ? "master" : f.degree === "non-degree" ? "language" : "bachelor",
+  education: f.highestEducation === "master" ? "master" : f.highestEducation.includes("bachelor") ? "bachelor" : "grade-12",
+  gradeScale: f.gradingScheme === "percentage" ? "percentage" : "gpa",
+  grade: f.gradingScheme === "gpa" || f.gradingScheme === "percentage" ? f.gradeValue : "",
+  ielts: f.englishTest === "ielts" ? f.englishScore : "",
+});
 
 interface Props { form: FormState; result: ScoreResult; onReset: () => void }
 
@@ -121,6 +130,8 @@ export const ResultsView = ({ form, result, onReset }: Props) => {
           </div>
         )}
       </section>
+
+      {form.destination === "South Korea" && <div className="mt-10"><KoreaChecker prefill={koreaPrefill(form)} /></div>}
 
       <CommunityJoin destination={form.destination} destLabel={destLabel} />
 
