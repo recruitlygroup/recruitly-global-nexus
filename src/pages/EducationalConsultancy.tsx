@@ -176,6 +176,7 @@ const EducationalConsultancy = () => {
             <Link to="/wisescore?check=korea" className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white font-bold px-5 py-2.5 rounded-md">Check my Korea eligibility <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
             <Link to="/student-recruitment/south-korea" className="inline-flex items-center gap-2 bg-primary text-white font-bold px-5 py-2.5 rounded-md">Study in Korea roadmap <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
             <Link to="/blog?country=south-korea" className="inline-flex items-center gap-2 border border-border text-primary font-bold px-5 py-2.5 rounded-md hover:border-accent">Read the Korea guides</Link>
+            <a href={STUDY_COUNTRIES.find((c) => c.slug === "south-korea")?.community?.url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 border border-border text-primary font-bold px-5 py-2.5 rounded-md hover:border-accent">Join the Korea WhatsApp community</a>
           </div>
         </section>
 
