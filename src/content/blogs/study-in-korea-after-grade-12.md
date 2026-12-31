@@ -25,7 +25,7 @@ Take a D-4-1 Korean course, reach your TOPIK level, then apply for a degree.
 
 **Good for you if** you are motivated but starting Korean late.
 
-**Watch for** Nepal's NOC position for language study, which has been restricted and contested since May 2025. Read [this first](/blog/korea-d4-language-course-noc-nepal/). Also allow for six months without any part-time work.
+**Watch for** six months without any part-time work, so your family must cover that period. Read [the language-course guide](/blog/korea-d4-language-course-noc-nepal/).
 
 ## Route 3: Junior college
 
@@ -101,7 +101,7 @@ For English-taught programmes it may be. You will still want basic Korean for da
 Options narrow but may not close. A stronger language score and a suitable university can help. No one can promise admission.
 
 **Should I take the language route just to leave sooner?**
-No. Leaving before you are ready costs more than a few months of preparation, and the NOC question must be settled first.
+No. Leaving before you are ready costs more than a few months of preparation.
 
 ## Check where you stand today
 

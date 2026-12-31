@@ -65,7 +65,7 @@ Designations can change. Check the embassy page first, carry your passport, and 
 
 - [ ] No Objection Certificate from the Education Ministry
 
-The position for Korea has been restricted and disputed in court since May 2025. Confirm it for your course: see [the NOC guide](/blog/korea-d4-language-course-noc-nepal/).
+Apply online through the Ministry's portal. See [the language-course guide](/blog/korea-d4-language-course-noc-nepal/) if you are going for a D-4-1 course.
 
 ## 8. Translation and notarisation
 

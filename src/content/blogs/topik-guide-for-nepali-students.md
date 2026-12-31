@@ -121,7 +121,7 @@ Some learners manage it, especially for listening and reading. Most benefit from
 
 ## If your deadline is close
 
-Ask the university whether it accepts other evidence, such as a King Sejong Institute course or an IELTS score for an English-taught programme. Or plan a language course first, after checking the [NOC position](/blog/korea-d4-language-course-noc-nepal/).
+Ask the university whether it accepts other evidence, such as a King Sejong Institute course or an IELTS score for an English-taught programme. Or plan a language course first, using our [language-course guide](/blog/korea-d4-language-course-noc-nepal/).
 
 Enter your level into the [Korea eligibility check](/wisescore?check=korea) to see what it unlocks.
 

@@ -100,10 +100,6 @@ const scoreStep = (name: string): RoadmapStep => ({
 
 const apostilleLink: RoadmapLink = { label: "Document help: Apostille Sewa", url: STUDENT_RESOURCES.apostille };
 
-/** Nepal study-permit position for Korea. Re-check before changing. */
-export const NOC_NOTE =
-  "Nepal's Education Ministry paused No Objection Certificates for Korean language study in May 2025, and the Supreme Court issued an interim order against enforcing the pause. We found no official notice that settles it, so confirm the current NOC position with the Ministry before you pay any fee.";
-
 // ── Countries ────────────────────────────────────────────────────────────────
 const RAW_STUDY_COUNTRIES: StudyCountry[] = [
   // ───────────────────────────── INDIA ─────────────────────────────
@@ -678,14 +674,13 @@ const RAW_STUDY_COUNTRIES: StudyCountry[] = [
         "South Korea takes international students into Korean language courses, associate, bachelor's, master's and doctoral programmes. You can study in Korean, and many universities also run English-taught programmes.",
       paragraphs: [
         "There are two common routes. A D-2 visa is for degree study. A D-4-1 visa is for a Korean language course at a university language centre, often taken before a degree. Your TOPIK or IELTS score, your school results and your funds decide which route is open to you.",
-        NOC_NOTE,
         "Choose the university carefully. Korea certifies institutions for international students every year, and the official Study in Korea list is the first thing to check before you pay anything.",
       ],
       highlights: [
         { title: "Scholarships by language score", body: "Several universities give first-semester tuition awards for TOPIK or IELTS. The Korean government also runs the Global Korea Scholarship." },
         { title: "Two visa routes", body: "D-2 for degrees, D-4-1 for Korean language study." },
         { title: "Part-time work", body: "Allowed only with permission, within weekly hour limits that depend on your level and Korean ability." },
-        { title: "Check the NOC first", body: "Confirm the Ministry's current No Objection Certificate position for your exact course before paying fees." },
+        { title: "NOC from Nepal", body: "Apply for your No Objection Certificate from the Education Ministry." },
       ],
     },
     steps: [
@@ -708,11 +703,11 @@ const RAW_STUDY_COUNTRIES: StudyCountry[] = [
       {
         id: "documents",
         title: "Prepare documents and the Nepal NOC",
-        summary: "School documents are verified, translated and notarised. Check the NOC position before you pay.",
+        summary: "School documents are verified, translated and notarised. Then apply for your NOC.",
         bullets: [
           "Passport, photos, transcripts and character certificates for each level.",
           "Family relationship certificate, and translations into English with notarisation.",
-          NOC_NOTE,
+          "Apply for your NOC online from Nepal's Education Ministry.",
         ],
         links: [{ label: "Nepal document checklist", url: "/blog/korea-visa-documents-checklist-nepal/", internal: true }, apostilleLink],
       },

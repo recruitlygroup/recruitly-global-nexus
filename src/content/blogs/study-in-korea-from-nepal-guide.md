@@ -1,7 +1,7 @@
 ---
 title: "Study in Korea From Nepal: The Complete Guide for 2027"
 date: 2026-12-31
-description: "How Nepali students can study in South Korea: routes, eligibility, TOPIK, scholarships, funds, documents, the NOC position and a realistic timeline."
+description: "How Nepali students can study in South Korea: routes, eligibility, TOPIK, scholarships, funds, documents and a realistic timeline."
 tags: [study in Korea, study in Korea from Nepal, D-2 visa, D-4 visa, TOPIK, Korea scholarship]
 category: "Study in South Korea"
 status: "published"
@@ -10,8 +10,6 @@ status: "published"
 # Study in Korea From Nepal: The Complete Guide for 2027
 
 South Korea has become one of the most asked-about destinations among students in Nepal. It offers language courses, two-year to doctoral degrees, scholarships linked to language scores and a government scholarship. It also has strict paperwork, and one Nepali rule you must understand before you spend any money. This guide walks through the whole journey in the order you will live it.
-
-> **Important for Nepali students.** In May 2025 Nepal's Education Ministry paused No Objection Certificates (NOC) for Korean language study. The Supreme Court then issued an interim order telling the government not to enforce the pause. We found no official notice that settles the matter. Confirm the current position for your exact course with the Ministry before you pay any fee. [The language-course and NOC guide](/blog/korea-d4-language-course-noc-nepal/) explains what is known.
 
 ## Step 1: Choose your route
 
