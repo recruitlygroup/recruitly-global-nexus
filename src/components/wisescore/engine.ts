@@ -189,7 +189,7 @@ const rankProgram = (p: any) => (p?.data_status === "verified" ? 2 : 0) + (p?.ex
 export async function fetchRecommendations(f: FormState, result: ScoreResult): Promise<Recommendation[]> {
   const { data: unis, error } = await db.from("universities")
     .select("id,slug,university_name,country,type,website_url,link,image_url,apply_email,base_acceptance,wisescore_rank,data_status")
-    .eq("country", f.destination).neq("status", "CLOSED").eq("wisescore_enabled", true)
+    .eq("country", f.destination).or("status.is.null,status.neq.CLOSED").eq("wisescore_enabled", true)
     .order("wisescore_rank", { ascending: true, nullsFirst: false })
     .order("university_name").limit(500);
   if (error) throw error;
@@ -210,7 +210,7 @@ export async function fetchRecommendations(f: FormState, result: ScoreResult): P
   if (words.length) {
     const { data, error: progError } = await db.from("university_programs")
       .select("id,university_id,university_name,course_name,level,department,tuition_fee,base_acceptance,external_link,internal_link,link,program_url,data_status")
-      .eq("country", f.destination).neq("status", "CLOSED")
+      .eq("country", f.destination).or("status.is.null,status.neq.CLOSED")
       .or(words.flatMap((t) => [`course_name.ilike.%${t}%`, `department.ilike.%${t}%`]).join(",")).limit(1000);
     if (progError) throw progError;
     progs = (data ?? []) as any[];

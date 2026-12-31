@@ -106,6 +106,7 @@ export const DESTINATIONS: Destination[] = [
   { value: "India", label: "India", iso: "in", group: "popular" },
   { value: "Germany", label: "Germany", iso: "de", group: "popular" },
   { value: "Italy", label: "Italy", iso: "it", group: "popular" },
+  { value: "South Korea", label: "South Korea", iso: "kr", group: "popular" },
   // Schengen area (29 states, incl. Bulgaria & Romania)
   { value: "Austria", label: "Austria", iso: "at", group: "schengen" },
   { value: "Belgium", label: "Belgium", iso: "be", group: "schengen" },
