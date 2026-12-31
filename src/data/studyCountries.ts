@@ -100,6 +100,10 @@ const scoreStep = (name: string): RoadmapStep => ({
 
 const apostilleLink: RoadmapLink = { label: "Document help: Apostille Sewa", url: STUDENT_RESOURCES.apostille };
 
+/** Nepal study-permit position for Korea. Re-check before changing. */
+export const NOC_NOTE =
+  "Nepal's Education Ministry paused No Objection Certificates for Korean language study in May 2025, and the Supreme Court issued an interim order against enforcing the pause. We found no official notice that settles it, so confirm the current NOC position with the Ministry before you pay any fee.";
+
 // ── Countries ────────────────────────────────────────────────────────────────
 const RAW_STUDY_COUNTRIES: StudyCountry[] = [
   // ───────────────────────────── INDIA ─────────────────────────────
@@ -662,6 +666,80 @@ const RAW_STUDY_COUNTRIES: StudyCountry[] = [
     ],
     community: { label: "Journey to Slovenia Study Visa", url: "https://chat.whatsapp.com/Kn41Xkw9cbsGS9BQ9SWN4W" },
     blog: { matchTags: ["Study in Slovenia", "Slovenia"] },
+  },
+  // ───────────────────────────── SOUTH KOREA ─────────────────────────────
+  {
+    slug: "south-korea",
+    name: "South Korea",
+    flag: "🇰🇷",
+    tagline: "Study in Korea through a degree (D-2) or a Korean language course (D-4-1), with TOPIK and IELTS scholarships and the Global Korea Scholarship.",
+    overview: {
+      intro:
+        "South Korea takes international students into Korean language courses, associate, bachelor's, master's and doctoral programmes. You can study in Korean, and many universities also run English-taught programmes.",
+      paragraphs: [
+        "There are two common routes. A D-2 visa is for degree study. A D-4-1 visa is for a Korean language course at a university language centre, often taken before a degree. Your TOPIK or IELTS score, your school results and your funds decide which route is open to you.",
+        NOC_NOTE,
+        "Choose the university carefully. Korea certifies institutions for international students every year, and the official Study in Korea list is the first thing to check before you pay anything.",
+      ],
+      highlights: [
+        { title: "Scholarships by language score", body: "Several universities give first-semester tuition awards for TOPIK or IELTS. The Korean government also runs the Global Korea Scholarship." },
+        { title: "Two visa routes", body: "D-2 for degrees, D-4-1 for Korean language study." },
+        { title: "Part-time work", body: "Allowed only with permission, within weekly hour limits that depend on your level and Korean ability." },
+        { title: "Check the NOC first", body: "Confirm the Ministry's current No Objection Certificate position for your exact course before paying fees." },
+      ],
+    },
+    steps: [
+      scoreStep("South Korea"),
+      {
+        id: "admission",
+        title: "Check your eligibility and choose a certified university",
+        summary: "Run the Korea eligibility check, then shortlist from the official certified list and apply in the university's own intake round.",
+        bullets: [
+          "Check your route (D-2 or D-4-1) and which scholarship tiers your TOPIK or IELTS score reaches.",
+          "Confirm the university is on the official certified list for degree or language programmes.",
+          "Read the university's admissions guide for your intake: deadline, language rule, documents and bank balance.",
+          "Get your standard admission letter and the university's business registration certificate.",
+        ],
+        links: [
+          { label: "Korea eligibility and scholarship check", url: "/wisescore?check=korea", internal: true },
+          { label: "Official certified university list", url: "https://www.studyinkorea.go.kr/en_US/plan/certifiedUniversity.do" },
+        ],
+      },
+      {
+        id: "documents",
+        title: "Prepare documents and the Nepal NOC",
+        summary: "School documents are verified, translated and notarised. Check the NOC position before you pay.",
+        bullets: [
+          "Passport, photos, transcripts and character certificates for each level.",
+          "Family relationship certificate, and translations into English with notarisation.",
+          NOC_NOTE,
+        ],
+        links: [{ label: "Nepal document checklist", url: "/blog/korea-visa-documents-checklist-nepal/", internal: true }, apostilleLink],
+      },
+      {
+        id: "finance",
+        title: "Arrange proof of funds",
+        summary: "Show real, traceable money in the amount your university and visa type require.",
+        bullets: [
+          "The amount differs by university and programme, so use the figure in your admission guide.",
+          "The Korean Embassy in Nepal asks for a six-month statement from an 'A' class bank and a family asset valuation from a chartered accountant.",
+          "Never borrow money to show and return. Keep the source of funds documented.",
+        ],
+        links: [{ label: "Bank balance guide", url: "/blog/korea-student-visa-bank-balance/", internal: true }],
+      },
+      {
+        id: "visa",
+        title: "Apply for the D-2 or D-4-1 visa",
+        summary: "Submit to the Korean Embassy in Kathmandu with the TB test report and recently issued documents.",
+        bullets: [
+          "Do the tuberculosis test at a hospital the embassy designates.",
+          "The embassy accepts documents issued within the last three months.",
+          "Do not buy a flight until the visa is issued. The embassy decides every application.",
+        ],
+        links: [{ label: "Korean Embassy in Nepal: student visa", url: "https://npl.mofa.go.kr/np-en/wpge/m_1714/contents.do" }],
+      },
+    ],
+    blog: { matchTags: ["Study in South Korea", "study in Korea", "South Korea"] },
   },
 ];
 

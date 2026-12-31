@@ -7,6 +7,7 @@ Recruitly connects three audiences: employers who need staff, students who want 
 ## For students
 
 - [Student recruitment](https://www.recruitlygroup.com/student-recruitment): admissions support for studying abroad, from choosing a university to the visa
+- [Study in South Korea](https://www.recruitlygroup.com/student-recruitment/south-korea): D-2 and D-4-1 routes, certified universities, scholarships and Nepal documents
 - [University directory](https://www.recruitlygroup.com/universities): searchable list of universities with programmes, tuition and requirements
 - [Programs](https://www.recruitlygroup.com/programs): degree programmes to compare
 - [Germany Ausbildung](https://www.recruitlygroup.com/germany-ausbildung): vocational training pathways in Germany
