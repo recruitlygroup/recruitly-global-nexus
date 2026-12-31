@@ -303,6 +303,7 @@ const App = () => (
               <Route path="/study-in-lithuania" element={<CountryStudyHub slug="lithuania" />} />
               <Route path="/study-in-slovakia" element={<CountryStudyHub slug="slovakia" />} />
               <Route path="/study-in-slovenia" element={<CountryStudyHub slug="slovenia" />} />
+              <Route path="/study-in-south-korea" element={<CountryStudyHub slug="south-korea" />} />
               <Route path="/study-in-slovakia/:slug" element={<CeeHub />} />
               <Route path="/study-in-italy"                          element={<ItalyHub />} />
               <Route path="/study-in-italy/deadlines"                element={<ItalyDeadlines />} />

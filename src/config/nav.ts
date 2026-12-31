@@ -350,6 +350,7 @@ export const STUDY_COUNTRY_NAV: { slug: string; name: string; dbCountry: string 
   { slug: "lithuania", name: "Lithuania", dbCountry: "Lithuania" },
   { slug: "slovakia", name: "Slovakia", dbCountry: "Slovakia" },
   { slug: "slovenia", name: "Slovenia", dbCountry: "Slovenia" },
+  { slug: "south-korea", name: "South Korea", dbCountry: "South Korea" },
 ];
 
 /** Countries that have verified deadline and university pages (src/data/countryIntel). */

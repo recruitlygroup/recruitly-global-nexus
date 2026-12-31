@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { track } from "@/lib/track";
 import { CHECKED_ON, GKS, SOURCES, UNIVERSITIES } from "@/data/korea/eligibility";
+import { NOC_NOTE } from "@/data/studyCountries";
 import { whatsappLink } from "../config";
 import { checkKorea, type Education, type KoreaGoal, type KoreaInput, type KoreaResult, type Status } from "./logic";
 
@@ -58,6 +59,8 @@ export const KoreaChecker = ({ prefill }: { prefill?: KoreaPrefill }) => {
         <GraduationCap className="h-7 w-7 text-primary" aria-hidden /> South Korea admission and scholarship check
       </h2>
       <p className="mt-1 text-sm text-muted-foreground">See your visa route (D-2 or D-4-1), what you still need and which scholarships your scores reach. Rules checked {CHECKED_ON}.</p>
+
+      <p className="mt-4 rounded-2xl border border-amber-300 bg-amber-50 p-4 text-sm text-amber-950"><b>Before you pay (Nepali students):</b> {NOC_NOTE}</p>
 
       <form onSubmit={submit} className="mt-6 grid gap-4 sm:grid-cols-2">
         <Field id="kr-goal" label="What do you want to study?">
