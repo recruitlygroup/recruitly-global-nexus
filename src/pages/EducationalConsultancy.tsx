@@ -166,11 +166,13 @@ const EducationalConsultancy = () => {
         </section>
 
         {/* Study in Korea — featured destination */}
-        <section aria-labelledby="korea-heading" className="bg-white border border-accent/40 rounded-md p-6 md:p-8">
+        <section aria-labelledby="korea-heading" className="relative bg-white border border-accent/40 rounded-md p-6 md:p-8 hover:border-accent transition-colors">
           <span className="inline-block bg-accent text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-sm mb-3">New destination</span>
-          <h2 id="korea-heading" className="text-xl md:text-2xl font-extrabold text-primary mb-1"><span aria-hidden="true">🇰🇷 </span>Study in Korea from Nepal</h2>
+          <h2 id="korea-heading" className="text-xl md:text-2xl font-extrabold text-primary mb-1">{/* stretched link: the whole box opens the roadmap */}
+            <Link to="/student-recruitment/south-korea" className="after:absolute after:inset-0 hover:text-accent"><span aria-hidden="true">🇰🇷 </span>Study in Korea from Nepal</Link>
+          </h2>
           <p className="text-slate-600 max-w-2xl">Degree (D-2) or Korean language course (D-4-1). Check your eligibility and the scholarships your TOPIK or IELTS score reaches, then follow the roadmap.</p>
-          <div className="flex flex-wrap gap-3 mt-5">
+          <div className="relative z-10 flex flex-wrap gap-3 mt-5 w-fit">
             <Link to="/wisescore?check=korea" className="inline-flex items-center gap-2 bg-accent hover:bg-accent/90 text-white font-bold px-5 py-2.5 rounded-md">Check my Korea eligibility <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
             <Link to="/student-recruitment/south-korea" className="inline-flex items-center gap-2 bg-primary text-white font-bold px-5 py-2.5 rounded-md">Study in Korea roadmap <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
             <Link to="/blog?country=south-korea" className="inline-flex items-center gap-2 border border-border text-primary font-bold px-5 py-2.5 rounded-md hover:border-accent">Read the Korea guides</Link>
