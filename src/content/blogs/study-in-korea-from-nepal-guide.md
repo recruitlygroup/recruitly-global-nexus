@@ -119,4 +119,4 @@ Use the [Korea eligibility and scholarship check](/wisescore?check=korea) to see
 
 ---
 
-*Sources: [Study in Korea](https://www.studyinkorea.go.kr/ko/plan/visaAndStay.do), [Embassy of Korea in Nepal](https://npl.mofa.go.kr/np-en/wpge/m_1714/contents.do), [Himalayan Times on the court order](https://thehimalayantimes.com/kathmandu/sc-stays-decision-to-suspend-noc-for-korea). General information, not legal or immigration advice. Rules change: confirm on official pages before you apply.*
+*Sources: [Study in Korea](https://www.studyinkorea.go.kr/ko/plan/visaAndStay.do), [Embassy of Korea in Nepal](https://npl.mofa.go.kr/np-en/wpge/m_1714/contents.do). General information, not legal or immigration advice. Rules change: confirm on official pages before you apply.*
