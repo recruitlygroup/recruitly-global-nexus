@@ -247,7 +247,7 @@ export async function fetchRecommendations(f: FormState, result: ScoreResult): P
       chance, label: matchLabel(chance), verified: u.data_status === "verified",
       program: prog ? {
         id: prog.id, course_name: prog.course_name, level: prog.level, tuition_fee: prog.tuition_fee,
-        external_link: prog.external_link || prog.program_url || prog.link || null, internal_link: prog.internal_link || null,
+        external_link: [prog.external_link, prog.program_url, prog.link].find((x) => /^https?:\/\//i.test(x ?? "")) || null, internal_link: prog.internal_link || null,
       } : null,
     };
   });
