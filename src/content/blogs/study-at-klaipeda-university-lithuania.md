@@ -68,7 +68,7 @@ Fees are set per course and the university updates them, so read the course page
 Also budget for:
 
 - the €180 application fee (a Bachelor's and a Master's application are separate, with a fee each)
-- apostille and translation of documents
+- legalisation and translation of documents
 - an English test and the mathematics test
 - visa, travel to New Delhi, residence permit and flight
 - rent, food and insurance in Lithuania
@@ -103,12 +103,14 @@ Applicants educated in Nepal must submit an **Online Mathematics Placement Test 
 - [ ] Passport copy and passport-type photo
 - [ ] Class 10 and 12 certificates and transcripts
 - [ ] Bachelor's certificate and transcript (Master's applicants)
-- [ ] Apostille on your academic documents
+- [ ] Legalisation of your academic documents (see the note below)
 - [ ] English translation, if a document is not in English
 - [ ] English test result
 - [ ] OMPT-A result
 - [ ] Motivation letter
 - [ ] Application fee receipt (if someone else pays, their passport copy may be asked)
+
+> **Nepali documents cannot get an apostille.** The university's pages ask for one, but Nepal is not a member of the Apostille Convention. The usual route instead is certified translation and notarisation, attestation by Nepal's Ministry of Foreign Affairs, then legalisation by the Lithuanian mission in New Delhi. Ask the university to confirm in writing what it will accept before you start.
 
 ## How to apply
 
@@ -128,7 +130,7 @@ Nepali students deal with the Lithuanian mission in **New Delhi**. See the [Lith
 | When | What to do |
 |---|---|
 | January | Choose the course, check your marks, book English and maths tests |
-| February | Start apostille, write your motivation letter |
+| February | Start document legalisation, write your motivation letter |
 | March | Submit the application |
 | April | Interview, conditional letter, tuition |
 | May | Nothing new should be left: the deadline is 15 May |
@@ -137,7 +139,7 @@ Nepali students deal with the Lithuanian mission in **New Delhi**. See the [Lith
 
 ## Common mistakes
 
-- Waiting for May and then finding the apostille or maths test takes weeks
+- Waiting for May and then finding legalisation or the maths test takes weeks
 - Sending a provisional certificate
 - Assuming a June deadline
 - Showing money that appeared in your account suddenly
