@@ -10,6 +10,8 @@ import {
 import NotificationBell        from "@/components/shared/NotificationBell";
 
 const load = {
+  followups:     () => import("@/components/admin/AdminFollowUpsTab"),
+  studentfiles:  () => import("@/components/admin/AdminStudentFilesTab"),
   ceeleads:      () => import("@/components/admin/AdminCeeLeadsTab"),
   emaillist:     () => import("@/components/admin/AdminEmailListTab"),
   b2b:           () => import("@/components/admin/AdminB2bLeadsTab"),
@@ -31,6 +33,7 @@ const load = {
   "employer-requests": () => import("@/components/admin/AdminEmployerRequestsTab"),
 };
 // Each tab is its own chunk: the dashboard opens fast and a tab's code and data load only when it is opened.
+const AdminFollowUpsTab = lazy(load.followups), AdminStudentFilesTab = lazy(load.studentfiles);
 const AdminCeeLeadsTab = lazy(load.ceeleads), AdminEmailListTab = lazy(load.emaillist), AdminB2bLeadsTab = lazy(load.b2b), AdminConsultationsTab = lazy(load.consultations),
   AdminDataTab = lazy(load.wisescore), AdminHiringRequestsTab = lazy(load.hiring), AdminJobApplicationsTab = lazy(load.applications),
   AdminCandidatesTab = lazy(load.candidates), AdminJobsTab = lazy(load.jobs), AdminUniversitiesTab = lazy(load.universities),
@@ -179,6 +182,7 @@ if (!isAdmin) { navigate("/not-found", { replace: true }); return; }
   type Tab = { value: string; label: string; icon: any; stat?: keyof DashboardStats };
   const groups: { title: string; tabs: Tab[] }[] = [
     { title: "Leads", tabs: [
+      { value:"followups", label:"Follow up today", icon:PhoneCall },
       { value:"ceeleads", label:"CEE Leads", icon:GraduationCap },
       { value:"emaillist", label:"Email list", icon:Send },
       { value:"b2b", label:"Employer Leads", icon:Building2 },
@@ -196,6 +200,7 @@ if (!isAdmin) { navigate("/not-found", { replace: true }); return; }
       { value:"prospects", label:"Employer Outreach", icon:Send },
     ]},
     { title: "Education", tabs: [
+      { value:"studentfiles", label:"Student Files", icon:FileCheck },
       { value:"universities", label:"Universities", icon:BookOpen, stat:"universities" },
       { value:"partners", label:"Partners", icon:Users, stat:"partners" },
       { value:"wiseengine", label:"WiseScore Engine", icon:SlidersHorizontal },
@@ -213,6 +218,8 @@ if (!isAdmin) { navigate("/not-found", { replace: true }); return; }
 
   const body = () => {
     switch (active.value) {
+      case "followups": return <AdminFollowUpsTab />;
+      case "studentfiles": return <AdminStudentFilesTab />;
       case "ceeleads": return <AdminCeeLeadsTab />;
       case "emaillist": return <AdminEmailListTab />;
       case "b2b": return <AdminB2bLeadsTab />;
