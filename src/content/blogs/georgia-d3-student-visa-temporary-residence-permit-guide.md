@@ -19,7 +19,6 @@ schema_type: "Article, FAQPage"
 
 > **Explore Our Study in Georgia Series:**
 >
-> * [**Study in Georgia for International Students (2026/27): English-Taught Degrees, Tuition, D3 Visa & Residence Permit**](/blog/study-in-georgia-for-international-students-guide)
 >
 > * [**Study MBBS / MD Medicine in Georgia for International Students (2026/27): Tuition, WDOMS & WFME Recognition**](/blog/study-mbbs-md-medicine-in-georgia-international-students)
 

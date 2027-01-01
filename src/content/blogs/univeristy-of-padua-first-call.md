@@ -10,6 +10,8 @@ status: "published"
 
 # University of Padua Admission 2026 for Non-EU Students: Complete Application Guide
 
+> **Update, 1 January 2027:** the First Call closed on 15 November 2026. Check the University of Padua website for later calls.
+
 Admissions for the **First Call** at the University of Padua (Università degli Studi di Padova) are open for non-EU applicants. The application window runs from **15 September 2026 to 15 November 2026**. If you plan to study in Italy, now is the time to prepare your documents and submit a complete application.
 
 This guide is part of our University Series. It explains what you need to apply, what to watch out for, and where to check your eligibility.

@@ -19,7 +19,6 @@ schema_type: "Article, FAQPage"
 
 > **Explore Our Study in Georgia Series:**
 >
-> * [**Study in Georgia for International Students (2026/27): English-Taught Degrees, Tuition, D3 Visa & Residence Permit**](/blog/study-in-georgia-for-international-students-guide)
 >
 > * [**Philippines 9(f) Student Visa & ACR I-Card Guide (2026/27): Requirements, Fees & Attestation**](/blog/philippines-9f-student-visa-acr-icard-guide)
 

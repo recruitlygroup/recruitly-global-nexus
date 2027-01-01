@@ -69,4 +69,3 @@ Foreign employment from Nepal involves its own approvals and procedures. A partn
 ### Related Reading
 - [Nepal to Maldives Recruitment Timeline](/blog/nepal-to-maldives-recruitment-timeline/)
 - [How to Hire Nepali Workers for Maldives: Complete Guide](/blog/how-to-hire-nepali-workers-for-maldives/)
-- [How to Choose a Nepal Recruitment Partner](/blog/how-to-choose-a-nepal-recruitment-partner/)

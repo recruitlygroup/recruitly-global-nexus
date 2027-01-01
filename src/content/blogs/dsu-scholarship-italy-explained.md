@@ -9,7 +9,7 @@ status: "published"
 
 **"Study in Italy for free and get paid €7,000 a year" is the most repeated claim in Italian study-abroad marketing, and it is only partly true.** The DSU scholarship is real, it is generous, and it can cover most of a student's costs. But it is awarded through regional competitions, it depends on a document that takes months to prepare, and in some regions most eligible students receive no money at all.
 
-This guide explains how DSU actually works for international nursing applicants: what you can receive, how the amount is calculated, what the ISEE Parificato is, which deadlines matter, and the risk almost nobody mentions. It is part of our **Study Nursing Abroad: Italy** series. For the full overview of the degree, admission and visa process, start with the [complete guide to studying nursing in Italy](/blog/study-nursing-in-italy).
+This guide explains how DSU actually works for international nursing applicants: what you can receive, how the amount is calculated, what the ISEE Parificato is, which deadlines matter, and the risk almost nobody mentions. It is part of our **Study Nursing Abroad: Italy** series. For the full overview of the degree, admission and visa process, start with the complete guide to studying nursing in Italy.
 
 > **Last verified: 10 November 2026.** The figures below come mainly from the official 2026/27 call of DiSCo Lazio (the regional body for Rome and the rest of Lazio), with regional comparisons where sources were available. Every region runs its own call each year. Calls for 2027/28 have not been published, so treat 2026/27 as a guide to the pattern, not a promise.
 
@@ -50,7 +50,7 @@ Depending on the region and your ranking, DSU can include:
 
 You apply to the DSU body of the region where your **university** is located. If you study in Rome you apply to DiSCo, and if you study in Palermo you apply to ERSU Palermo.
 
-> A source of confusion: **DSU is different from the ISEE-based tuition discount** that public universities give. The ISEE (or ISEE Parificato) determines your tuition bracket, and a separate DSU application can give you the scholarship on top. They use similar documents but they are separate processes. See our [cost guide](/blog/cost-of-studying-nursing-in-italy) for tuition.
+> A source of confusion: **DSU is different from the ISEE-based tuition discount** that public universities give. The ISEE (or ISEE Parificato) determines your tuition bracket, and a separate DSU application can give you the scholarship on top. They use similar documents but they are separate processes. See our cost guide for tuition.
 
 ---
 
@@ -292,7 +292,7 @@ Private universities may or may not be included in the regional call, so verify 
 - **Compare cities,** since housing is usually the biggest cost after tuition.
 - **Apply to more than one university** and compare funding as well as admission chances.
 
-Our [cost guide](/blog/cost-of-studying-nursing-in-italy) covers tuition and living costs in more detail.
+Our cost guide covers tuition and living costs in more detail.
 
 ---
 
@@ -362,11 +362,7 @@ Recruitly Group (@recruitlygroup) and other advisers can help you organise docum
 
 ### Continue the series
 
-- [Study Nursing in Italy: The Complete Guide](/blog/study-nursing-in-italy)
 - [Nursing Entrance Exam in Italy](/blog/nursing-entrance-exam-italy)
-- [Cost of Studying Nursing in Italy](/blog/cost-of-studying-nursing-in-italy)
-- [Admission Requirements and Documents](/blog/nursing-italy-admission-requirements-documents)
-- [Application Timeline and Visa Process](/blog/nursing-italy-application-timeline-visa)
 
 ---
 

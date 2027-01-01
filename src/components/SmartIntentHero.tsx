@@ -149,7 +149,7 @@ const SmartIntentHero = () => {
               <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-orange-400 opacity-75" />
               <span className="relative inline-flex rounded-full h-2 w-2 bg-orange-500" />
             </span>
-            GCC & EU talent shortages — 500,000+ open positions in 2026
+            Talent shortages across the GCC &amp; EU
           </span>
         </motion.div>
 

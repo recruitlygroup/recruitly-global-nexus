@@ -52,4 +52,3 @@ Work with a partner who handles sourcing, screening, documentation, and coordina
 
 ### Related Reading
 - [How to Hire Nepali Workers for Maldives: Complete Guide](/blog/how-to-hire-nepali-workers-for-maldives/)
-- [How to Choose a Nepal Recruitment Partner](/blog/how-to-choose-a-nepal-recruitment-partner/)

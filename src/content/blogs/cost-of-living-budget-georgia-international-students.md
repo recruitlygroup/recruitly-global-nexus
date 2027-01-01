@@ -18,7 +18,6 @@ schema_type: "Article, FAQPage"
 **TL;DR:** Most international students in Georgia spend roughly **$300 to $500 USD per month** (or around **1,200 to 1,800+ GEL/month** depending on city, housing setup, and winter heating) on independent living expenses—excluding tuition. **Tbilisi** is the most expensive student hub, **Batumi** sits in the middle, and **Kutaisi** typically offers lower living costs. Students who prefer predictable, hands-off budgeting can also compare independent living against an **all-inclusive living package of $9,000 USD per year**, which covers **3 meals a day, accommodation (with cleaning twice a week), Wi-Fi, and utility bills**.
 
 > **Explore Our Study in Georgia Series:**
-> * **[Study in Georgia for International Students (2026/27): English-Taught Degrees, Tuition, D3 Visa & Residence Permit](/blog/study-in-georgia-for-international-students-guide)**
 > * **[Study MBBS / MD Medicine in Georgia for International Students (2026/27): Tuition, WDOMS & WFME Recognition](/blog/study-mbbs-md-medicine-in-georgia-international-students)**
 > * **[Georgia D3 Student Visa & Temporary Residence Permit Guide (2026/27): EQE Recognition, D3 Visa Steps & Residence Permit Rules](/blog/georgia-d3-student-visa-temporary-residence-permit-guide)**
 > * **[Study in Georgia for Nepali Students (2026/27): Tuition, Visa Process, Living Costs & Tips](/blog/study-in-georgia-for-nepali-students-guide)**

@@ -51,7 +51,7 @@ Cleaners, drivers, security, and support staff.
 Specify job title, number of positions, skills, experience, salary, accommodation, and contract length.
 
 ### Step 2: Choose a Reliable Recruitment Partner
-Work with an agency that understands **Nepal's foreign employment procedures** and Maldives requirements. See [How to Choose a Nepal Recruitment Partner](/blog/how-to-choose-a-nepal-recruitment-partner/).
+Work with an agency that understands **Nepal's foreign employment procedures** and Maldives requirements.
 
 ### Step 3: Sourcing and Screening
 Your partner shortlists candidates, then verifies experience, documents, and skills.

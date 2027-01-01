@@ -113,7 +113,6 @@ Yes, but the choice is small. The vast majority of nursing programmes in Italy a
 
 You do not need an Italian certificate to apply to the programmes above, but **you will need Italian to do well**. Clinical placements involve patients and colleagues who speak Italian, and professional registration afterwards involves an Italian language assessment. Start learning Italian before you arrive.
 
-Read our deep dive: [Private and English-Taught Nursing Programmes in Italy](/blog/private-english-taught-nursing-programs-italy).
 
 ---
 
@@ -142,7 +141,6 @@ Requirements vary slightly between universities and years, but the core pattern 
 6. For the visa stage: pre-enrolment on Universitaly, financial proof, accommodation and health insurance, depending on your embassy
 7. After enrolment: health checks and vaccinations. UniCamillus, for example, requires a tuberculin test and hepatitis B vaccination within set deadlines
 
-Read the full checklist: [Nursing in Italy: Admission Requirements and Documents](/blog/nursing-italy-admission-requirements-documents).
 
 ---
 
@@ -208,7 +206,6 @@ The Italian system moves in a fixed order, and **missing one step usually means 
 
 Italy's overall rules come from a ministerial circular covering entry, stay and enrolment of international students, which applies to both 2026/27 and 2027/28. But **each university and each embassy sets its own operational deadlines**, and limited-access programmes like nursing often have earlier ones. The Italian circular also makes clear that a university accepting your pre-enrolment does not guarantee a visa: the consulate decides.
 
-Read our step-by-step guide: [Nursing in Italy: Application Timeline and Visa Process](/blog/nursing-italy-application-timeline-visa).
 
 ---
 
@@ -233,9 +230,8 @@ The largest expense after tuition is usually housing. Rome and Milan are conside
 
 Document legalisation and translation, CIMEA fees, visa and residence permit costs, health insurance, vaccinations and health checks, uniforms and clinical equipment.
 
-> We avoid quoting a single "monthly budget" because the range between cities is too wide to be useful. Our dedicated cost guide breaks it down city by city.
+> We avoid quoting a single "monthly budget" because the range between cities is too wide to be useful.
 
-Read our full guide: [Cost of Studying Nursing in Italy: Tuition, ISEE and Living Costs](/blog/cost-of-studying-nursing-in-italy).
 
 ---
 
@@ -275,9 +271,8 @@ Graduating is not the last step. To practise, you must be registered with a **pr
 - **Language:** foreign-trained nurses must demonstrate Italian language ability, and non-EU nurses also sit an exam on the legal rules governing nursing in Italy. If you graduate from an Italian programme in English, **confirm directly with the OPI you intend to join** exactly what language evidence they ask for, because practice varies and sources disagree.
 - **Employers:** job adverts for nurses in Italy commonly ask for registration and advanced Italian, with some asking for C1.
 
-The practical takeaway: **English-taught study opens the door, Italian opens the career.** Our post on working as a nurse in Italy covers registration step by step.
+The practical takeaway: **English-taught study opens the door, Italian opens the career.**
 
-Read: [Working as a Nurse in Italy: Registration, Italian Language and Jobs](/blog/working-as-a-nurse-in-italy).
 
 ---
 
@@ -312,7 +307,6 @@ Many graduates use Italy as a springboard.
 - **United Kingdom:** graduates of an Italian nursing degree taught in English can apply to the Nursing and Midwifery Council for assessment, then demonstrate English proficiency and pass the Test of Competence before registration.
 - **United States, Gulf states and elsewhere:** each regulator sets its own credential evaluation, exams and language rules. Treat Italian study as the educational foundation, not an automatic licence.
 
-Read: [Can an Italian Nursing Degree Take You to the UK, USA or Germany?](/blog/italian-nursing-degree-work-abroad).
 
 ---
 
@@ -383,18 +377,8 @@ No. You can apply directly through Universitaly and the universities' portals. A
 
 ### Continue the series
 
-- [Best Public Universities for Nursing in Italy](/blog/best-public-universities-nursing-italy)
-- [Private and English-Taught Nursing Programmes in Italy](/blog/private-english-taught-nursing-programs-italy)
 - [Nursing Entrance Exam in Italy](/blog/nursing-entrance-exam-italy)
-- [Admission Requirements and Documents](/blog/nursing-italy-admission-requirements-documents)
-- [Application Timeline and Visa Process](/blog/nursing-italy-application-timeline-visa)
-- [Cost of Studying Nursing in Italy](/blog/cost-of-studying-nursing-in-italy)
 - [DSU Scholarships Explained](/blog/dsu-scholarship-italy-explained)
-- [Nursing in Italy from India](/blog/nursing-in-italy-from-india)
-- [Nursing in Italy from Pakistan, Bangladesh and Sri Lanka](/blog/nursing-in-italy-from-pakistan-bangladesh-sri-lanka)
-- [Nursing in Italy from the Gulf and MENA](/blog/nursing-in-italy-from-gulf-mena)
-- [Working as a Nurse in Italy](/blog/working-as-a-nurse-in-italy)
-- [Italian Nursing Degree: Working Abroad](/blog/italian-nursing-degree-work-abroad)
 
 ---
 
