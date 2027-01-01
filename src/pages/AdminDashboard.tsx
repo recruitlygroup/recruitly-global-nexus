@@ -10,6 +10,7 @@ import {
 import NotificationBell        from "@/components/shared/NotificationBell";
 
 const load = {
+  candidatepdf:  () => import("@/components/admin/AdminCandidatePdfTab"),
   followups:     () => import("@/components/admin/AdminFollowUpsTab"),
   studentfiles:  () => import("@/components/admin/AdminStudentFilesTab"),
   ceeleads:      () => import("@/components/admin/AdminCeeLeadsTab"),
@@ -33,6 +34,7 @@ const load = {
   "employer-requests": () => import("@/components/admin/AdminEmployerRequestsTab"),
 };
 // Each tab is its own chunk: the dashboard opens fast and a tab's code and data load only when it is opened.
+const AdminCandidatePdfTab = lazy(load.candidatepdf);
 const AdminFollowUpsTab = lazy(load.followups), AdminStudentFilesTab = lazy(load.studentfiles);
 const AdminCeeLeadsTab = lazy(load.ceeleads), AdminEmailListTab = lazy(load.emaillist), AdminB2bLeadsTab = lazy(load.b2b), AdminConsultationsTab = lazy(load.consultations),
   AdminDataTab = lazy(load.wisescore), AdminHiringRequestsTab = lazy(load.hiring), AdminJobApplicationsTab = lazy(load.applications),
@@ -194,6 +196,7 @@ if (!isAdmin) { navigate("/not-found", { replace: true }); return; }
       { value:"jobs", label:"Jobs", icon:Briefcase, stat:"jobs" },
       { value:"applications", label:"Applications", icon:ClipboardList, stat:"jobApplications" },
       { value:"candidates", label:"Candidates", icon:UserCheck, stat:"candidates" },
+      { value:"candidatepdf", label:"Candidate PDF", icon:FileCheck },
       { value:"employer-requests", label:"Employer Requests", icon:Building2, stat:"employerPending" },
       { value:"hiring", label:"Hiring Requests", icon:Building2, stat:"hiringRequests" },
       { value:"nepalinterns", label:"Nepal Internships", icon:Users },
@@ -218,6 +221,7 @@ if (!isAdmin) { navigate("/not-found", { replace: true }); return; }
 
   const body = () => {
     switch (active.value) {
+      case "candidatepdf": return <AdminCandidatePdfTab />;
       case "followups": return <AdminFollowUpsTab />;
       case "studentfiles": return <AdminStudentFilesTab />;
       case "ceeleads": return <AdminCeeLeadsTab />;
