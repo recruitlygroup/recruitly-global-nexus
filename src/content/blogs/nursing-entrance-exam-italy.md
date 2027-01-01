@@ -9,7 +9,7 @@ status: "published"
 
 **You cannot apply to nursing in Italy on grades alone.** Nursing is a limited-access degree, so your place depends on how you score in an admission test and where that score ranks among everyone competing for the available seats. For international applicants the seats can be very few, which makes the test the single most important step in your application.
 
-This guide explains the test that was used for English-taught nursing programmes in the 2026/27 cycle, how it is scored, what it covers, and how to prepare. It is part of our **Study Nursing Abroad: Italy** series. For the full picture of the degree, admission and visa process, start with the [complete guide to studying nursing in Italy](/blog/study-nursing-in-italy).
+This guide explains the test that was used for English-taught nursing programmes in the 2026/27 cycle, how it is scored, what it covers, and how to prepare. It is part of our **Study Nursing Abroad: Italy** series. For the full picture of the degree, admission and visa process, start with the complete guide to studying nursing in Italy.
 
 > **Last verified: 10 November 2026.** The format below comes from the official 2026/27 calls of Sapienza University of Rome and the University of Palermo, plus UniCamillus' call for EU candidates. The Ministry of University and Research (MUR) can change the test through its annual decree, so read your target university's current call before you rely on any number here.
 
@@ -367,12 +367,7 @@ Not yet announced as of 10 November 2026. The 2026 English-taught test was on 17
 
 ### Continue the series
 
-- [Study Nursing in Italy: The Complete Guide](/blog/study-nursing-in-italy)
-- [Admission Requirements and Documents](/blog/nursing-italy-admission-requirements-documents)
-- [Application Timeline and Visa Process](/blog/nursing-italy-application-timeline-visa)
-- [Cost of Studying Nursing in Italy](/blog/cost-of-studying-nursing-in-italy)
 - [DSU Scholarships Explained](/blog/dsu-scholarship-italy-explained)
-- [Private and English-Taught Nursing Programmes in Italy](/blog/private-english-taught-nursing-programs-italy)
 
 ---
 

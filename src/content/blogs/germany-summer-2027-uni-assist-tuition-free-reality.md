@@ -9,6 +9,8 @@ status: "published"
 
 # Summer 2027 Germany Intake: uni-assist Deadline and the Tuition-Free Reality
 
+> **Update, 1 January 2027:** the 20 November 2026 date advised below has passed. The general 15 January 2027 deadline is two weeks away, so if your university uses uni-assist, ask them now whether a new application can still be processed in time.
+
 Aiming for the **Summer 2027 intake** (classes start April 2027)? Most public universities close applications on **15 January 2027**. But if your university uses uni-assist, your real deadline is **Friday, 20 November 2026**.
 
 ---

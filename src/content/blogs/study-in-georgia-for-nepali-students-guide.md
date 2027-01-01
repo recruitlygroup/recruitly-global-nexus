@@ -18,7 +18,6 @@ schema_type: "Article, FAQPage"
 **TL;DR:** For Nepali students looking for an English-taught degree in Europe/the Caucasus with straightforward admissions and transparent tuition, Georgia offers Bachelor's, Master's, PhD, and MD/MBBS programs across leading institutions—typically ranging from **$3,000 to $8,000+ USD/year** in tuition depending on the university and program, with monthly living expenses averaging **$300 to $500 USD** (or an all-inclusive **$9,000 USD/year** living package covering meals, accommodation, cleaning, Wi-Fi, and utilities). Applicants complete online admission and an interview, proceed through document translation, notarization, **EQE recognition**, and Ministry enrollment orders, apply for a **Category D3 Study Visa**, and file for a **Temporary Residence Permit** after arrival in Georgia, while completing **No Objection Certificate (NOC)** and foreign exchange steps from Nepal.
 
 > **Explore Our Study in Georgia Series:**
-> * **[Study in Georgia for International Students (2026/27): English-Taught Degrees, Tuition, D3 Visa & Residence Permit](/blog/study-in-georgia-for-international-students-guide)**
 > * **[Study MBBS / MD Medicine in Georgia for International Students (2026/27): Tuition, WDOMS & WFME Recognition](/blog/study-mbbs-md-medicine-in-georgia-international-students)**
 > * **[Georgia D3 Student Visa & Temporary Residence Permit Guide (2026/27): EQE Recognition, D3 Visa Steps & Residence Permit Rules](/blog/georgia-d3-student-visa-temporary-residence-permit-guide)**
 

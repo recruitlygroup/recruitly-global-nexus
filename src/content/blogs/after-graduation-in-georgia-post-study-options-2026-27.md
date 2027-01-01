@@ -18,7 +18,6 @@ schema_type: "Article, FAQPage"
 **TL;DR:** Completing your degree in Georgia is a major milestone, and your **Student Temporary Residence Permit** is tied to your active studies rather than serving as an automatic long-term post-study or work permit. Graduates generally choose among **returning home** (to enter the job market or complete home-country licensing/equivalency exams), **pursuing higher study** (such as a Master's or PhD), or **seeking lawful employment/residency** in Georgia—where securing a qualifying job offer and meeting Georgia's **Law on Labour Migration** right-to-work and residence permit rules is essential before starting paid work. Planning ahead before your final semester helps avoid status gaps, compliance mistakes, and rushed decisions.
 
 > **Explore Our Study in Georgia Series:**
-> * **[Study in Georgia for International Students (2026/27): English-Taught Degrees, Tuition, D3 Visa & Residence Permit](/blog/study-in-georgia-for-international-students-guide)**
 > * **[Study MBBS / MD Medicine in Georgia for International Students (2026/27): Tuition, WDOMS & WFME Recognition](/blog/study-mbbs-md-medicine-in-georgia-international-students)**
 > * **[Georgia D3 Student Visa & Temporary Residence Permit Guide (2026/27): EQE Recognition, D3 Visa Steps & Residence Permit Rules](/blog/georgia-d3-student-visa-temporary-residence-permit-guide)**
 > * **[Study in Georgia for Nepali Students (2026/27): Tuition, Visa Process, Living Costs & Tips](/blog/study-in-georgia-for-nepali-students-guide)**

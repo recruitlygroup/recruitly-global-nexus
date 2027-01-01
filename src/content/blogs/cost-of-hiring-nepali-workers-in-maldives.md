@@ -69,4 +69,3 @@ We provide a clear, itemized quote before we begin. Tell us the roles and quanti
 
 ### Related Reading
 - [How to Hire Nepali Workers for Maldives: Complete Guide](/blog/how-to-hire-nepali-workers-for-maldives/)
-- [How to Choose a Nepal Recruitment Partner](/blog/how-to-choose-a-nepal-recruitment-partner/)
