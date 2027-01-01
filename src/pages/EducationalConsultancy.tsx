@@ -26,7 +26,7 @@ import {
 } from "@/components/ui/dialog";
 
 const STATISTICS = [
-  { value: "98%", label: "Visa Success Rate", icon: Award, key: "success" },
+  { value: "83%", label: "Italy Visa Success Rate", icon: Award, key: "success" },
   { value: "100+", label: "Students Placed Last Month", icon: Users, key: "students" },
   { value: "50+", label: "Partner Universities", icon: Globe, key: "universities" }
 ];
@@ -67,7 +67,7 @@ const FAQ_ITEMS = [
   },
   {
     question: "What is your visa success rate?",
-    answer: "We maintain a 98% visa success rate across all destinations. Our experienced team ensures all documentation is thorough and accurate to minimize rejection risks."
+    answer: "Our visa success rate for Italy is 83%. It is not a guarantee: the embassy decides every application."
   },
   {
     question: "Is the WiseScore assessment free?",
@@ -107,9 +107,9 @@ const EducationalConsultancy = () => {
 
   const metricDetails = {
     success: {
-      title: "98% Visa Success Rate",
-      description: "Our visa success rate is calculated based on all student visa applications processed in the last 12 months. This exceptional rate is achieved through thorough documentation and expert guidance.",
-      source: "Data validated by Recruitly's Compliance AI on November 2025"
+      title: "83% Italy Visa Success Rate",
+      description: "This figure is for Italy student visas only. Past results do not guarantee a visa: the embassy decides every application.",
+      source: "Recruitly Group records"
     },
     students: {
       title: `100+ Students Placed${country && country !== 'Global' ? ` from ${country}` : ''} Last Month`,
