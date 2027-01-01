@@ -5,6 +5,7 @@ import { ArrowLeft, ArrowRight, Play, Quote } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import { CLIENT_QUOTES, CLIENT_VIDEO } from "@/data/clientTestimonials";
 import { useI18n } from "@/i18n/I18nProvider";
+import RecentVisas from "@/components/RecentVisas";
 
 // Placeholder samples are visible in development only — never in a production build.
 const QUOTES = CLIENT_QUOTES.filter((q) => !q.placeholder || import.meta.env.DEV);
@@ -87,6 +88,8 @@ const ClientTestimonials = () => {
             </div>
           )}
         </div>
+
+        <div className="mt-12"><RecentVisas /></div>
       </div>
 
       <Dialog open={videoOpen} onOpenChange={setVideoOpen}>

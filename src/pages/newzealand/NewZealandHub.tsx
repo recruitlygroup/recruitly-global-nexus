@@ -7,6 +7,7 @@ import { useSEO } from "@/hooks/useSEO";
 import { SITE } from "@/config/site";
 import { metaFor } from "@/config/markets";
 import { track } from "@/lib/track";
+import RecentVisas from "@/components/RecentVisas";
 import { CtaBar, Faqs, Related, Timeline } from "@/components/blocks";
 import NzVacancyForm, { type NzPrefill } from "@/components/newzealand/NzVacancyForm";
 import NzStickyCta from "@/components/newzealand/NzStickyCta";
@@ -70,6 +71,7 @@ const NewZealandHub = () => {
       <NzTrustBar />
       <NzIndustries onRequest={requestStaff} />
       <NzCandidates onRequest={requestStaff} />
+      <section className="page-container py-12"><RecentVisas /></section>
       <NzAewv />
       <Timeline t={{ title: "How hiring with us works", lead: "Five steps from brief to a settled, productive hire.", steps: NZ_STEPS.map((s) => ({ ...s })) }} />
       <NzEngagement onRequest={requestStaff} />
