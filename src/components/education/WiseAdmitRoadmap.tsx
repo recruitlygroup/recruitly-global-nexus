@@ -26,7 +26,7 @@ const ROADMAP_STEPS = [
   {
     number: 4,
     title: "Visa",
-    description: "Expert visa preparation with our 98% success rate track record",
+    description: "Expert visa preparation with an 83% success rate for Italy visas",
     icon: Plane,
     color: "from-emerald-500 to-green-500",
   },

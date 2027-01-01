@@ -28,7 +28,7 @@ const JOURNEY_STEPS = [
   {
     number: 3,
     title: "Visa Lodgement",
-    description: "Expert guidance through visa application with 98% success rate",
+    description: "Expert guidance through visa application with an 83% success rate for Italy",
     icon: Plane,
     status: "upcoming",
   },
