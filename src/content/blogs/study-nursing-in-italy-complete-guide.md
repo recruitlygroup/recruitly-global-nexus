@@ -142,6 +142,8 @@ Requirements vary slightly between universities and years, but the core pattern 
 7. After enrolment: health checks and vaccinations. UniCamillus, for example, requires a tuberculin test and hepatitis B vaccination within set deadlines
 
 
+See the full list in [admission requirements and documents](/blog/nursing-italy-admission-requirements-documents/).
+
 ---
 
 ## The Nursing Entrance Test
@@ -207,6 +209,8 @@ The Italian system moves in a fixed order, and **missing one step usually means 
 Italy's overall rules come from a ministerial circular covering entry, stay and enrolment of international students, which applies to both 2026/27 and 2027/28. But **each university and each embassy sets its own operational deadlines**, and limited-access programmes like nursing often have earlier ones. The Italian circular also makes clear that a university accepting your pre-enrolment does not guarantee a visa: the consulate decides.
 
 
+Before you plan money, check the [application timeline and visa process](/blog/nursing-italy-application-timeline-visa/).
+
 ---
 
 ## How Much Does It Cost?
@@ -232,6 +236,8 @@ Document legalisation and translation, CIMEA fees, visa and residence permit cos
 
 > We avoid quoting a single "monthly budget" because the range between cities is too wide to be useful.
 
+
+For a fuller budget, read the [cost of studying nursing in Italy](/blog/cost-of-studying-nursing-in-italy/).
 
 ---
 
@@ -377,6 +383,9 @@ No. You can apply directly through Universitaly and the universities' portals. A
 
 ### Continue the series
 
+- [Admission Requirements and Documents](/blog/nursing-italy-admission-requirements-documents/)
+- [Application Timeline and Visa Process](/blog/nursing-italy-application-timeline-visa/)
+- [Cost of Studying Nursing in Italy](/blog/cost-of-studying-nursing-in-italy/)
 - [Nursing Entrance Exam in Italy](/blog/nursing-entrance-exam-italy)
 - [DSU Scholarships Explained](/blog/dsu-scholarship-italy-explained)
 

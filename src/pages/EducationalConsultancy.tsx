@@ -5,6 +5,7 @@ import { useState } from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight, CheckCircle2, Users, Globe, Award, Info, ClipboardCheck, GraduationCap, FileStack, Plane } from "lucide-react";
 import PageHero from "@/components/PageHero";
+import DeadlineStrip from "@/components/DeadlineStrip";
 import RecruitlyAIChatWidget from "@/components/RecruitlyAIChatWidget";
 import { useSEO } from "@/hooks/useSEO";
 import { useGeolocation } from "@/hooks/useGeolocation";
@@ -164,6 +165,8 @@ const EducationalConsultancy = () => {
           </div>
           <Link to="/college-guide" className="shrink-0 inline-flex items-center gap-2 bg-primary text-white font-bold px-6 py-3 rounded-md">Open the college guide <ArrowRight className="w-4 h-4" aria-hidden="true" /></Link>
         </section>
+
+        <DeadlineStrip />
 
         {/* Study in Korea — featured destination */}
         <section aria-labelledby="korea-heading" className="relative bg-white border border-accent/40 rounded-md p-6 md:p-8 hover:border-accent transition-colors">
