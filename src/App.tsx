@@ -83,6 +83,7 @@ const NewZealandPage        = lazy(() => import("./pages/newzealand/NewZealandPa
 const NewZealandHub         = lazy(() => import("./pages/newzealand/NewZealandHub"));
 const MarketGetStarted      = lazy(() => import("./pages/markets/MarketGetStarted"));
 const CollegePage           = lazy(() => import("./pages/CollegePage"));
+const KoreaTokenPractice = lazy(() => import("./pages/KoreaTokenPractice"));
 const FinancialDocuments     = lazy(() => import("./pages/FinancialDocuments"));
 const SloveniaEmployerDocuments = lazy(() => import("./pages/SloveniaEmployerDocuments"));
 const CandidateVideosHub = lazy(() => import("./pages/CandidateVideosHub"));
@@ -331,6 +332,7 @@ const App = () => (
             <Route path="/employers/hire-in/slovenia/documents" element={<SloveniaEmployerDocuments />} />
             <Route path="/financial-documents" element={<FinancialDocuments />} />
             <Route path="/austria-financial-documents" element={<FinancialDocuments country="AT" />} />
+            <Route path="/korea-token-practice" element={<KoreaTokenPractice />} />
             <Route path="/lithuania-financial-documents" element={<FinancialDocuments country="LT" />} />
             <Route path="/slovakia-financial-documents" element={<FinancialDocuments country="SK" />} />
             <Route path="/slovenia-financial-documents" element={<FinancialDocuments country="SI" />} />

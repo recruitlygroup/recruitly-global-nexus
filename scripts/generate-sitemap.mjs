@@ -61,6 +61,7 @@ const PAGES = [
   ["/required-documents", "0.9", "monthly"],
   ["/financial-documents", "0.8", "monthly"],
   ["/austria-financial-documents", "0.8", "monthly"],
+  ["/korea-token-practice", "0.8", "weekly"],
   ["/lithuania-financial-documents", "0.8", "monthly"],
   ["/slovakia-financial-documents", "0.8", "monthly"],
   ["/slovenia-financial-documents", "0.8", "monthly"],
