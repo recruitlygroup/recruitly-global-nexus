@@ -6,7 +6,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { message, waNumber, type Lead, type Source } from "@/lib/leads";
+import { groupByPerson, message, waNumber, type Lead, type Person, type Source } from "@/lib/leads";
 
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const db = supabase as any;
@@ -48,12 +48,15 @@ const AdminFollowUpsTab = () => {
   }, [toast]);
   useEffect(() => { void load(); }, [load]);
 
-  const finish = async (l: Lead, outcome: "contacted" | "not_needed") => {
-    const { error } = await db.from("lead_followups").upsert({ source: l.source, lead_id: l.id, outcome });
+  // Acts on every entry from the same person, so repeats do not come back.
+  const finish = async (p: Person, outcome: "contacted" | "not_needed") => {
+    const { error } = await db.from("lead_followups").upsert(p.entries.map((l) => ({ source: l.source, lead_id: l.id, outcome })));
     if (error) { toast({ title: "Not saved", description: error.message, variant: "destructive" }); return; }
     // Keeps the CEE Leads tab in step.
-    if (l.source === "intent" && outcome === "contacted") await db.from("intent_leads").update({ status: "contacted" }).eq("id", l.id);
-    setLeads((all) => all.filter((x) => !(x.source === l.source && x.id === l.id)));
+    const intent = p.entries.filter((l) => l.source === "intent").map((l) => l.id);
+    if (intent.length && outcome === "contacted") await db.from("intent_leads").update({ status: "contacted" }).in("id", intent);
+    const done = new Set(p.entries.map((l) => `${l.source}:${l.id}`));
+    setLeads((all) => all.filter((x) => !done.has(`${x.source}:${x.id}`)));
   };
 
   const startFile = async (l: Lead) => {
@@ -61,7 +64,7 @@ const AdminFollowUpsTab = () => {
     toast(error ? { title: "Not saved", description: error.message, variant: "destructive" } : { title: "Student file created", description: "Open Student Files to fill it in." });
   };
 
-  const shown = leads.filter((l) => filter === "all" || l.source === filter);
+  const shown = groupByPerson(leads).filter((p) => filter === "all" || p.entries.some((e) => e.source === filter));
 
   return (
     <Card>
@@ -86,7 +89,7 @@ const AdminFollowUpsTab = () => {
           return (
             <div key={`${l.source}:${l.id}`} className="flex flex-col gap-2 rounded-lg border p-3 md:flex-row md:items-center md:justify-between">
               <div className="min-w-0">
-                <p className="font-semibold">{l.name || "No name"} <span className="text-xs font-normal text-muted-foreground">{LABEL[l.source]}{l.topic ? ` · ${l.topic}` : ""} · {format(new Date(l.at), "d MMM yyyy")}</span></p>
+                <p className="font-semibold">{l.name || "No name"} <span className="text-xs font-normal text-muted-foreground">{LABEL[l.source]}{l.topic ? ` · ${l.topic}` : ""} · {format(new Date(l.at), "d MMM yyyy")}{l.entries.length > 1 ? ` · ${l.entries.length} entries` : ""}</span></p>
                 <p className="truncate text-sm text-muted-foreground">{l.phone || "No phone"}{l.email ? ` · ${l.email}` : ""}</p>
               </div>
               <div className="flex flex-wrap gap-2">

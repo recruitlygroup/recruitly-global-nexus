@@ -21,3 +21,22 @@ export function message(lead: Lead, lang: "en" | "ne"): string {
     ? `Hello ${first}, this is Recruitly Group. We received your staffing request${topic}. When is a good time to talk?`
     : `Hello ${first}, this is Recruitly Group. We received your enquiry${topic}. May I ask you a few questions? When is a good time to talk?`;
 }
+
+export interface Person extends Lead { entries: Lead[] }
+
+/** One row per person per kind of enquiry (student or employer), matched on phone. Newest entry is shown; topics are combined. */
+export function groupByPerson(leads: Lead[]): Person[] {
+  const map = new Map<string, Person>();
+  for (const l of [...leads].sort((a, b) => b.at.localeCompare(a.at))) {
+    const kind = l.source === "b2b" || l.source === "hiring" ? "employer" : "student";
+    const phone = waNumber(l.phone) ?? l.phone.replace(/\D/g, "");
+    const key = phone ? `${kind}:${phone}` : `${l.source}:${l.id}`;
+    const p = map.get(key);
+    if (!p) map.set(key, { ...l, entries: [l] });
+    else {
+      p.entries.push(l);
+      p.topic = [...new Set(p.entries.map((e) => e.topic).filter(Boolean))].join(", ");
+    }
+  }
+  return [...map.values()];
+}
