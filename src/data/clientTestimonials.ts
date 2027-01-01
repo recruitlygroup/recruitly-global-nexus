@@ -37,3 +37,8 @@ export const CLIENT_VIDEO = {
   destination: "Italy",
   quote: "Got a fully funded Italy study visa for University of Messina with €7,000 stipend. Dreams do come true!",
 };
+
+// Recent visa approvals shown as short videos. First name only; add a person only with their written consent.
+export const RECENT_VISAS = [
+  { youtubeId: "S2SP3m1iaT4", firstName: "Geeta", visa: "New Zealand work visa", visaBg: "Работна виза за Нова Зеландия" },
+];
