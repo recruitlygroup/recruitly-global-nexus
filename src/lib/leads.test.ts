@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { message, waNumber } from "./leads";
+import { groupByPerson, message, waNumber } from "./leads";
 import { successRates } from "./studentFiles";
 
 describe("follow-up helpers", () => {
@@ -10,6 +10,13 @@ describe("follow-up helpers", () => {
   });
   it("greets by first name", () => {
     expect(message({ source: "wisescore", id: "1", name: "Asha Test", phone: "", email: "", topic: "Italy", at: "" }, "en")).toContain("Hello Asha,");
+  });
+  it("shows one person once", () => {
+    const base = { name: "Asha", email: "", source: "wisescore" as const };
+    const people = groupByPerson([{ ...base, id: "1", phone: "9800000000", topic: "Germany", at: "2027-01-01" }, { ...base, id: "2", phone: "+977 9800000000", topic: "Austria", at: "2026-12-01" }]);
+    expect(people).toHaveLength(1);
+    expect(people[0].entries).toHaveLength(2);
+    expect(people[0].topic).toBe("Germany, Austria");
   });
   it("counts only decided files", () => {
     expect(successRates([{ country: "Italy", visa_status: "approved" }, { country: "Italy", visa_status: "refused" }, { country: "Italy", visa_status: "applied" }]))
