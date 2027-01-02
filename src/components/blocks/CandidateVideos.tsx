@@ -4,7 +4,7 @@ import { Play } from "lucide-react";
 import { Section } from "./index";
 import type { PageSpec } from "./spec";
 
-const Video = ({ id, title }: { id: string; title: string }) => {
+export const Video = ({ id, title }: { id: string; title: string }) => {
   const [on, setOn] = useState(false);
   return (
     <div className="aspect-video w-full overflow-hidden rounded-lg bg-ink">

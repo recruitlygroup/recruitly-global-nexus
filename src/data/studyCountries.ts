@@ -411,7 +411,7 @@ const RAW_STUDY_COUNTRIES: StudyCountry[] = [
       {
         id: "legalization",
         title: "Legalize your documents in Kathmandu",
-        summary: "Legalization of your documents is done at the Austrian consulate in Kathmandu. Translations are needed in German or English.",
+        summary: "Legalization of your documents is done at the Austrian Honorary Consulate in Kathmandu. Translations are needed in German or English.",
         bullets: [
           "Legalize your academic and personal documents before you book your residence permit appointment.",
           "Certified translations are needed for documents that are not in German or English.",
@@ -421,12 +421,12 @@ const RAW_STUDY_COUNTRIES: StudyCountry[] = [
       },
       {
         id: "visa",
-        title: "Apply for the student residence permit in New Delhi",
-        summary: "Nepali students apply for the Student Residence Permit (Aufenthaltsbewilligung Student) in person at the Austrian Embassy in New Delhi. You must travel there for your appointment.",
+        title: "Apply for the student residence permit in Kathmandu",
+        summary: "Nepal has no resident Austrian embassy. Apply for the Student Residence Permit (Aufenthaltsbewilligung Student) through the VFS Global Austria Visa Application Centre in Kathmandu. Document legalisation is handled separately, through the Austrian Honorary Consulate.",
         bullets: [
           "Book your appointment early. The application is document-based and you must submit it in person.",
-          "Download the checklist and complete every item before you travel to Delhi.",
-          "Confirm the current requirements and fees on the embassy's official website.",
+          "Download the checklist and complete every item before your appointment.",
+          "Confirm the current requirements and fees on the official websites.",
         ],
         links: [
           { label: "Download the Austria visa checklist", url: "https://docs.google.com/document/d/1k2oi8o8kM3S77bxRGDOL21YXIhZft3AKk2MbL4aAyd8/edit?usp=sharing" },

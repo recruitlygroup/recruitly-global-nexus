@@ -123,6 +123,10 @@ try {
   // ---- Study-destination hubs (src/data/studyCountries.ts — same data StudentCountryHub renders) ----
   const { STUDY_COUNTRIES } = await vite.ssrLoadModule("/src/data/studyCountries.ts");
   const href = (u) => (/^https?:/.test(u) ? u : u.startsWith("/") ? u : `/${u}`);
+  const { AUSTRIA_VIDEOS } = await vite.ssrLoadModule("/src/data/austriaVideos.ts");
+  const videoLd = AUSTRIA_VIDEOS.map((v, i) => ({ "@context": "https://schema.org", "@type": "VideoObject", name: `Study in Austria Ep ${i + 1}: ${v.title}`,
+    description: `Episode ${i + 1} of Recruitly Group's Study in Austria video series: ${v.title}.`,
+    thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`, uploadDate: v.uploadDate }));
   for (const c of STUDY_COUNTRIES) {
     const url = `${SITE}/student-recruitment/${c.slug}`;
     const title = `Study in ${c.name}: Step-by-Step Guide for Students | Recruitly Group`;
@@ -132,12 +136,13 @@ try {
     if (c.slug === "slovakia") body += `<section><h2>Slovakia guides for Nepali students</h2><ul><li><a href="/cee/study-medicine-in-slovakia">Study medicine in Slovakia: fees, exam and visa</a></li><li><a href="/study-in-slovakia/it-engineering-for-nepali-students">Study IT and engineering in Slovakia: fees and deadlines</a></li><li><a href="/blog/slovak-student-visa-from-nepal-step-by-step">Slovak student visa from Nepal</a></li><li><a href="/blog/study-medicine-in-slovakia-from-nepal-is-it-worth-it">Is medicine in Slovakia worth it?</a></li><li><a href="/blog/study-in-slovakia-comenius-university">Comenius University guide</a></li><li><a href="/blog/study-in-slovakia-stu-bratislava">STU Bratislava guide</a></li></ul></section>`;
     body += `<section><h2>Why Study in ${esc(c.name)}</h2><p>${esc(c.overview.intro)}</p>${c.overview.paragraphs.map((p) => `<p>${esc(p)}</p>`).join("")}${c.overview.highlights.map((h) => `<h3>${esc(h.title)}</h3><p>${esc(h.body)}</p>`).join("")}</section>`;
     body += `<section><h2>Your step-by-step application roadmap</h2><p>Follow these ${c.steps.length} steps in order. This roadmap is specific to ${esc(c.name)}.</p><ol>${c.steps.map((st) => `<li><h3>${esc(st.title)}</h3><p>${esc(st.summary)}</p><ul>${st.bullets.map((b) => `<li>${esc(b)}</li>`).join("")}</ul>${st.links.map((l) => `<p><a href="${esc(href(l.url))}">${esc(l.label)}</a></p>`).join("")}</li>`).join("")}</ol></section>`;
+    if (c.slug === "austria") body += `<section><h2>Watch the Study in Austria series (Ep 1-${AUSTRIA_VIDEOS.length})</h2><ol>${AUSTRIA_VIDEOS.map((v) => `<li><a href="https://youtu.be/${v.id}">${esc(v.title)}</a></li>`).join("")}</ol><p>Rules can change. Always confirm with official sources before applying.</p><p><a href="/austria-financial-documents">Use our free documents tool</a></p></section>`;
     body += `<section><h2>Compare other destinations</h2><ul>${STUDY_COUNTRIES.filter((o) => o.slug !== c.slug).map((o) => `<li><a href="/student-recruitment/${o.slug}">Study in ${esc(o.name)}</a></li>`).join("")}</ul></section>${nav}</main>`;
     write(`student-recruitment/${c.slug}`, page({
       title, description, url, body,
       jsonLd: [{ "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: [
         { "@type": "ListItem", position: 1, name: "Student recruitment", item: `${SITE}/student-recruitment` },
-        { "@type": "ListItem", position: 2, name: `Study in ${c.name}`, item: url } ] }],
+        { "@type": "ListItem", position: 2, name: `Study in ${c.name}`, item: url } ] }, ...(c.slug === "austria" ? videoLd : [])],
     }));
   }
 
