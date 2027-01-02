@@ -126,7 +126,7 @@ try {
   const { AUSTRIA_VIDEOS } = await vite.ssrLoadModule("/src/data/austriaVideos.ts");
   const videoLd = AUSTRIA_VIDEOS.map((v, i) => ({ "@context": "https://schema.org", "@type": "VideoObject", name: `Study in Austria Ep ${i + 1}: ${v.title}`,
     description: `Episode ${i + 1} of Recruitly Group's Study in Austria video series: ${v.title}.`,
-    thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}` }));
+    thumbnailUrl: `https://i.ytimg.com/vi/${v.id}/hqdefault.jpg`, embedUrl: `https://www.youtube-nocookie.com/embed/${v.id}`, uploadDate: v.uploadDate }));
   for (const c of STUDY_COUNTRIES) {
     const url = `${SITE}/student-recruitment/${c.slug}`;
     const title = `Study in ${c.name}: Step-by-Step Guide for Students | Recruitly Group`;
