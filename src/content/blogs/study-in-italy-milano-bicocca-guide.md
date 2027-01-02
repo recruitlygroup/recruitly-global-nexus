@@ -1,13 +1,15 @@
 ---
-title: "Study in Italy at University of Milano-Bicocca: English-Taught Bachelor's & Master's Guide, Deadlines and Scholarships"
+title: "Study in Italy at University of Milano-Bicocca: English-Taught Bachelor's & Master's Guide, Deadlines and Scholarships (2027 Intake)"
 date: 2026-11-02
-description: "Planning to study in Italy? Learn about English-taught Bachelor's and Master's programmes at the University of Milano-Bicocca, application calls and deadlines, the Bicocca International Scholarship, and how Recruitly Group can support you."
+description: "2027 intake guide. Planning to study in Italy? Learn about English-taught Bachelor's and Master's programmes at the University of Milano-Bicocca, application calls and deadlines, the Bicocca International Scholarship, and how Recruitly Group can support you."
 tags: ["study in italy", "university of milano-bicocca", "english taught programs italy", "italy scholarships", "bicocca international scholarship", "study visa italy", "universitaly", "recruitly group"]
 category: "Study in Italy"
 status: "published"
 ---
 
 # 🎓 RECRUITLY GROUP x @NEPALI_IN_ITALY
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 ### Official International Recruitment & Migration Guidance Engine
 **Registered Recruitment Agency of Bulgaria** | info@recruitlygroup.com | WhatsApp +977 9743208282 / +977 9829997364 | @nepali_in_italy | @recruitlygroup
 

@@ -1,13 +1,15 @@
 ---
-title: "Cost of Studying Nursing in Italy: Tuition, ISEE and Living Costs"
+title: "Cost of Studying Nursing in Italy: Tuition, ISEE and Living Costs (2027 Intake)"
 date: 2027-01-01
-description: "What nursing in Italy really costs: test fees, public and private university charges, ISEE Parificato, living costs, visa funds, hidden costs and how to budget."
+description: "2027 intake guide. What nursing in Italy really costs: test fees, public and private university charges, ISEE Parificato, living costs, visa funds, hidden costs and how to budget."
 tags: [cost of nursing in Italy, ISEE Parificato, study in Italy cost, DSU scholarship, nursing abroad]
 category: "Study Nursing Abroad"
 status: "published"
 ---
 
 # Cost of Studying Nursing in Italy
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 Italy can be one of the cheaper places in Europe to study nursing, but only if you plan for the costs that are not tuition. This guide separates them. For the route itself, see the [complete nursing guide](/blog/study-nursing-in-italy-complete-guide/).
 

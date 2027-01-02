@@ -1,9 +1,9 @@
 ---
-title: "Working While Studying in Georgia (2026/27): Labour Migration Rules, Work Permits, Remote Work & Academic Balance"
+title: "Working While Studying in Georgia (2027 Intake): Labour Migration Rules, Work Permits, Remote Work & Academic Balance"
 slug: "working-while-studying-in-georgia-2026-27"
 date: 2026-11-25
 last_updated: 2026-11-25
-description: "Complete 2026/27 guide to working while studying in Georgia for international students. Covers Georgia's 2026 Law on Labour Migration, right-to-work authorization, D3 visa and student residence permit rules, remote/freelance considerations, and balancing study with work."
+description: "2027 intake: complete guide to working while studying in Georgia for international students. Covers Georgia's 2026 Law on Labour Migration, right-to-work authorization, D3 visa and student residence permit rules, remote/freelance considerations, and balancing study with work."
 tags: [work while studying in Georgia, part time work Georgia international students, Georgia Law on Labour Migration 2026, right to work Georgia student, D3 visa work rules Georgia, student residence permit Georgia, international students Georgia]
 category: "Study in Georgia"
 status: "published"
@@ -13,22 +13,24 @@ featured_image_alt: "International university student working on a laptop while 
 schema_type: "Article, FAQPage"
 ---
 
-# Working While Studying in Georgia (2026/27): Labour Migration Rules, Work Permits, Remote Work & Academic Balance
+# Working While Studying in Georgia (2027 Intake): Labour Migration Rules, Work Permits, Remote Work & Academic Balance
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 **TL;DR:** Holding a **Category D3 Study Visa** or a **Student Temporary Residence Permit** in Georgia authorizes your **studies**, not automatic local employment. Under Georgia's updated **Law on Labour Migration** (which took effect on **1 March 2026** and underwent further legislative/regulatory updates in mid-to-late 2026), paid local employment or self-employment generally requires obtaining a separate **right to work** rather than relying on student enrollment alone. In addition, keeping your **Temporary Residence Permit** valid depends on active university enrollment, academic progress, and staying within legal absence limits—so students should never treat side income as a replacement for funding their tuition and living expenses or compromise their grades.
 
 > **Explore Our Study in Georgia Series:**
 >
 >
-> * [**Study MBBS / MD Medicine in Georgia for International Students (2026/27): Tuition, WDOMS & WFME Recognition**](/blog/study-mbbs-md-medicine-in-georgia-international-students)
+> * [**Study MBBS / MD Medicine in Georgia for International Students (2027 Intake): Tuition, WDOMS & WFME Recognition**](/blog/study-mbbs-md-medicine-in-georgia-international-students)
 >
-> * [**Georgia D3 Student Visa & Temporary Residence Permit Guide (2026/27): EQE Recognition, D3 Visa Steps & Residence Permit Rules**](/blog/georgia-d3-student-visa-temporary-residence-permit-guide)
+> * [**Georgia D3 Student Visa & Temporary Residence Permit Guide (2027 Intake): EQE Recognition, D3 Visa Steps & Residence Permit Rules**](/blog/georgia-d3-student-visa-temporary-residence-permit-guide)
 >
-> * [**Study in Georgia for Nepali Students (2026/27): Tuition, Visa Process, Living Costs & Tips**](/blog/study-in-georgia-for-nepali-students-guide)
+> * [**Study in Georgia for Nepali Students (2027 Intake): Tuition, Visa Process, Living Costs & Tips**](/blog/study-in-georgia-for-nepali-students-guide)
 >
-> * [**Cost of Living & Budget Planning in Georgia for International Students (2026/27): Rent, Food, Transport & Packages**](/blog/cost-of-living-budget-georgia-international-students)
+> * [**Cost of Living & Budget Planning in Georgia for International Students (2027 Intake): Rent, Food, Transport & Packages**](/blog/cost-of-living-budget-georgia-international-students)
 
-## The Legal Reality in 2026/27: Study Status vs. Right to Work
+## The Legal Reality (as checked in 2026): Study Status vs. Right to Work
 
 Older online posts often claimed that international students in Georgia could work freely without extra steps or rely on a blanket "20-hour rule." Georgia's **Law on Labour Migration**—which took effect on **1 March 2026**—requires foreign nationals undertaking paid employment or self-employment to address **right-to-work** rules separately from their immigration/residence status unless a specific statutory exemption applies.
 

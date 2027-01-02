@@ -1,9 +1,9 @@
 ---
-title: "Philippines 9(f) Student Visa & ACR I-Card Guide (2026/27): Requirements, Embassy vs. Conversion Process, Fees & Document Attestation"
+title: "Philippines 9(f) Student Visa & ACR I-Card Guide (2027 Intake): Requirements, Embassy vs. Conversion Process, Fees & Document Attestation"
 slug: "philippines-9f-student-visa-acr-icard-guide"
 date: 2026-11-22
 last_updated: 2026-11-22
-description: "Step-by-step 2026/27 guide to the Philippines 9(f) Student Visa and ACR I-Card for international students from Nepal, India, Sri Lanka, Bangladesh, Indonesia, Africa, and the GCC. Covers embassy application vs. 9(a) conversion, Bureau of Immigration fees, Apostille/MFA attestation, and annual compliance."
+description: "2027 intake: step-by-step guide to the Philippines 9(f) Student Visa and ACR I-Card for international students from Nepal, India, Sri Lanka, Bangladesh, Indonesia, Africa, and the GCC. Covers embassy application vs. 9(a) conversion, Bureau of Immigration fees, Apostille/MFA attestation, and annual compliance."
 tags: [9f student visa Philippines, ACR I-Card Philippines, Philippines student visa requirements, study in Philippines, Bureau of Immigration Philippines, student visa conversion Philippines, Special Study Permit SSP, Apostille Philippines, Nepali students Philippines, Indian students Philippines, international students]
 category: "Study in Philippines"
 status: "published"
@@ -13,13 +13,15 @@ featured_image_alt: "International university student reviewing passport, Notice
 schema_type: "Article, FAQPage"
 ---
 
-# Philippines 9(f) Student Visa & ACR I-Card Guide (2026/27): Requirements, Embassy vs. Conversion Process, Fees & Document Attestation
+# Philippines 9(f) Student Visa & ACR I-Card Guide (2027 Intake): Requirements, Embassy vs. Conversion Process, Fees & Document Attestation
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 **TL;DR:** International students aged **18 and older** enrolling in a full degree program (Bachelor's, Master's, MD, or PhD) in the Philippines must hold a **9(f) Student Visa** and an **ACR I-Card (Alien Certificate of Registration Identity Card)**. Students under 18 or enrolled in non-degree courses apply for a **Special Study Permit (SSP)** instead. Depending on your nationality and university instructions, you either apply for the 9(f) visa at a Philippine Embassy before departure or enter on a **9(a) Temporary Visitor Visa** and convert to a 9(f) status through your university’s accredited Bureau of Immigration (BI) liaison office. Published BI conversion fees are **₱9,720** plus **$50 USD** for the ACR I-Card, and the visa is renewed annually alongside mandatory BI Annual Reporting.
 
 > **Planning Your Degree in the Philippines?** Explore our course-specific guides linked directly to this visa process:
-> * **[Study Nursing in the Philippines for International Students: 2026/27 Tuition, Top Universities & Licensing](/blog/study-nursing-in-the-philippines-international-students-guide)**
-> * **[Study Medicine (MD / MBBS) in the Philippines: 2026/27 Tuition, NMAT & BS-MD Pathway](/blog/study-medicine-md-mbbs-in-the-philippines-international-students)**
+> * **[Study Nursing in the Philippines for International Students: 2027 Intake Tuition, Top Universities & Licensing](/blog/study-nursing-in-the-philippines-international-students-guide)**
+> * **[Study Medicine (MD / MBBS) in the Philippines: 2027 Intake Tuition, NMAT & BS-MD Pathway](/blog/study-medicine-md-mbbs-in-the-philippines-international-students)**
 
 ---
 

@@ -1,9 +1,9 @@
 ---
-title: "Study in Georgia (2026/27): Complete List of Universities, Bachelor's, Master's & PhD Courses, Tuition Fees & Visa Process"
+title: "Study in Georgia (2027 Intake): Complete List of Universities, Bachelor's, Master's & PhD Courses, Tuition Fees & Visa Process"
 slug: "study-in-georgia-universities-courses-tuition-fees-2026-27"
 date: 2026-11-25
 last_updated: 2026-11-25
-description: "Complete 2026/27 catalog of accredited universities, Bachelor's, Master's, and PhD programs, application fees, tuition fees, living packages, and step-by-step student visa admission process for studying in Georgia."
+description: "2027 intake: complete catalog of accredited universities, Bachelor's, Master's, and PhD programs, application fees, tuition fees, living packages, and step-by-step student visa admission process for studying in Georgia."
 tags: [study in Georgia, Georgia university tuition fees, Alte University, University of Georgia, Ilia State University, Georgian National University SEU, Caucasus University, Caucasus International University, Georgian Technical University, Grigol Robakidze University GRUNI, MBBS in Georgia, nursing in Georgia, MBA in Georgia, international students]
 category: "Study in Georgia"
 status: "published"
@@ -13,7 +13,9 @@ featured_image_alt: "International students exploring university campuses and ac
 schema_type: "Article, FAQPage"
 ---
 
-# Study in Georgia (2026/27): Complete List of Universities, Bachelor's, Master's & PhD Courses, Tuition Fees & Visa Process
+# Study in Georgia (2027 Intake): Complete List of Universities, Bachelor's, Master's & PhD Courses, Tuition Fees & Visa Process
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 **TL;DR:** Georgia offers internationally recognized, **100% English-taught** Bachelor's (36–72 months), Master's (12–48 months), and PhD (36 months) degrees across top institutions including **Alte University (AU)**, **University of Georgia (UG)**, **Ilia State University (ISU)**, **Georgian National University SEU**, **Caucasus University (CU)**, **Caucasus International University (CIU)**, **Georgian Technical University (GTU)**, and **Grigol Robakidze University (GRUNI)**. Annual tuition ranges from **USD 3,000 to USD 6,500** for most Bachelor's programs (and **GEL 12,000** at GTU), with Spring and Fall intakes open for international students. Students can also opt for an **all-inclusive living package at USD 9,000/year** covering three daily meals, accommodation with twice-weekly cleaning, WiFi, and utilities.
 

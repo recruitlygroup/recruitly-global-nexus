@@ -1,13 +1,15 @@
 ---
-title: "Study at the University of Ljubljana School of Economics and Business: English Programs, Deadlines, Fees and Documents"
+title: "Study at the University of Ljubljana School of Economics and Business: English Programs, Deadlines, Fees and Documents (2027 Intake)"
 date: 2026-11-05
-description: "Guide to English-taught Bachelor's and Master's programs at the University of Ljubljana School of Economics and Business (UL SEB): application windows, tuition fees, documents and the mandatory interview, based on the 2026/27 cycle."
+description: "2027 intake guide. Guide to English-taught Bachelor's and Master's programs at the University of Ljubljana School of Economics and Business (UL SEB): application windows, tuition fees, documents and the mandatory interview, based on the 2026/27 cycle."
 tags: [study in Slovenia, University of Ljubljana, UL SEB, business school, English-taught programs, international students, Slovenia tuition fees]
 category: "Study in Slovenia"
 status: "published"
 ---
 
 # Study at the University of Ljubljana School of Economics and Business (UL SEB)
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 The School of Economics and Business is part of the University of Ljubljana, Slovenia's capital-city university. It teaches a **Bachelor's in Business and Economics** and **ten full-time Master's programs in English**. This guide covers dates, costs and documents for international students.
 

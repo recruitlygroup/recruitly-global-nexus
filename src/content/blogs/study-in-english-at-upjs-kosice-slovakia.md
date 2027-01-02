@@ -1,7 +1,7 @@
 ---
-title: "Study in English at UPJŠ Košice: Bachelor, Master & PhD Programmes, Fees and Deadlines"
+title: "Study in English at UPJŠ Košice: Bachelor, Master & PhD Programmes, Fees and Deadlines (2027 Intake)"
 date: 2026-12-02
-description: "Thinking of studying in Slovakia? See English-taught bachelor, master and PhD options at Pavol Jozef Šafárik University in Košice (UPJŠ), plus application fees and deadlines."
+description: "2027 intake guide. Thinking of studying in Slovakia? See English-taught bachelor, master and PhD options at Pavol Jozef Šafárik University in Košice (UPJŠ), plus application fees and deadlines."
 tags: [study in Slovakia, UPJŠ, Košice, study in English, international students, bachelor, master, PhD, medicine in Slovakia]
 category: "Study in Slovakia"
 author: Recruitly Group
@@ -9,6 +9,8 @@ status: "published"
 ---
 
 # Study in English at UPJŠ Košice: Programmes, Fees and Deadlines
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 Pavol Jozef Šafárik University in Košice (**UPJŠ**) is the second-oldest classical university in Slovakia, and it offers English-taught study options at bachelor, master and PhD level. This guide covers what you can study, what it costs to apply, and when applications close, so you can plan your **study in Slovakia** with real numbers.
 

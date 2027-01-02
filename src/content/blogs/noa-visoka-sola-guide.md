@@ -1,13 +1,15 @@
 ---
-title: "Study Logistics at NOA Visoka Šola, Ljubljana: Bachelor's and Master's in English for Students from the EU, Nepal, Sri Lanka, Indonesia, the Maldives and the GCC"
+title: "Study Logistics at NOA Visoka Šola, Ljubljana: Bachelor's and Master's in English for Students from the EU, Nepal, Sri Lanka, Indonesia, the Maldives and the GCC (2027 Intake)"
 date: 2026-11-07
-description: "A guide to NOA Visoka Šola in Ljubljana, Slovenia: the Bachelor's in International Logistics Management and the Master's in Sustainable Mobility and Logistics, with English-delivery fees, application windows, documents and what online study means for international students."
+description: "2027 intake guide. A guide to NOA Visoka Šola in Ljubljana, Slovenia: the Bachelor's in International Logistics Management and the Master's in Sustainable Mobility and Logistics, with English-delivery fees, application windows, documents and what online study means for international students."
 tags: [study in Slovenia, NOA, logistics, supply chain, Ljubljana, online study, international students, Nepal, Sri Lanka, Indonesia, Maldives, GCC, EU students]
 category: "Study in Slovenia"
 status: "published"
 ---
 
 # Study Logistics at NOA Visoka Šola, Ljubljana
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 **NOA** (*NOA visoka šola*, formerly the College of Transport and Logistics) is a **private** higher education institution in Ljubljana. It teaches two accredited programs, a Bachelor's and a Master's, in **Slovenian or English**. Every graduate also receives an **ELA (European Logistics Association) certificate** alongside the diploma.
 

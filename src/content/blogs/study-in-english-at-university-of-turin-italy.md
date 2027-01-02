@@ -11,6 +11,8 @@ status: "published"
 
 # Study in English at the University of Turin (UniTo): Programmes, Fees and 2027/28 Deadlines
 
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
+
 The University of Turin (**UniTo**) is a historic public university in Piedmont, founded in 1404, with more than 83,000 students and about 170 degree programmes. It offers degrees taught entirely or partly in English, and its **2027/28 application call for master's programmes is open now**. This guide covers programmes, costs and deadlines for international applicants.
 
 > **Important:** Programmes, fees and dates change each academic year, and UniTo notes that admission requirements for 2027/28 were not all published when we checked. Confirm details on UniTo's international pages before applying.

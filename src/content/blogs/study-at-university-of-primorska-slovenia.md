@@ -1,13 +1,15 @@
 ---
-title: "Study at the University of Primorska, Slovenia: English Programs, Deadlines, Fees and Documents"
+title: "Study at the University of Primorska, Slovenia: English Programs, Deadlines, Fees and Documents (2027 Intake)"
 date: 2026-11-05
-description: "A guide to studying at the University of Primorska in Koper, Slovenia: English-taught Bachelor's and Master's programs, application windows, tuition fees, the interview and required documents, based on the 2026/27 call."
+description: "2027 intake guide. A guide to studying at the University of Primorska in Koper, Slovenia: English-taught Bachelor's and Master's programs, application windows, tuition fees, the interview and required documents, based on the 2026/27 call."
 tags: [study in Slovenia, University of Primorska, English-taught programs, international students, Slovenia tuition fees, Koper]
 category: "Study in Slovenia"
 status: "published"
 ---
 
 # Study at the University of Primorska, Slovenia
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 The University of Primorska (UP) is a public university in Koper, Slovenia. In the 2026/27 academic year it offers **22 study programs fully in English** across Bachelor's, Master's and doctoral levels. This guide covers programs, application windows, costs and documents for international students.
 

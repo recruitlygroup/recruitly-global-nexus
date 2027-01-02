@@ -1,13 +1,15 @@
 ---
-title: "Study at the University of Nova Gorica, Slovenia: English Options, Deadlines, Fees and Documents"
+title: "Study at the University of Nova Gorica, Slovenia: English Options, Deadlines, Fees and Documents (2027 Intake)"
 date: 2026-11-05
-description: "A guide to the University of Nova Gorica for international students: which Bachelor's and Master's programs have English courses, application rounds, tuition fees, the interview and documents, based on the 2026/27 cycle."
+description: "2027 intake guide. A guide to the University of Nova Gorica for international students: which Bachelor's and Master's programs have English courses, application rounds, tuition fees, the interview and documents, based on the 2026/27 cycle."
 tags: [study in Slovenia, University of Nova Gorica, Physics and Astrophysics, international students, Slovenia tuition fees, English-taught programs]
 category: "Study in Slovenia"
 status: "published"
 ---
 
 # Study at the University of Nova Gorica, Slovenia
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 The University of Nova Gorica (UNG) is a small public research university in western Slovenia, close to the Italian border. Unlike larger Slovenian universities, **UNG teaches many programs in Slovene**, so the first step is checking which ones offer English.
 

@@ -1,7 +1,7 @@
 ---
-title: "Study in English at the University of Turin: Bachelor, Master & PhD Guide for International Students"
+title: "Study in English at the University of Turin: Bachelor, Master & PhD Guide for International Students (2027 Intake)"
 date: 2026-11-13
-description: "Everything international students need to know about English-taught Bachelor, Master and PhD programs at the University of Turin (UniTo): programs, the €60 application fee, deadlines and how to apply."
+description: "2027 intake guide. Everything international students need to know about English-taught Bachelor, Master and PhD programs at the University of Turin (UniTo): programs, the €60 application fee, deadlines and how to apply."
 tags: [study in Italy, University of Turin, UniTo, English-taught programs, international students, Master in Italy, PhD in Italy, Apply@UniTo]
 category: "Study in Italy"
 status: "published"
@@ -9,6 +9,8 @@ author: Recruitly Group
 ---
 
 # Study in English at the University of Turin: Bachelor, Master & PhD Guide
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 Looking to **study in Italy in English**? The **University of Turin (UniTo)** is one of Italy's historic public universities, and it offers degree programs taught in English at every level: Bachelor, Master and PhD.
 

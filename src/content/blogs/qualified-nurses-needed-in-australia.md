@@ -1,13 +1,15 @@
 ---
-title: "Qualified Nurses Needed in Australia: Your Complete 2026 Relocation & Visa Guide"
+title: "Qualified Nurses Needed in Australia: Your Complete 2027 Relocation & Visa Guide"
 date: 2026-09-07
-description: "Australia's healthcare system is short on qualified nurses. Learn the visa pathways, AHPRA registration steps, salary expectations, and eligibility requirements to start your nursing career in Australia."
+description: "2027 intake guide. Australia's healthcare system is short on qualified nurses. Learn the visa pathways, AHPRA registration steps, salary expectations, and eligibility requirements to start your nursing career in Australia."
 tags: ["nursing jobs australia", "nurse visa sponsorship", "AHPRA registration", "healthcare recruitment", "skilled migration australia", "recruitly group"]
 category: "Healthcare Recruitment"
 status: "published"
 ---
 
 # Qualified Nurses Needed in Australia: Your Complete Relocation & Visa Guide
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 Australia's hospitals are facing one of the most persistent staffing shortages in the country's healthcare history. For qualified nurses abroad, that shortage represents something else entirely: **opportunity**. If you've ever considered a nursing career in Australia, there has never been a more direct pathway to get there — provided you understand the process.
 

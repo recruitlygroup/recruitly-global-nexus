@@ -1,10 +1,10 @@
 ---
-title: "Study in Georgia for Nepali Students (2026/27): Tuition, Visa Process, Living Costs & Tips"
+title: "Study in Georgia for Nepali Students (2027 Intake): Tuition, Visa Process, Living Costs & Tips"
 slug: "study-in-georgia-for-nepali-students-guide"
 date: 2026-11-25
 last_updated: 2026-11-25
-description: "Complete 2026/27 guide for Nepali students planning to study in Georgia. Covers English-taught degrees, tuition fees, living expenses, document attestation & NOC steps, D3 visa and residence permit rules, and practical tips."
-tags: [study in Georgia for Nepali students, Nepali students in Georgia, Georgia student visa from Nepal, NOC Nepal Georgia, tuition fees Georgia 2026, D3 visa Georgia, Temporary Residence Permit Georgia, Recruitly Group]
+description: "2027 intake: complete guide for Nepali students planning to study in Georgia. Covers English-taught degrees, tuition fees, living expenses, document attestation & NOC steps, D3 visa and residence permit rules, and practical tips."
+tags: [study in Georgia for Nepali students, Nepali students in Georgia, Georgia student visa from Nepal, NOC Nepal Georgia, tuition fees Georgia 2027, D3 visa Georgia, Temporary Residence Permit Georgia, Recruitly Group]
 category: "Study in Georgia"
 status: "published"
 author: "Admissions & Global Mobility Team"
@@ -13,13 +13,15 @@ featured_image_alt: "Nepali student reviewing study abroad documents and travel 
 schema_type: "Article, FAQPage"
 ---
 
-# Study in Georgia for Nepali Students (2026/27): Tuition, Visa Process, Living Costs & Tips
+# Study in Georgia for Nepali Students (2027 Intake): Tuition, Visa Process, Living Costs & Tips
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 **TL;DR:** For Nepali students looking for an English-taught degree in Europe/the Caucasus with straightforward admissions and transparent tuition, Georgia offers Bachelor's, Master's, PhD, and MD/MBBS programs across leading institutions—typically ranging from **$3,000 to $8,000+ USD/year** in tuition depending on the university and program, with monthly living expenses averaging **$300 to $500 USD** (or an all-inclusive **$9,000 USD/year** living package covering meals, accommodation, cleaning, Wi-Fi, and utilities). Applicants complete online admission and an interview, proceed through document translation, notarization, **EQE recognition**, and Ministry enrollment orders, apply for a **Category D3 Study Visa**, and file for a **Temporary Residence Permit** after arrival in Georgia, while completing **No Objection Certificate (NOC)** and foreign exchange steps from Nepal.
 
 > **Explore Our Study in Georgia Series:**
-> * **[Study MBBS / MD Medicine in Georgia for International Students (2026/27): Tuition, WDOMS & WFME Recognition](/blog/study-mbbs-md-medicine-in-georgia-international-students)**
-> * **[Georgia D3 Student Visa & Temporary Residence Permit Guide (2026/27): EQE Recognition, D3 Visa Steps & Residence Permit Rules](/blog/georgia-d3-student-visa-temporary-residence-permit-guide)**
+> * **[Study MBBS / MD Medicine in Georgia for International Students (2027 Intake): Tuition, WDOMS & WFME Recognition](/blog/study-mbbs-md-medicine-in-georgia-international-students)**
+> * **[Georgia D3 Student Visa & Temporary Residence Permit Guide (2027 Intake): EQE Recognition, D3 Visa Steps & Residence Permit Rules](/blog/georgia-d3-student-visa-temporary-residence-permit-guide)**
 
 ---
 

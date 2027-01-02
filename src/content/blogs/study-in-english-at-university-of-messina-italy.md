@@ -1,7 +1,7 @@
 ---
-title: "Study in English at the University of Messina (UniME), Italy: Programmes, Fees and Deadlines"
+title: "Study in English at the University of Messina (UniME), Italy: Programmes, Fees and Deadlines (2027 Intake)"
 date: 2026-12-05
-description: "Explore English-taught bachelor, master and Medicine and Surgery programmes at the University of Messina (UniME) in Sicily, plus tuition, enrolment and deadline information for international students."
+description: "2027 intake guide. Explore English-taught bachelor, master and Medicine and Surgery programmes at the University of Messina (UniME) in Sicily, plus tuition, enrolment and deadline information for international students."
 tags: [study in Italy, University of Messina, UniME, Sicily, study in English, IMAT, medicine in English, international students]
 category: Study in Italy
 author: Recruitly Group
@@ -9,6 +9,8 @@ status: "published"
 ---
 
 # Study in English at the University of Messina (UniME): Programmes, Fees and Deadlines
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 The University of Messina (**UniME**) was founded in 1548 and is located in Sicily, one of the oldest universities in Italy. It describes a "growing number" of undergraduate and graduate degrees taught in English, including a six-year single-cycle degree in Medicine and Surgery. This guide covers what UniME's international pages show about programmes, costs and deadlines.
 

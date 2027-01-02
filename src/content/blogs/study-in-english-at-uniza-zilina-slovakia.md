@@ -1,7 +1,7 @@
 ---
-title: "Study in English at the University of Žilina (UNIZA): Programmes, Fees and Deadlines"
+title: "Study in English at the University of Žilina (UNIZA): Programmes, Fees and Deadlines (2027 Intake)"
 date: 2026-12-02
-description: "See English-taught bachelor, master and PhD options at the University of Žilina (UNIZA) in Slovakia, including tuition for foreign students, deadlines and how to apply."
+description: "2027 intake guide. See English-taught bachelor, master and PhD options at the University of Žilina (UNIZA) in Slovakia, including tuition for foreign students, deadlines and how to apply."
 tags: [study in Slovakia, UNIZA, University of Žilina, study engineering in English, international students, civil engineering, informatics, PhD]
 category: Study in Slovakia
 author: Recruitly Group
@@ -9,6 +9,8 @@ status: "published"
 ---
 
 # Study in English at the University of Žilina (UNIZA): Programmes, Fees and Deadlines
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 The University of Žilina (**UNIZA**) is a public technical university in northern Slovakia with faculties covering civil engineering, informatics and management, security engineering, humanities and more. Selected programmes are taught in English at bachelor's, master's and doctoral level. This guide covers what UNIZA's 2026/2027 information sheets show about English-taught study, costs and deadlines.
 

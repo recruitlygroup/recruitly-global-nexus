@@ -1,10 +1,10 @@
 ---
-title: "Cost of Living & Budget Planning in Georgia for International Students (2026/27): Rent, Food, Transport & Packages"
+title: "Cost of Living & Budget Planning in Georgia for International Students (2027 Intake): Rent, Food, Transport & Packages"
 slug: "cost-of-living-budget-georgia-international-students"
 date: 2026-11-25
 last_updated: 2026-11-25
-description: "Complete 2026/27 student budget guide for studying in Georgia. Breaks down monthly living costs in Tbilisi, Batumi, and Kutaisi, accommodation options, food and utilities, health insurance, and all-inclusive annual living packages."
-tags: [cost of living in Georgia for students, Tbilisi student budget 2026, Batumi living costs students, Georgian Lari GEL student expenses, all-inclusive living package Georgia, student housing Georgia]
+description: "2027 intake: complete student budget guide for studying in Georgia. Breaks down monthly living costs in Tbilisi, Batumi, and Kutaisi, accommodation options, food and utilities, health insurance, and all-inclusive annual living packages."
+tags: [cost of living in Georgia for students, Tbilisi student budget 2027, Batumi living costs students, Georgian Lari GEL student expenses, all-inclusive living package Georgia, student housing Georgia]
 category: "Study in Georgia"
 status: "published"
 author: "Admissions & Global Mobility Team"
@@ -13,14 +13,16 @@ featured_image_alt: "International students budgeting monthly expenses and apart
 schema_type: "Article, FAQPage"
 ---
 
-# Cost of Living & Budget Planning in Georgia for International Students (2026/27): Rent, Food, Transport & Packages
+# Cost of Living & Budget Planning in Georgia for International Students (2027 Intake): Rent, Food, Transport & Packages
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 **TL;DR:** Most international students in Georgia spend roughly **$300 to $500 USD per month** (or around **1,200 to 1,800+ GEL/month** depending on city, housing setup, and winter heating) on independent living expenses—excluding tuition. **Tbilisi** is the most expensive student hub, **Batumi** sits in the middle, and **Kutaisi** typically offers lower living costs. Students who prefer predictable, hands-off budgeting can also compare independent living against an **all-inclusive living package of $9,000 USD per year**, which covers **3 meals a day, accommodation (with cleaning twice a week), Wi-Fi, and utility bills**.
 
 > **Explore Our Study in Georgia Series:**
-> * **[Study MBBS / MD Medicine in Georgia for International Students (2026/27): Tuition, WDOMS & WFME Recognition](/blog/study-mbbs-md-medicine-in-georgia-international-students)**
-> * **[Georgia D3 Student Visa & Temporary Residence Permit Guide (2026/27): EQE Recognition, D3 Visa Steps & Residence Permit Rules](/blog/georgia-d3-student-visa-temporary-residence-permit-guide)**
-> * **[Study in Georgia for Nepali Students (2026/27): Tuition, Visa Process, Living Costs & Tips](/blog/study-in-georgia-for-nepali-students-guide)**
+> * **[Study MBBS / MD Medicine in Georgia for International Students (2027 Intake): Tuition, WDOMS & WFME Recognition](/blog/study-mbbs-md-medicine-in-georgia-international-students)**
+> * **[Georgia D3 Student Visa & Temporary Residence Permit Guide (2027 Intake): EQE Recognition, D3 Visa Steps & Residence Permit Rules](/blog/georgia-d3-student-visa-temporary-residence-permit-guide)**
+> * **[Study in Georgia for Nepali Students (2027 Intake): Tuition, Visa Process, Living Costs & Tips](/blog/study-in-georgia-for-nepali-students-guide)**
 
 ---
 

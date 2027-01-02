@@ -1,13 +1,15 @@
 ---
-title: "Study in Austria: University of Vienna English-Taught Programmes Guide (Bachelor's, Master's & PhD)"
+title: "Study in Austria: University of Vienna English-Taught Programmes Guide (Bachelor's, Master's & PhD) (2027 Intake)"
 date: 2026-11-08
-description: "Which programmes at the University of Vienna are taught in English? Master's lists, Bachelor's options, PhD pathways, tuition fees, deadlines and how Recruitly Group can help you apply."
+description: "2027 intake guide. Which programmes at the University of Vienna are taught in English? Master's lists, Bachelor's options, PhD pathways, tuition fees, deadlines and how Recruitly Group can help you apply."
 tags: [study in austria, university of vienna, english-taught masters, study in vienna, international students, austria tuition fees]
 category: "Study in Austria"
 status: "published"
 ---
 
 # Study in Austria: University of Vienna English-Taught Programmes Guide
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 The **University of Vienna** (Universität Wien) was founded in 1365 and is the oldest university in the German-speaking world. It is also the top-listed university in Austria in the QS-based Studyportals ranking of English-taught universities. But there is one thing every international applicant should know up front: **the University of Vienna teaches mostly in German at Bachelor's level, while its English offering is strongest at Master's level.**
 

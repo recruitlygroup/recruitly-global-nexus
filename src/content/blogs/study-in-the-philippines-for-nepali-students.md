@@ -1,9 +1,9 @@
 ---
-title: "Study in the Philippines for Nepali Students (2026/27): MoEST NOC, MOFA & Philippine Embassy Attestation, Top Courses & Total Cost in NPR/USD"
+title: "Study in the Philippines for Nepali Students (2027 Intake): MoEST NOC, MOFA & Philippine Embassy Attestation, Top Courses & Total Cost in NPR/USD"
 slug: "study-in-the-philippines-for-nepali-students"
 date: 2026-11-22
 last_updated: 2026-11-22
-description: "Complete 2026/27 step-by-step guide for Nepali students planning to study Nursing, Medicine (MD), Engineering, IT, or Business in the Philippines. Covers online MoEST No Objection Certificate (NOC), MOFA Tripureshwor & Philippine Embassy New Delhi attestation, 30-day visa-free entry vs. 9(f) student visa conversion, council rules (NNC, MEC, NEC), and total budget in NPR and USD."
+description: "2027 intake: complete step-by-step guide for Nepali students planning to study Nursing, Medicine (MD), Engineering, IT, or Business in the Philippines. Covers online MoEST No Objection Certificate (NOC), MOFA Tripureshwor & Philippine Embassy New Delhi attestation, 30-day visa-free entry vs. 9(f) student visa conversion, council rules (NNC, MEC, NEC), and total budget in NPR and USD."
 tags: [study in Philippines from Nepal, Nepali students in Philippines, MoEST NOC Philippines, MOFA attestation Nepal, Philippine Embassy New Delhi legalization, 9f student visa Nepal, study nursing in Philippines from Nepal, MBBS in Philippines for Nepali students, study abroad from Nepal]
 category: "Study in Philippines"
 status: "published"
@@ -13,25 +13,27 @@ featured_image_alt: "Nepali university students reviewing admission documents an
 schema_type: "Article, FAQPage"
 ---
 
-# Study in the Philippines for Nepali Students (2026/27): MoEST NOC, MOFA & Philippine Embassy Attestation, Top Courses & Total Cost in NPR/USD
+# Study in the Philippines for Nepali Students (2027 Intake): MoEST NOC, MOFA & Philippine Embassy Attestation, Top Courses & Total Cost in NPR/USD
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 **TL;DR:** For students from Nepal, the Philippines offers **100% English-medium degrees**, transparent tuition without donation fees, and a straightforward immigration pathway. Because Nepal is **not a member of the Hague Apostille Convention**, Nepali applicants must authenticate their +2 / Bachelor’s transcripts and Police Clearance through **Nepal's Ministry of Foreign Affairs (MOFA) in Tripureshwor** followed by **Embassy of the Philippines legalization in New Delhi** (or consular processing via the Philippine Consulate in Kathmandu). Nepali citizens enjoy **30-day visa-free entry** into the Philippines and convert on campus to a **9(f) Student Visa** through their CHED- and BI-accredited university—provided they first obtain a **No Objection Certificate (NOC)** from Nepal’s Ministry of Education, Science and Technology (MoEST) (`noc.moest.gov.np`) to legally remit tuition fees in USD via Nepali commercial banks.
 
 > **Explore Our Complete Study in the Philippines Series:**
 >
-> * [**Study Nursing in the Philippines for International Students: 2026/27 Tuition, Top Universities & Licensing**](/blog/study-nursing-in-the-philippines-international-students-guide)
+> * [**Study Nursing in the Philippines for International Students: 2027 Intake Tuition, Top Universities & Licensing**](/blog/study-nursing-in-the-philippines-international-students-guide)
 >
-> * [**Study Medicine (MD / MBBS) in the Philippines: 2026/27 Tuition, NMAT & BS-MD Pathway**](/blog/study-medicine-md-mbbs-in-the-philippines-international-students)
+> * [**Study Medicine (MD / MBBS) in the Philippines: 2027 Intake Tuition, NMAT & BS-MD Pathway**](/blog/study-medicine-md-mbbs-in-the-philippines-international-students)
 >
-> * [**Philippines 9(f) Student Visa & ACR I-Card Guide (2026/27): Requirements, Fees & Attestation**](/blog/philippines-9f-student-visa-acr-icard-guide)
+> * [**Philippines 9(f) Student Visa & ACR I-Card Guide (2027 Intake): Requirements, Fees & Attestation**](/blog/philippines-9f-student-visa-acr-icard-guide)
 >
-> * [**Top CHED & BI-Accredited Universities in the Philippines (2026/27): Manila, Cebu & Davao Comparison**](/blog/top-ched-bi-accredited-universities-philippines-international-students)
+> * [**Top CHED & BI-Accredited Universities in the Philippines (2027 Intake): Manila, Cebu & Davao Comparison**](/blog/top-ched-bi-accredited-universities-philippines-international-students)
 >
-> * [**Cost of Studying & Living in the Philippines (2026/27): Tuition, Dorms, Food & City Budget Breakdown**](/blog/cost-of-studying-and-living-in-the-philippines-international-students)
+> * [**Cost of Studying & Living in the Philippines (2027 Intake): Tuition, Dorms, Food & City Budget Breakdown**](/blog/cost-of-studying-and-living-in-the-philippines-international-students)
 >
-> * [**Study Engineering, IT & Computer Science in the Philippines (2026/27): ABET-Accredited Programs & Tuition**](/blog/study-engineering-it-computer-science-in-the-philippines)
+> * [**Study Engineering, IT & Computer Science in the Philippines (2027 Intake): ABET-Accredited Programs & Tuition**](/blog/study-engineering-it-computer-science-in-the-philippines)
 
-## Why Nepali Students Are Choosing the Philippines in 2026/27
+## Why Nepali Students Are Choosing the Philippines in 2027/28
 
 While Australia, the UK, Canada, and the USA have tightened student visa financial thresholds and admission caps, the Philippines has emerged as a high-ROI alternative for +2 and Bachelor’s graduates from Kathmandu, Pokhara, Chitwan, Biratnagar, and Butwal:
 

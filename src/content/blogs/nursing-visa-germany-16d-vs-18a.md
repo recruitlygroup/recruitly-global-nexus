@@ -1,13 +1,15 @@
 ---
-title: "Nursing Visa Germany 2026: § 16d Recognition Partnership vs. § 18a Skilled Worker Visa"
+title: "Nursing Visa Germany 2027: § 16d Recognition Partnership vs. § 18a Skilled Worker Visa"
 date: 2026-11-14
-description: "Compare the two main German nursing visa routes: the § 16d (3) Recognition Partnership and the § 18a Skilled Worker Visa. Requirements, validity and how § 81a speeds things up."
+description: "2027 intake guide. Compare the two main German nursing visa routes: the § 16d (3) Recognition Partnership and the § 18a Skilled Worker Visa. Requirements, validity and how § 81a speeds things up."
 tags: [nursing in Germany, nurse visa Germany, Anerkennung, Recognition Partnership, Skilled Worker Visa, Kenntnisprüfung]
 category: "Nursing"
 status: "published"
 ---
 
-# Nursing Visa Germany 2026: § 16d vs. § 18a
+# Nursing Visa Germany 2027: § 16d vs. § 18a
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 If you hold a nursing diploma (PCL/GNM) or a BSc Nursing, you don't always have to wait in your home country until full recognition (**Anerkennung**) is finished. Germany offers two main visa routes for nurses. Which one fits depends on your current stage.
 

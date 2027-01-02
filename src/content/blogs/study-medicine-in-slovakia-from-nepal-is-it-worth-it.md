@@ -1,9 +1,9 @@
 ---
-title: "Study Medicine in Slovakia From Nepal: Is It Worth It If You Missed a Nepal Seat?"
+title: "Study Medicine in Slovakia From Nepal: Is It Worth It If You Missed a Nepal Seat? (2027 Intake)"
 slug: "study-medicine-in-slovakia-from-nepal-is-it-worth-it"
 date: 2026-11-25
 last_modified: 2026-11-25
-description: "Honest guide for Nepali students weighing English-taught medicine in Slovakia against a Nepal paying seat: tuition per year, total cost, entrance exam, MEC rules and what to check first."
+description: "2027 intake guide. Honest guide for Nepali students weighing English-taught medicine in Slovakia against a Nepal paying seat: tuition per year, total cost, entrance exam, MEC rules and what to check first."
 author: "Recruitly Group"
 category: "Study in Slovakia"
 tags:
@@ -15,6 +15,8 @@ status: "published"
 ---
 
 # Study Medicine in Slovakia From Nepal: Is It Worth It If You Missed a Nepal Seat?
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 If your CEE rank did not reach a government scholarship seat and the Nepal paying fee is too high, Europe is one of the options families ask about. **Slovakia** teaches General Medicine in English at several faculties. This guide lays out the facts, and the trade-offs, so you can decide with clear numbers.
 

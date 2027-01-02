@@ -1,9 +1,9 @@
 ---
-title: "Study Engineering, IT & Computer Science in the Philippines (2026/27): ABET-Accredited Programs, Tuition, Mapúa, DLSU & UP Guide"
+title: "Study Engineering, IT & Computer Science in the Philippines (2027 Intake): ABET-Accredited Programs, Tuition, Mapúa, DLSU & UP Guide"
 slug: "study-engineering-it-computer-science-in-the-philippines"
 date: 2026-11-22
 last_updated: 2026-11-22
-description: "Complete 2026/27 guide to studying Engineering, Information Technology, Computer Science, AI, and Data Science in the Philippines for international students from Nepal, India, Sri Lanka, Bangladesh, Indonesia, Africa, and the GCC. Covers US ABET-accredited degrees at Mapúa University, DLSU, UP Diliman, and USC, 2026/27 tuition, and 9(f) student visa steps."
+description: "2027 intake: complete guide to studying Engineering, Information Technology, Computer Science, AI, and Data Science in the Philippines for international students from Nepal, India, Sri Lanka, Bangladesh, Indonesia, Africa, and the GCC. Covers US ABET-accredited degrees at Mapúa University, DLSU, UP Diliman, and USC, 2026/27 tuition, and 9(f) student visa steps."
 tags: [study engineering in Philippines, study IT in Philippines, computer science Philippines, ABET accredited universities Philippines, Mapua University, De La Salle University, UP Diliman, University of San Carlos, Washington Accord, international students Philippines, Nepali students, Indian students]
 category: "Study in Philippines"
 status: "published"
@@ -13,16 +13,18 @@ featured_image_alt: "International engineering and computer science students col
 schema_type: "Article, FAQPage"
 ---
 
-# Study Engineering, IT & Computer Science in the Philippines (2026/27): ABET-Accredited Programs, Tuition, Mapúa, DLSU & UP Guide
+# Study Engineering, IT & Computer Science in the Philippines (2027 Intake): ABET-Accredited Programs, Tuition, Mapúa, DLSU & UP Guide
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 **TL;DR:** While the Philippines is famous worldwide for nursing and medicine, it is also Southeast Asia's hub for **US ABET-accredited Engineering and Computing degrees**. Flagship institutions such as **Mapúa University**, **De La Salle University (DLSU)**, **University of the Philippines (UP) Diliman**, and **University of San Carlos (USC)** deliver 4-year, English-taught Bachelor of Science degrees in Civil, Mechanical, Electrical, Electronics, Chemical, and AI Engineering alongside Computer Science, Cybersecurity, and Data Science. Annual tuition for international students ranges from **$1,500 to $3,800 USD (₱95,000–₱240,000)**—roughly one-fifth the cost of equivalent ABET-accredited programs in North America or Australia—while granting direct credential portability across the **US, UK, Canada, Australia, Singapore, and the GCC**.
 
 > **Explore Our Complete Study in the Philippines Series:**
-> * **[Study Nursing in the Philippines for International Students: 2026/27 Tuition, Top Universities & Licensing](/blog/study-nursing-in-the-philippines-international-students-guide)**
-> * **[Study Medicine (MD / MBBS) in the Philippines: 2026/27 Tuition, NMAT & BS-MD Pathway](/blog/study-medicine-md-mbbs-in-the-philippines-international-students)**
-> * **[Philippines 9(f) Student Visa & ACR I-Card Guide (2026/27): Requirements, Fees & Attestation](/blog/philippines-9f-student-visa-acr-icard-guide)**
-> * **[Top CHED & BI-Accredited Universities in the Philippines (2026/27): Manila, Cebu & Davao Comparison](/blog/top-ched-bi-accredited-universities-philippines-international-students)**
-> * **[Cost of Studying & Living in the Philippines (2026/27): Tuition, Dorms, Food & City Budget Breakdown](/blog/cost-of-studying-and-living-in-the-philippines-international-students)**
+> * **[Study Nursing in the Philippines for International Students: 2027 Intake Tuition, Top Universities & Licensing](/blog/study-nursing-in-the-philippines-international-students-guide)**
+> * **[Study Medicine (MD / MBBS) in the Philippines: 2027 Intake Tuition, NMAT & BS-MD Pathway](/blog/study-medicine-md-mbbs-in-the-philippines-international-students)**
+> * **[Philippines 9(f) Student Visa & ACR I-Card Guide (2027 Intake): Requirements, Fees & Attestation](/blog/philippines-9f-student-visa-acr-icard-guide)**
+> * **[Top CHED & BI-Accredited Universities in the Philippines (2027 Intake): Manila, Cebu & Davao Comparison](/blog/top-ched-bi-accredited-universities-philippines-international-students)**
+> * **[Cost of Studying & Living in the Philippines (2027 Intake): Tuition, Dorms, Food & City Budget Breakdown](/blog/cost-of-studying-and-living-in-the-philippines-international-students)**
 
 ---
 

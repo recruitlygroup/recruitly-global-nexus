@@ -1,13 +1,15 @@
 ---
-title: "How to Become a Registered Nurse in New Zealand from Nepal (BSc & GNM 2026 Step-by-Step Guide)"
+title: "How to Become a Registered Nurse in New Zealand from Nepal (BSc & GNM 2027 Step-by-Step Guide)"
 date: 2026-10-06
-description: "Complete guide for Nepalese BSc and PCL/GNM nurses looking to gain NZ registration — English requirements, TruMerit (CGFNS) verification, theory exam, OSCE in Christchurch, visa process, and total costs."
+description: "2027 intake guide. Complete guide for Nepalese BSc and PCL/GNM nurses looking to gain NZ registration — English requirements, TruMerit (CGFNS) verification, theory exam, OSCE in Christchurch, visa process, and total costs."
 tags: ["New Zealand Nursing", "Nurse in NZ from Nepal", "OSCE Nursing NZ", "TruMerit CGFNS", "BSc Nursing Nepal", "Recruitly Group"]
 category: "Healthcare Relocation Guides"
 status: "published"
 ---
 
 # How to Become a Registered Nurse in New Zealand from Nepal: Step-by-Step Guide for BSc & GNM Nurses
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 ## Introduction
 

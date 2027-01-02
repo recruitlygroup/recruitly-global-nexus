@@ -1,13 +1,15 @@
 ---
-title: "MBBS Doctors Wanted in Germany: B2 German, Approbation, Salary & Zero-Placement-Fee Hiring Guide 2026"
+title: "MBBS Doctors Wanted in Germany: B2 German, Approbation, Salary & Zero-Placement-Fee Hiring Guide 2027"
 date: 2026-10-09
-description: "Germany is hiring foreign-trained doctors. Learn the B2 German requirement, Fachsprachprüfung, Kenntnisprüfung, Approbation steps, average doctor salary in Germany, and how Recruitly Group supports you with no placement fee."
+description: "2027 intake guide. Germany is hiring foreign-trained doctors. Learn the B2 German requirement, Fachsprachprüfung, Kenntnisprüfung, Approbation steps, average doctor salary in Germany, and how Recruitly Group supports you with no placement fee."
 tags: ["doctor jobs germany", "mbbs doctors germany", "approbation germany", "german b2 for doctors", "doctor salary germany", "fachsprachprüfung", "kenntnisprüfung", "healthcare recruitment", "recruitly group"]
 category: "Healthcare Recruitment"
 status: "published"
 ---
 
 # 🎓 RECRUITLY GROUP 
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 ### Official International Recruitment & Migration Guidance Engine
 **Registered Recruitment Agency of Bulgaria** | info@recruitlygroup.com | +977 9743208282 / +977 9829997364 | www.youtube.com/@recruitlygroup
 ---

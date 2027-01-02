@@ -1,25 +1,25 @@
 ---
-title: "University of Padua Admission 2026 for Non-EU Students: Documents, Deadline & How to Apply"
+title: "University of Padua First Call (Closed): What to Prepare for the 2027 Intake"
 date: 2026-09-13
-description: "Applications for the University of Padua are open for non-EU students from 15 September to 15 November 2026. See the full document checklist, language rules, and how to check your eligibility."
-tags: ["University of Padua admission 2026, study in Italy non-EU, Padua English taught programs, documents required University of Padua, Italian regional scholarship, pre-enrollment fee Italy"]
+description: "The 2026 First Call at the University of Padua closed on 15 November 2026. Use this document checklist to prepare for the 2027 intake."
+tags: ["University of Padua admission 2027, study in Italy non-EU, Padua English taught programs, documents required University of Padua, Italian regional scholarship, pre-enrollment fee Italy"]
 category: "University Updates"
 status: "published"
 
 ---
 
-# University of Padua Admission 2026 for Non-EU Students: Complete Application Guide
+# University of Padua First Call (Closed): What to Prepare for the 2027 Intake
 
-> **Update, 1 January 2027:** the First Call closed on 15 November 2026. Check the University of Padua website for later calls.
+> **The First Call for 2026 closed on 15 November 2026.** For the next cycle, read the [University of Padua 2027/28 admission guide](/blog/university-of-padua-2027-28-admission-guide/).
 
-Admissions for the **First Call** at the University of Padua (Università degli Studi di Padova) are open for non-EU applicants. The application window runs from **15 September 2026 to 15 November 2026**. If you plan to study in Italy, now is the time to prepare your documents and submit a complete application.
+The 2026 **First Call** at the University of Padua (Università degli Studi di Padova) was open to non-EU applicants from **15 September 2026 to 15 November 2026**. If you plan to apply for 2027, prepare your documents early.
 
 This guide is part of our University Series. It explains what you need to apply, what to watch out for, and where to check your eligibility.
 
 ## Key Dates at a Glance
 
-- **Applications open:** 15 September 2026
-- **First Call closes:** 15 November 2026
+- **Applications opened (2026):** 15 September 2026
+- **First Call closed:** 15 November 2026
 - **Who can apply:** Non-EU applicants (EU applicants follow their own entry rules)
 
 Always confirm dates and programme details on the official University of Padua website before you submit.

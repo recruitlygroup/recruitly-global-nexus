@@ -1,7 +1,7 @@
 ---
-title: "Study in English at Marche Polytechnic University (UNIVPM): Bachelor, Master & PhD Guide"
+title: "Study in English at Marche Polytechnic University (UNIVPM): Bachelor, Master & PhD Guide (2027 Intake)"
 date: 2026-11-14
-description: "A guide for international students to English-taught Bachelor, Master and PhD options at Marche Polytechnic University (Università Politecnica delle Marche, UNIVPM) in Ancona: programs, the €10 application fee, deadlines and how to apply."
+description: "2027 intake guide. A guide for international students to English-taught Bachelor, Master and PhD options at Marche Polytechnic University (Università Politecnica delle Marche, UNIVPM) in Ancona: programs, the €10 application fee, deadlines and how to apply."
 tags: [study in Italy, Marche Polytechnic University, UNIVPM, Ancona, English-taught programs, international students, Master in Italy, PhD in Italy, MoveIn, Universitaly]
 category: "Study in Italy"
 status: "published"
@@ -9,6 +9,8 @@ author: Recruitly Group
 ---
 
 # Study in English at Marche Polytechnic University (UNIVPM): Bachelor, Master & PhD Guide
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 Looking for an English-taught degree in a smaller, less crowded Italian city? **Marche Polytechnic University** (Università Politecnica delle Marche, **UNIVPM**) is a public university based in **Ancona**, on the Adriatic coast, with additional campuses including Pesaro. It offers **12 degree programs taught entirely in English** across economics, engineering, science, agriculture and medicine.
 
