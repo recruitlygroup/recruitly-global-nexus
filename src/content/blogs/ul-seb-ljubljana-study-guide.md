@@ -61,6 +61,8 @@ Part-time options in English: the ONLINE Master's Programme in Business and Orga
 
 ---
 
+**2027/28 (checked 2 January 2027):** the school says [applications are expected to open in mid-February 2027](https://www.ef.uni-lj.si/en/study/bachelors-programmes/prijava-in-vpis) for its bachelor's programmes. The University of Ljubljana says its [2027/28 master's call will be published in April 2027](https://www.uni-lj.si/en/study/masters-study/call-for-enrolment). The dates below are from last year.
+
 ## Application windows (non-EU citizens, 2026/27 cycle)
 
 | Level | First window | Second window |
