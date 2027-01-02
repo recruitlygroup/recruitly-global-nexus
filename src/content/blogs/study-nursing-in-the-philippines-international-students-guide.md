@@ -1,9 +1,9 @@
 ---
-title: "Study Nursing in the Philippines for International Students: 2026/27 Tuition, Top Universities, 9(f) Visa & Global Licensing (NCLEX / UK / GCC)"
+title: "Study Nursing in the Philippines for International Students: 2027 Intake Tuition, Top Universities, 9(f) Visa & Global Licensing (NCLEX / UK / GCC)"
 slug: "study-nursing-in-the-philippines-international-students-guide"
 date: 2026-11-22
 last_updated: 2026-11-22
-description: "Complete 2026/27 guide to studying BS Nursing and International Nursing Programs in the Philippines for students from Nepal, India, Sri Lanka, Bangladesh, Africa, and the GCC. Covers tuition fees, living costs, 9(f) student visa steps, and global RN licensing."
+description: "2027 intake: complete guide to studying BS Nursing and International Nursing Programs in the Philippines for students from Nepal, India, Sri Lanka, Bangladesh, Africa, and the GCC. Covers tuition fees, living costs, 9(f) student visa steps, and global RN licensing."
 tags: [study in Philippines, BS Nursing Philippines, international nursing program, 9f student visa Philippines, Arellano University, UP Manila, SWU PHINMA, UST, NCLEX pathway, Nepali students, Indian students, international students, nursing abroad]
 category: "Study in Philippines"
 status: "published"
@@ -13,7 +13,9 @@ featured_image_alt: "International nursing students practicing clinical skills i
 schema_type: "Article, FAQPage"
 ---
 
-# Study Nursing in the Philippines for International Students: 2026/27 Tuition, Top Universities, 9(f) Visa & Global Licensing (NCLEX / UK / GCC)
+# Study Nursing in the Philippines for International Students: 2027 Intake Tuition, Top Universities, 9(f) Visa & Global Licensing (NCLEX / UK / GCC)
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 **TL;DR:** International students can study nursing in the Philippines through a standard **4-year Bachelor of Science in Nursing (BSN)** or a specialized **International Nursing Program (INP) / second-degree bridging track** at accredited institutions such as Arellano University, University of the Philippines (UP) Manila, Southwestern University (SWU) PHINMA, and University of Santo Tomas (UST). Annual nursing tuition ranges from **₱40,000 to ₱250,000+ ($700–$4,500 USD)**, with monthly living expenses averaging **₱15,000 to ₱40,000 ($260–$700 USD)**. Applicants must secure a **9(f) Student Visa** (conversion fee: ₱9,720 + $50 ACR I-Card) and plan ahead for foreign nursing licensure, as Philippine Nurse Licensure Examination (PNLE) eligibility is restricted under Republic Act No. 9173 unless home-country reciprocity applies.
 

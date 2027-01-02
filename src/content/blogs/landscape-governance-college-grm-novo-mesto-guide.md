@@ -1,13 +1,15 @@
 ---
-title: "Study Landscape Management at Grm Novo mesto, Slovenia: A Guide for Students from the EU, Nepal, Sri Lanka, Indonesia, the Maldives and the GCC"
+title: "Study Landscape Management at Grm Novo mesto, Slovenia: A Guide for Students from the EU, Nepal, Sri Lanka, Indonesia, the Maldives and the GCC (2027 Intake)"
 date: 2026-11-07
-description: "Everything international students need to know about the Landscape Governance College Grm Novo mesto (VŠ Grm): the Landscape Management Bachelor's, language of instruction, application windows, tuition, documents and the interview, based on the 2026/27 call."
+description: "2027 intake guide. Everything international students need to know about the Landscape Governance College Grm Novo mesto (VŠ Grm): the Landscape Management Bachelor's, language of instruction, application windows, tuition, documents and the interview, based on the 2026/27 call."
 tags: [study in Slovenia, Novo mesto, Landscape Management, Grm Novo mesto, international students, Nepal, Sri Lanka, Indonesia, Maldives, GCC, EU students]
 category: "Study in Slovenia"
 status: "published"
 ---
 
 # Study Landscape Management at Grm Novo mesto, Slovenia
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 The **Landscape Governance College Grm Novo mesto** (Slovene name: *Visoka šola za upravljanje podeželja Grm Novo mesto*, short name LGC Grm) is a public higher education institution in Novo mesto, in southeastern Slovenia. It now appears on its website as UNM VUP, part of the new University of Novo mesto. It runs one study program: a **Bachelor's in Landscape Management**.
 

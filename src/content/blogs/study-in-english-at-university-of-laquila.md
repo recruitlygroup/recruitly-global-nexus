@@ -1,7 +1,7 @@
 ---
-title: "Study in English at the University of L'Aquila: Master's & PhD Guide for International Students"
+title: "Study in English at the University of L'Aquila: Master's & PhD Guide for International Students (2027 Intake)"
 date: 2026-11-14
-description: "A guide for international students to English-taught master's and PhD options at the University of L'Aquila (UnivAQ): international programs, fees, scholarships and application deadlines."
+description: "2027 intake guide. A guide for international students to English-taught master's and PhD options at the University of L'Aquila (UnivAQ): international programs, fees, scholarships and application deadlines."
 tags: [study in Italy, University of L'Aquila, UnivAQ, English-taught programs, international students, Master in Italy, PhD in Italy, InterMaths, Abruzzo]
 category: "Study in Italy"
 status: "published"
@@ -9,6 +9,8 @@ author: Recruitly Group
 ---
 
 # Study in English at the University of L'Aquila: Master's & PhD Guide
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 Looking for an affordable way to **study in Italy in English**? The **University of L'Aquila (UnivAQ)** is a public university in the Abruzzo region with a focused set of **international master's programs** in science, engineering and mathematics.
 

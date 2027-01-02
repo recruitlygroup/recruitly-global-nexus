@@ -1,7 +1,7 @@
 ---
-title: "Study in English at the University of Pisa: Bachelor, Master & PhD Guide for International Students"
+title: "Study in English at the University of Pisa: Bachelor, Master & PhD Guide for International Students (2027 Intake)"
 date: 2026-11-14
-description: "A guide for international students to English-taught Bachelor, Master and PhD options at the University of Pisa (Unipi): programs, the €30 master's application fee, fees, deadlines and how to apply."
+description: "2027 intake guide. A guide for international students to English-taught Bachelor, Master and PhD options at the University of Pisa (Unipi): programs, the €30 master's application fee, fees, deadlines and how to apply."
 tags: [study in Italy, University of Pisa, Unipi, English-taught programs, international students, Master in Italy, PhD in Italy, ApplyMscEnglish, Invest Your Talent]
 category: "Study in Italy"
 status: "published"
@@ -9,6 +9,8 @@ author: Recruitly Group
 ---
 
 # Study in English at the University of Pisa: Bachelor, Master & PhD Guide
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 Want to **study in Italy in English** at a historic research university? The **University of Pisa (Unipi)**, founded in 1343, offers **17 master's programs and an MBA taught exclusively in English**, plus two English-taught bachelor's programs and PhD programs where you can work in English.
 

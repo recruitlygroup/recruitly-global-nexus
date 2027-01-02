@@ -1,13 +1,15 @@
 ---
-title: "Study at IBS International Business School Ljubljana: Bachelor's & Master's in International Business"
+title: "Study at IBS International Business School Ljubljana: Bachelor's & Master's in International Business (2027 Intake)"
 date: 2026-11-07
-description: "Explore the Bachelor's in International Business and Master's in International Business and Sustainable Development at IBS Ljubljana, Slovenia: fees, entry requirements, intake dates, and application support from Recruitly Group."
+description: "2027 intake guide. Explore the Bachelor's in International Business and Master's in International Business and Sustainable Development at IBS Ljubljana, Slovenia: fees, entry requirements, intake dates, and application support from Recruitly Group."
 tags: [study in Slovenia, IBS Ljubljana, International Business School Ljubljana, international business degree, business studies Slovenia, sustainable development, Master's in Slovenia, Bachelor's in Slovenia]
 category: "Study in Slovenia"
 status: "published"
 ---
 
 # Study at IBS International Business School Ljubljana
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 Looking for a **business degree in Slovenia** with an international focus? **IBS International Business School Ljubljana** offers a **Bachelor's in International Business** and a **Master's in International Business and Sustainable Development** in Slovenia's capital. This guide covers programme details, entry requirements, fees, and how **Recruitly Group** supports your application.
 

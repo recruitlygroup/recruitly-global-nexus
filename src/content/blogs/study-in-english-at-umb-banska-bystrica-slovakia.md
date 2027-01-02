@@ -1,7 +1,7 @@
 ---
-title: "Study in English at Matej Bel University (UMB) Banská Bystrica: Programmes, Fees and Deadlines"
+title: "Study in English at Matej Bel University (UMB) Banská Bystrica: Programmes, Fees and Deadlines (2027 Intake)"
 date: 2026-12-02
-description: "Explore English-taught bachelor, master and PhD programmes at Matej Bel University in Banská Bystrica (UMB), with application fees, tuition notes and deadlines."
+description: "2027 intake guide. Explore English-taught bachelor, master and PhD programmes at Matej Bel University in Banská Bystrica (UMB), with application fees, tuition notes and deadlines."
 tags: [study in Slovakia, Matej Bel University, UMB, Banská Bystrica, study business in English, international students, bachelor, master, PhD]
 category: Study in Slovakia
 author: Recruitly Group
@@ -9,6 +9,8 @@ status: "published"
 ---
 
 # Study in English at Matej Bel University (UMB): Programmes, Fees and Deadlines
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 Matej Bel University (**UMB**) is a public university in Banská Bystrica, central Slovakia, with faculties in economics, humanities, law, political science and international relations, and natural sciences. English-taught options are concentrated at the **Faculty of Economics**. This guide covers what we could confirm about programmes, costs and deadlines.
 

@@ -1,10 +1,10 @@
 ---
-title: "Complete Study in Georgia Guide & Checklist (2026/27): Programs, Costs, Visas, Safety & Next Steps"
+title: "Complete Study in Georgia Guide & Checklist (2027 Intake): Programs, Costs, Visas, Safety & Next Steps"
 slug: "complete-study-in-georgia-guide-checklist-2026-27"
 date: 2026-11-25
 last_updated: 2026-11-25
-description: "Complete 2026/27 wrap-up guide and checklist for international students studying in Georgia. Summarizes English-taught Bachelor's, Master's, PhD, and MD/MBBS options, tuition and living costs, D3 visa and residence permit rules, work compliance, safety, and post-graduation pathways."
-tags: [study in Georgia complete guide, Georgia study abroad checklist 2026, D3 student visa Georgia, MD medicine Georgia, living costs Georgia students, international students Georgia, Recruitly Group]
+description: "2027 intake: complete wrap-up guide and checklist for international students studying in Georgia. Summarizes English-taught Bachelor's, Master's, PhD, and MD/MBBS options, tuition and living costs, D3 visa and residence permit rules, work compliance, safety, and post-graduation pathways."
+tags: [study in Georgia complete guide, Georgia study abroad checklist 2027, D3 student visa Georgia, MD medicine Georgia, living costs Georgia students, international students Georgia, Recruitly Group]
 category: "Study in Georgia"
 status: "published"
 author: "Admissions & Global Mobility Team"
@@ -13,18 +13,20 @@ featured_image_alt: "International student checking off a complete study abroad 
 schema_type: "Article, FAQPage"
 ---
 
-# Complete Study in Georgia Guide & Checklist (2026/27): Programs, Costs, Visas, Safety & Next Steps
+# Complete Study in Georgia Guide & Checklist (2027 Intake): Programs, Costs, Visas, Safety & Next Steps
 
-**TL;DR:** Studying in Georgia offers English-taught programs across Bachelor's, Master's, PhD, and 6-year MD/MBBS medicine tracks with clear fee structures and seasonal intakes. To succeed smoothly in 2026/27, international students should match their program to long-term licensing/career goals, budget realistically for tuition plus living costs (around **$300–$500 USD/month** independently or **$9,000 USD/year** for an all-inclusive living package covering 3 daily meals, accommodation with twice-weekly cleaning, Wi-Fi, and utilities), follow the **EQE recognition → Category D3 Study Visa → Public Service Hall Temporary Residence Permit** sequence, respect **Law on Labour Migration** right-to-work rules, maintain health insurance and safety habits, and plan post-graduation steps well before graduation.
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
+
+**TL;DR:** Studying in Georgia offers English-taught programs across Bachelor's, Master's, PhD, and 6-year MD/MBBS medicine tracks with clear fee structures and seasonal intakes. To succeed smoothly in 2027/28, international students should match their program to long-term licensing/career goals, budget realistically for tuition plus living costs (around **$300–$500 USD/month** independently or **$9,000 USD/year** for an all-inclusive living package covering 3 daily meals, accommodation with twice-weekly cleaning, Wi-Fi, and utilities), follow the **EQE recognition → Category D3 Study Visa → Public Service Hall Temporary Residence Permit** sequence, respect **Law on Labour Migration** right-to-work rules, maintain health insurance and safety habits, and plan post-graduation steps well before graduation.
 
 > **Complete Study in Georgia Series:**
-> * **[Study MBBS / MD Medicine in Georgia for International Students (2026/27): Tuition, WDOMS & WFME Recognition](/blog/study-mbbs-md-medicine-in-georgia-international-students)**
-> * **[Georgia D3 Student Visa & Temporary Residence Permit Guide (2026/27): EQE Recognition, D3 Visa Steps & Residence Permit Rules](/blog/georgia-d3-student-visa-temporary-residence-permit-guide)**
-> * **[Study in Georgia for Nepali Students (2026/27): Tuition, Visa Process, Living Costs & Tips](/blog/study-in-georgia-for-nepali-students-guide)**
-> * **[Cost of Living & Budget Planning in Georgia for International Students (2026/27): Rent, Food, Transport & Packages](/blog/cost-of-living-budget-georgia-international-students)**
-> * **[Working While Studying in Georgia (2026/27): Labour Migration Rules, Work Permits, Remote Work & Academic Balance](/blog/working-while-studying-in-georgia-2026-27)**
-> * **[Student Safety, Healthcare & Insurance in Georgia (2026/27): Crime, Emergencies, Hospitals & Housing](/blog/student-safety-healthcare-insurance-georgia-2026-27)**
-> * **[After Graduation in Georgia (2026/27): Post-Study Options, Work Permits, Returning Home & Next Steps](/blog/after-graduation-in-georgia-post-study-options-2026-27)**
+> * **[Study MBBS / MD Medicine in Georgia for International Students (2027 Intake): Tuition, WDOMS & WFME Recognition](/blog/study-mbbs-md-medicine-in-georgia-international-students)**
+> * **[Georgia D3 Student Visa & Temporary Residence Permit Guide (2027 Intake): EQE Recognition, D3 Visa Steps & Residence Permit Rules](/blog/georgia-d3-student-visa-temporary-residence-permit-guide)**
+> * **[Study in Georgia for Nepali Students (2027 Intake): Tuition, Visa Process, Living Costs & Tips](/blog/study-in-georgia-for-nepali-students-guide)**
+> * **[Cost of Living & Budget Planning in Georgia for International Students (2027 Intake): Rent, Food, Transport & Packages](/blog/cost-of-living-budget-georgia-international-students)**
+> * **[Working While Studying in Georgia (2027 Intake): Labour Migration Rules, Work Permits, Remote Work & Academic Balance](/blog/working-while-studying-in-georgia-2026-27)**
+> * **[Student Safety, Healthcare & Insurance in Georgia (2027 Intake): Crime, Emergencies, Hospitals & Housing](/blog/student-safety-healthcare-insurance-georgia-2026-27)**
+> * **[After Graduation in Georgia (2027 Intake): Post-Study Options, Work Permits, Returning Home & Next Steps](/blog/after-graduation-in-georgia-post-study-options-2026-27)**
 
 ---
 
@@ -58,7 +60,7 @@ Check off each step before committing tuition or booking travel:
 
 ## Frequently Asked Questions (FAQ)
 
-### What is the best way to start applying to study in Georgia for 2026/27?
+### What is the best way to start applying to study in Georgia for 2027/28?
 Start by shortlisting an authorized program and university that matches your budget and goals, gather your academic and passport documents in clean PDF format, complete the application and interview, and follow the EQE recognition, fee/enrollment, and D3 visa/residence permit steps.
 
 ### How much total budget should I plan for Georgia?

@@ -1,9 +1,9 @@
 ---
-title: "Georgia D3 Student Visa & Temporary Residence Permit Guide (2026/27): EQE Recognition, D3 Visa Steps & Residence Permit Rules"
+title: "Georgia D3 Student Visa & Temporary Residence Permit Guide (2027 Intake): EQE Recognition, D3 Visa Steps & Residence Permit Rules"
 slug: "georgia-d3-student-visa-temporary-residence-permit-guide"
 date: 2026-11-25
 last_updated: 2026-11-25
-description: "Complete 2026/27 guide to the Georgia Category D3 Student Visa and Temporary Residence Permit for international students from Nepal, India, Sri Lanka, Bangladesh, Africa, and the GCC. Covers university admissions, EQE recognition, Ministry enrollment orders, D3 visa filing, and Public Service Hall residence permit steps."
+description: "2027 intake: complete guide to the Georgia Category D3 Student Visa and Temporary Residence Permit for international students from Nepal, India, Sri Lanka, Bangladesh, Africa, and the GCC. Covers university admissions, EQE recognition, Ministry enrollment orders, D3 visa filing, and Public Service Hall residence permit steps."
 tags: [Georgia D3 student visa, Georgia residence permit for students, EQE recognition Georgia, study in Georgia visa process, Temporary Residence Permit Georgia, Public Service Hall Georgia, Nepali students Georgia visa, Indian students Georgia visa, international students Georgia]
 category: "Study in Georgia"
 status: "published"
@@ -13,14 +13,16 @@ featured_image_alt: "International student preparing passport, university accept
 schema_type: "Article, FAQPage"
 ---
 
-# Georgia D3 Student Visa & Temporary Residence Permit Guide (2026/27): EQE Recognition, D3 Visa Steps & Residence Permit Rules
+# Georgia D3 Student Visa & Temporary Residence Permit Guide (2027 Intake): EQE Recognition, D3 Visa Steps & Residence Permit Rules
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 **TL;DR:** International students coming to Georgia for degree study typically follow a two-stage immigration journey: securing a **Category D3 Immigration (Study) Visa** prior to travel (where required by nationality) and then applying for a **Temporary Residence Permit** in Georgia after arrival. Before visa submission, your foreign academic credentials go through **National Center for Educational Quality Enhancement (EQE)** recognition and Ministry enrollment authorization, followed by university acceptance/enrollment documents and tuition payment. Once in Georgia, students apply for their **Temporary Residence Permit** through the **Public Service Development Agency (Public Service Hall / House of Justice)** before their legal stay expires.
 
 > **Explore Our Study in Georgia Series:**
 >
 >
-> * [**Study MBBS / MD Medicine in Georgia for International Students (2026/27): Tuition, WDOMS & WFME Recognition**](/blog/study-mbbs-md-medicine-in-georgia-international-students)
+> * [**Study MBBS / MD Medicine in Georgia for International Students (2027 Intake): Tuition, WDOMS & WFME Recognition**](/blog/study-mbbs-md-medicine-in-georgia-international-students)
 
 ## How the Georgia Student Immigration Pathway Works
 

@@ -1,10 +1,10 @@
 ---
-title: "After Graduation in Georgia (2026/27): Post-Study Options, Work Permits, Returning Home & Next Steps"
+title: "After Graduation in Georgia (2027 Intake): Post-Study Options, Work Permits, Returning Home & Next Steps"
 slug: "after-graduation-in-georgia-post-study-options-2026-27"
 date: 2026-11-25
 last_updated: 2026-11-25
-description: "Complete 2026/27 guide to life after graduation for international students in Georgia. Covers staying on with a job offer and work/residence permits, transitioning to further study, returning home for licensing or career launch, and practical next steps."
-tags: [after graduation in Georgia, post study options Georgia international students, Georgia work permit 2026, transition student residence permit Georgia, international graduates Georgia, study in Georgia]
+description: "2027 intake: complete guide to life after graduation for international students in Georgia. Covers staying on with a job offer and work/residence permits, transitioning to further study, returning home for licensing or career launch, and practical next steps."
+tags: [after graduation in Georgia, post study options Georgia international students, Georgia work permit 2027, transition student residence permit Georgia, international graduates Georgia, study in Georgia]
 category: "Study in Georgia"
 status: "published"
 author: "Admissions & Global Mobility Team"
@@ -13,17 +13,19 @@ featured_image_alt: "International university graduate planning next career and 
 schema_type: "Article, FAQPage"
 ---
 
-# After Graduation in Georgia (2026/27): Post-Study Options, Work Permits, Returning Home & Next Steps
+# After Graduation in Georgia (2027 Intake): Post-Study Options, Work Permits, Returning Home & Next Steps
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 **TL;DR:** Completing your degree in Georgia is a major milestone, and your **Student Temporary Residence Permit** is tied to your active studies rather than serving as an automatic long-term post-study or work permit. Graduates generally choose among **returning home** (to enter the job market or complete home-country licensing/equivalency exams), **pursuing higher study** (such as a Master's or PhD), or **seeking lawful employment/residency** in Georgia—where securing a qualifying job offer and meeting Georgia's **Law on Labour Migration** right-to-work and residence permit rules is essential before starting paid work. Planning ahead before your final semester helps avoid status gaps, compliance mistakes, and rushed decisions.
 
 > **Explore Our Study in Georgia Series:**
-> * **[Study MBBS / MD Medicine in Georgia for International Students (2026/27): Tuition, WDOMS & WFME Recognition](/blog/study-mbbs-md-medicine-in-georgia-international-students)**
-> * **[Georgia D3 Student Visa & Temporary Residence Permit Guide (2026/27): EQE Recognition, D3 Visa Steps & Residence Permit Rules](/blog/georgia-d3-student-visa-temporary-residence-permit-guide)**
-> * **[Study in Georgia for Nepali Students (2026/27): Tuition, Visa Process, Living Costs & Tips](/blog/study-in-georgia-for-nepali-students-guide)**
-> * **[Cost of Living & Budget Planning in Georgia for International Students (2026/27): Rent, Food, Transport & Packages](/blog/cost-of-living-budget-georgia-international-students)**
-> * **[Working While Studying in Georgia (2026/27): Labour Migration Rules, Work Permits, Remote Work & Academic Balance](/blog/working-while-studying-in-georgia-2026-27)**
-> * **[Student Safety, Healthcare & Insurance in Georgia (2026/27): Crime, Emergencies, Hospitals & Housing](/blog/student-safety-healthcare-insurance-georgia-2026-27)**
+> * **[Study MBBS / MD Medicine in Georgia for International Students (2027 Intake): Tuition, WDOMS & WFME Recognition](/blog/study-mbbs-md-medicine-in-georgia-international-students)**
+> * **[Georgia D3 Student Visa & Temporary Residence Permit Guide (2027 Intake): EQE Recognition, D3 Visa Steps & Residence Permit Rules](/blog/georgia-d3-student-visa-temporary-residence-permit-guide)**
+> * **[Study in Georgia for Nepali Students (2027 Intake): Tuition, Visa Process, Living Costs & Tips](/blog/study-in-georgia-for-nepali-students-guide)**
+> * **[Cost of Living & Budget Planning in Georgia for International Students (2027 Intake): Rent, Food, Transport & Packages](/blog/cost-of-living-budget-georgia-international-students)**
+> * **[Working While Studying in Georgia (2027 Intake): Labour Migration Rules, Work Permits, Remote Work & Academic Balance](/blog/working-while-studying-in-georgia-2026-27)**
+> * **[Student Safety, Healthcare & Insurance in Georgia (2027 Intake): Crime, Emergencies, Hospitals & Housing](/blog/student-safety-healthcare-insurance-georgia-2026-27)**
 
 ---
 

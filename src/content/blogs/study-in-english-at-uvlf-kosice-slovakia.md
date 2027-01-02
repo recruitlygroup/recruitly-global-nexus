@@ -1,7 +1,7 @@
 ---
-title: "Study Veterinary Medicine in English at UVLF Košice: Programmes, Fees and Deadlines"
+title: "Study Veterinary Medicine in English at UVLF Košice: Programmes, Fees and Deadlines (2027 Intake)"
 date: 2026-12-02
-description: "Explore English-taught veterinary medicine, animal science, veterinary nurse and PhD options at the University of Veterinary Medicine and Pharmacy in Košice (UVLF), with fees and deadlines."
+description: "2027 intake guide. Explore English-taught veterinary medicine, animal science, veterinary nurse and PhD options at the University of Veterinary Medicine and Pharmacy in Košice (UVLF), with fees and deadlines."
 tags: [study in Slovakia, UVLF, veterinary medicine in Slovakia, study veterinary medicine in English, animal science, international students, Košice, PhD]
 category: Study in Slovakia
 author: Recruitly Group
@@ -9,6 +9,8 @@ status: "published"
 ---
 
 # Study Veterinary Medicine in English at UVLF Košice
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 The University of Veterinary Medicine and Pharmacy in Košice (**UVLF**, also written UVMP) offers programmes taught in English for international students, including its flagship **General Veterinary Medicine** degree. This guide covers programmes, fees and deadlines based on UVLF's own pages and Slovakia's higher education portal.
 

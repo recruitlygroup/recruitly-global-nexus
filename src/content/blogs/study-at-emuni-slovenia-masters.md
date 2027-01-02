@@ -1,13 +1,15 @@
 ---
-title: "Study at EMUNI in Slovenia: English-Taught Master's Programmes for Students from Nepal, Sri Lanka & the EU"
+title: "Study at EMUNI in Slovenia: English-Taught Master's Programmes for Students from Nepal, Sri Lanka & the EU (2027 Intake)"
 date: 2026-11-07
-description: "Explore English-taught Master's programmes at the Euro-Mediterranean University (EMUNI) in Koper, Slovenia, with admission, fees, and application support for students from Nepal, Sri Lanka, and the EU."
+description: "2027 intake guide. Explore English-taught Master's programmes at the Euro-Mediterranean University (EMUNI) in Koper, Slovenia, with admission, fees, and application support for students from Nepal, Sri Lanka, and the EU."
 tags: [study in Slovenia, EMUNI, Euro-Mediterranean University, Master's in Slovenia, study in Europe, students from Nepal, students from Sri Lanka, EU students, English-taught programmes, Business and Digital Law]
 category: "Study in Slovenia"
 status: "published"
 ---
 
 # Study at EMUNI in Slovenia: Master's Guide for Students from Nepal, Sri Lanka & the EU
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 If you hold a Bachelor's degree and want a **Master's in Europe taught in English**, the **Euro-Mediterranean University (EMUNI)** in **Koper, Slovenia** is worth a close look. This guide covers EMUNI's programmes, entry requirements, and costs, and explains how **Recruitly Group** supports applicants from **Nepal, Sri Lanka, and EU countries**.
 

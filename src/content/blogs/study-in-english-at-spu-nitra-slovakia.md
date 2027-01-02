@@ -1,7 +1,7 @@
 ---
-title: "Study in English at SPU Nitra: Agriculture, Economics and Rural Development Programmes"
+title: "Study in English at SPU Nitra: Agriculture, Economics and Rural Development Programmes (2027 Intake)"
 date: 2026-12-02
-description: "Explore English-taught programmes at the Slovak University of Agriculture in Nitra (SPU/SUA), plus application fees, tuition notes and what to check before you apply."
+description: "2027 intake guide. Explore English-taught programmes at the Slovak University of Agriculture in Nitra (SPU/SUA), plus application fees, tuition notes and what to check before you apply."
 tags: [study in Slovakia, SPU Nitra, Slovak University of Agriculture, study agriculture in English, international students, bachelor, master, PhD]
 category: Study in Slovakia
 author: Recruitly Group
@@ -9,6 +9,8 @@ status: "published"
 ---
 
 # Study in English at SPU Nitra: Programmes, Fees and Deadlines
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 The Slovak University of Agriculture in Nitra (**SPU**, also written **SUA**) is a public university founded in 1952, with origins going back to 1941. It describes itself as "My Green University" and offers bachelor's (3 years), master's (2 years) and doctoral (3 to 4 years) study, with some programmes taught in English. This guide covers what we could confirm about English-taught options, costs and deadlines.
 

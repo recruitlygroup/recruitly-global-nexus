@@ -1,11 +1,14 @@
 ---
 title: "Nursing Entrance Exam in Italy: Format, Scoring, Syllabus and How to Prepare (2027 Intake)"
 date: 2026-11-10
-description: "The Italian nursing entrance test explained: 60 questions, 100 minutes, negative marking, subject weights, syllabus, OFA rules and a practical preparation plan."
+description: "2027 intake guide. The Italian nursing entrance test explained: 60 questions, 100 minutes, negative marking, subject weights, syllabus, OFA rules and a practical preparation plan."
 tags: [nursing entrance exam Italy, Italy nursing admission test, English-taught nursing test, healthcare professions test Italy, study nursing in Italy, nursing test preparation, Recruitly Group]
 category: "Study Nursing Abroad"
 status: "published"
 ---
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
+
 
 **You cannot apply to nursing in Italy on grades alone.** Nursing is a limited-access degree, so your place depends on how you score in an admission test and where that score ranks among everyone competing for the available seats. For international applicants the seats can be very few, which makes the test the single most important step in your application.
 

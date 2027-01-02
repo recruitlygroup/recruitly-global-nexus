@@ -1,10 +1,10 @@
 ---
-title: "Study MBBS / MD Medicine in Georgia for International Students (2026/27): Tuition, WDOMS & WFME Recognition, Clinical Training & Licensing Rules"
+title: "Study MBBS / MD Medicine in Georgia for International Students (2027 Intake): Tuition, WDOMS & WFME Recognition, Clinical Training & Licensing Rules"
 slug: "study-mbbs-md-medicine-in-georgia-international-students"
 date: 2026-11-25
 last_updated: 2026-11-25
-description: "Complete 2026/27 guide to studying Doctor of Medicine (MD / MBBS equivalent) in Georgia for international students from Nepal, India, Sri Lanka, Bangladesh, Africa, and the GCC. Covers 6-year MD structure, 2026/27 tuition fees, living costs, WFME/WDOMS recognition, and USMLE, UKMLA, NMC & MEC licensing rules."
-tags: [study MBBS in Georgia, study MD in Georgia, medical universities in Georgia, Georgia medical tuition fees 2026, WFME accreditation Georgia, WDOMS Georgia, USMLE Georgia, NMC FMGL Georgia, MEC Nepal Georgia, Nepali medical students, Indian medical students, international students]
+description: "2027 intake: complete guide to studying Doctor of Medicine (MD / MBBS equivalent) in Georgia for international students from Nepal, India, Sri Lanka, Bangladesh, Africa, and the GCC. Covers 6-year MD structure, 2026/27 tuition fees, living costs, WFME/WDOMS recognition, and USMLE, UKMLA, NMC & MEC licensing rules."
+tags: [study MBBS in Georgia, study MD in Georgia, medical universities in Georgia, Georgia medical tuition fees 2027, WFME accreditation Georgia, WDOMS Georgia, USMLE Georgia, NMC FMGL Georgia, MEC Nepal Georgia, Nepali medical students, Indian medical students, international students]
 category: "Study in Georgia"
 status: "published"
 author: "Admissions & Global Mobility Team"
@@ -13,14 +13,16 @@ featured_image_alt: "International medical students learning clinical diagnostic
 schema_type: "Article, FAQPage"
 ---
 
-# Study MBBS / MD Medicine in Georgia for International Students (2026/27): Tuition, WDOMS & WFME Recognition, Clinical Training & Licensing Rules
+# Study MBBS / MD Medicine in Georgia for International Students (2027 Intake): Tuition, WDOMS & WFME Recognition, Clinical Training & Licensing Rules
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 **TL;DR:** Medical education in Georgia is offered as a **6-year (360 ECTS) Doctor of Medicine (MD)** degree—globally recognized as equivalent to **MBBS**—taught **100% in English** with no external language test required at most universities. For the **2026/27 academic year**, annual MD tuition typically ranges from **\$5,000 to $8,000 USD** depending on the university, while monthly living expenses average **\$300 to $500 USD** (or an all-inclusive campus living package of **\$9,000 USD/year** covering meals, accommodation, cleaning, Wi-Fi, and utilities). Applicants complete an admissions interview and **National Center for Educational Quality Enhancement (EQE)** document recognition before obtaining a **Category D3 Study Visa** and filing for a **Temporary Residence Permit** in Georgia.
 
 > **Explore Our Study in Georgia Series:**
 >
 >
-> * [**Philippines 9(f) Student Visa & ACR I-Card Guide (2026/27): Requirements, Fees & Attestation**](/blog/philippines-9f-student-visa-acr-icard-guide)
+> * [**Philippines 9(f) Student Visa & ACR I-Card Guide (2027 Intake): Requirements, Fees & Attestation**](/blog/philippines-9f-student-visa-acr-icard-guide)
 
 ## Why International Students Choose Georgia for Medicine (MD / MBBS)
 
@@ -99,7 +101,7 @@ International students generally apply for a **Category D3 Study Visa** prior to
 
 That depends on meeting your home country's current medical council rules (such as qualifying **NEET** for Indian students or following **MEC** eligibility rules for Nepali students) and passing any required licensing or screening exams—always verify the latest council rules before applying.
 
-## Ready to Apply for MD / MBBS in Georgia for 2026/27?
+## Ready to Apply for MD / MBBS in Georgia for 2027/28?
 
 Get personalized help comparing universities, preparing your application file, and navigating EQE recognition and D3 visa steps:
 

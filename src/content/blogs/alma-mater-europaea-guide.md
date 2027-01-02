@@ -1,13 +1,15 @@
 ---
-title: "Study at Alma Mater Europaea University, Slovenia: English-Taught Bachelor's and Master's for Students from the EU, Nepal, Sri Lanka, Indonesia, the Maldives and the GCC"
+title: "Study at Alma Mater Europaea University, Slovenia: English-Taught Bachelor's and Master's for Students from the EU, Nepal, Sri Lanka, Indonesia, the Maldives and the GCC (2027 Intake)"
 date: 2026-11-07
-description: "A guide to Alma Mater Europaea University (AMEU) in Maribor, Slovenia: English-taught Bachelor's and Master's programs, 2026/27 tuition fees, application windows, the Zoom interview and documents for international students."
+description: "2027 intake guide. A guide to Alma Mater Europaea University (AMEU) in Maribor, Slovenia: English-taught Bachelor's and Master's programs, 2026/27 tuition fees, application windows, the Zoom interview and documents for international students."
 tags: [study in Slovenia, Alma Mater Europaea, Maribor, social gerontology, nursing, business management, international students, Nepal, Sri Lanka, India, Bangladesh, Pakistan, Indonesia, Maldives, GCC, EU students]
 category: "Study in Slovenia"
 status: "published"
 ---
 
 # Study at Alma Mater Europaea University, Slovenia
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 **Alma Mater Europaea University (AMEU)** is a private university based in Maribor, with study centers in other Slovenian cities. It offers Bachelor's, Master's and doctoral programs, and publishes a separate **price list for studies in English**. Its website highlights modern online delivery with recorded lectures, and states that it operates under the auspices of the European Academy of Sciences and Arts.
 

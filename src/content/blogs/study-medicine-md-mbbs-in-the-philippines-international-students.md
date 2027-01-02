@@ -1,9 +1,9 @@
 ---
-title: "Study Medicine (MD / MBBS) in the Philippines for International Students: 2026/27 Tuition, NMAT, BS-MD Pathway & Global Licensing (USMLE / NMC / MEC)"
+title: "Study Medicine (MD / MBBS) in the Philippines for International Students: 2027 Intake Tuition, NMAT, BS-MD Pathway & Global Licensing (USMLE / NMC / MEC)"
 slug: "study-medicine-md-mbbs-in-the-philippines-international-students"
 date: 2026-11-22
 last_updated: 2026-11-22
-description: "Complete 2026/27 guide to studying Doctor of Medicine (MD / MBBS equivalent) in the Philippines for international students from Nepal, India, Sri Lanka, Bangladesh, Africa, and the GCC. Covers BS-MD structure, NMAT requirements, 2026/27 tuition fees, 9(f) visa, and global medical licensing."
+description: "2027 intake: complete guide to studying Doctor of Medicine (MD / MBBS equivalent) in the Philippines for international students from Nepal, India, Sri Lanka, Bangladesh, Africa, and the GCC. Covers BS-MD structure, NMAT requirements, 2026/27 tuition fees, 9(f) visa, and global medical licensing."
 tags: [study in Philippines, MBBS in Philippines, Doctor of Medicine Philippines, BS-MD pathway, NMAT Philippines, study medicine abroad, Nepali medical students, Indian medical students, USMLE pathway, 9f student visa Philippines, international students]
 category: "Study in Philippines"
 status: "published"
@@ -13,11 +13,13 @@ featured_image_alt: "International medical students reviewing clinical case stud
 schema_type: "Article, FAQPage"
 ---
 
-# Study Medicine (MD / MBBS) in the Philippines for International Students: 2026/27 Tuition, NMAT, BS-MD Pathway & Global Licensing (USMLE / NMC / MEC)
+# Study Medicine (MD / MBBS) in the Philippines for International Students: 2027 Intake Tuition, NMAT, BS-MD Pathway & Global Licensing (USMLE / NMC / MEC)
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 **TL;DR:** Medical education in the Philippines follows the American **Doctor of Medicine (MD)** model, which is globally recognized as equivalent to an **MBBS** degree. High school graduates (10+2 / A-Levels) enter through a **5.5- to 6-year BS-MD pathway** (1.5–2 years of pre-medical Bachelor of Science coursework + 4 years of MD including a 1-year clinical internship), while existing science bachelor's graduates can enter the **4-year MD** directly after passing the **NMAT (National Medical Admission Test)**. Annual tuition runs roughly **\$2,500 to \$7,500 USD (₱140,000–₱430,000)**, with monthly living expenses averaging **\$260 to \$700 USD (₱15,000–₱40,000)**. Students require a **9(f) Student Visa** and must verify home-country medical council rules (such as India's NMC FMGL regulations or Nepal's MEC eligibility) prior to enrollment.
 
-> **Exploring Healthcare Degrees in the Philippines?** If you are comparing clinical career tracks, read our companion guide: **[Study Nursing in the Philippines for International Students: 2026/27 Tuition, Top Universities & 9(f) Visa](/blog/study-nursing-in-the-philippines-international-students-guide)**.
+> **Exploring Healthcare Degrees in the Philippines?** If you are comparing clinical career tracks, read our companion guide: **[Study Nursing in the Philippines for International Students: 2027 Intake Tuition, Top Universities & 9(f) Visa](/blog/study-nursing-in-the-philippines-international-students-guide)**.
 
 ---
 
@@ -80,7 +82,7 @@ Tuition during the initial **BS Pre-Med phase** is generally lower (\$2,000–\$
 
 ## Admission Eligibility & Required Documents
 
-To apply for a BS-MD or Direct MD seat for the **2026/27 academic intakes** (typically **July/August** main intake and **November/December** secondary intake at select schools), prepare the following:
+To apply for a BS-MD or Direct MD seat for the **2027/28 academic intakes** (typically **July/August** main intake and **November/December** secondary intake at select schools), prepare the following:
 
 1. **Secondary & Higher Secondary Certificates:** Grade 10 and Grade 12 (10+2 / A-Level) transcripts with **Physics, Chemistry, and Biology** (minimum 50% aggregate; 60%+ preferred for competitive universities).
 2. **Home-Country Entrance Qualification (If Applicable):**

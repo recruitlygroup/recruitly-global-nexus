@@ -1,11 +1,14 @@
 ---
 title: "DSU Scholarship in Italy Explained: Who Qualifies, How Much You Get and How to Apply (2027/28)"
 date: 2026-11-10
-description: "DSU scholarships in Italy explained for international students: real amounts, ISEE Parificato, income limits, deadlines, and why eligible does not always mean funded."
+description: "2027 intake guide. DSU scholarships in Italy explained for international students: real amounts, ISEE Parificato, income limits, deadlines, and why eligible does not always mean funded."
 tags: [DSU scholarship Italy, ISEE parificato, Italy scholarships for international students, study nursing in Italy, free education Italy, DiSCo Lazio, regional scholarship Italy, Recruitly Group]
 category: "Study Nursing Abroad"
 status: "published"
 ---
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
+
 
 **"Study in Italy for free and get paid €7,000 a year" is the most repeated claim in Italian study-abroad marketing, and it is only partly true.** The DSU scholarship is real, it is generous, and it can cover most of a student's costs. But it is awarded through regional competitions, it depends on a document that takes months to prepare, and in some regions most eligible students receive no money at all.
 

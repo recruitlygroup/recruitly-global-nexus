@@ -1,7 +1,7 @@
 ---
-title: "Study in Slovakia: English-Taught Programs at Slovak University of Technology (STU) Bratislava"
+title: "Study in Slovakia: English-Taught Programs at Slovak University of Technology (STU) Bratislava (2027 Intake)"
 date: 2026-11-07
-description: "English-taught Bachelor, Master and PhD programs at the Slovak University of Technology (STU) in Bratislava, with application tips for students from Nepal, Sri Lanka and Indonesia, and for students already in Finland or the EU."
+description: "2027 intake guide. English-taught Bachelor, Master and PhD programs at the Slovak University of Technology (STU) in Bratislava, with application tips for students from Nepal, Sri Lanka and Indonesia, and for students already in Finland or the EU."
 tags: [study in Slovakia, STU Bratislava, Slovak University of Technology, study engineering in Europe, study IT in Europe, English-taught programs, Nepali students, Sri Lankan students, Indonesian students]
 category: "Study in Slovakia"
 status: "published"
@@ -9,6 +9,8 @@ status: "published"
 ---
 
 # Study at the Slovak University of Technology (STU) in Bratislava
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 If you want an **engineering or IT degree in the EU**, Slovakia deserves a place on your shortlist. The **Slovak University of Technology in Bratislava (STU)** offers **300+ study programmes across seven faculties**, and many are accredited for teaching in English. Slovakia is a member of the EU, the Eurozone and the Schengen Area.
 

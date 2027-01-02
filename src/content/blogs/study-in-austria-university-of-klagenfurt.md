@@ -1,13 +1,15 @@
 ---
-title: "Study in Austria: University of Klagenfurt English-Taught Bachelor's, Master's & PhD Guide"
+title: "Study in Austria: University of Klagenfurt English-Taught Bachelor's, Master's & PhD Guide (2027 Intake)"
 date: 2026-11-08
-description: "Explore English-taught Bachelor's, Master's and PhD programmes at the University of Klagenfurt, Austria. Tuition fees, admission windows and how Recruitly Group can help you apply."
+description: "2027 intake guide. Explore English-taught Bachelor's, Master's and PhD programmes at the University of Klagenfurt, Austria. Tuition fees, admission windows and how Recruitly Group can help you apply."
 tags: [study in austria, university of klagenfurt, english-taught programmes, study abroad, international students, austria tuition fees]
 category: "Study in Austria"
 status: "published"
 ---
 
 # Study in Austria: University of Klagenfurt English-Taught Programmes Guide
+
+> **Planning for the 2027 intake (2027/28)?** Updated January 2027. Fees, dates and deadlines shown for 2026 or 2026/27 are from the last published cycle. Use them as a guide, and confirm the 2027/28 details with the university or official office before you apply or pay.
 
 Looking for an affordable, high-quality degree in Europe taught entirely in English? The **University of Klagenfurt** (Universität Klagenfurt, also known as AAU) in southern Austria is a strong option. Founded in 1970, it is one of the world's top 50 young universities, and it offers **16 degree programmes taught in English** across technology, business, media and the humanities.
 
