@@ -97,19 +97,16 @@ Always check the call for your specific program.
 
 ---
 
-## University of Bologna Application Deadlines
+## 2027/28 Application Dates (checked 2 January 2027)
 
-There is **no single deadline**. Each program publishes its own call, with dates, places and selection rules.
+| Call (examples) | Who | 2027/28 closing date |
+|---|---|---|
+| Artificial Intelligence master's, intake 1 | EU and non-EU | **12 January 2027, 1:00 pm** |
+| Civil engineering (DICAM) master's notice, intake 1 | Non-EU only | **14 January 2027, 1:00 pm CET** |
 
-What to expect:
+There is **no single deadline**. Each programme publishes its own call, and later intakes exist for many programmes. Open your programme's page today if you want the first intake.
 
-| Step | What to know |
-|---|---|
-| **2027/28 calls** | Third-party guides expect them from around February 2027. Confirm on unibo.it. |
-| **Master's programs** | Some programs use **three intakes**. See your program's call. |
-| **Restricted Bachelor's** | An entrance test (such as CEnT-S) or selection comes first. |
-| **PhD** | Calls run in rounds each cycle. Check the PhD call page. |
-| **Universitaly pre-enrolment** | Required for non-EU applicants needing a visa. Unibo sets no general deadline, but embassy deadlines apply. |
+Source: [Artificial Intelligence call](https://corsi.unibo.it/s/3387/p/en/enrolling-new/call-for-admissions-2026-27.pdf/@@download/file/Call%20for%20admissions%202027-28.pdf) and the University of Bologna programme pages. Dates can change, so check the official page before you apply.
 
 ---
 
@@ -133,7 +130,7 @@ Yes. Unibo's materials list more than 90 degree programs in English, including 1
 It depends on the program. Many open-access programs have no application fee, but some selection-based programs charge €50, and some test-based Bachelor's programs require a €55 test fee.
 
 ### When are the University of Bologna deadlines?
-Each program sets its own. Calls for 2027/28 are expected to start from around February 2027. Check your program's Admission page.
+Each program sets its own. Some 2027/28 master's calls are already open and close in January 2027. Check your program's Admission page.
 
 ### Can I do a PhD at Unibo in English?
 Many PhD programs list English as a working language. Check the program table in the current PhD call.
@@ -144,4 +141,4 @@ Many PhD programs list English as a working language. Check the program table in
 
 **Recruitly Group** helps international students choose the right program and prepare a strong application. Follow **[@recruitlygroup](https://www.instagram.com/recruitlygroup)** on Instagram for the full Study in Italy University Series.
 
-*Sources: University of Bologna (unibo.it) program pages, calls for applications and PhD program tables for 2026/27; third-party guides for expected 2027/28 timing. Verify all details before applying.*
+*Sources: University of Bologna (unibo.it) program pages, calls for applications and PhD program tables for 2026/27; University of Bologna 2027/28 calls for the dates above. Verify all details before applying.*

@@ -77,14 +77,19 @@ Erasmus+ exchange students do not pay tuition. Earlier UniME materials described
 
 ---
 
-## Application and Enrolment Timeline
+## 2027/28 Application Dates (checked 2 January 2027)
 
-| Step | Detail |
-|---|---|
-| Open-admission bachelor's and master's applications (2026/27) | Available from 15 July 2026 |
-| Medicine and Surgery | Mandatory IMAT test, details published online each year |
-| Foundation Course applicants | Must be 18 by 8 February 2027 |
-| Non-EU applicants | Enrolment confirmed only with a valid D study visa |
+| Call | 2027/28 dates | Who |
+|---|---|---|
+| 1st (early bird) | 1 to 20 December 2026 (closed) | Visa applicants with final documents |
+| 2nd | **2 February to 19 March 2027** | Visa applicants |
+| 3rd | **8 April to 8 May 2027** (may close early) | Visa applicants |
+| IMAT (Medicine in English) | 1 to 22 July 2027 | All candidates |
+| No-visa call | 6 July to 13 November 2027 | Italian, EU and EU-equivalent candidates |
+
+The fee is €40 for up to two applications.
+
+Source: [UniME application and admission](https://international.unime.it/study-us/application-and-admission). Dates can change, so check the official page before you apply.
 
 ---
 

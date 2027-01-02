@@ -87,18 +87,15 @@ For the **42nd cycle (2026/27)**, Sapienza's call announced **94 PhD programs**,
 
 ---
 
-## Sapienza Application Deadlines
+## 2027/28 Application Dates (checked 2 January 2027)
 
-For the **2026/27** cycle:
-
-| Step | Dates |
+| Step | 2027/28 date |
 |---|---|
-| **Pre-selection for non-EU visa applicants** | 22 Dec 2025 – 15 May 2026 |
-| **Universitaly registration for pre-accepted students** | By 30 Jun 2026 |
-| **EU and EU-equivalent applicants** | Open until 31 Jul 2026 |
-| **PhD 42nd cycle** | Deadline 17 Jun 2026 |
+| Online pre-selection on MoveIn for applicants who need a visa | Closes **30 April 2027** |
 
-For **2027/28**, the last cycle opened on **22 December**, so expect a similar late-December start. Confirm the dates on Sapienza's international admissions page.
+Pre-selection does not guarantee enrolment. After it, follow your programme's call for applications. Sapienza says it does not work with any agency for pre-acceptance letters: apply yourself on MoveIn.
+
+Source: [Sapienza pre-selection requirements 2027/28](https://www.uniroma1.it/sites/default/files/field_file_allegati/admission_requirements_movein_2027-2028_0.pdf). Dates can change, so check the official page before you apply.
 
 ---
 
@@ -125,7 +122,7 @@ The pre-selection fee is **€30 per application**, with up to two applications 
 Between **€300 and €1,500 per year** for Bachelor's and Master's programs, depending on your country of residence.
 
 ### When is the Sapienza deadline for non-EU students?
-For 2026/27, pre-selection for visa applicants ran from 22 December 2025 to 15 May 2026. Dates for 2027/28 will be on Sapienza's site.
+For 2027/28, applicants who need a visa must complete pre-selection by 30 April 2027.
 
 ### Are Sapienza PhD programs funded?
 Many positions include scholarships, but funding varies by program. Check the call.

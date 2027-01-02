@@ -85,20 +85,17 @@ Bachelor's and PhD application fees can differ. Check the specific call.
 
 ---
 
-## University of Florence Application Deadlines
+## 2027/28 Application Dates (checked 2 January 2027)
 
-For master's programs, non-EU applicants living abroad could use two rounds in the 2026/27 cycle:
-
-| Round | 2026/27 dates | Who can apply |
+| Master's without limited places (apply.unifi.it) | 2027/28 dates | Who can apply |
 |---|---|---|
-| **Round 1** | 10 Dec 2025 – 6 Feb 2026 | Everyone, including non-EU applicants abroad |
-| **Round 2** | 16 Feb – 17 Apr 2026 | Everyone, including non-EU applicants abroad |
-| **Round 3** | 15 Jun – 31 Aug 2026 | EU citizens and non-EU residents of Italy only |
-| **Universitaly pre-enrolment** | By 31 Jul if admitted | Visa applicants |
+| 1st intake | **10 December 2026 to 5 February 2027** | Everyone |
+| 2nd intake | **15 February to 9 April 2027** | Everyone |
+| 3rd intake | 14 June to 31 August 2027 | EU citizens and non-EU residents of Italy only |
 
-**PhD (42nd cycle):** General call closed 11 June 2026; Pegaso call closed 6 August 2026.
+If you need a visa, use the first or second intake. Courses with limited places have their own calls.
 
-For **2027/28**, expect a similar calendar. The 2026/27 rounds were announced in early December 2025, so watch the Apply Unifi news page from late November. If you need a visa, applying in the first round gives you a decision around mid-March.
+Source: [University of Florence notice on 2027/28 master's intakes](https://www.st-umaform.unifi.it/article-1234.html). Dates can change, so check the official page before you apply.
 
 ---
 
