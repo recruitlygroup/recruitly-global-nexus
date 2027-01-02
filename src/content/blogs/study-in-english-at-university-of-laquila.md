@@ -81,16 +81,16 @@ Language and funding differ by program. Check the call section for your PhD prog
 
 ---
 
-## University of L'Aquila Application Deadlines
+## 2027/28 Application Dates (checked 2 January 2027)
 
-| Call | 2026/27 cycle |
+| Call | 2027/28 deadline |
 |---|---|
-| **English-taught master's (Cohort 2026)** | 25 Feb 2026, 1:00 pm (Italian time) |
-| **InterMaths network (Cohort 2026)** | 25 Feb 2026, 1:00 pm |
-| **Travel and installation contributions** | 9 Jul 2026 |
-| **PhD, 42nd cycle** | 24 Aug 2026, 13:00 |
+| English-taught master's (Cohort 2027) | **17 February 2027, 1:00 pm (Italian time)** |
+| InterMaths network (Cohort 2027) | **17 February 2027, 1:00 pm** |
 
-Earlier master's calls closed on **2 March 2022**, **2 March 2023**, **29 February 2024** and **5 March 2025**. Expect the next master's call to close around **late February to early March 2027**, but confirm the exact date on the "Call for international students" page.
+The same call is used to assign possible financial help and grants.
+
+Source: [UnivAQ call for international students](https://www.univaq.it/en/section.php?id=2062). Dates can change, so check the official page before you apply.
 
 ---
 

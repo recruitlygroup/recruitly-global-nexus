@@ -95,18 +95,17 @@ PhD application fees and procedures are set in the PhD call, so check the call f
 
 ---
 
-## University of Turin Application Deadlines
+## 2027/28 Application Dates (checked 2 January 2027)
 
-Deadlines vary by citizenship and program level. For **academic year 2026/27**, the international application calls were:
+| Call (Apply@UniTo) | 2027/28 dates |
+|---|---|
+| Postgraduate (master's) programmes | **25 November 2026 to 29 January 2027** |
+| Undergraduate and 5–6 year programmes with free admission | **19 February to 15 April 2027** |
+| Universitaly pre-enrolment for visa applicants | By **15 July 2027** |
 
-| Level | Window | Notes |
-|---|---|---|
-| **Postgraduate (Master's)** | Nov 25, 2025 – Jan 29, 2026 | First admission call |
-| **Undergraduate and 5-6 year degrees** | Feb 19 – Apr 15, 2026 | Second admission call |
-| **Free-access postgraduate** | Aug 25 – Sep 8, 2026 | Reserved for Italians, EU/EU-equivalent, and non-EU citizens legally residing in Italy |
-| **PhD (42nd cycle)** | Closed June 9, 2026, 12:00 CEST | Check the official call |
+The application fee is €70 for up to two programmes. From 2027/28, each programme accepts non-EU visa applications only up to four times its reserved places, so it can close early. Apply as soon as you can.
 
-For **academic year 2027/28**, expect a similar pattern but **confirm the exact dates on the official UniTo website**.
+Source: [UniTo application page for international students](https://en.unito.it/studying-unito/international-degree-seeking-students/application-international-students). Dates can change, so check the official page before you apply.
 
 ---
 
@@ -133,7 +132,7 @@ Yes. UniTo offers **28 programs entirely in English**, across Bachelor, Master's
 Yes. For 2026/27: Business & Management; Economics and Finance with Data Science; and Global Law and Transnational Legal Studies.
 
 ### When is the deadline for a master's at the University of Turin?
-For 2026/27 the first call for postgraduate programs ran from **November 25, 2025 to January 29, 2026**. Confirm 2027/28 dates on the official site.
+For 2027/28 the postgraduate call runs from **25 November 2026 to 29 January 2027**.
 
 ### Can I do a PhD at the University of Turin in English?
 Some programs are taught in English, and language requirements differ by program. Review the specific program in the official PhD call.

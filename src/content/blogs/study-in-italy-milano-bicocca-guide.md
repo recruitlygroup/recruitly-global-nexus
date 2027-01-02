@@ -19,7 +19,7 @@ status: "published"
 
 The University of Milano-Bicocca, based in Milan, welcomes around 2,200 international students every year and offers a growing list of degrees taught fully in English. This guide covers the programmes, application calls, deadlines, scholarships and the practical steps to apply.
 
-**Important:** Dates below follow the 2026/27 admission cycle, which is the latest officially published schedule. Bicocca normally opens its first call in early November, so check the 2027/28 calendar on apply.unimib.it before you plan your timeline.
+**2027/28 dates (checked 2 January 2027):** for programmes with unlimited places, the first call ran from **22 October to 22 December 2026**. Programmes with limited places open in January 2027, each with its own dates. See the [official 2027/28 notice](https://apply.unimib.it/en_GB/news/new/39-202728-applications-now-open). The other dates below are the 2026/27 pattern.
 
 ## Who This Guide Is For
 

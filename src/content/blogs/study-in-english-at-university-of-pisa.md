@@ -92,18 +92,16 @@ For the **42nd cycle (2026/27)**, Unipi ran **two calls**: **Call A** (deadline 
 
 ---
 
-## University of Pisa Application Deadlines
+## 2027/28 Application Dates (checked 2 January 2027)
 
-Deadlines are program-specific. Examples from the **2026/27** calls:
-
-| Applicant type | Window |
+| Programme (examples) | 2027/28 date for non-EU applicants outside Italy |
 |---|---|
-| **Visa applicants (Round 1, e.g. Nuclear Engineering)** | 5 Nov 2025 – 5 Feb 2026 |
-| **Applicants without a visa requirement (Round 2)** | 6 Feb – 31 May 2026 |
-| **Other programs** | Window opened between late November and January, with some closing 30 April |
-| **PhD Call A / Call B** | 8 Jun 2026 / 10 Aug 2026 |
+| Computer Science department's English-taught master's | Apply by **1 February 2027** |
+| Exploration and Applied Geophysics master's | No fixed deadline (around early September 2027) |
 
-For **2027/28**, last year's calls opened between November and January, so check the portal now and plan for a **February** deadline if you need a visa.
+Deadlines differ by programme, so read your programme's own call.
+
+Source: [Pisa Computer Science department](https://didattica.di.unipi.it/en/internazionale/degrees-offered-in-english/) and the [Geophysics call](https://applymscenglish.unipi.it/downloads/downloadpdf/bandicdl/2027/bando_7_wgf-lm_en.pdf). Dates can change, so check the official page before you apply.
 
 ---
 

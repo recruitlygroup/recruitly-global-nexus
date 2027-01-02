@@ -76,21 +76,18 @@ UNIVPM runs PhD programs through yearly calls. A third-party listing describes t
 
 ---
 
-## UNIVPM Application Deadlines
+## 2027/28 Application Dates (checked 2 January 2027)
 
-For **2026/27**, international students could apply in several calls:
-
-| Call | Dates | Who |
+| Pre-evaluation call | 2027/28 dates | Who |
 |---|---|---|
-| **1st call** | 16 Dec 2025 – 30 Jan 2026 | All international students (free access) |
-| **2nd call** | 1 Mar – 30 Apr 2026 | All international students; new programs added |
-| **3rd call** | 8 – 30 Jun 2026 | All international students (free and restricted access) |
-| **4th call** | 1 – 31 Jul 2026 | Students from listed countries |
-| **5th call** | 15 Jul – 5 Nov 2026 | EU students and non-EU residents in Italy |
+| 1st | 3 to 22 December 2026 (closed) | All international students, free-access courses |
+| 2nd | **12 February to 12 March 2027** | All international students, free-access courses |
+| 3rd | **12 April to 17 May 2027** | All international students, free-access courses |
+| 5th | 15 July to 31 August 2027 | Visa students for Medicine in English (IMAT) only; also EU-equivalent students |
 
-**Visa applicants** had to complete their Universitaly pre-enrolment by **30 November 2026** for the 2026/27 intake.
+The fee is €30 for up to two applications. Students who need a visa must pre-enrol on Universitaly by **15 September 2027**.
 
-For **2027/28**, the first call last year opened on **16 December**, so watch the international admissions site from mid-December.
+Source: [UNIVPM international admissions 2027/28](https://www.international.univpm.it/international-admissions/). Dates can change, so check the official page before you apply.
 
 ---
 
@@ -117,7 +114,7 @@ Yes, €10 per application for 2026/27 admissions.
 English B2 (CEFR) for English-taught programs. The proof accepted can vary by program.
 
 ### When do applications open?
-For 2026/27 the first call opened on 16 December 2025. Check the site for the 2027/28 calendar.
+For 2027/28 the next call for international students runs from 12 February to 12 March 2027.
 
 ---
 
