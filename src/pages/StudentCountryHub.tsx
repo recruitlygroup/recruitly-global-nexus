@@ -8,6 +8,7 @@ import CommunityCallout from "@/components/student/CommunityCallout";
 import OrientationBanner from "@/components/student/OrientationBanner";
 import CeePredictor from "@/components/student/cee/CeePredictor";
 import CeeGuidesStrip from "@/components/student/CeeGuidesStrip";
+import AustriaVideoSeries, { AustriaStepVideo } from "@/components/student/AustriaVideoSeries";
 import { useSEO } from "@/hooks/useSEO";
 import { useHashnodeBlog } from "@/hooks/useHashnodeBlog";
 import { FINANCIAL_DOCS_PATH, STUDY_COUNTRIES, filterPostsByCountry, getStudyCountry } from "@/data/studyCountries";
@@ -125,6 +126,7 @@ const StudentCountryHub = () => {
                   <ul className="list-disc pl-5 space-y-1.5 text-sm text-slate-600 leading-relaxed max-w-prose">
                     {s.bullets.map((b) => <li key={b}>{b}</li>)}
                   </ul>
+                  {country.slug === "austria" && <AustriaStepVideo stepId={s.id} />}
                   {s.links.length > 0 && (
                     <div className="flex flex-wrap gap-3 mt-5">
                       {s.links.map((l) =>
@@ -171,6 +173,8 @@ const StudentCountryHub = () => {
             </div>
           )}
         </section>
+
+        {country.slug === "austria" && <AustriaVideoSeries />}
 
         {/* Other destinations */}
         <section aria-labelledby="others-heading">
